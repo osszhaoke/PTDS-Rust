@@ -77,11 +77,16 @@ class Build:
             raise BuildError("CAPACITY_HOLD")
         return available
 
-    def run(self, step, args, seconds=600):
+    def run(self, step, args, seconds=600, signing=False):
         before = self.guard()
         start = time.monotonic()
+        environment = self.environment
+        if signing and self.args.use_seed_identity:
+            # The build can use a disposable HOME. codesign uses the existing login identity.
+            environment = dict(environment)
+            environment.pop("HOME", None)
         with tempfile.TemporaryFile(dir=self.output) as stream:
-            child = subprocess.Popen(args, cwd=self.source, env=self.environment,
+            child = subprocess.Popen(args, cwd=self.source, env=environment,
                                      stdin=subprocess.DEVNULL, stdout=stream, stderr=stream,
                                      start_new_session=True)
             try:
@@ -216,7 +221,8 @@ class Build:
                 identity = hashlib.sha1(Path(str(prefix) + "0").read_bytes()).hexdigest()
             self.record["signer"] = "same certificate as verified seed" if identity != "-" else "ad hoc"
             for step, item in [("SIGN_CLI", cli), ("SIGN_SAMPLE", helper), ("SIGN_APP", self.app)]:
-                self.run(step, ["/usr/bin/codesign", "--force", "--timestamp=none", "--sign", identity, str(item)])
+                self.run(step, ["/usr/bin/codesign", "--force", "--timestamp=none", "--sign", identity, str(item)],
+                         signing=True)
         self.run("VERIFY_PACKAGE", ["/usr/bin/codesign", "--verify", "--deep", "--strict", str(self.app)])
         self.record["main_sha256"] = digest(owner)
         self.record["sample_sha256"] = digest(helper / "Contents/MacOS/ptds-desktop")
