@@ -1537,9 +1537,15 @@ pub async fn catalog_choose(window:tauri::WebviewWindow,c:tauri::State<'_,Host>)
     #[cfg(not(feature="engineering"))]
     {let _=c;Err("ACTION_NOT_AVAILABLE".into())}
 }
+// Re-enable new file selection when this preview's save and reopen path is verified.
+const PREVIEW_REPORT_IMPORT_ENABLED: bool = false;
+
 #[tauri::command]
 pub async fn report_choose(window:tauri::WebviewWindow,c:tauri::State<'_,Host>)->std::result::Result<Value,String>{
     if window.label()!="main"{return Err("WINDOW_DENIED".into());}
+    if !PREVIEW_REPORT_IMPORT_ENABLED {
+        return Err("REPORT_IMPORT_PAUSED".into());
+    }
     #[cfg(all(feature="owner-acceptance",feature="engineering"))]
     let paths=vec![crate::joint::sample_report()?];
     #[cfg(not(all(feature="owner-acceptance",feature="engineering")))]

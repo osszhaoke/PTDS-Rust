@@ -25,3 +25,9 @@ SHA-256
 `c78ea8356e922be0285fe17367a7ca20d486addc21bac36d20f095c8f6b07d8e`
 
 可用 macOS 自带的 `shasum -a 256` 核对该文件。The same checksum applies to `examples/preview-steps.csv` in the source tree.
+
+## 新报告导入 / New report import
+
+此预览版关闭了新报告的选择、识别与保存入口。已有报告仍可从数据目录查看。试用保存、退出重开和原件导出时，请使用上面的离线 CSV 样例。
+
+New report import, recognition, and saving are paused in this preview. Previously saved reports remain accessible from the catalog. Use the offline CSV sample above to try saving, reopening, and exporting the original file.
