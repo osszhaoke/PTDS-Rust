@@ -59,6 +59,30 @@ export function saveLookup(lookup:(original:string)=>Promise<void>){
 
 export async function installJointAcceptance(lookup:(original:string)=>Promise<void>, mayRead:()=>boolean) {
   const mode=await api.invoke<string>('joint_mode',{});
+  if (mode === "OWNER") {
+    const header = document.querySelector<HTMLElement>(".header-buttons");
+    if (!header || header.querySelector("[data-offline-sample]")) return;
+    const status = dom("span", "");
+    status.setAttribute("role", "status");
+    const label = () => t("打开离线样例", "Open offline sample");
+    const entry = button(label(), async () => {
+      entry.disabled = true;
+      try {
+        await api.invoke("joint_sample");
+        status.textContent = "";
+      } catch {
+        status.textContent = t("打开失败。请在应用包内打开 PTDS Sample.app。", "Open PTDS Sample.app inside the application bundle.");
+      } finally {
+        entry.disabled = false;
+      }
+    });
+    entry.dataset.offlineSample = "true";
+    header.prepend(entry, status);
+    new MutationObserver(() => { entry.textContent = label(); }).observe(document.documentElement, {
+      attributes: true, attributeFilter: ["lang", "data-ui-language"]
+    });
+    return;
+  }
   if(mode!=='SAMPLE')return;
   const dialog=document.createElement('dialog');
   dialog.className='joint-review';dialog.setAttribute('aria-labelledby','joint-title');

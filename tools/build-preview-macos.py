@@ -38,10 +38,12 @@ def space(path):
     return st.f_bavail * st.f_frsize
 
 
-def copy_resource(source, destination, clone):
+def copy_resource(source, destination, clone, clone_only=False):
     if clone(os.fsencode(source), os.fsencode(destination), 0) == 0:
         return
     error = ctypes.get_errno()
+    if clone_only:
+        raise BuildError("WARM_RESOURCE_CLONE_REQUIRED")
     if error not in (errno.EXDEV, errno.ENOTSUP, errno.ENOSYS):
         raise OSError(error, os.strerror(error))
     with source.open('rb') as original, destination.open('xb') as copied:
@@ -64,17 +66,66 @@ class Build:
         self.receipt = self.output / "build-receipt.json"
         self.save()
         self.sample_count = 0
+        self.warm_budget = None
 
     def save(self):
         temp = self.receipt.with_suffix(".new")
         temp.write_text(json.dumps(self.record, indent=2) + "\n")
         temp.replace(self.receipt)
 
+    def budget_for_warm_build(self, receipt_path):
+        receipt_path = receipt_path.resolve()
+        prior = json.loads(receipt_path.read_bytes())
+        if (prior.get("state") != "PACKAGED" or prior.get("seed_members_sha256") != self.args.seed_members_sha256
+                or prior.get("version") != "0.3.0-preview.1" or receipt_path.parent == self.output):
+            raise BuildError("WARM_REFERENCE_MISMATCH")
+        archive = Path(prior["archive"])
+        if not archive.is_absolute():
+            archive = receipt_path.parent / archive
+        if (archive.resolve().parent != receipt_path.parent or not archive.is_file()
+                or archive.stat().st_size != prior["archive_bytes"] or digest(archive) != prior["archive_sha256"]):
+            raise BuildError("WARM_ARCHIVE_MISMATCH")
+        manifests = ["Cargo.lock", "Cargo.toml", ":(glob)**/Cargo.toml"]
+        unchanged = subprocess.run(
+            ["git", "diff", "--quiet", prior["source_commit"], "HEAD", "--", *manifests],
+            cwd=self.source, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        )
+        if unchanged.returncode:
+            raise BuildError("WARM_DEPENDENCY_CHANGE")
+        counts = {}
+        for edition in ("desktop", "sample", "cli"):
+            count = 0
+            with (receipt_path.parent / ".build" / (edition + "-artifacts.jsonl")).open("rb") as index:
+                for line in index:
+                    row = json.loads(line)
+                    if row.get("reason") != "compiler-artifact":
+                        continue
+                    for name in row["filenames"]:
+                        path = Path(name)
+                        if not path.is_relative_to(self.target) or not path.is_file():
+                            raise BuildError("WARM_ARTIFACT_MISSING")
+                        count += 1
+            if not count:
+                raise BuildError("WARM_ARTIFACT_MISSING")
+            counts[edition] = count
+        observed = prior["free_start_B"] - prior["minimum_available_B"]
+        if observed < 0:
+            raise BuildError("WARM_REFERENCE_MISMATCH")
+        budget = max(3 * GIB // 2, 2 * observed, 3 * prior["archive_bytes"])
+        self.record["warm_build"] = {
+            "reference_sha256": digest(receipt_path), "prior_window_drop_B": observed,
+            "projected_allowance_B": budget, "cache_files": counts,
+            "resource_policy": "APFS_CLONE_OR_STOP", "volume_floor_with_swap_B": FLOOR + SWAP_RESERVE,
+        }
+        return budget
+
     def guard(self, reserve=0):
         available = space(self.output)
         self.record["minimum_available_B"] = min(available, self.record["minimum_available_B"])
         if available < FLOOR + SWAP_RESERVE + reserve:
             raise BuildError("CAPACITY_HOLD")
+        if self.warm_budget is not None and self.free_at_start - available > self.warm_budget:
+            raise BuildError("WARM_BUILD_BUDGET_EXCEEDED")
         return available
 
     def run(self, step, args, seconds=600, signing=False, artifact_log=None, accepted_codes=(0,)):
@@ -140,7 +191,10 @@ class Build:
                 selected.append((relative, metadata))
         if not selected or SAMPLE_PDF not in {item[0] for item in selected}:
             raise BuildError("SEED_INCOMPLETE")
-        self.guard(sum(m["bytes"] for _, m in selected) * 2 + 256 * 1024**2)
+        if self.warm_budget is not None:
+            self.guard(256 * 1024**2 + 8192 * len(selected))
+        else:
+            self.guard(sum(m["bytes"] for _, m in selected) * 2 + 256 * 1024**2)
         clone = ctypes.CDLL(None, use_errno=True).clonefile
         clone.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_uint32]
         clone.restype = ctypes.c_int
@@ -155,7 +209,7 @@ class Build:
                     or info.st_size != metadata["bytes"] or stat.S_IMODE(info.st_mode) != metadata["mode"]):
                 raise BuildError("RESOURCE_IDENTITY")
             dest.parent.mkdir(parents=True, exist_ok=True)
-            copy_resource(source, dest, clone)
+            copy_resource(source, dest, clone, clone_only=self.warm_budget is not None)
             if digest(dest) != metadata["sha256"]:
                 raise BuildError("RESOURCE_DIGEST")
             dest.chmod(metadata["mode"])
@@ -254,7 +308,9 @@ class Build:
             plistlib.dump(info, out)
 
     def finish(self):
-        self.guard(4 * GIB)
+        if self.args.warm_reference is not None:
+            self.warm_budget = self.budget_for_warm_build(self.args.warm_reference)
+        self.guard(self.warm_budget if self.warm_budget is not None else 4 * GIB)
         self.run("CLEAN_TRACKED_SOURCE", ["git", "diff", "--quiet", "HEAD", "--"])
         self.record["source_commit"] = subprocess.check_output(
             ["git", "rev-parse", "HEAD"], cwd=self.source, text=True).strip()
@@ -290,6 +346,9 @@ class Build:
         self.plist(self.app, production["identifier"], "PTDS " + self.version)
         self.plist(helper, "local.ptds.jointsample.v272", "PTDS Sample")
         self.install_resources()
+        guide = self.app / "Contents/Resources/Preview-Guide.md"
+        shutil.copyfile(self.source / "docs/preview-quickstart.md", guide)
+        self.record["guide_sha256"] = digest(guide)
         shutil.copyfile(self.source / "examples/preview-steps.csv",
                         helper / "Contents/Resources/preview-steps.csv")
         examples = self.app / "Contents/Resources/Examples"
@@ -331,6 +390,7 @@ def main():
     parser.add_argument("--seed-members-sha256", required=True)
     parser.add_argument("--build-number", type=int, required=True)
     parser.add_argument("--use-seed-identity", action="store_true")
+    parser.add_argument("--warm-reference", type=Path, help="Verified sibling build receipt for clone-only packaging with a monitored disk allowance")
     args = parser.parse_args()
     job = Build(args)
     try:
