@@ -1518,7 +1518,9 @@ pub async fn catalog_choose(window:tauri::WebviewWindow,c:tauri::State<'_,Host>)
     #[cfg(feature="engineering")]
     {
         if option_env!("PTDS_CATALOG_SAMPLE")!=Some("1"){return Err("ACTION_NOT_AVAILABLE".into());}
-        if cfg!(feature="owner-acceptance") {return Err("SAMPLE_REPORT_ONLY".into());}
+        #[cfg(feature = "owner-acceptance")]
+        let paths = vec![crate::joint::sample_csv()?];
+        #[cfg(not(feature = "owner-acceptance"))]
         let paths=catalog_files::pick(&window,false).await.map_err(|e|e.code.to_owned())?;
         if paths.is_empty(){return Ok(json!([]));}
         return match c.inner(){Host::Local(h)=>h.register_native_files(&paths),

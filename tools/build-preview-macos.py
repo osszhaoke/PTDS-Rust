@@ -290,6 +290,8 @@ class Build:
         self.plist(self.app, production["identifier"], "PTDS " + self.version)
         self.plist(helper, "local.ptds.jointsample.v272", "PTDS Sample")
         self.install_resources()
+        shutil.copyfile(self.source / "examples/preview-steps.csv",
+                        helper / "Contents/Resources/preview-steps.csv")
         examples = self.app / "Contents/Resources/Examples"
         examples.mkdir()
         for example in ("valid-duration.csv", "valid-length.csv"):
