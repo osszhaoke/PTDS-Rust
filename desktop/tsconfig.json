@@ -7,7 +7,7 @@
       "ES2022",
       "DOM"
     ],
-    "outDir": "../target/connect-productization/20261113-r01/frontend",
+    "outDir": "dist",
     "rootDir": "src",
     "moduleResolution": "Bundler",
     "resolveJsonModule": true

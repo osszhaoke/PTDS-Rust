@@ -6,4 +6,5 @@ resolver = "3"
 edition = "2024"
 rust-version = "1.99"
 version = "0.3.0-preview.1"
+license = "Apache-2.0"
 publish = false
