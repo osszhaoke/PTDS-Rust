@@ -124,7 +124,14 @@ fn main() {
         staging.join("capabilities/main.json"),
     )
     .unwrap();
-    std::fs::copy(manifest.join("Cargo.toml"), staging.join("Cargo.toml")).unwrap();
+    // The Tauri staging directory can be outside the Cargo workspace. Resolve
+    // inherited package metadata at its original location before staging it.
+    let effective_manifest = cargo_toml::Manifest::from_path(manifest.join("Cargo.toml"))
+        .expect("resolve desktop workspace manifest");
+    let resolved_toml = toml::to_string(&effective_manifest).expect("serialize desktop manifest");
+    std::fs::write(staging.join("Cargo.toml"), resolved_toml).expect("stage desktop manifest");
+    println!("cargo:rerun-if-changed={}", manifest.join("../../Cargo.toml").display());
+    println!("cargo:rerun-if-changed={}", manifest.join("Cargo.toml").display());
     std::fs::create_dir_all(staging.join("src")).unwrap();
     std::fs::copy(manifest.join("src/main.rs"), staging.join("src/main.rs")).unwrap();
     std::env::set_current_dir(&staging).unwrap();

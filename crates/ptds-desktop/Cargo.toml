@@ -23,5 +23,7 @@ serde = { version = "=1.0.228", default-features = false, features = ["std", "de
 serde_json = { version = "=1.0.145", default-features = false, features = ["std"] }
 
 [build-dependencies]
+cargo_toml = "=1.0.1"
+toml = "=1.2.1"
 tauri-build = { version = "=2.7.4", default-features = false }
 serde_json = { version = "=1.0.145", default-features = false, features = ["std"] }

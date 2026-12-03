@@ -234,19 +234,7 @@ class Build:
                         for path in front.rglob("*") if path.is_file())
         self.record["frontend"] = {"files": len(assets), "css_sha256": digest(front / "styles.css"),
                                    "manifest_sha256": hashlib.sha256(json.dumps(assets).encode()).hexdigest()}
-        # Tauri resolves embedded frontend assets inside the source workspace.
-        embedded = self.source / "desktop" / "dist"
-        embedded.mkdir(parents=True, exist_ok=True)
-        expected = {name for name, _ in assets}
-        actual = {path.relative_to(embedded).as_posix() for path in embedded.rglob("*") if path.is_file()}
-        if actual - expected or any(path.is_symlink() for path in embedded.rglob("*")):
-            raise BuildError("UNEXPECTED_EMBEDDED_ASSET")
-        for name, sha256 in assets:
-            dest = embedded / name
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            if not dest.exists() or digest(dest) != sha256:
-                shutil.copyfile(front / name, dest)
-        self.environment["PTDS_FRONTEND_DIST"] = str(embedded)
+        self.environment["PTDS_FRONTEND_DIST"] = str(front)
         self.environment.pop("PTDS_DESKTOP_BUILD_VERSION", None)
         self.environment.update(CARGO_NET_OFFLINE="true", CARGO_INCREMENTAL="0", CARGO_PROFILE_DEV_DEBUG="0")
         owner = self.app / "Contents/MacOS/ptds-desktop"
