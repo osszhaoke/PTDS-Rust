@@ -200,15 +200,15 @@ class Build:
         if digest(manifest) != self.args.seed_members_sha256:
             raise BuildError("SEED_MANIFEST_DRIFT")
         self.run("VERIFY_RESOURCE_SEED", ["/usr/bin/codesign", "--verify", "--deep", "--strict", str(seed)])
+        required = {SAMPLE_PDF, Path("Contents/Resources/connector-release.json")}
         selected = []
         for name, metadata in json.loads(manifest.read_bytes()).items():
             relative = Path(name)
             if relative.is_absolute() or ".." in relative.parts:
                 raise BuildError("RESOURCE_PATH")
-            if (relative == SAMPLE_PDF or name == "Contents/Resources/connector-release.json"
-                    or name.startswith("Contents/Resources/report-runtime/")):
+            if relative in required:
                 selected.append((relative, metadata))
-        if not selected or SAMPLE_PDF not in {item[0] for item in selected}:
+        if {path for path, _ in selected} != required:
             raise BuildError("SEED_INCOMPLETE")
         if self.warm_budget is not None:
             self.guard(256 * 1024**2 + 8192 * len(selected))
@@ -217,7 +217,6 @@ class Build:
         clone = ctypes.CDLL(None, use_errno=True).clonefile
         clone.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_uint32]
         clone.restype = ctypes.c_int
-        workers = set()
         for index, (relative, metadata) in enumerate(selected):
             if index % 64 == 0:
                 self.guard()
@@ -232,16 +231,11 @@ class Build:
             if digest(dest) != metadata["sha256"]:
                 raise BuildError("RESOURCE_DIGEST")
             dest.chmod(metadata["mode"])
-            if relative.parent.as_posix() == "Contents/Resources/report-runtime/worker":
-                canonical = self.source / "report-worker" / relative.name
-                if digest(canonical) != metadata["sha256"]:
-                    raise BuildError("WORKER_SOURCE_DRIFT")
-                workers.add(relative.name)
-        if workers != {f.name for f in (self.source / "report-worker").glob("*.py")}:
-            raise BuildError("WORKER_SET")
         self.record["seed_members_sha256"] = digest(manifest)
-        self.record["runtime_members"] = len(selected)
-        self.record["workers_from_candidate"] = len(workers)
+        self.record["seed_resources_copied"] = len(selected)
+        self.record["runtime_members"] = 0
+        self.record["report_runtime"] = "OMITTED_WHILE_NEW_REPORT_IMPORT_IS_PAUSED"
+        self.record["workers_from_candidate"] = 0
         self.save()
 
     def configure_edition(self, edition):

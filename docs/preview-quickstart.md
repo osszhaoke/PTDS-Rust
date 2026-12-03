@@ -31,3 +31,7 @@ SHA-256
 此预览版关闭了新报告的选择、识别与保存入口。已有报告仍可从数据目录查看。试用保存、退出重开和原件导出时，请使用上面的离线 CSV 样例。
 
 New report import, recognition, and saving are paused in this preview. Previously saved reports remain accessible from the catalog. Use the offline CSV sample above to try saving, reopening, and exporting the original file.
+
+新报告识别使用的 Python 运行时仍由工程保管。此 Mac 预览包只包含已开放流程所需的资源。已有报告的原页使用 macOS 原生渲染。
+
+The Mac preview omits the Python recognition runtime while new report import is paused. Saved report pages use the native macOS renderer.

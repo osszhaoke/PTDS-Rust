@@ -103,6 +103,9 @@ fn runtime() -> Result<PathBuf> {
         .map_err(|_| Error::new("REPORT_MODEL_UNAVAILABLE"))
 }
 fn worker(data: &[u8], cancel: &dyn Fn() -> bool, progress:&Mutex<(u32,u32,bool)>) -> Result<Vec<u8>> {
+    if !super::PREVIEW_REPORT_IMPORT_ENABLED {
+        return Err(Error::new("REPORT_IMPORT_PAUSED"));
+    }
     let rt = runtime()?;
     let temp = scratch()?;
     let literal =
