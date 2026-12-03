@@ -1,5 +1,7 @@
 """Build an internal Apple Silicon preview from a clean candidate checkout."""
 import argparse
+import ctypes
+import errno
 import hashlib
 import json
 import os
@@ -34,6 +36,16 @@ def digest(path):
 def space(path):
     st = os.statvfs(path)
     return st.f_bavail * st.f_frsize
+
+
+def copy_resource(source, destination, clone):
+    if clone(os.fsencode(source), os.fsencode(destination), 0) == 0:
+        return
+    error = ctypes.get_errno()
+    if error not in (errno.EXDEV, errno.ENOTSUP, errno.ENOSYS):
+        raise OSError(error, os.strerror(error))
+    with source.open('rb') as original, destination.open('xb') as copied:
+        shutil.copyfileobj(original, copied, 1024**2)
 
 
 class Build:
@@ -115,6 +127,9 @@ class Build:
         if not selected or SAMPLE_PDF not in {item[0] for item in selected}:
             raise BuildError("SEED_INCOMPLETE")
         self.guard(sum(m["bytes"] for _, m in selected) * 2 + 256 * 1024**2)
+        clone = ctypes.CDLL(None, use_errno=True).clonefile
+        clone.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_uint32]
+        clone.restype = ctypes.c_int
         workers = set()
         for index, (relative, metadata) in enumerate(selected):
             if index % 64 == 0:
@@ -126,8 +141,7 @@ class Build:
                     or info.st_size != metadata["bytes"] or stat.S_IMODE(info.st_mode) != metadata["mode"]):
                 raise BuildError("RESOURCE_IDENTITY")
             dest.parent.mkdir(parents=True, exist_ok=True)
-            with source.open("rb") as original, dest.open("xb") as copied:
-                shutil.copyfileobj(original, copied, 1024**2)
+            copy_resource(source, dest, clone)
             if digest(dest) != metadata["sha256"]:
                 raise BuildError("RESOURCE_DIGEST")
             dest.chmod(metadata["mode"])
@@ -197,8 +211,8 @@ class Build:
             identity = "-"
             if self.args.use_seed_identity:
                 prefix = Path(cert_dir) / "certificate"
-                self.run("PUBLIC_SIGNER_CERT", ["/usr/bin/codesign", "-d", "--extract-certificates",
-                                                str(prefix), str(self.args.seed_app)])
+                self.run("PUBLIC_SIGNER_CERT", ["/usr/bin/codesign", "-d",
+                                                "--extract-certificates=" + str(prefix), str(self.args.seed_app)])
                 identity = hashlib.sha1(Path(str(prefix) + "0").read_bytes()).hexdigest()
             self.record["signer"] = "same certificate as verified seed" if identity != "-" else "ad hoc"
             for step, item in [("SIGN_CLI", cli), ("SIGN_SAMPLE", helper), ("SIGN_APP", self.app)]:
