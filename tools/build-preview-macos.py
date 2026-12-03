@@ -369,13 +369,25 @@ class Build:
         for example in ("valid-duration.csv", "valid-length.csv"):
             shutil.copyfile(self.source / "tests/fixtures/r01" / example, examples / example)
         shutil.copyfile(self.source / "examples/preview-steps.csv", examples / "preview-steps.csv")
-        for filename in ("LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md", "README.md"):
+        for filename in (
+            "LICENSE",
+            "NOTICE",
+            "THIRD_PARTY_NOTICES.md",
+            "README.md",
+            "crates/ptds-medical-normalization/resources/licenses/LOINC_short_license.txt",
+            "crates/ptds-medical-normalization/resources/licenses/license.txt",
+            "crates/ptds-medical-normalization/resources/licenses/UCUM-2.2-LICENSE.md",
+            "reference/licenses/Python-PSF-LICENSE.txt",
+            "licenses/OURA_ADAPTER_NOTICES.md",
+        ):
+            destination = self.app / "Contents/Resources" / filename
+            destination.parent.mkdir(parents=True, exist_ok=True)
             if filename == "README.md":
                 readme = (self.source / filename).read_text(encoding="utf-8")
                 readme = readme.replace("](docs/preview-quickstart.md)", "](Preview-Guide.md)")
-                (self.app / "Contents/Resources" / filename).write_text(readme, encoding="utf-8")
+                destination.write_text(readme, encoding="utf-8")
             else:
-                shutil.copyfile(self.source / filename, self.app / "Contents/Resources" / filename)
+                shutil.copyfile(self.source / filename, destination)
         with tempfile.TemporaryDirectory(dir=self.output) as cert_dir:
             identity = "-"
             if self.args.use_seed_identity:
