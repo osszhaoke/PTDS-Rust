@@ -77,7 +77,7 @@ class Build:
             raise BuildError("CAPACITY_HOLD")
         return available
 
-    def run(self, step, args, seconds=600, signing=False, artifact_log=None):
+    def run(self, step, args, seconds=600, signing=False, artifact_log=None, accepted_codes=(0,)):
         before = self.guard()
         start = time.monotonic()
         environment = self.environment
@@ -120,8 +120,9 @@ class Build:
                                      "after_B": space(self.output)})
         self.record["guard_samples"] = self.sample_count
         self.save()
-        if child.returncode:
+        if child.returncode not in accepted_codes:
             raise BuildError(step + "_FAILED")
+        return child.returncode
 
     def install_resources(self):
         seed = self.args.seed_app.resolve()
@@ -184,25 +185,52 @@ class Build:
 
     def install_cargo_notices(self, name, binary, graph):
         cargo_home = Path(self.environment.get("CARGO_HOME", Path.home() / ".cargo"))
-        cache = cargo_home / "registry" / "cache"
-        registries = [path for path in cache.glob("index.crates.io-*") if path.is_dir()]
+        registries = [p for p in (cargo_home / "registry/cache").glob("index.crates.io-*") if p.is_dir()]
         if len(registries) != 1:
             raise BuildError("REGISTRY_ARCHIVE_LOCATION")
         output = self.app / "Contents/Resources/Notices/Cargo" / name.lower()
         output.parent.mkdir(parents=True, exist_ok=True)
-        self.run(name + "_CARGO_NOTICES", [
+        result = self.run(name + "_CARGO_NOTICES", [
             sys.executable, str(self.source / "tools/collect-cargo-notices.py"),
             str(graph), "--binary", binary, "--cache", str(registries[0]), "--output", str(output)
-        ])
+        ], accepted_codes=(0, 1))
         index = output / "index.json"
-        packages = json.loads(index.read_bytes())["packages"]
-        if not packages:
-            raise BuildError("EMPTY_NOTICE_INDEX")
+        if not index.is_file():
+            raise BuildError("CARGO_NOTICE_INDEX_MISSING")
+        record = json.loads(index.read_bytes())
+        packages = record["packages"]
+        if not packages or record["binary"] != binary or record["lock_sha256"] != digest(self.source / "Cargo.lock"):
+            raise BuildError("CARGO_NOTICE_SCOPE")
+        pending = [pkg for pkg in packages if pkg["review_required"]]
+        if bool(pending) != (result == 1):
+            raise BuildError("CARGO_NOTICE_STATUS")
+        if pending:
+            self.add_upstream_notices(output, pending)
         self.record.setdefault("cargo_notices", {})[name] = {
-            "packages": len(packages),
-            "manual_review": sum(bool(package["review_required"]) for package in packages),
-            "sha256": digest(index)
+            "packages": len(packages), "archive_notices": len(packages) - len(pending),
+            "upstream_notices": len(pending), "index_sha256": digest(index)
         }
+
+    def add_upstream_notices(self, output, pending):
+        directory = self.source / "licenses/preview-mac"
+        sources = json.loads((directory / "sources.json").read_bytes())
+        registered = {(row["name"], row["version"]): row for row in sources["packages"]}
+        resolved = []
+        for pkg in pending:
+            proof = registered.get((pkg["name"], pkg["version"]))
+            if not proof or proof["archive_sha256"] != pkg["archive_sha256"] or proof["license"] != pkg["license"]:
+                raise BuildError("UNREVIEWED_CARGO_PACKAGE")
+            for filename in proof["license_files"]:
+                if Path(filename).name != filename or digest(directory / filename) != sources["files"][filename]["sha256"]:
+                    raise BuildError("UPSTREAM_NOTICE_IDENTITY")
+                destination = output / filename
+                if not destination.exists():
+                    shutil.copyfile(directory / filename, destination)
+            resolved.append(proof)
+        files = {name: sources["files"][name] for p in resolved for name in p["license_files"]}
+        (output / "upstream-notices.json").write_text(
+            json.dumps({"packages": resolved, "files": files}, ensure_ascii=False, indent=2) + "\n"
+        )
 
     def plist(self, bundle, identifier, title):
         info = {"CFBundleIdentifier": identifier, "CFBundleExecutable": "ptds-desktop",

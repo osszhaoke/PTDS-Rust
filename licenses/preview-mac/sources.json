@@ -1,0 +1,190 @@
+{
+  "files": {
+    "MIT.txt": {
+      "url": "https://github.com/spdx/license-list-data/blob/cc4fe1ac462bd3ad3c81a07234baf7d9541ee871/text/MIT.txt",
+      "sha256": "b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5"
+    },
+    "MPL-2.0.txt": {
+      "url": "https://github.com/spdx/license-list-data/blob/cc4fe1ac462bd3ad3c81a07234baf7d9541ee871/text/MPL-2.0.txt",
+      "sha256": "66a3107d5ad6a058aab753eaac2047ccb2ed0e39465dd0fe5844da3e300d5172"
+    },
+    "objc2-upstream-LICENSE.md": {
+      "url": "https://github.com/madsmtm/objc2/blob/7b1abfd750a2cacaea71d6a56ecfb83cb7de560b/LICENSE.md",
+      "sha256": "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54"
+    }
+  },
+  "packages": [
+    {
+      "name": "block2",
+      "version": "0.6.2",
+      "archive_sha256": "cdeb9d870516001442e364c5220d3574d2da8dc765554b4a617230d33fa58ef5",
+      "license": "MIT",
+      "repo": "madsmtm/objc2",
+      "commit": "b4167b582b2f75f9a1be75495c41b765344fd03c",
+      "subpath": "crates/block2",
+      "license_files": [
+        "objc2-upstream-LICENSE.md",
+        "MIT.txt"
+      ],
+      "selected_license": "MIT",
+      "source_url": "https://github.com/madsmtm/objc2/tree/b4167b582b2f75f9a1be75495c41b765344fd03c/crates/block2",
+      "upstream_attribution": [
+        "Mads Marquart"
+      ]
+    },
+    {
+      "name": "dispatch2",
+      "version": "0.3.1",
+      "archive_sha256": "1e0e367e4e7da84520dedcac1901e4da967309406d1e51017ae1abfb97adbd38",
+      "license": "Zlib OR Apache-2.0 OR MIT",
+      "repo": "madsmtm/objc2",
+      "commit": "8852b424193ca41602281b3d7540d7c8ed51e49a",
+      "subpath": "crates/dispatch2",
+      "license_files": [
+        "objc2-upstream-LICENSE.md",
+        "MIT.txt"
+      ],
+      "selected_license": "MIT",
+      "source_url": "https://github.com/madsmtm/objc2/tree/8852b424193ca41602281b3d7540d7c8ed51e49a/crates/dispatch2",
+      "upstream_attribution": [
+        "Mads Marquart",
+        "Mary"
+      ]
+    },
+    {
+      "name": "objc2",
+      "version": "0.6.5",
+      "archive_sha256": "08849bbd4767dfae9457696856ae1c84fe4e0281bbe4a7abff2d0e06fb7981f8",
+      "license": "MIT",
+      "repo": "madsmtm/objc2",
+      "commit": "d7d2fa23ceaa5e6096c923b081040e5d81b3b9df",
+      "subpath": "crates/objc2",
+      "license_files": [
+        "objc2-upstream-LICENSE.md",
+        "MIT.txt"
+      ],
+      "selected_license": "MIT",
+      "source_url": "https://github.com/madsmtm/objc2/tree/d7d2fa23ceaa5e6096c923b081040e5d81b3b9df/crates/objc2",
+      "upstream_attribution": [
+        "Mads Marquart"
+      ]
+    },
+    {
+      "name": "objc2-app-kit",
+      "version": "0.3.2",
+      "archive_sha256": "d49e936b501e5c5bf01fda3a9452ff86dc3ea98ad5f283e1455153142d97518c",
+      "license": "Zlib OR Apache-2.0 OR MIT",
+      "repo": "madsmtm/objc2",
+      "commit": "7b1abfd750a2cacaea71d6a56ecfb83cb7de560b",
+      "subpath": "framework-crates/objc2-app-kit",
+      "license_files": [
+        "objc2-upstream-LICENSE.md",
+        "MIT.txt"
+      ],
+      "selected_license": "MIT",
+      "source_url": "https://github.com/madsmtm/objc2/tree/7b1abfd750a2cacaea71d6a56ecfb83cb7de560b/framework-crates/objc2-app-kit",
+      "upstream_attribution": []
+    },
+    {
+      "name": "objc2-core-foundation",
+      "version": "0.3.2",
+      "archive_sha256": "2a180dd8642fa45cdb7dd721cd4c11b1cadd4929ce112ebd8b9f5803cc79d536",
+      "license": "Zlib OR Apache-2.0 OR MIT",
+      "repo": "madsmtm/objc2",
+      "commit": "7b1abfd750a2cacaea71d6a56ecfb83cb7de560b",
+      "subpath": "framework-crates/objc2-core-foundation",
+      "license_files": [
+        "objc2-upstream-LICENSE.md",
+        "MIT.txt"
+      ],
+      "selected_license": "MIT",
+      "source_url": "https://github.com/madsmtm/objc2/tree/7b1abfd750a2cacaea71d6a56ecfb83cb7de560b/framework-crates/objc2-core-foundation",
+      "upstream_attribution": []
+    },
+    {
+      "name": "objc2-encode",
+      "version": "4.1.0",
+      "archive_sha256": "ef25abbcd74fb2609453eb695bd2f860d389e457f67dc17cafc8b8cbc89d0c33",
+      "license": "MIT",
+      "repo": "madsmtm/objc2",
+      "commit": "8d214f5477365ffcbcbb7de058c86ed9a518efb7",
+      "subpath": "crates/objc2-encode",
+      "license_files": [
+        "objc2-upstream-LICENSE.md",
+        "MIT.txt"
+      ],
+      "selected_license": "MIT",
+      "source_url": "https://github.com/madsmtm/objc2/tree/8d214f5477365ffcbcbb7de058c86ed9a518efb7/crates/objc2-encode",
+      "upstream_attribution": [
+        "Mads Marquart"
+      ]
+    },
+    {
+      "name": "objc2-exception-helper",
+      "version": "0.1.1",
+      "archive_sha256": "c7a1c5fbb72d7735b076bb47b578523aedc40f3c439bea6dfd595c089d79d98a",
+      "license": "Zlib OR Apache-2.0 OR MIT",
+      "repo": "madsmtm/objc2",
+      "commit": "8d214f5477365ffcbcbb7de058c86ed9a518efb7",
+      "subpath": "crates/objc2-exception-helper",
+      "license_files": [
+        "objc2-upstream-LICENSE.md",
+        "MIT.txt"
+      ],
+      "selected_license": "MIT",
+      "source_url": "https://github.com/madsmtm/objc2/tree/8d214f5477365ffcbcbb7de058c86ed9a518efb7/crates/objc2-exception-helper",
+      "upstream_attribution": [
+        "Mads Marquart"
+      ]
+    },
+    {
+      "name": "objc2-quartz-core",
+      "version": "0.3.2",
+      "archive_sha256": "96c1358452b371bf9f104e21ec536d37a650eb10f7ee379fff67d2e08d537f1f",
+      "license": "Zlib OR Apache-2.0 OR MIT",
+      "repo": "madsmtm/objc2",
+      "commit": "7b1abfd750a2cacaea71d6a56ecfb83cb7de560b",
+      "subpath": "framework-crates/objc2-quartz-core",
+      "license_files": [
+        "objc2-upstream-LICENSE.md",
+        "MIT.txt"
+      ],
+      "selected_license": "MIT",
+      "source_url": "https://github.com/madsmtm/objc2/tree/7b1abfd750a2cacaea71d6a56ecfb83cb7de560b/framework-crates/objc2-quartz-core",
+      "upstream_attribution": []
+    },
+    {
+      "name": "objc2-web-kit",
+      "version": "0.3.2",
+      "archive_sha256": "b2e5aaab980c433cf470df9d7af96a7b46a9d892d521a2cbbb2f8a4c16751e7f",
+      "license": "Zlib OR Apache-2.0 OR MIT",
+      "repo": "madsmtm/objc2",
+      "commit": "7b1abfd750a2cacaea71d6a56ecfb83cb7de560b",
+      "subpath": "framework-crates/objc2-web-kit",
+      "license_files": [
+        "objc2-upstream-LICENSE.md",
+        "MIT.txt"
+      ],
+      "selected_license": "MIT",
+      "source_url": "https://github.com/madsmtm/objc2/tree/7b1abfd750a2cacaea71d6a56ecfb83cb7de560b/framework-crates/objc2-web-kit",
+      "upstream_attribution": []
+    },
+    {
+      "name": "selectors",
+      "version": "0.38.0",
+      "archive_sha256": "8adfa1c298912827b8a28b223b3b874357397ae706e6190acd9bf28cee99114d",
+      "license": "MPL-2.0",
+      "repo": "servo/stylo",
+      "commit": "572ecba2d1600e7c3d490586692a209faf703baa",
+      "subpath": "selectors",
+      "license_files": [
+        "MPL-2.0.txt"
+      ],
+      "selected_license": "MPL-2.0",
+      "source_url": "https://github.com/servo/stylo/tree/572ecba2d1600e7c3d490586692a209faf703baa/selectors",
+      "upstream_attribution": [
+        "The Servo Project Developers"
+      ]
+    }
+  ]
+}
