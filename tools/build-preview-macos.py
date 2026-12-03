@@ -171,6 +171,18 @@ class Build:
         self.record["workers_from_candidate"] = len(workers)
         self.save()
 
+    def configure_edition(self, edition):
+        # Edition switches are compile-time inputs to the desktop and its fixture vault.
+        sample_flags = ("PTDS_DEVICE_EXERCISE", "PTDS_WHOOP5_DEMO", "PTDS_CATALOG_SAMPLE")
+        for name in (*sample_flags, "PTDS_JOINT_QA_ROOT", "PTDS_JOINT_AUDIT_ROOT",
+                     "PTDS_PRODUCTION_VERIFY_KEY"):
+            self.environment.pop(name, None)
+        if edition == "sample":
+            self.environment.update(dict.fromkeys(sample_flags, "1"))
+        elif edition == "owner":
+            # Public Ed25519 verifier from the signed C03 product and its release recipe.
+            self.environment["PTDS_PRODUCTION_VERIFY_KEY"] = "74f65b99d272c0238bf6378c02b3c33edbf8d81516a20294dbc7b5207299f8e8"
+
     def executable(self, name, package, binary, features, destination):
         graph = self.output / ".build" / (name.lower() + "-artifacts.jsonl")
         self.run(name, [self.args.cargo, "build", "--offline", "--locked", "-j", "2",
@@ -268,9 +280,12 @@ class Build:
         owner = self.app / "Contents/MacOS/ptds-desktop"
         helper = self.app / SAMPLE
         cli = self.app / "Contents/Helpers/ptds"
+        self.configure_edition("owner")
         self.executable("DESKTOP", "ptds-desktop", "ptds-desktop", "owner-acceptance", owner)
+        self.configure_edition("sample")
         self.executable("SAMPLE", "ptds-desktop", "ptds-desktop", "owner-acceptance,engineering",
                         helper / "Contents/MacOS/ptds-desktop")
+        self.configure_edition("cli")
         self.executable("CLI", "ptds-cli", "ptds", "storage", cli)
         self.plist(self.app, production["identifier"], "PTDS " + self.version)
         self.plist(helper, "local.ptds.jointsample.v272", "PTDS Sample")
