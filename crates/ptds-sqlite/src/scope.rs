@@ -5,7 +5,27 @@ use std::{
     os::unix::fs::MetadataExt,
     path::{Component, Path, PathBuf},
 };
-const SYNTHETIC_ROOT: &str = "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Oura-Synthetic-Run-01";
+const OURA_FIXTURE: &str = "PTDS-Rust-R02-Oura-Synthetic-Run-01";
+const O3_FIXTURE: &str = "PTDS-Rust-R02-Oura-O3-Synthetic-Run-01";
+
+/// The engineering build fixes the parent. Commands and process environment
+/// can select no other parent after the binary has been built.
+fn fixture_root(name: &str) -> Result<PathBuf> {
+    let parent = option_env!("PTDS_R02_SYNTHETIC_PARENT")
+        .map(Path::new)
+        .filter(|path| path.is_absolute())
+        .ok_or_else(|| Error::new("PATH_NOT_ADMITTED"))?;
+    Ok(parent.join(name))
+}
+
+#[derive(Clone, Copy)]
+enum ScopeKind {
+    Oura,
+    O3,
+    Personal,
+    ConnectSynthetic,
+    ConnectProduction,
+}
 #[derive(Clone, Copy)]
 pub enum SyntheticSlice {
     A,
@@ -17,27 +37,17 @@ pub enum SyntheticSlice {
 #[derive(Clone)]
 pub struct HostStorageScope {
     root: PathBuf,
-    production: bool,
-    connect: bool,
+    kind: ScopeKind,
     runtime: Option<ptds_app::connect_contract::RuntimeAdmission>,
 }
 impl HostStorageScope {
     pub fn synthetic(slice: SyntheticSlice) -> Result<Self> {
-        let part = match slice {
-            SyntheticSlice::A => "A",
-            SyntheticSlice::B0 => "B0",
-            SyntheticSlice::B1 => "B1",
-            SyntheticSlice::C => "C",
-            SyntheticSlice::Oura => "Oura",
-        };
-        if part != "Oura" {
+        if !matches!(slice, SyntheticSlice::Oura) {
             return Err(Error::new("PATH_NOT_ADMITTED"));
         }
-        let root = PathBuf::from(SYNTHETIC_ROOT);
         let result = Self {
-            root,
-            production: false,
-            connect: false,
+            root: fixture_root(OURA_FIXTURE)?,
+            kind: ScopeKind::Oura,
             runtime: None,
         };
         result.directory(result.root(), false)?;
@@ -54,8 +64,8 @@ impl HostStorageScope {
     /// The launcher chooses one preallocated task-owned child of the new O3 root.
     /// Commands cannot use this to widen an existing scope.
     pub fn o3_synthetic(root: &Path) -> Result<Self> {
-        let base = Path::new("/Users/osszhaoke/Downloads/PTDS-Rust-R02-Oura-O3-Synthetic-Run-01");
-        if root.parent() != Some(base)
+        let base = fixture_root(O3_FIXTURE)?;
+        if root.parent() != Some(base.as_path())
             || root.file_name().and_then(|s| s.to_str()).is_none_or(|s| {
                 s.is_empty()
                     || !s
@@ -67,8 +77,7 @@ impl HostStorageScope {
         }
         let result = Self {
             root: root.to_owned(),
-            production: false,
-            connect: false,
+            kind: ScopeKind::O3,
             runtime: None,
         };
         result.directory(root, false)?;
@@ -88,8 +97,7 @@ impl HostStorageScope {
         let root = home.join("Library/Application Support/PTDS/Oura");
         let result = Self {
             root,
-            production: true,
-            connect: false,
+            kind: ScopeKind::Personal,
             runtime: None,
         };
         result.directory(result.root(), false)?;
@@ -101,8 +109,7 @@ impl HostStorageScope {
     pub fn connect_synthetic(root: &Path) -> Result<Self> {
         let result = Self {
             root: root.to_owned(),
-            production: false,
-            connect: true,
+            kind: ScopeKind::ConnectSynthetic,
             runtime: None,
         };
         result.directory(root, false)?;
@@ -112,8 +119,7 @@ impl HostStorageScope {
     pub fn connect_production(root: &Path) -> Result<Self> {
         let result = Self {
             root: root.to_owned(),
-            production: true,
-            connect: true,
+            kind: ScopeKind::ConnectProduction,
             runtime: None,
         };
         result.directory(root, false)?;
@@ -124,46 +130,44 @@ impl HostStorageScope {
         admission: &ptds_app::connect_contract::RuntimeAdmission,
         clock: &dyn ptds_app::ports::Clock,
     ) -> Result<Self> {
-        if !self.connect {
+        if !self.is_connect() {
             return Err(Error::new("CONNECT_SCOPE_REQUIRED"));
         }
         admission.current(ptds_app::connect_contract::unix(clock)?)?;
-        if self.production != admission.is_production() {
+        if self.is_production() != admission.is_production() {
             return Err(Error::new("RUNTIME_ENVIRONMENT_MISMATCH"));
         }
         self.runtime = Some(admission.clone());
         Ok(self)
     }
     pub fn is_connect(&self) -> bool {
-        self.connect
+        matches!(
+            self.kind,
+            ScopeKind::ConnectSynthetic | ScopeKind::ConnectProduction
+        )
     }
     pub fn validate_profile_creation(
         &self,
         profile: &ptds_app::provider_admission::AssetProfile,
         clock: &dyn ptds_app::ports::Clock,
     ) -> Result<()> {
-        if profile.connect.is_some() || self.connect {
+        if profile.connect.is_some() || self.is_connect() {
             let a = self
                 .runtime
                 .as_ref()
                 .ok_or_else(|| Error::new("RUNTIME_ADMISSION_REQUIRED"))?;
             a.current(ptds_app::connect_contract::unix(clock)?)?;
-            if !self.connect || profile != &a.profile() {
+            if !self.is_connect() || profile != &a.profile() {
                 return Err(Error::new("RUNTIME_PROFILE_MISMATCH"));
             }
         }
         Ok(())
     }
     pub fn is_production(&self) -> bool {
-        self.production
+        matches!(self.kind, ScopeKind::Personal | ScopeKind::ConnectProduction)
     }
     pub fn is_o3(&self) -> bool {
-        self.production
-            || self.connect
-            || self.root.parent()
-                == Some(Path::new(
-                    "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Oura-O3-Synthetic-Run-01",
-                ))
+        !matches!(self.kind, ScopeKind::Oura)
     }
     pub fn root(&self) -> &Path {
         &self.root
@@ -221,5 +225,55 @@ impl HostStorageScope {
         let p = self.root.join(kind).join(label);
         self.category(&p, kind, true)?;
         Ok(p)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn assert_not_admitted(result: Result<HostStorageScope>) {
+        assert_eq!(
+            result.err().expect("scope was admitted").code,
+            "PATH_NOT_ADMITTED"
+        );
+    }
+
+    #[test]
+    fn frozen_slices_have_no_storage_scope() {
+        for slice in [
+            SyntheticSlice::A,
+            SyntheticSlice::B0,
+            SyntheticSlice::B1,
+            SyntheticSlice::C,
+        ] {
+            assert_not_admitted(HostStorageScope::synthetic(slice));
+        }
+    }
+
+    #[test]
+    fn only_the_compiled_fixture_parent_can_admit_oura_and_o3() {
+        let requested = std::env::var_os("PTDS_O3_TEST_ROOT").map(PathBuf::from);
+        let Some(parent) = option_env!("PTDS_R02_SYNTHETIC_PARENT") else {
+            assert_not_admitted(HostStorageScope::synthetic(SyntheticSlice::Oura));
+            assert_not_admitted(HostStorageScope::o3_synthetic(
+                requested.as_deref().unwrap_or(Path::new("outside")),
+            ));
+            return;
+        };
+        let legacy_root = Path::new(parent).join(OURA_FIXTURE);
+        let legacy = HostStorageScope::launch(&legacy_root).expect("preallocate the Oura fixture");
+        assert_eq!(legacy.root(), legacy_root);
+        assert!(!legacy.is_o3());
+        let root = requested.expect("set PTDS_O3_TEST_ROOT to the preallocated O3 child");
+        let o3 = HostStorageScope::o3_synthetic(&root).expect("preallocate the O3 fixture");
+        assert_eq!(o3.root(), root);
+        assert!(o3.is_o3() && !o3.is_production() && !o3.is_connect());
+        assert_not_admitted(HostStorageScope::launch(&root));
+        assert_not_admitted(HostStorageScope::o3_synthetic(&legacy_root.join("case")));
+        assert_not_admitted(HostStorageScope::o3_synthetic(&root.join("nested")));
+        assert_not_admitted(HostStorageScope::o3_synthetic(
+            &root.with_file_name("invalid.name"),
+        ));
     }
 }
