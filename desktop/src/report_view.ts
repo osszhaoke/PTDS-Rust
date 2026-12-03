@@ -106,6 +106,9 @@ function pageViewer(dest:HTMLElement,ref:ReadPage){
   };
 }
 export interface ReportEditor {render:()=>void;dispose:()=>void}
+// New selections wait for the signed preview's save and reopen verification.
+const PREVIEW_REPORT_IMPORT_ENABLED = false;
+
 export function createReportEditor(parent:HTMLElement,back:()=>void,open:Open,asset?:Asset):ReportEditor{
   let reader:ReturnType<typeof readReport>|undefined;
   let alive=true,busy=false,draft:Draft|undefined,doc=asset?.report?.document;
@@ -138,6 +141,15 @@ export function createReportEditor(parent:HTMLElement,back:()=>void,open:Open,as
     const editing=Boolean(asset);
     const title=editing?t('更正报告','Correct report'):t('导入报告','Import report');
     const header=pageHeader(title,leave);parent.replaceChildren(header);
+    if (!doc && !PREVIEW_REPORT_IMPORT_ENABLED) {
+      const notice = card();
+      notice.append(dom('p', t(
+        '此预览版暂不支持导入或保存新报告。已保存的报告可在数据目录查看。要试用导入与保存，请在离线样例中选择 CSV。',
+        'This preview cannot import or save new reports. Open saved reports in the catalog. To try import and save, choose CSV in the offline sample.'
+      )));
+      parent.append(notice);
+      return;
+    }
     if(!doc||!reviewed){
       const c=card();c.append(dom('p',busy?t('正在本机读取报告。','Reading the report on this Mac.'):t('选择 PDF、PNG、JPEG 或 HEIC 报告，对照原页核对要保存的项目。','Choose a PDF, PNG, JPEG or HEIC report and check its entries against the original.')));
       const select=button(t('选择报告','Choose report'),choose,'primary');select.disabled=busy;select.dataset.chooseReport='';c.append(select);

@@ -90,6 +90,7 @@ const errors:Record<string,[string,string]>={
   CATALOG_RECOVERY_REQUIRED:['请先回查上次操作的原保存号。','Check the previous save receipt before continuing.'],
   MANUAL_INPUT_INVALID:['请检查日期、数值和单位。可只写文字。','Check the date, numbers and units. A note by itself is also valid.'],
   FILE_SIZE_LIMIT:['文件须大于零且不超过 10 MiB，请重新选择。','Choose a non-empty file of up to 10 MiB.'],
+  REPORT_IMPORT_PAUSED: ['此预览版暂不支持导入或保存新报告。','New report import and saving are paused in this preview.'],
   REPORT_READER_FAILED:['读取中断，请重新选择报告。','Reading stopped. Select the report again.'],
   REPORT_INVALID:['请核对报告字段以及日期格式。','Check the report fields and the date format.'],
   REPORT_FORMAT_UNSUPPORTED:['请选择 PDF、PNG、JPEG 或 HEIC 报告。','Choose a PDF, PNG, JPEG or HEIC report.'],
