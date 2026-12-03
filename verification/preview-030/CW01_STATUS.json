@@ -1,0 +1,29 @@
+{
+  "task_id": "PTDS-030-EXECUTION-R01-20261204",
+  "session_id": "6b0d6150-1f70-83ee-bffb-5072106030bb",
+  "native_receipt": "fco_01a23ced-176a-7580-8a63-5e479454beb8",
+  "accepted_at": "2026-12-04T00:22:08+07:00",
+  "adopted": true,
+  "state": "RUNNING",
+  "role": "authoritative cloud product writer",
+  "version": "0.3.0-preview.1",
+  "internal_candidate": "RC1",
+  "source_base": "c6b0daab3d538f6722a761429e2d164445282aaf",
+  "last_audited_verification": "dc02b47f13bcfdc65a15ad6425b31c25c13c894a",
+  "source_checkpoint": "c6b0daab3d538f6722a761429e2d164445282aaf",
+  "candidate_branch": "candidate/0.3.0-preview.1",
+  "first_action": "Verified the official private remote migration and audited receipt refs, confirmed no existing preview candidate ref, and created an isolated candidate worktree from the verified source base.",
+  "worktree": "/workspace/PTDS-030-CW01/source",
+  "cw01_write_scope": [
+    "Linux atomic publication and vendor calendar",
+    "version, source build configuration, notices and getting started",
+    "candidate integration and receiver validation evidence"
+  ],
+  "rust_local_write_scope": "Local delta/coverage, OCR and Apple Silicon packaging on a separate worktree/branch; deliver exact delta for integration.",
+  "next": "Repair Linux no-replace publication and calendar handling, then execute the pinned CW01 SQLCipher/W1/reopen acceptance and hand the exact candidate to Rust local.",
+  "verification": "Previous D20/D21 intake and custody reused. Current product fixes have not yet been verified.",
+  "blockers": [],
+  "owner_requests": [],
+  "evidence_path": "verification/preview-030/CW01_STATUS.json",
+  "resume": "candidate/0.3.0-preview.1; use the candidate worktree and this status."
+}
