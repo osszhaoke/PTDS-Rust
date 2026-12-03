@@ -1,0 +1,859 @@
+{
+  "native_receipt": "fco_01a23d15-71d0-7690-87eb-f160b8e24c00",
+  "native_turn": "01a23d15-71d0-7690-87eb-f15fc7344b2f",
+  "native_sender": "01a23ced-585f-7141-a2d8-870f2767ec23",
+  "task_id": "PTDS-030-EXECUTION-R01-20261204",
+  "batch": "01H-CW-PORTABLE-FIXTURES",
+  "session_id": "6b0d6150-1f70-83ee-bffb-5072106030bb",
+  "recipients": {
+    "Rust local": "01a1c617-105f-7231-b8eb-6f11eb45ce1e",
+    "Independent auditor": "01a1f494-e542-76a0-9322-8432a7a9cb0f"
+  },
+  "state": "HISTORICAL_LOCATORS_CLEARED_IN_PRIVATE_EXPORT",
+  "started_utc": "2026-12-03T18:10:24+00:00",
+  "finished_bangkok": "2026-12-04T01:43:55+07:00",
+  "source": "21466053ccee63bc0b780c4f2b4c663bdbbe691c",
+  "tree": "9364e2a96099737594b2a1061ac30b2ae57d9618",
+  "base": "a73f82aedac1cb08e6b4b2f50c2c154dc9332580",
+  "branch": "candidate/0.3.0-preview.1",
+  "export": {
+    "source_files": 446,
+    "source_bytes": 5416329,
+    "archive_bytes": 5775360,
+    "archive_sha256": "05f6a44bacff805e7f388ad98a43ab3dd16b59c5e2d0abc6ee3901d52acc6ff1",
+    "manifest_sha256": "3275ac35d2b06713c6179fb50ee12c3f77771e72cf8c99602c0561675df07fda",
+    "formal_exclusions": [
+      "crates/ptds-cli/tests/connect_platform.rs",
+      "crates/ptds-cli/tests/r02_oura_o3_flow.rs",
+      "crates/ptds-cli/tests/r02_oura_real_flow.rs",
+      "tests/fixtures/r02/report-corpus.json"
+    ],
+    "confirmed_locators": {
+      "historical_before": 109,
+      "historical_after": 0,
+      "runtime_files": 2,
+      "runtime_occurrences": 117
+    },
+    "cargo_metadata": {
+      "command": "cargo metadata --locked --offline --no-deps --format-version 1",
+      "before_targets": 62,
+      "after_targets": 59,
+      "missing_declared_files": 0,
+      "removed_target_names": [
+        "connect_platform",
+        "r02_oura_o3_flow",
+        "r02_oura_real_flow"
+      ]
+    },
+    "source_selection": [
+      ".gitattributes",
+      "Cargo.toml",
+      "Cargo.lock",
+      "rust-toolchain.toml",
+      "rustfmt.toml",
+      "LICENSE",
+      "NOTICE",
+      "THIRD_PARTY_NOTICES.md",
+      "README.md",
+      "examples",
+      "crates",
+      "desktop",
+      "resources",
+      "adapters",
+      "report-worker",
+      "hosts",
+      "licenses",
+      "reference/licenses",
+      "inputs/public-dependencies.json",
+      "tools/accept_linux.py",
+      "tools/collect-cargo-notices.py",
+      "tools/generate_codec.py",
+      "tools/package-connect-mac.py",
+      "tests/fixtures",
+      "verification/w1_test.rs",
+      "verification/cipher_keys.rs",
+      "verification/report_host_gate.rs"
+    ]
+  },
+  "dispositions": [
+    {
+      "path": "crates/ptds-cli/tests/connect_platform.rs",
+      "old_blob": "b7db30399445caeed4884b6de550732e2ffa6a26",
+      "old_sha256": "77085eb9f782a73f963619938799ec39cbd187db023d3e8debe01ca15ce6360c",
+      "old_locators": 1,
+      "action": "EXCLUDE_FROM_EXPORT",
+      "reason": "Historical OS credential-store round trip requires its dedicated platform identity and slot.",
+      "current_blob": "b7db30399445caeed4884b6de550732e2ffa6a26",
+      "included": false,
+      "current_sha256": "77085eb9f782a73f963619938799ec39cbd187db023d3e8debe01ca15ce6360c",
+      "original_git_locator": "a73f82aedac1cb08e6b4b2f50c2c154dc9332580:crates/ptds-cli/tests/connect_platform.rs",
+      "verification": {
+        "source_blob_preserved": true,
+        "formal_export_absent": true,
+        "historical_platform_or_corpus_run": "NOT_RUN"
+      }
+    },
+    {
+      "path": "crates/ptds-cli/tests/process_contract.rs",
+      "old_blob": "4463f982e2d4b2874133c1303d4b8bedd8dc9ad7",
+      "old_sha256": "7021c0b52437f01de3fb5d330451fd119df7e47d4ee6ef9d884b97476fdbe62f",
+      "old_locators": 1,
+      "action": "PORTABLE_SYNTHETIC_INPUT",
+      "reason": null,
+      "current_blob": "5d15f16472aae0cff90167c26bd4da51ece2f503",
+      "included": true,
+      "current_sha256": "d8ca327620f92464bb09149530704e2055f56cb77c3e8233a80a78ea3fd780a9",
+      "original_git_locator": "a73f82aedac1cb08e6b4b2f50c2c154dc9332580:crates/ptds-cli/tests/process_contract.rs",
+      "verification": {
+        "suite": "pipes",
+        "first_run_exit": 0,
+        "first_run_counts": {
+          "passed": 2,
+          "failed": 0,
+          "ignored": 0,
+          "filtered": 0
+        },
+        "first_run_log_sha256": "b5b68356b8b016373dc475a4e67d5f7deb8244185474c6d518d182c1d6678f44",
+        "recovered_by_targeted_rerun": 0
+      }
+    },
+    {
+      "path": "crates/ptds-cli/tests/r02_oura_journey.rs",
+      "old_blob": "66464e4e270919e00a51ad19fa667faf7ceef1b1",
+      "old_sha256": "1b96e2b9fa54d1e66bb25d15298f973dbe87b0cb13080dbee3d06cded1aabfa9",
+      "old_locators": 3,
+      "action": "PORTABLE_SYNTHETIC_INPUT",
+      "reason": null,
+      "current_blob": "59abb21f5177b22d8f0bc3a36fea61f9aa876566",
+      "included": true,
+      "current_sha256": "1c61dfbe7e29132bee0c44a7e6ae923074c499ce54b027e1cc94aa736f73c7d7",
+      "original_git_locator": "a73f82aedac1cb08e6b4b2f50c2c154dc9332580:crates/ptds-cli/tests/r02_oura_journey.rs",
+      "verification": {
+        "suite": "journey",
+        "first_run_exit": 101,
+        "first_run_counts": {
+          "passed": 9,
+          "failed": 2,
+          "ignored": 0,
+          "filtered": 0
+        },
+        "first_run_log_sha256": "a771f2dba29940f9076a0744f8c6a838faa01589202c07d5d4b41540e7c3d905",
+        "recovered_by_targeted_rerun": 2
+      }
+    },
+    {
+      "path": "crates/ptds-cli/tests/r02_oura_o3_flow.rs",
+      "old_blob": "182b0cd51aed7b9a64bf76c1964f8042c9991333",
+      "old_sha256": "32e421ed2de5183c05e63441d66216cb75936d5fdd13fb5624e668ffdac4c04f",
+      "old_locators": 2,
+      "action": "EXCLUDE_FROM_EXPORT",
+      "reason": "Historical live-oura Mac OAuth, callback and key lifecycle harness bound to a local admitted O3 root.",
+      "current_blob": "182b0cd51aed7b9a64bf76c1964f8042c9991333",
+      "included": false,
+      "current_sha256": "32e421ed2de5183c05e63441d66216cb75936d5fdd13fb5624e668ffdac4c04f",
+      "original_git_locator": "a73f82aedac1cb08e6b4b2f50c2c154dc9332580:crates/ptds-cli/tests/r02_oura_o3_flow.rs",
+      "verification": {
+        "source_blob_preserved": true,
+        "formal_export_absent": true,
+        "historical_platform_or_corpus_run": "NOT_RUN"
+      }
+    },
+    {
+      "path": "crates/ptds-cli/tests/r02_oura_real_flow.rs",
+      "old_blob": "94afd9df0c82b17ea1d9e9895bd1bc8e30b0a5e9",
+      "old_sha256": "8aaa7b46eb9da9c9d2a6960f619ebc9e71c4c40a78e13313fabaf119d5f92aad",
+      "old_locators": 6,
+      "action": "EXCLUDE_FROM_EXPORT",
+      "reason": "Historical live-oura production-profile simulation bound to the earlier Mac admission and feature set.",
+      "current_blob": "94afd9df0c82b17ea1d9e9895bd1bc8e30b0a5e9",
+      "included": false,
+      "current_sha256": "8aaa7b46eb9da9c9d2a6960f619ebc9e71c4c40a78e13313fabaf119d5f92aad",
+      "original_git_locator": "a73f82aedac1cb08e6b4b2f50c2c154dc9332580:crates/ptds-cli/tests/r02_oura_real_flow.rs",
+      "verification": {
+        "source_blob_preserved": true,
+        "formal_export_absent": true,
+        "historical_platform_or_corpus_run": "NOT_RUN"
+      }
+    },
+    {
+      "path": "crates/ptds-cli/tests/r02_oura_transport.rs",
+      "old_blob": "fbb483666563ee847734df343806105bb40accf4",
+      "old_sha256": "636b0d2c14142e2cad5d0836781a580c2550869bbb073cdf9aaf79a3342adc18",
+      "old_locators": 1,
+      "action": "PORTABLE_SYNTHETIC_INPUT",
+      "reason": null,
+      "current_blob": "a14d0e1aabd9ca61150073c3a631ac0a60b7ebde",
+      "included": true,
+      "current_sha256": "e5e952f3596769deec30b80e371a3f0fae335959e05494d35eb79f86a3a50ddd",
+      "original_git_locator": "a73f82aedac1cb08e6b4b2f50c2c154dc9332580:crates/ptds-cli/tests/r02_oura_transport.rs",
+      "verification": {
+        "suite": "transport",
+        "first_run_exit": 101,
+        "first_run_counts": {
+          "passed": 17,
+          "failed": 3,
+          "ignored": 0,
+          "filtered": 0
+        },
+        "first_run_log_sha256": "e91e860b71711213f7f470a119457a05fdda9bb01505705ffc2e46d562d2994b",
+        "recovered_by_targeted_rerun": 2
+      }
+    },
+    {
+      "path": "crates/ptds-sqlite/tests/r02_batch_contract.rs",
+      "old_blob": "9a9f88dddac8739273b754062355dd22212709bf",
+      "old_sha256": "3fa2115d0e3072b56ba138d68cede61966ffa56981522a2a400b7c9670306a71",
+      "old_locators": 1,
+      "action": "PORTABLE_SYNTHETIC_INPUT",
+      "reason": null,
+      "current_blob": "a053b0e375a96eb86f4e9939a4770cd3d7855233",
+      "included": true,
+      "current_sha256": "68d628f08ae2a86882c7a47763fbee473f9042136056d2f924596ee9fbb9ac0f",
+      "original_git_locator": "a73f82aedac1cb08e6b4b2f50c2c154dc9332580:crates/ptds-sqlite/tests/r02_batch_contract.rs",
+      "verification": {
+        "suite": "batch-refusal",
+        "first_run_exit": 0,
+        "first_run_counts": {
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0,
+          "filtered": 23
+        },
+        "first_run_log_sha256": "dde15b3d47e9bace6ab0846023eaef0a3caf21240f0eac7357f1dba4d3da5099",
+        "recovered_by_targeted_rerun": 0
+      }
+    },
+    {
+      "path": "crates/ptds-sqlite/tests/r02_oura_real_storage.rs",
+      "old_blob": "2154e5b8f36ec520e9492ab0065878238852b0d4",
+      "old_sha256": "e20a8624e24041bc8c8cd7ccfb17fca617c56c115645278b5b5038e1faf980b3",
+      "old_locators": 3,
+      "action": "PORTABLE_SYNTHETIC_INPUT",
+      "reason": null,
+      "current_blob": "316ea73c8516b34a622f29ac2ff5dfe1ebf7e7b1",
+      "included": true,
+      "current_sha256": "548d12a9bcac8b08e77253cfb4a6d3101d2686c96010e8131a2e94bb992f77e7",
+      "original_git_locator": "a73f82aedac1cb08e6b4b2f50c2c154dc9332580:crates/ptds-sqlite/tests/r02_oura_real_storage.rs",
+      "verification": {
+        "suite": "recovery",
+        "first_run_exit": 101,
+        "first_run_counts": {
+          "passed": 21,
+          "failed": 1,
+          "ignored": 0,
+          "filtered": 0
+        },
+        "first_run_log_sha256": "b2093f7c7199a70e95c9d89a45306f3b740cd7570d3e6ed25a3c6a1bac2e46ef",
+        "recovered_by_targeted_rerun": 0
+      }
+    },
+    {
+      "path": "crates/ptds-sqlite/tests/r02_oura_security.rs",
+      "old_blob": "9c60b0075b4782be8f5de81ee7ebe017ff64f73b",
+      "old_sha256": "aeb60f0849aa0717748ae6530f0437dc3d39579a12010c733362d67545a846f1",
+      "old_locators": 2,
+      "action": "PORTABLE_SYNTHETIC_INPUT",
+      "reason": null,
+      "current_blob": "887517078855a384239d6215c848d1f573d235cd",
+      "included": true,
+      "current_sha256": "3d1b0f46b07c1dbb8137c4abbbc789444a81f1730aade30773d5f85d6de3c7c0",
+      "original_git_locator": "a73f82aedac1cb08e6b4b2f50c2c154dc9332580:crates/ptds-sqlite/tests/r02_oura_security.rs",
+      "verification": {
+        "suite": "store-security",
+        "first_run_exit": 0,
+        "first_run_counts": {
+          "passed": 11,
+          "failed": 0,
+          "ignored": 0,
+          "filtered": 0
+        },
+        "first_run_log_sha256": "90de5321ebcb1215646b56bcf9f5e9586644ad0ee7d3fef1ff2202319b968c11",
+        "recovered_by_targeted_rerun": 0
+      }
+    },
+    {
+      "path": "crates/ptds-sqlite/tests/r02_oura_storage.rs",
+      "old_blob": "85d7655144140921cc474eb0f44d37779da224ce",
+      "old_sha256": "7ae6cf90689ff6f9efc3e1b722a58ce5848b0fa0cefe0b118514ceb49b9e7e88",
+      "old_locators": 2,
+      "action": "PORTABLE_SYNTHETIC_INPUT",
+      "reason": null,
+      "current_blob": "a27d8d0272637dfd15d429f12bb692000408c60b",
+      "included": true,
+      "current_sha256": "f69c6b1c4fadfde981e913a3e8094b45dddae3be661df4cbf26834572b6b0243",
+      "original_git_locator": "a73f82aedac1cb08e6b4b2f50c2c154dc9332580:crates/ptds-sqlite/tests/r02_oura_storage.rs",
+      "verification": {
+        "suite": "store",
+        "first_run_exit": 101,
+        "first_run_counts": {
+          "passed": 18,
+          "failed": 1,
+          "ignored": 0,
+          "filtered": 4
+        },
+        "first_run_log_sha256": "9a8b7c6ab40566f54835d733fe26b39673f8b785089b41ca3f761ed897826d88",
+        "recovered_by_targeted_rerun": 0
+      }
+    },
+    {
+      "path": "tests/fixtures/r02/report-corpus.json",
+      "old_blob": "6453855c87f3605bfb140c89e67ae648cc100868",
+      "old_sha256": "c24c9bc7e80b2277649f6f49bffa055dd357bf74e847272fe1e2642fbb8ae6fb",
+      "old_locators": 87,
+      "action": "EXCLUDE_FROM_EXPORT",
+      "reason": "Frozen pre-inference renderer manifest points to original local files. The original corpus is preserved under its original identifiers.",
+      "current_blob": "6453855c87f3605bfb140c89e67ae648cc100868",
+      "included": false,
+      "current_sha256": "c24c9bc7e80b2277649f6f49bffa055dd357bf74e847272fe1e2642fbb8ae6fb",
+      "original_git_locator": "a73f82aedac1cb08e6b4b2f50c2c154dc9332580:tests/fixtures/r02/report-corpus.json",
+      "verification": {
+        "source_blob_preserved": true,
+        "formal_export_absent": true,
+        "historical_platform_or_corpus_run": "NOT_RUN"
+      }
+    }
+  ],
+  "unchanged_runtime_inputs": {
+    "adapters/ocr/selected-engine.json": {
+      "blob": "08e38cb773c9f0fd56da2334992cf140ee4b56bc",
+      "sha256": "fc6f3b8aa44ee38375af0e8001f76f78604b63f987e07f8485ca8f162c5b32cb",
+      "locators": 114
+    },
+    "crates/ptds-sqlite/src/scope.rs": {
+      "blob": "453bea4e64396fa004c466d43fb1c5120e5c4073",
+      "sha256": "c0a439412000453c32bccb093bd1d2757ac4e002dfa596c24cb76bf63cf54b1f",
+      "locators": 3
+    }
+  },
+  "tests": {
+    "seven_targeted_suites": [
+      {
+        "suite": "pipes",
+        "command": [
+          "cargo",
+          "test",
+          "--manifest-path",
+          "/input/Cargo.toml",
+          "--locked",
+          "--offline",
+          "-p",
+          "ptds-cli",
+          "--test",
+          "process_contract",
+          "--features",
+          "storage",
+          "--",
+          "--test-threads=1"
+        ],
+        "started_utc": "2026-12-03T18:13:35+00:00",
+        "ended_utc": "2026-12-03T18:13:49+00:00",
+        "exit": 0,
+        "counts": {
+          "passed": 2,
+          "failed": 0,
+          "ignored": 0,
+          "filtered": 0
+        },
+        "failing_cases": [],
+        "log_sha256": "b5b68356b8b016373dc475a4e67d5f7deb8244185474c6d518d182c1d6678f44"
+      },
+      {
+        "suite": "batch-refusal",
+        "command": [
+          "cargo",
+          "test",
+          "--manifest-path",
+          "/input/Cargo.toml",
+          "--locked",
+          "--offline",
+          "-p",
+          "ptds-sqlite",
+          "--test",
+          "r02_batch_contract",
+          "older_synthetic_roots_not_admitted_by_c_artifact",
+          "--",
+          "--test-threads=1",
+          "--exact"
+        ],
+        "started_utc": "2026-12-03T18:13:49+00:00",
+        "ended_utc": "2026-12-03T18:14:02+00:00",
+        "exit": 0,
+        "counts": {
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0,
+          "filtered": 23
+        },
+        "failing_cases": [],
+        "log_sha256": "dde15b3d47e9bace6ab0846023eaef0a3caf21240f0eac7357f1dba4d3da5099"
+      },
+      {
+        "suite": "journey",
+        "command": [
+          "cargo",
+          "test",
+          "--manifest-path",
+          "/input/Cargo.toml",
+          "--locked",
+          "--offline",
+          "-p",
+          "ptds-cli",
+          "--test",
+          "r02_oura_journey",
+          "--features",
+          "storage",
+          "--",
+          "--test-threads=1"
+        ],
+        "started_utc": "2026-12-03T18:14:02+00:00",
+        "ended_utc": "2026-12-03T18:40:10+00:00",
+        "exit": 101,
+        "counts": {
+          "passed": 9,
+          "failed": 2,
+          "ignored": 0,
+          "filtered": 0
+        },
+        "failing_cases": [
+          "oura_credentials::finite_vault_tests::owned_vault_protocol_and_namespace_fail_closed",
+          "oura_credentials::finite_vault_tests::owned_vault_timeout_cancel_and_unknown_mutations_are_finite"
+        ],
+        "log_sha256": "a771f2dba29940f9076a0744f8c6a838faa01589202c07d5d4b41540e7c3d905"
+      },
+      {
+        "suite": "transport",
+        "command": [
+          "cargo",
+          "test",
+          "--manifest-path",
+          "/input/Cargo.toml",
+          "--locked",
+          "--offline",
+          "-p",
+          "ptds-cli",
+          "--test",
+          "r02_oura_transport",
+          "--features",
+          "storage",
+          "--",
+          "--test-threads=1"
+        ],
+        "started_utc": "2026-12-03T18:40:10+00:00",
+        "ended_utc": "2026-12-03T18:40:20+00:00",
+        "exit": 101,
+        "counts": {
+          "passed": 17,
+          "failed": 3,
+          "ignored": 0,
+          "filtered": 0
+        },
+        "failing_cases": [
+          "mac_platform_vault_own_synthetic_entry_roundtrip_and_erase",
+          "oura_credentials::finite_vault_tests::owned_vault_protocol_and_namespace_fail_closed",
+          "oura_credentials::finite_vault_tests::owned_vault_timeout_cancel_and_unknown_mutations_are_finite"
+        ],
+        "log_sha256": "e91e860b71711213f7f470a119457a05fdda9bb01505705ffc2e46d562d2994b"
+      },
+      {
+        "suite": "store-security",
+        "command": [
+          "cargo",
+          "test",
+          "--manifest-path",
+          "/input/Cargo.toml",
+          "--locked",
+          "--offline",
+          "-p",
+          "ptds-sqlite",
+          "--test",
+          "r02_oura_security",
+          "--",
+          "--test-threads=1"
+        ],
+        "started_utc": "2026-12-03T18:40:20+00:00",
+        "ended_utc": "2026-12-03T18:40:38+00:00",
+        "exit": 0,
+        "counts": {
+          "passed": 11,
+          "failed": 0,
+          "ignored": 0,
+          "filtered": 0
+        },
+        "failing_cases": [],
+        "log_sha256": "90de5321ebcb1215646b56bcf9f5e9586644ad0ee7d3fef1ff2202319b968c11"
+      },
+      {
+        "suite": "store",
+        "command": [
+          "cargo",
+          "test",
+          "--manifest-path",
+          "/input/Cargo.toml",
+          "--locked",
+          "--offline",
+          "-p",
+          "ptds-sqlite",
+          "--test",
+          "r02_oura_storage",
+          "--",
+          "--test-threads=1",
+          "--skip",
+          "m1::"
+        ],
+        "started_utc": "2026-12-03T18:40:38+00:00",
+        "ended_utc": "2026-12-03T18:40:55+00:00",
+        "exit": 101,
+        "counts": {
+          "passed": 18,
+          "failed": 1,
+          "ignored": 0,
+          "filtered": 4
+        },
+        "failing_cases": [
+          "o3::business_capacity_rejects_new_window_but_complete_export_remains_audited"
+        ],
+        "log_sha256": "9a8b7c6ab40566f54835d733fe26b39673f8b785089b41ca3f761ed897826d88"
+      },
+      {
+        "suite": "recovery",
+        "command": [
+          "cargo",
+          "test",
+          "--manifest-path",
+          "/input/Cargo.toml",
+          "--locked",
+          "--offline",
+          "-p",
+          "ptds-sqlite",
+          "--test",
+          "r02_oura_real_storage",
+          "--",
+          "--test-threads=1"
+        ],
+        "started_utc": "2026-12-03T18:40:55+00:00",
+        "ended_utc": "2026-12-03T18:41:23+00:00",
+        "exit": 101,
+        "counts": {
+          "passed": 21,
+          "failed": 1,
+          "ignored": 0,
+          "filtered": 0
+        },
+        "failing_cases": [
+          "storage::cases::business_capacity_rejects_new_window_but_complete_export_remains_audited"
+        ],
+        "log_sha256": "b2093f7c7199a70e95c9d89a45306f3b740cd7570d3e6ed25a3c6a1bac2e46ef"
+      }
+    ],
+    "totals": {
+      "passed": 83,
+      "failed": 3,
+      "ignored": 0,
+      "filtered": 27
+    },
+    "prior_failure_comparisons": [
+      {
+        "run": "prior01h-unregistered-helpers",
+        "baseline_source": "f8152e2a177ee8eeedf3922c1422e010d2cf27eb",
+        "current_source": "21466053ccee63bc0b780c4f2b4c663bdbbe691c",
+        "cause": "SYNTHETIC_HELPER_DIRECTORY_MISSING",
+        "same_diagnostic": [
+          "registered isolated root: NotPresent"
+        ],
+        "baseline_matches": [
+          "oura_credentials::finite_vault_tests::owned_vault_protocol_and_namespace_fail_closed",
+          "oura_credentials::finite_vault_tests::owned_vault_timeout_cancel_and_unknown_mutations_are_finite"
+        ],
+        "invocations": [
+          {
+            "suite": "journey",
+            "case": "oura_credentials::finite_vault_tests::owned_vault_protocol_and_namespace_fail_closed",
+            "baseline_log_sha256": "66fbe4fa1327518f453c52d8b8ea6c12ef7f0b40a3ec9294ae697fb1af4e9b39",
+            "current_log_sha256": "a771f2dba29940f9076a0744f8c6a838faa01589202c07d5d4b41540e7c3d905",
+            "result": "PASS_ON_CORRECTED_LAUNCH",
+            "retest_run": "corrected01h-synthetic-helpers",
+            "retest_log_sha256": "a62e3781a67471741e64d135724c239614c45284a1f928ca4a6422f5dd1b7472"
+          },
+          {
+            "suite": "journey",
+            "case": "oura_credentials::finite_vault_tests::owned_vault_timeout_cancel_and_unknown_mutations_are_finite",
+            "baseline_log_sha256": "66fbe4fa1327518f453c52d8b8ea6c12ef7f0b40a3ec9294ae697fb1af4e9b39",
+            "current_log_sha256": "a771f2dba29940f9076a0744f8c6a838faa01589202c07d5d4b41540e7c3d905",
+            "result": "PASS_ON_CORRECTED_LAUNCH",
+            "retest_run": "corrected01h-synthetic-helpers",
+            "retest_log_sha256": "a62e3781a67471741e64d135724c239614c45284a1f928ca4a6422f5dd1b7472"
+          },
+          {
+            "suite": "transport",
+            "case": "oura_credentials::finite_vault_tests::owned_vault_protocol_and_namespace_fail_closed",
+            "baseline_log_sha256": "265b2c59b318e33a6ddc70d087ba3962450ff2b2363b56cf582f79876e57461d",
+            "current_log_sha256": "e91e860b71711213f7f470a119457a05fdda9bb01505705ffc2e46d562d2994b",
+            "result": "PASS_ON_CORRECTED_LAUNCH",
+            "retest_run": "corrected01h-synthetic-helpers",
+            "retest_log_sha256": "02c508de4a75d55ab5ed11c4dc80a6abe3b4bed3062d8118b60385649a0b36bd"
+          },
+          {
+            "suite": "transport",
+            "case": "oura_credentials::finite_vault_tests::owned_vault_timeout_cancel_and_unknown_mutations_are_finite",
+            "baseline_log_sha256": "265b2c59b318e33a6ddc70d087ba3962450ff2b2363b56cf582f79876e57461d",
+            "current_log_sha256": "e91e860b71711213f7f470a119457a05fdda9bb01505705ffc2e46d562d2994b",
+            "result": "PASS_ON_CORRECTED_LAUNCH",
+            "retest_run": "corrected01h-synthetic-helpers",
+            "retest_log_sha256": "02c508de4a75d55ab5ed11c4dc80a6abe3b4bed3062d8118b60385649a0b36bd"
+          }
+        ]
+      },
+      {
+        "run": "prior01h-keyring",
+        "baseline_source": "f8152e2a177ee8eeedf3922c1422e010d2cf27eb",
+        "current_source": "21466053ccee63bc0b780c4f2b4c663bdbbe691c",
+        "cause": "MAC_PERSISTENT_CREDENTIAL_ROUNDTRIP_ON_LINUX",
+        "same_diagnostic": [
+          "code: \"CREDENTIAL_MISSING\""
+        ],
+        "baseline_matches": [
+          "mac_platform_vault_own_synthetic_entry_roundtrip_and_erase"
+        ],
+        "invocations": [
+          {
+            "suite": "transport",
+            "case": "mac_platform_vault_own_synthetic_entry_roundtrip_and_erase",
+            "baseline_log_sha256": "3e790aad5efaa38856c149b26bd109dca8950d331339aee7324ec66eff211a11",
+            "current_log_sha256": "e91e860b71711213f7f470a119457a05fdda9bb01505705ffc2e46d562d2994b",
+            "result": "FAIL_REPRODUCED_AT_BASELINE"
+          }
+        ]
+      },
+      {
+        "run": "prior01h-format",
+        "baseline_source": "f8152e2a177ee8eeedf3922c1422e010d2cf27eb",
+        "current_source": "21466053ccee63bc0b780c4f2b4c663bdbbe691c",
+        "cause": "HISTORICAL_EXPORT_ASSERTION",
+        "same_diagnostic": [
+          "left: String(\"JSON-PACKAGE/8\")",
+          "right: \"JSON-PACKAGE/6\""
+        ],
+        "baseline_matches": [
+          "o3::business_capacity_rejects_new_window_but_complete_export_remains_audited",
+          "storage::cases::business_capacity_rejects_new_window_but_complete_export_remains_audited"
+        ],
+        "invocations": [
+          {
+            "suite": "store",
+            "case": "o3::business_capacity_rejects_new_window_but_complete_export_remains_audited",
+            "baseline_log_sha256": "e791381917f25dc87840fdfe66e218a08c79845055a279b0fe97e9aedb61869d",
+            "current_log_sha256": "9a8b7c6ab40566f54835d733fe26b39673f8b785089b41ca3f761ed897826d88",
+            "result": "FAIL_REPRODUCED_AT_BASELINE"
+          },
+          {
+            "suite": "recovery",
+            "case": "storage::cases::business_capacity_rejects_new_window_but_complete_export_remains_audited",
+            "baseline_log_sha256": "b8a232c6a96c6f02a6f36885abf9f602c2847c57a920be3e680383e541fc4768",
+            "current_log_sha256": "b2093f7c7199a70e95c9d89a45306f3b740cd7570d3e6ed25a3c6a1bac2e46ef",
+            "result": "FAIL_REPRODUCED_AT_BASELINE"
+          }
+        ]
+      }
+    ],
+    "fixture_controls": [
+      {
+        "mode": "unset",
+        "case": "non_cli_full_synthetic_journey_export_backup_restore_reopen",
+        "exit": 101,
+        "expected_exit": 101,
+        "legacy_tree_changed": false,
+        "unadmitted_tree_empty": true,
+        "log_sha256": "70b6849b38d578e607b63c34c548fe97dc16b257f21bbe55dfb88eee724f1a69"
+      },
+      {
+        "mode": "unadmitted",
+        "case": "non_cli_full_synthetic_journey_export_backup_restore_reopen",
+        "exit": 101,
+        "expected_exit": 101,
+        "legacy_tree_changed": false,
+        "unadmitted_tree_empty": true,
+        "log_sha256": "656417bdd2ffac870e8b6d53dffbec65c88b217f7923b96dee0585a37f15c1c3"
+      },
+      {
+        "mode": "missing-category",
+        "case": "non_cli_full_synthetic_journey_export_backup_restore_reopen",
+        "exit": 101,
+        "expected_exit": 101,
+        "legacy_tree_changed": false,
+        "unadmitted_tree_empty": true,
+        "log_sha256": "399b07ffab6a25c574c77f66d6130dd57929b0e61bc944b05888f3b44e7b385a"
+      },
+      {
+        "mode": "second-clean-root",
+        "case": "non_cli_full_synthetic_journey_export_backup_restore_reopen",
+        "exit": 0,
+        "expected_exit": 0,
+        "legacy_tree_changed": true,
+        "unadmitted_tree_empty": true,
+        "log_sha256": "9b70344f9573ec7841b7cfca0bc5aeed56f5a6c25a6e5cfd23ee52cdebee357f"
+      }
+    ],
+    "original_CW01": {
+      "result": "PASS",
+      "commands": 22,
+      "W1": 12,
+      "planned_interruption_exit": 73,
+      "sqlcipher": {
+        "cipher_version": "4.20.0 community",
+        "correct_key_reopened": true,
+        "latest_save_matches": true,
+        "missing_key": "ENCRYPTION_KEY_REQUIRED",
+        "wrong_key_rejected": true
+      },
+      "restored_export_members": 446,
+      "start_utc": "2026-12-03T18:12:44+00:00",
+      "end_utc": "2026-12-03T18:14:01+00:00"
+    },
+    "normal_recovery_entry": {
+      "name": "stored-journey",
+      "start": "2026-12-03T18:20:25+00:00",
+      "exit": 0,
+      "command": [
+        "cargo",
+        "test",
+        "--manifest-path",
+        "/input/Cargo.toml",
+        "--locked",
+        "--offline",
+        "-p",
+        "ptds-cli",
+        "--features",
+        "storage",
+        "--test",
+        "r02_oura_journey",
+        "non_cli_full_synthetic_journey_export_backup_restore_reopen",
+        "--",
+        "--test-threads=1"
+      ],
+      "passed": 1,
+      "failed": 0,
+      "log_sha256": "cb7d18df0f6e242c229f59d1742ceae6e848d7491cbbd749a970e278da1a0012"
+    },
+    "synthetic_history_windows": [
+      {
+        "daily_windows": "365",
+        "observations": "756",
+        "revision_windows": "26",
+        "duplicate_windows": "13",
+        "audit_events": "4581",
+        "status": "ENGINEERING_PASS",
+        "nature": "SYNTHETIC",
+        "package_bytes": "8157647",
+        "trusted_publication_digest": "007c4fb1bb6d4a63c87b660aaf7c2e2f1d1e1436231d696369a185cc8ac4dfe0",
+        "full_private_receipt_sha256": "6cc32d86f6e8e6abe0d324ec4a65572581f64820c3cb78dbb8c5a22937cc0877"
+      },
+      {
+        "daily_windows": "3650",
+        "observations": "7544",
+        "revision_windows": "244",
+        "duplicate_windows": "122",
+        "audit_events": "45670",
+        "status": "ENGINEERING_PASS",
+        "nature": "SYNTHETIC",
+        "package_bytes": "81488975",
+        "trusted_publication_digest": "8d46d204c4abcf51d7d867eaf9363ff469ab4622fc09a88f68ea3bdd2d6e4d27",
+        "full_private_receipt_sha256": "66ae77ae49f521a4b0fcd12f26d72160a04ca576a0af52a3933ea54708e5be73"
+      }
+    ],
+    "targeted_result": "HAS_INHERITED_FAILURES",
+    "first_run_totals": {
+      "passed": 79,
+      "failed": 7,
+      "ignored": 0,
+      "filtered": 27
+    },
+    "corrected_synthetic_helper_reruns": [
+      {
+        "suite": "journey",
+        "command": [
+          "cargo",
+          "test",
+          "--manifest-path",
+          "/input/Cargo.toml",
+          "--locked",
+          "--offline",
+          "-p",
+          "ptds-cli",
+          "--test",
+          "r02_oura_journey",
+          "--features",
+          "storage",
+          "oura_credentials::finite_vault_tests",
+          "--",
+          "--test-threads=1"
+        ],
+        "started_utc": "2026-12-03T18:42:00+00:00",
+        "ended_utc": "2026-12-03T18:42:01+00:00",
+        "exit": 0,
+        "counts": {
+          "passed": 2,
+          "failed": 0,
+          "ignored": 0,
+          "filtered": 9
+        },
+        "failing_cases": [],
+        "log_sha256": "a62e3781a67471741e64d135724c239614c45284a1f928ca4a6422f5dd1b7472"
+      },
+      {
+        "suite": "transport",
+        "command": [
+          "cargo",
+          "test",
+          "--manifest-path",
+          "/input/Cargo.toml",
+          "--locked",
+          "--offline",
+          "-p",
+          "ptds-cli",
+          "--test",
+          "r02_oura_transport",
+          "--features",
+          "storage",
+          "oura_credentials::finite_vault_tests",
+          "--",
+          "--test-threads=1"
+        ],
+        "started_utc": "2026-12-03T18:42:01+00:00",
+        "ended_utc": "2026-12-03T18:42:02+00:00",
+        "exit": 0,
+        "counts": {
+          "passed": 2,
+          "failed": 0,
+          "ignored": 0,
+          "filtered": 18
+        },
+        "failing_cases": [],
+        "log_sha256": "02c508de4a75d55ab5ed11c4dc80a6abe3b4bed3062d8118b60385649a0b36bd"
+      }
+    ],
+    "totals_basis": "First execution of 86 cases across seven targets, then only the four exact helper-process cases rerun with an empty PTDS_VAULT_TEST_ROOT. Each target/case pair counts once.",
+    "linux_remaining": [
+      "One macOS persistent credential round trip received CREDENTIAL_MISSING on this Linux build. The synthetic diagnostic also failed on the prior source; the native macOS result is unknown here.",
+      "Two targets include the same historical capacity assertion expecting JSON-PACKAGE/6. The current and prior source both emit JSON-PACKAGE/8 and fail that assertion."
+    ]
+  },
+  "scope_notes": [
+    "Four excluded source blobs remain in private Git. Their three standalone Cargo targets and old corpus were not run. The separate credential round trip still present in the retained transport target ran on the Linux backend. No native Mac credential store was connected.",
+    "The O3 fixture accepts a preallocated launcher root only after the unmodified production guard approves it. On Linux the logical guest location was backed by a new empty local scratch directory for each suite. No actual Mac home, account store, credential or real database was mounted.",
+    "The retired batch suite ran the one changed admission-refusal assertion. The unchanged Connect m1 group in the Oura storage target was filtered from this fixture regression run."
+  ],
+  "private_evidence": {
+    "path": "verification/preview-030/fixture-evidence-01h.tar.gz",
+    "sha256": "9838e282abb189340fd528f207bf340025df7e93a3ff75505688efd7d67d647e",
+    "bytes": 83454,
+    "members": 79
+  },
+  "remaining": {
+    "Rust local": "Bind the legacy OCR descriptor and storage-scope dependency, if any, to the actual chosen Mac app/CLI/helper, features and runtime resources. Assess the native Mac credential round trip in the dedicated synthetic slot and reconcile the historical /6 assertion with the authoritative export contract.",
+    "CW01": "Review that exact dependency, clean the remaining two runtime inputs under their original ownership and verify the resulting export.",
+    "Auditor": "Independently verify the 11 dispositions, retained sources, export digest and exact test conclusions. Apple Silicon packaging and final product acceptance have separate receipts."
+  },
+  "external_release": "NOT_RUN",
+  "independent_decision": "PENDING",
+  "owner_requests": []
+}
