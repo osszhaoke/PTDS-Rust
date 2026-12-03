@@ -1513,14 +1513,8 @@ pub fn connect_review(
     c.respond(response)
 }
 fn bundled_sample_csv_enabled() -> bool {
-    #[cfg(all(feature = "owner-acceptance", feature = "engineering"))]
-    {
-        option_env!("PTDS_CATALOG_SAMPLE") == Some("1") && crate::joint::joint_sample()
-    }
-    #[cfg(not(all(feature = "owner-acceptance", feature = "engineering")))]
-    {
-        false
-    }
+    cfg!(all(feature = "owner-acceptance", feature = "engineering"))
+        && option_env!("PTDS_CATALOG_SAMPLE") == Some("1")
 }
 
 #[tauri::command]
