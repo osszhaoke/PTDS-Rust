@@ -1,6 +1,6 @@
 # Oura O1/O2 依赖与来源声明
 
-本项目尚未选择公开分发许可证，publish=false；本文件不宣告发布或厂商数据使用权。固定Cargo.lock及完整传递依赖/许可证路径和SHA见本轮DEPENDENCY_GRAPH_REVIEW.json。95个实际Mac构建包已核文本，141个锁图包不代表全部平台准入。
+PTDS 0.3.0-preview.1 的自有代码采用根目录 LICENSE 中的 Apache-2.0。以下为 O1/O2 阶段的依赖声明，原许可、署名及厂商数据使用条件各自有效。固定Cargo.lock及完整传递依赖/许可证路径和SHA见本轮DEPENDENCY_GRAPH_REVIEW.json。95个实际Mac构建包已核文本，141个锁图包不代表全部平台准入。
 
 - rusqlite 0.42.0 / libsqlite3-sys 0.40.0：MIT，bundled-sqlcipher+backup；无bindgen/下载型构建步骤。
 - sqlcipher-src 420.0.0+sqlcipher-4.20.0-sqlite-3.54.1-libtomcrypt-1.18.2：MIT AND BSD-3-Clause AND blessing AND WTFPL。Owner只批准本精确包例外，通报ignore仍空。

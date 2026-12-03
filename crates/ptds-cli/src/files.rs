@@ -21,7 +21,26 @@ pub fn read_manifest(path: &Path, cancel: &dyn Fn() -> bool) -> Result<Vec<u8>> 
 }
 fn read_bounded(path: &Path, maximum: usize, cancel: &dyn Fn() -> bool) -> Result<Vec<u8>> {
     #[cfg(feature = "storage")]
-    ptds_sqlite::HostStorageScope::launch(path)?.file(path)?;
+    {
+        let scope = ptds_sqlite::HostStorageScope::launch(path)?;
+        read_scoped(&scope, path, maximum, cancel)
+    }
+    #[cfg(not(feature = "storage"))]
+    read_snapshot(path, maximum, cancel)
+}
+
+#[cfg(feature = "storage")]
+fn read_scoped(
+    scope: &ptds_sqlite::HostStorageScope,
+    path: &Path,
+    maximum: usize,
+    cancel: &dyn Fn() -> bool,
+) -> Result<Vec<u8>> {
+    scope.file(path)?;
+    read_snapshot(path, maximum, cancel)
+}
+
+fn read_snapshot(path: &Path, maximum: usize, cancel: &dyn Fn() -> bool) -> Result<Vec<u8>> {
     let before = std::fs::symlink_metadata(path).map_err(|_| Error::new("INPUT_IO"))?;
     if !before.is_file() || before.file_type().is_symlink() {
         return Err(Error::new("FILE_TYPE"));
@@ -222,10 +241,36 @@ fn rename_exclusive(_: &Path, _: &Path) -> Result<()> {
 mod tests {
     use super::*;
     use ptds_app::ports::PackageSink;
+
+    struct TestDirectory(std::path::PathBuf);
+
+    impl Drop for TestDirectory {
+        fn drop(&mut self) {
+            let _ = std::fs::remove_dir_all(&self.0);
+        }
+    }
+
+    fn export_fixture() -> (TestDirectory, ptds_sqlite::HostStorageScope) {
+        use std::os::unix::fs::DirBuilderExt;
+
+        let mut nonce = [0; 16];
+        getrandom::fill(&mut nonce).unwrap();
+        let root = std::env::temp_dir()
+            .canonicalize()
+            .unwrap()
+            .join(format!("ptds-export-{:032x}", u128::from_ne_bytes(nonce)));
+        std::fs::DirBuilder::new().mode(0o700).create(&root).unwrap();
+        let fixture = TestDirectory(root);
+        for directory in ["exports", "fixtures"] {
+            std::fs::create_dir(fixture.0.join(directory)).unwrap();
+        }
+        let scope = ptds_sqlite::HostStorageScope::connect_synthetic(&fixture.0).unwrap();
+        (fixture, scope)
+    }
+
     #[test]
     fn final_target_collision_never_overwrites_even_empty_directory() {
-        let scope =
-            ptds_sqlite::HostStorageScope::synthetic(ptds_sqlite::SyntheticSlice::C).unwrap();
+        let (_fixture, scope) = export_fixture();
         let id = format!("{:032x}", std::process::id());
         let target = scope.root().join("exports").join(format!(
             "collision-{}",
@@ -249,26 +294,25 @@ mod tests {
     }
     #[test]
     fn no_follow_and_exact_input_snapshot() {
-        let scope =
-            ptds_sqlite::HostStorageScope::synthetic(ptds_sqlite::SyntheticSlice::C).unwrap();
+        let (_fixture, scope) = export_fixture();
         let root = scope.root().join("fixtures");
         let source = root.join(format!("input-{}", std::process::id()));
         let path = root.join(format!("link-{}", std::process::id()));
         std::fs::write(&source, b"synthetic").unwrap();
         std::os::unix::fs::symlink(&source, &path).unwrap();
         assert_eq!(
-            read_csv(&path, &|| false).unwrap_err().code,
+            read_scoped(&scope, &path, MAX_BYTES, &|| false).unwrap_err().code,
             "PATH_NOT_ADMITTED"
         );
-        assert_eq!(read_csv(&source, &|| true).unwrap_err().code, "CANCELLED");
+        assert_eq!(read_scoped(&scope, &source, MAX_BYTES, &|| true).unwrap_err().code, "CANCELLED");
+        assert_eq!(read_scoped(&scope, &source, MAX_BYTES, &|| false).unwrap(), b"synthetic");
         std::fs::remove_file(path).unwrap();
     }
     #[test]
     fn accepted_revoke_and_physical_publish_have_deterministic_order() {
         use crate::terminal::Control;
         use std::sync::atomic::Ordering;
-        let scope =
-            ptds_sqlite::HostStorageScope::synthetic(ptds_sqlite::SyntheticSlice::C).unwrap();
+        let (_fixture, scope) = export_fixture();
         for first in [true, false] {
             let c = Control::new();
             let id = format!(

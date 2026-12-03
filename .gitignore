@@ -24,3 +24,5 @@ CLAUDE.local.md
 
 *.sqlite3-wal
 *.sqlite3-shm
+
+/desktop/dist/
