@@ -1415,7 +1415,7 @@ impl Controller {
     pub fn snapshot(&self) -> std::result::Result<Value, String> {
         let v = self.view.lock().map_err(|_| "HOST_UNAVAILABLE")?;
         Ok(
-            json!({"soma_exercise":cfg!(feature="engineering") && option_env!("PTDS_DEVICE_EXERCISE")==Some("1"),"device_exercise":cfg!(feature="engineering") && option_env!("PTDS_DEVICE_EXERCISE")==Some("1"),"png_imports":cfg!(feature="engineering") && option_env!("PTDS_REGULAR_OCR_DIR").is_some() && option_env!("PTDS_REGULAR_PYTHON").is_some(),"file_imports":!cfg!(feature="owner-acceptance") && cfg!(feature="engineering") && option_env!("PTDS_REGULAR_SYNTHETIC_ROOT").is_some(),"state":v.state,"review":v.review,"error":v.error,"busy":v.busy,"environment":v.environment}),
+            json!({"soma_exercise":cfg!(feature="engineering") && option_env!("PTDS_DEVICE_EXERCISE")==Some("1"),"device_exercise":cfg!(feature="engineering") && option_env!("PTDS_DEVICE_EXERCISE")==Some("1"),"png_imports":cfg!(feature="engineering") && option_env!("PTDS_REGULAR_OCR_DIR").is_some() && option_env!("PTDS_REGULAR_PYTHON").is_some(),"bundled_csv":bundled_sample_csv_enabled(),"file_imports":!cfg!(feature="owner-acceptance") && cfg!(feature="engineering") && option_env!("PTDS_REGULAR_SYNTHETIC_ROOT").is_some(),"state":v.state,"review":v.review,"error":v.error,"busy":v.busy,"environment":v.environment}),
         )
     }
     #[cfg(target_os="macos")]
@@ -1512,6 +1512,17 @@ pub fn connect_review(
     }
     c.respond(response)
 }
+fn bundled_sample_csv_enabled() -> bool {
+    #[cfg(all(feature = "owner-acceptance", feature = "engineering"))]
+    {
+        option_env!("PTDS_CATALOG_SAMPLE") == Some("1") && crate::joint::joint_sample()
+    }
+    #[cfg(not(all(feature = "owner-acceptance", feature = "engineering")))]
+    {
+        false
+    }
+}
+
 #[tauri::command]
 pub async fn catalog_choose(window:tauri::WebviewWindow,c:tauri::State<'_,Host>)->std::result::Result<Value,String>{
     if window.label()!="main" {return Err("WINDOW_DENIED".into());}

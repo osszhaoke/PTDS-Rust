@@ -52,7 +52,7 @@ export interface State {personal_comparison?:import('./personal_comparison.js').
   file_schema?:string;workbook_storage_ready?:boolean;file_import_available?:boolean;standard_csv_only?:boolean;file_diagnostic?:{selection:string;row?:number;column?:number};workbook_grid?:{sheet:string;focus:string;rows:{row:number;cells:{address:string;value:string;formula:boolean}[]}[]};
   original_chunk?:{length:number;offset:number;kind:string;bytes?:number[];base64?:string};}
 export interface Gate {device_save?:{unit:string;request:string;at:string};challenge:string;request:string;operation:string;summary:{form?:Form;rows?:number;timezone?:string;device?:string;saved?:GarminReading;incoming?:GarminReading};provider?:string}
-export interface View {device_exercise?:boolean;soma_exercise?:boolean;busy:boolean;error?:string;review?:Gate;state:State;environment?:string;file_imports?:boolean;png_imports?:boolean;background_capable?:boolean}
+export interface View {device_exercise?:boolean;soma_exercise?:boolean;busy:boolean;error?:string;review?:Gate;state:State;environment?:string;file_imports?:boolean; bundled_csv?: boolean;png_imports?:boolean;background_capable?:boolean}
 type Api={invoke<T>(op:string,args?:Record<string,unknown>):Promise<T>};
 export const api=(window as unknown as {__TAURI__:{core:Api}}).__TAURI__.core;
 export const dom=<K extends keyof HTMLElementTagNameMap>(tag:K,txt?:string,cls?:string)=>{const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e};

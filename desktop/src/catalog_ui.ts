@@ -253,7 +253,7 @@ export async function start(){
       const devices=['garmin-cn','garmin-global','garmin-demo'];
       return JSON.stringify(['GARMIN',...devices.map(id=>[s.device_connections?.[id]??null,s.device_activity?.[id]??null])]);
     }
-    return JSON.stringify([s.state,s.catalog_revision,s.allowed_actions,s.connected,s.device_activity,s.providers,s.connector_activity,s.whoop_sleep,s.standing,s.whoop_standing,s.whoop_local,s.read_errors?.whoop_sleep,v.file_imports])}
+    return JSON.stringify([s.state,s.catalog_revision,s.allowed_actions,s.connected,s.device_activity,s.providers,s.connector_activity,s.whoop_sleep,s.standing,s.whoop_standing,s.whoop_local,s.read_errors?.whoop_sleep,v.file_imports, v.bundled_csv])}
   function showSources(){drawSources();}
   function drawSources(afterSetup?:(form:HTMLElement)=>void){setRoute('sources');sources(content,()=>{setRoute('files');filesPage(content,detail,showSources)},()=>{setRoute('manual');manualForm(content,detail,showSources)},async (brand,unit)=>{
     cardScroll=scrollBody()?.scrollTop??0;readings={brand,unit};paging=0;await navigate('data');

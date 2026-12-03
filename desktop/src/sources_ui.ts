@@ -90,6 +90,9 @@ export function sources(parent:HTMLElement,files:()=>void,manual:()=>void,search
   file.append(dom('p',t('导入表格或检测报告，保存前可对照原件核对。','Compare a spreadsheet or report with its original before saving.')));
   const hand=card(t('手工','Manual entry'));
   hand.append(dom('p',t('记录一次观测，可包含多个数值、单位或文字。','Record measurements, units or a note in one entry.')));
+  if (last.bundled_csv === true) {
+    file.append(button(t("加载内置步数样例", "Load sample steps"), files));
+  }
   if(report && last.file_imports!==true)file.append(button(t('导入','Import'),report,'primary'));
   if(last.file_imports===true){
     if(report){
