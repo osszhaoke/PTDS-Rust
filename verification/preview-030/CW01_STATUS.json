@@ -4,13 +4,13 @@
   "native_receipt": "fco_01a23ced-176a-7580-8a63-5e479454beb8",
   "accepted_at": "2026-12-04T00:22:08+07:00",
   "adopted": true,
-  "state": "RUNNING",
+  "state": "CW01_LINUX_VERIFIED_MAC_DELTA_UNDER_REVIEW",
   "role": "authoritative cloud product writer",
   "version": "0.3.0-preview.1",
   "internal_candidate": "RC1",
   "source_base": "c6b0daab3d538f6722a761429e2d164445282aaf",
   "last_audited_verification": "dc02b47f13bcfdc65a15ad6425b31c25c13c894a",
-  "source_checkpoint": "c6b0daab3d538f6722a761429e2d164445282aaf",
+  "source_checkpoint": "f8152e2a177ee8eeedf3922c1422e010d2cf27eb",
   "candidate_branch": "candidate/0.3.0-preview.1",
   "first_action": "Verified the official private remote migration and audited receipt refs, confirmed no existing preview candidate ref, and created an isolated candidate worktree from the verified source base.",
   "worktree": "/workspace/PTDS-030-CW01/source",
@@ -20,10 +20,148 @@
     "candidate integration and receiver validation evidence"
   ],
   "rust_local_write_scope": "Local delta/coverage, OCR and Apple Silicon packaging on a separate worktree/branch; deliver exact delta for integration.",
-  "next": "Repair Linux no-replace publication and calendar handling, then execute the pinned CW01 SQLCipher/W1/reopen acceptance and hand the exact candidate to Rust local.",
-  "verification": "Previous D20/D21 intake and custody reused. Current product fixes have not yet been verified.",
-  "blockers": [],
+  "next": "Rust local incorporates the exact frontend and notices, validates the bundle and identifies the active OCR/legacy fixture dependencies. CW01 advances the canonical branch on the actual delivery and verifies the resulting export.",
+  "verification": "CW01 author verification on the restored private source archive. See linux and export below.",
+  "blockers": [
+    {
+      "object": "Canonical Mac integration",
+      "owner": "Rust local → CW01",
+      "need": "Local build script is visible at 58d375b; Rust local is validating packaging before its named handoff. Provide the update and tested exact head."
+    },
+    {
+      "object": "Shareable exact source and package",
+      "owner": "CW01 + Rust local",
+      "need": "Map the 11 historical test/corpus paths; distinguish the old OCR CLI descriptor from the actual Mac runtime and preserve strict legacy filesystem admission when removing machine locators. Independently review the final source and actual app."
+    },
+    {
+      "object": "Apple Silicon and final decision",
+      "owner": "Rust local → independent Auditor → Owner",
+      "need": "Actual app, first launch, confirmed save, reopen and output, exact package notices/hash and OCR status."
+    }
+  ],
   "owner_requests": [],
   "evidence_path": "verification/preview-030/CW01_STATUS.json",
-  "resume": "candidate/0.3.0-preview.1; use the candidate worktree and this status."
+  "resume": "Use this candidate branch, source_checkpoint and the evidence archive. Review the Rust local delta on codex/preview-030-mac-r01 when its exact commit is available.",
+  "private_remote_readback": true,
+  "rust_local_branch": "codex/preview-030-mac-r01",
+  "mac_entry": "README.md and examples/preview-steps.csv at f8152e2. Link the Mac bundle, actual code-signing result, successful launch and output to the exact combined candidate after handoff.",
+  "updated_at": "2026-12-04T00:53:43+07:00",
+  "source_tree": "7d9c4567a9dc3fea0cd462419d611955172ec283",
+  "candidate_head_at_validation": "f8152e2a177ee8eeedf3922c1422e010d2cf27eb",
+  "linux": {
+    "target": "x86_64-unknown-linux-gnu",
+    "rust": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+    "cold_build": "PASS_LOCKED_OFFLINE_TARGET_EMPTY_REGISTRY_PRESEEDED",
+    "run": {
+      "source_commit": "f8152e2a177ee8eeedf3922c1422e010d2cf27eb",
+      "root_tree": "7d9c4567a9dc3fea0cd462419d611955172ec283",
+      "export_sha256": "cb931b5657b50d68c5f3398d816968e643c02bdb50cdf0ec6eedccb711aa2fd3",
+      "verified_export_members": 448,
+      "command": [
+        "python3",
+        "-B",
+        "/input/tools/accept_linux.py",
+        "CW01",
+        "/cwout/accept-export-01",
+        "--cargo-home",
+        "/cargo"
+      ],
+      "exit": 0,
+      "start": "2026-12-03T17:42:36+00:00",
+      "end": "2026-12-03T17:43:56+00:00"
+    },
+    "command_results": 22,
+    "correct_exit_codes": 22,
+    "term_tests": 41,
+    "w1_expected": 12,
+    "w1_passed": 12,
+    "w1_interrupt_exit": 73,
+    "sqlcipher": {
+      "cipher_version": "4.20.0 community",
+      "correct_key_reopened": true,
+      "latest_save_matches": true,
+      "missing_key": "ENCRYPTION_KEY_REQUIRED",
+      "wrong_key_rejected": true
+    },
+    "held_report_ast_and_supported_zero": "PASS",
+    "additional_regressions": {
+      "calendar": 2,
+      "publication_and_input": 3,
+      "cli_guard": 2,
+      "stored_fixture_journey": 1,
+      "journey_scope": "Store-level synthetic import of four observations, original lookup, JSON export, encrypted backup, restore and reopen; no Mac app process was exercised by that test."
+    },
+    "first_failure": "Retired slice C rejected publication test setup. After moving to a test-owned scope, a separate legacy scope lookup rejected the file test. Final 3/3 passed with the same scoped reader used by the host."
+  },
+  "web": {
+    "typescript": "5.9.3",
+    "node": "v24.22.3",
+    "tracked_lock": true,
+    "offline_rebuild": true,
+    "identical_files": 57,
+    "all_local_imports_resolve": true,
+    "sha256_of_asset_manifest": "ee391b7ec7f12eb5eef60e70bec78d5711d42926ffa03f9e872349d899158b4b",
+    "sample": {
+      "nature": "SYNTHETIC",
+      "records": "2",
+      "status": "VALID"
+    }
+  },
+  "third_party": {
+    "linux_registry_packages": 97,
+    "original_notice_files": 180,
+    "archive_checksums": "all matched Cargo.lock",
+    "mac_binary_notices": "PENDING_ACTUAL_TARGET_ARCHIVE_GRAPH_AND_BUNDLE"
+  },
+  "export": {
+    "scope": "PRIVATE_OWNER_REVIEW_ONLY",
+    "source_commit": "f8152e2a177ee8eeedf3922c1422e010d2cf27eb",
+    "tracked_members": 448,
+    "verified_member_bytes": 5475525,
+    "manifest_sha256": "b48e20600cdd63d8324558880720ae13310ca3335dcc618233da5bd62099485a",
+    "archive_bytes": 5836800,
+    "archive_sha256": "cb931b5657b50d68c5f3398d816968e643c02bdb50cdf0ec6eedccb711aa2fd3",
+    "archive_workspace_locator": "/workspace/PTDS-030-CW01/exports/f8152e2a177ee8eeedf3922c1422e010d2cf27eb/private-source.tar",
+    "matching_live_token_signatures": 0,
+    "private_key_armor": 0,
+    "database_filename_or_header": 0,
+    "secret_field_matches": "13 files; reviewed fixture/negative-test contexts",
+    "retained_upstream_or_example_email_files": 8,
+    "tracked_machine_locator_files": 13,
+    "machine_locator_occurrences": 226,
+    "locator_scope": "11 historical tests/corpus, 1 old OCR engine manifest consumed by CLI, 1 enforced legacy storage-scope source. 2 other textual route matches are API paths.",
+    "public_distribution": "HOLD_FOR_EXACT_CLEAN_EXPORT_AND_MAC_RECONCILIATION"
+  },
+  "evidence": {
+    "archive": "verification/preview-030/linux-receipt.tar.gz",
+    "sha256": "84e440e8b85de93e71cdf323fbd3341cab158b02b745c1be62dc9e393939b2e2",
+    "bytes": 84689,
+    "members": 60
+  },
+  "independent_audit": "PENDING_EXACT_UNIFIED_CANDIDATE",
+  "external_release": "NOT_RUN",
+  "mac_package_by_cw01": "NOT_RUN",
+  "local_delta_observed": {
+    "upstream_branch": "codex/preview-030-mac-r01",
+    "head": "58d375bef73bac897a4de23c216a3dbd2793779d",
+    "merge_base": "7c8415a0fac4a58c1b0238001de64d4ceb7c8398",
+    "only_changed_path": "tools/build-preview-macos.py",
+    "delivery": "BRANCH_VERIFIED_PENDING_LOCAL_HANDOFF",
+    "local_build_30001": "HOLD_PUBLIC_SIGNER_CERT_FAILED per Auditor receipt; architecture compilation and package acceptance have separate results.",
+    "clean_frontend_reproduction": {
+      "scope": "Linux replay of exact Mac helper frontend staging steps alone",
+      "typescript_exit": 0,
+      "staged_files": 56,
+      "css_absent": true,
+      "sidebar_read": "0.2.72",
+      "corrected_source_file_count": 57
+    }
+  },
+  "mac_findings": [
+    "Reproduced staging from 58d375b with locked TypeScript in a clean directory: 56 files, index references missing styles.css, sidebar 0.2.72. Correct source f8152e2 builds 57 byte-identical assets including CSS with the preview version. Adopt the current frontend in the packaging script before compiling both desktops.",
+    "Source preflight found 13 files with 226 historical local path literals. Eleven are tests/corpus; the two production-build inputs are the old OCR engine descriptor (used by historical CLI mode) and the legacy storage-root checks. Please identify whether either is necessary to the current tested Mac flow. CW01 will make the source export portable without widening storage or touching the active diagnostic run.",
+    "The resource-copy paths admitted by 58d375b do not include LICENSE, NOTICE or the upstream binary notices. Include the current source notices, target-specific crate texts and the actual runtime resource notices before final signing. Preserve current bundle custody and use the updated candidate base. Capture the compiler artifact graph for each delivered executable and feature set (owner, engineering helper, and storage CLI)."
+  ],
+  "next_owner": "Rust local for exact packaging/OCR handoff; CW01 for the clean export and integration; Auditor independently reviews that object."
 }
