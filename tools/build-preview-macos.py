@@ -1,0 +1,346 @@
+"""Build an internal Apple Silicon preview from a clean candidate checkout."""
+import argparse
+import ctypes
+import errno
+import hashlib
+import json
+import os
+from pathlib import Path
+import platform
+import plistlib
+import shutil
+import signal
+import stat
+import subprocess
+import sys
+import tempfile
+import time
+
+GIB = 1024**3
+FLOOR = 10 * GIB
+SWAP_RESERVE = 3 * GIB
+APP = "PTDS Preview.app"
+SAMPLE = Path("Contents/Helpers/PTDS Sample.app")
+SAMPLE_PDF = SAMPLE / "Contents/Resources/Synthetic clinical panel.pdf"
+
+
+class BuildError(Exception):
+    pass
+
+
+def digest(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def space(path):
+    st = os.statvfs(path)
+    return st.f_bavail * st.f_frsize
+
+
+def copy_resource(source, destination, clone):
+    if clone(os.fsencode(source), os.fsencode(destination), 0) == 0:
+        return
+    error = ctypes.get_errno()
+    if error not in (errno.EXDEV, errno.ENOTSUP, errno.ENOSYS):
+        raise OSError(error, os.strerror(error))
+    with source.open('rb') as original, destination.open('xb') as copied:
+        shutil.copyfileobj(original, copied, 1024**2)
+
+
+class Build:
+    def __init__(self, args):
+        self.args = args
+        self.source = Path(__file__).resolve().parent.parent
+        self.output = args.output.resolve()
+        self.output.mkdir(parents=True, exist_ok=False)
+        self.app = self.output / APP
+        self.target = Path(os.environ.get("CARGO_TARGET_DIR", self.source / "target")).resolve()
+        self.environment = dict(os.environ)
+        self.environment["CARGO_TARGET_DIR"] = str(self.target)
+        self.free_at_start = space(self.output)
+        self.record = {"state": "BUILDING", "free_start_B": self.free_at_start,
+                       "minimum_available_B": self.free_at_start, "steps": []}
+        self.receipt = self.output / "build-receipt.json"
+        self.save()
+        self.sample_count = 0
+
+    def save(self):
+        temp = self.receipt.with_suffix(".new")
+        temp.write_text(json.dumps(self.record, indent=2) + "\n")
+        temp.replace(self.receipt)
+
+    def guard(self, reserve=0):
+        available = space(self.output)
+        self.record["minimum_available_B"] = min(available, self.record["minimum_available_B"])
+        if available < FLOOR + SWAP_RESERVE + reserve:
+            raise BuildError("CAPACITY_HOLD")
+        return available
+
+    def run(self, step, args, seconds=600, signing=False, artifact_log=None, accepted_codes=(0,)):
+        before = self.guard()
+        start = time.monotonic()
+        environment = self.environment
+        if signing and self.args.use_seed_identity:
+            # The build can use a disposable HOME. codesign uses the existing login identity.
+            environment = dict(environment)
+            environment.pop("HOME", None)
+        with tempfile.TemporaryFile(dir=self.output) as stream:
+            child = subprocess.Popen(args, cwd=self.source, env=environment,
+                                     stdin=subprocess.DEVNULL, stdout=stream, stderr=stream,
+                                     start_new_session=True)
+            try:
+                while child.poll() is None:
+                    self.guard()
+                    self.sample_count += 1
+                    if time.monotonic() - start > seconds:
+                        raise BuildError("TIME_LIMIT")
+                    time.sleep(0.5)
+            except BaseException:
+                if child.poll() is None:
+                    os.killpg(child.pid, signal.SIGTERM)
+                    try:
+                        child.wait(timeout=5)
+                    except subprocess.TimeoutExpired:
+                        os.killpg(child.pid, signal.SIGKILL)
+                        child.wait()
+                raise
+            stream.seek(0)
+            raw_digest = hashlib.file_digest(stream, "sha256").hexdigest()
+            if artifact_log is not None and child.returncode == 0:
+                stream.seek(0)
+                with artifact_log.open("xb") as artifacts:
+                    for line in stream:
+                        if line.startswith(b"{"):
+                            message = json.loads(line)
+                            if message.get("reason") in ("compiler-artifact", "build-finished"):
+                                artifacts.write(line)
+        self.record["steps"].append({"step": step, "exit": child.returncode,
+                                     "output_sha256": raw_digest, "before_B": before,
+                                     "after_B": space(self.output)})
+        self.record["guard_samples"] = self.sample_count
+        self.save()
+        if child.returncode not in accepted_codes:
+            raise BuildError(step + "_FAILED")
+        return child.returncode
+
+    def install_resources(self):
+        seed = self.args.seed_app.resolve()
+        manifest = self.args.seed_members
+        if digest(manifest) != self.args.seed_members_sha256:
+            raise BuildError("SEED_MANIFEST_DRIFT")
+        self.run("VERIFY_RESOURCE_SEED", ["/usr/bin/codesign", "--verify", "--deep", "--strict", str(seed)])
+        selected = []
+        for name, metadata in json.loads(manifest.read_bytes()).items():
+            relative = Path(name)
+            if relative.is_absolute() or ".." in relative.parts:
+                raise BuildError("RESOURCE_PATH")
+            if (relative == SAMPLE_PDF or name == "Contents/Resources/connector-release.json"
+                    or name.startswith("Contents/Resources/report-runtime/")):
+                selected.append((relative, metadata))
+        if not selected or SAMPLE_PDF not in {item[0] for item in selected}:
+            raise BuildError("SEED_INCOMPLETE")
+        self.guard(sum(m["bytes"] for _, m in selected) * 2 + 256 * 1024**2)
+        clone = ctypes.CDLL(None, use_errno=True).clonefile
+        clone.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_uint32]
+        clone.restype = ctypes.c_int
+        workers = set()
+        for index, (relative, metadata) in enumerate(selected):
+            if index % 64 == 0:
+                self.guard()
+            source = seed / relative
+            dest = self.app / relative
+            info = source.lstat()
+            if (not stat.S_ISREG(info.st_mode) or source.resolve() != source
+                    or info.st_size != metadata["bytes"] or stat.S_IMODE(info.st_mode) != metadata["mode"]):
+                raise BuildError("RESOURCE_IDENTITY")
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            copy_resource(source, dest, clone)
+            if digest(dest) != metadata["sha256"]:
+                raise BuildError("RESOURCE_DIGEST")
+            dest.chmod(metadata["mode"])
+            if relative.parent.as_posix() == "Contents/Resources/report-runtime/worker":
+                canonical = self.source / "report-worker" / relative.name
+                if digest(canonical) != metadata["sha256"]:
+                    raise BuildError("WORKER_SOURCE_DRIFT")
+                workers.add(relative.name)
+        if workers != {f.name for f in (self.source / "report-worker").glob("*.py")}:
+            raise BuildError("WORKER_SET")
+        self.record["seed_members_sha256"] = digest(manifest)
+        self.record["runtime_members"] = len(selected)
+        self.record["workers_from_candidate"] = len(workers)
+        self.save()
+
+    def configure_edition(self, edition):
+        # Edition switches are compile-time inputs to the desktop and its fixture vault.
+        sample_flags = ("PTDS_DEVICE_EXERCISE", "PTDS_WHOOP5_DEMO", "PTDS_CATALOG_SAMPLE")
+        for name in (*sample_flags, "PTDS_JOINT_QA_ROOT", "PTDS_JOINT_AUDIT_ROOT",
+                     "PTDS_PRODUCTION_VERIFY_KEY"):
+            self.environment.pop(name, None)
+        if edition == "sample":
+            self.environment.update(dict.fromkeys(sample_flags, "1"))
+        elif edition == "owner":
+            # Public Ed25519 verifier from the signed C03 product and its release recipe.
+            self.environment["PTDS_PRODUCTION_VERIFY_KEY"] = "74f65b99d272c0238bf6378c02b3c33edbf8d81516a20294dbc7b5207299f8e8"
+
+    def executable(self, name, package, binary, features, destination):
+        graph = self.output / ".build" / (name.lower() + "-artifacts.jsonl")
+        self.run(name, [self.args.cargo, "build", "--offline", "--locked", "-j", "2",
+                        "--message-format=json", "-p", package, "--features", features, "--bin", binary],
+                 1200, artifact_log=graph)
+        native = self.target / "debug" / binary
+        self.run(name + "_ARM64", ["/usr/bin/lipo", "-verify_arch", "arm64", str(native)])
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(native, destination)
+        destination.chmod(0o755)
+        self.install_cargo_notices(name, binary, graph)
+
+    def install_cargo_notices(self, name, binary, graph):
+        cargo_home = Path(self.environment.get("CARGO_HOME", Path.home() / ".cargo"))
+        registries = [p for p in (cargo_home / "registry/cache").glob("index.crates.io-*") if p.is_dir()]
+        if len(registries) != 1:
+            raise BuildError("REGISTRY_ARCHIVE_LOCATION")
+        output = self.app / "Contents/Resources/Notices/Cargo" / name.lower()
+        output.parent.mkdir(parents=True, exist_ok=True)
+        result = self.run(name + "_CARGO_NOTICES", [
+            sys.executable, str(self.source / "tools/collect-cargo-notices.py"),
+            str(graph), "--binary", binary, "--cache", str(registries[0]), "--output", str(output)
+        ], accepted_codes=(0, 1))
+        index = output / "index.json"
+        if not index.is_file():
+            raise BuildError("CARGO_NOTICE_INDEX_MISSING")
+        record = json.loads(index.read_bytes())
+        packages = record["packages"]
+        if not packages or record["binary"] != binary or record["lock_sha256"] != digest(self.source / "Cargo.lock"):
+            raise BuildError("CARGO_NOTICE_SCOPE")
+        pending = [pkg for pkg in packages if pkg["review_required"]]
+        if bool(pending) != (result == 1):
+            raise BuildError("CARGO_NOTICE_STATUS")
+        if pending:
+            self.add_upstream_notices(output, pending)
+        self.record.setdefault("cargo_notices", {})[name] = {
+            "packages": len(packages), "archive_notices": len(packages) - len(pending),
+            "upstream_notices": len(pending), "index_sha256": digest(index)
+        }
+
+    def add_upstream_notices(self, output, pending):
+        directory = self.source / "licenses/preview-mac"
+        sources = json.loads((directory / "sources.json").read_bytes())
+        registered = {(row["name"], row["version"]): row for row in sources["packages"]}
+        resolved = []
+        for pkg in pending:
+            proof = registered.get((pkg["name"], pkg["version"]))
+            if not proof or proof["archive_sha256"] != pkg["archive_sha256"] or proof["license"] != pkg["license"]:
+                raise BuildError("UNREVIEWED_CARGO_PACKAGE")
+            for filename in proof["license_files"]:
+                if Path(filename).name != filename or digest(directory / filename) != sources["files"][filename]["sha256"]:
+                    raise BuildError("UPSTREAM_NOTICE_IDENTITY")
+                destination = output / filename
+                if not destination.exists():
+                    shutil.copyfile(directory / filename, destination)
+            resolved.append(proof)
+        files = {name: sources["files"][name] for p in resolved for name in p["license_files"]}
+        (output / "upstream-notices.json").write_text(
+            json.dumps({"packages": resolved, "files": files}, ensure_ascii=False, indent=2) + "\n"
+        )
+
+    def plist(self, bundle, identifier, title):
+        info = {"CFBundleIdentifier": identifier, "CFBundleExecutable": "ptds-desktop",
+                "CFBundleName": title, "CFBundleDisplayName": title,
+                "CFBundlePackageType": "APPL", "CFBundleShortVersionString": self.version.split("-")[0],
+                "CFBundleVersion": str(self.args.build_number), "NSHighResolutionCapable": True,
+                "PTDSReleaseVersion": self.version, "PTDSSourceCommit": self.record["source_commit"]}
+        with (bundle / "Contents/Info.plist").open("wb") as out:
+            plistlib.dump(info, out)
+
+    def finish(self):
+        self.guard(4 * GIB)
+        self.run("CLEAN_TRACKED_SOURCE", ["git", "diff", "--quiet", "HEAD", "--"])
+        self.record["source_commit"] = subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], cwd=self.source, text=True).strip()
+        production = json.loads((self.source / "crates/ptds-desktop/tauri.production.conf.json").read_bytes())
+        self.version = production["version"]
+        if self.version != "0.3.0-preview.1" or platform.machine() != "arm64" or sys.platform != "darwin":
+            raise BuildError("VERSION_OR_PLATFORM")
+        self.record["version"] = self.version
+        self.record["build_number"] = self.args.build_number
+        front = self.output / ".build" / "frontend"
+        front.mkdir(parents=True)
+        self.run("TYPESCRIPT", ["node", str(self.args.tsc), "-p", "desktop/tsconfig.json",
+                                "--outDir", str(front)])
+        shutil.copyfile(self.source / "desktop/index.html", front / "index.html")
+        shutil.copyfile(self.source / "desktop/src/styles.css", front / "styles.css")
+        assets = sorted((path.relative_to(front).as_posix(), digest(path))
+                        for path in front.rglob("*") if path.is_file())
+        self.record["frontend"] = {"files": len(assets), "css_sha256": digest(front / "styles.css"),
+                                   "manifest_sha256": hashlib.sha256(json.dumps(assets).encode()).hexdigest()}
+        self.environment["PTDS_FRONTEND_DIST"] = str(front)
+        self.environment.pop("PTDS_DESKTOP_BUILD_VERSION", None)
+        self.environment.update(CARGO_NET_OFFLINE="true", CARGO_INCREMENTAL="0", CARGO_PROFILE_DEV_DEBUG="0")
+        owner = self.app / "Contents/MacOS/ptds-desktop"
+        helper = self.app / SAMPLE
+        cli = self.app / "Contents/Helpers/ptds"
+        self.configure_edition("owner")
+        self.executable("DESKTOP", "ptds-desktop", "ptds-desktop", "owner-acceptance", owner)
+        self.configure_edition("sample")
+        self.executable("SAMPLE", "ptds-desktop", "ptds-desktop", "owner-acceptance,engineering",
+                        helper / "Contents/MacOS/ptds-desktop")
+        self.configure_edition("cli")
+        self.executable("CLI", "ptds-cli", "ptds", "storage", cli)
+        self.plist(self.app, production["identifier"], "PTDS " + self.version)
+        self.plist(helper, "local.ptds.jointsample.v272", "PTDS Sample")
+        self.install_resources()
+        examples = self.app / "Contents/Resources/Examples"
+        examples.mkdir()
+        for example in ("valid-duration.csv", "valid-length.csv"):
+            shutil.copyfile(self.source / "tests/fixtures/r01" / example, examples / example)
+        shutil.copyfile(self.source / "examples/preview-steps.csv", examples / "preview-steps.csv")
+        for filename in ("LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md", "README.md"):
+            shutil.copyfile(self.source / filename, self.app / "Contents/Resources" / filename)
+        with tempfile.TemporaryDirectory(dir=self.output) as cert_dir:
+            identity = "-"
+            if self.args.use_seed_identity:
+                prefix = Path(cert_dir) / "certificate"
+                self.run("PUBLIC_SIGNER_CERT", ["/usr/bin/codesign", "-d",
+                                                "--extract-certificates=" + str(prefix), str(self.args.seed_app)])
+                identity = hashlib.sha1(Path(str(prefix) + "0").read_bytes()).hexdigest()
+            self.record["signer"] = "same certificate as verified seed" if identity != "-" else "ad hoc"
+            for step, item in [("SIGN_CLI", cli), ("SIGN_SAMPLE", helper), ("SIGN_APP", self.app)]:
+                self.run(step, ["/usr/bin/codesign", "--force", "--timestamp=none", "--sign", identity, str(item)],
+                         signing=True)
+        self.run("VERIFY_PACKAGE", ["/usr/bin/codesign", "--verify", "--deep", "--strict", str(self.app)])
+        self.record["main_sha256"] = digest(owner)
+        self.record["sample_sha256"] = digest(helper / "Contents/MacOS/ptds-desktop")
+        self.record["cli_sha256"] = digest(cli)
+        archive = self.output / ("PTDS-" + self.version + "-macOS-arm64.zip")
+        self.run("ZIP", ["/usr/bin/ditto", "-c", "-k", "--keepParent", str(self.app), str(archive)])
+        self.record.update(state="PACKAGED", archive=archive.name, archive_bytes=archive.stat().st_size,
+                           archive_sha256=digest(archive), free_end_B=space(self.output))
+        self.save()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, required=True, help="new directory for this build")
+    parser.add_argument("--cargo", default="cargo")
+    parser.add_argument("--tsc", type=Path, required=True, help="pinned TypeScript tsc entry")
+    parser.add_argument("--seed-app", type=Path, required=True)
+    parser.add_argument("--seed-members", type=Path, required=True)
+    parser.add_argument("--seed-members-sha256", required=True)
+    parser.add_argument("--build-number", type=int, required=True)
+    parser.add_argument("--use-seed-identity", action="store_true")
+    args = parser.parse_args()
+    job = Build(args)
+    try:
+        job.finish()
+    except (BuildError, OSError, ValueError, KeyError, subprocess.SubprocessError) as exc:
+        code = str(exc) if isinstance(exc, BuildError) else type(exc).__name__
+        job.record.update(state="HOLD", failure=code, guard_samples=job.sample_count)
+        job.save()
+        print(code, file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

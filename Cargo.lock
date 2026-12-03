@@ -2863,6 +2863,7 @@ version = "0.3.0-preview.1"
 name = "ptds-desktop"
 version = "0.3.0-preview.1"
 dependencies = [
+ "cargo_toml",
  "ptds-app",
  "ptds-cli",
  "ptds-medical-contract",
@@ -2872,6 +2873,7 @@ dependencies = [
  "serde_json",
  "tauri",
  "tauri-build",
+ "toml 1.2.1+spec-1.1.0",
 ]
 
 [[package]]
