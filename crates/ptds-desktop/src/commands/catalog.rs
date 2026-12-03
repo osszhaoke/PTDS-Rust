@@ -281,7 +281,7 @@ fn publish_saved_sample_csv(
     use std::os::unix::fs::OpenOptionsExt;
 
     let target = scope.target("exports", &format!("preview-steps-{request}"))?.with_extension("csv");
-    scope.category("exports", &target)?;
+    scope.category(&target, "exports", true)?;
     let staging = scope.target("exports", &format!("pending-sample-{request}"))?;
     let io_error = |_| Error::new("EXPORT_WRITE_FAILED");
     let mut options = fs::OpenOptions::new();
