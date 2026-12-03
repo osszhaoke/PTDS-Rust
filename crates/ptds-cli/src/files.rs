@@ -190,28 +190,33 @@ impl ptds_app::ports::PackageSink for Staging {
             .map_err(|_| Error::new("EXPORT_IO"))
     }
 }
-/// Darwin's exclusive rename is the only unsafe host boundary. std::fs::rename
-/// can replace an empty directory, violating create-new publication semantics.
-/// The SDK sys/stdio.h defines RENAME_EXCL=0x4. Both C strings live through the call.
-#[cfg(feature = "storage")]
+/// Publish an entire directory atomically, including when another process has
+/// created an empty destination since staging began.
+#[cfg(all(feature = "storage", any(target_os = "macos", target_os = "linux")))]
 fn rename_exclusive(from: &Path, to: &Path) -> Result<()> {
     use std::{ffi::CString, os::unix::ffi::OsStrExt};
-    unsafe extern "C" {
-        fn renamex_np(
-            from: *const std::ffi::c_char,
-            to: *const std::ffi::c_char,
-            flags: u32,
-        ) -> i32;
-    }
-    let from =
-        CString::new(from.as_os_str().as_bytes()).map_err(|_| Error::new("PATH_NOT_ADMITTED"))?;
-    let to =
-        CString::new(to.as_os_str().as_bytes()).map_err(|_| Error::new("PATH_NOT_ADMITTED"))?;
-    // SAFETY: null-terminated owned path buffers, no mutable alias, verified API and flag.
-    if unsafe { renamex_np(from.as_ptr(), to.as_ptr(), 4) } != 0 {
-        return Err(Error::new("PUBLISH_FAILED"));
-    }
-    Ok(())
+
+    let from = CString::new(from.as_os_str().as_bytes()).map_err(|_| Error::new("PATH_NOT_ADMITTED"))?;
+    let to = CString::new(to.as_os_str().as_bytes()).map_err(|_| Error::new("PATH_NOT_ADMITTED"))?;
+
+    // SAFETY: both NUL-terminated path buffers remain live for the host call.
+    #[cfg(target_os = "macos")]
+    let result = unsafe { libc::renamex_np(from.as_ptr(), to.as_ptr(), libc::RENAME_EXCL) };
+    #[cfg(target_os = "linux")]
+    let result = unsafe {
+        libc::syscall(
+            libc::SYS_renameat2,
+            libc::AT_FDCWD, from.as_ptr(),
+            libc::AT_FDCWD, to.as_ptr(),
+            libc::RENAME_NOREPLACE,
+        )
+    };
+    if result == 0 { Ok(()) } else { Err(Error::new("PUBLISH_FAILED")) }
+}
+
+#[cfg(all(feature = "storage", not(any(target_os = "macos", target_os = "linux"))))]
+fn rename_exclusive(_: &Path, _: &Path) -> Result<()> {
+    Err(Error::new("PUBLISH_FAILED"))
 }
 #[cfg(all(test, feature = "storage"))]
 mod tests {

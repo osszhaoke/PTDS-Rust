@@ -37,17 +37,7 @@ fn zone_required() -> Error {
     Error::new("EIGHT_ZONE_REQUIRED")
 }
 pub fn validate_zone(zone: &str) -> Result<()> {
-    use std::io::Read;
-    crate::oura_calendar::validate_name(zone).map_err(|_| zone_required())?;
-    let path = std::path::Path::new("/usr/share/zoneinfo").join(zone);
-    let mut head = [0; 4];
-    std::fs::File::open(path)
-        .and_then(|mut f| f.read_exact(&mut head))
-        .map_err(|_| zone_required())?;
-    if &head != b"TZif" {
-        return Err(zone_required());
-    }
-    Ok(())
+    crate::oura_calendar::zone_file(zone).map(|_| ()).map_err(|_| zone_required())
 }
 pub fn account_day(utc: &str, zone: Option<&str>) -> Result<String> {
     let zone = zone.ok_or_else(zone_required)?;

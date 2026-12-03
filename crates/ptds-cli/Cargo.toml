@@ -12,6 +12,7 @@ serde = { version = "=1.0.228", default-features = false, features = ["std", "de
 ptds-core = { path = "../ptds-core" }
 ptds-app = { path = "../ptds-app" }
 serde_json = { version = "=1.0.145", default-features = false, features = ["std"] }
+libc = { version = "=0.2.191", default-features = false, optional = true }
 getrandom = { version = "=0.3.4", default-features = false }
 
 ptds-sqlite = { path = "../ptds-sqlite", optional = true }
@@ -20,7 +21,7 @@ ptds-sqlite = { path = "../ptds-sqlite", optional = true }
 owner-acceptance = []
 garmin-exercise = ["live-oura"]
 default = []
-storage = ["dep:ptds-sqlite"]
+storage = ["dep:ptds-sqlite", "dep:libc"]
 live-oura = ["storage", "dep:reqwest", "dep:tokio", "dep:rpassword", "dep:core-foundation"]
 
 [[test]]
