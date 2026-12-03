@@ -253,7 +253,7 @@ export async function start(){
       const devices=['garmin-cn','garmin-global','garmin-demo'];
       return JSON.stringify(['GARMIN',...devices.map(id=>[s.device_connections?.[id]??null,s.device_activity?.[id]??null])]);
     }
-    return JSON.stringify([s.state,s.catalog_revision,s.allowed_actions,s.connected,s.device_activity,s.providers,s.connector_activity,s.whoop_sleep,s.standing,s.whoop_standing,s.whoop_local,s.read_errors?.whoop_sleep,v.file_imports])}
+    return JSON.stringify([s.state,s.catalog_revision,s.allowed_actions,s.connected,s.device_activity,s.providers,s.connector_activity,s.whoop_sleep,s.standing,s.whoop_standing,s.whoop_local,s.read_errors?.whoop_sleep,v.file_imports, v.bundled_csv])}
   function showSources(){drawSources();}
   function drawSources(afterSetup?:(form:HTMLElement)=>void){setRoute('sources');sources(content,()=>{setRoute('files');filesPage(content,detail,showSources)},()=>{setRoute('manual');manualForm(content,detail,showSources)},async (brand,unit)=>{
     cardScroll=scrollBody()?.scrollTop??0;readings={brand,unit};paging=0;await navigate('data');
@@ -341,6 +341,7 @@ export async function start(){
       const width=dom('span',option.text,'option-width');width.setAttribute('aria-hidden','true');selectBox.append(width);
     }
     selectBox.append(filter);toolbar.append(filterLabel,selectBox,searchBox);
+
     const rows=dom('div',undefined,'asset-list');content.replaceChildren(pageHeader(titles.data),saveLookup(lookupOriginal),toolbar,rows);
     if(last.environment==='PRODUCTION')content.append(comparisonControl());
     if(!s.catalog.rows.length)rows.append(dom('p',term||kindFilter?t('没有找到匹配的资料。','No matching items.'):t('还没有已保存的资料。可从「数源」开始。','No saved items yet. Start under Sources.')));
@@ -397,6 +398,15 @@ export async function start(){
     };
     history.replaceState(null,'','#asset-'+a.original);for(const b of Array.from(document.querySelectorAll<HTMLElement>('nav button')))b.classList.toggle('active',b.dataset.page==='data');
     const head=card(title(a));head.append(dom('p',kind(a.kind)+' · '+t('保存时间','Saved at')+' '+stamp(a.at)));
+    if (last?.bundled_csv === true && a.title === "preview-steps.csv") {
+      head.append(button(t("导出已保存的 CSV", "Export saved CSV"), async () => {
+        try {
+          await action("EXPORT_SAVED_SAMPLE_CSV", {original: a.original});
+        } catch (error) {
+          showError(error);
+        }
+      }));
+    }
     const receiptBody=dom('p');receiptBody.hidden=!developerMode();
     receiptBody.id='asset-receipt';receiptBody.append(t('原保存号','Original save receipt')+' ',shortReceipt(a.original));
     const receiptButton=button(t('保存详情','Save details'),()=>{
@@ -515,7 +525,7 @@ export async function start(){
     if(!g){if(reviewId){closeConfirmation(review);reviewId=''}return}
     if(reviewId===g.challenge)return;reviewId=g.challenge;
     const deviceControl=(g.provider==='GARMIN'||g.provider==='SOMA')&&['GRANT_START','GRANT_RESUME','GRANT_PAUSE','GRANT_REVOKE'].includes(g.operation);
-    if(!deviceControl&&!['P0_IMPORT_AND_ADOPT','P0_ADOPT_REPORT','IMPORT_REPORT','AMEND_REPORT','GARMIN_ACCEPT','GARMIN_KEEP','CREATE_SPACE','FILE_SAVE','FILE_SCHEMA_UPGRADE','MANUAL_SAVE','MANUAL_CORRECT','MANUAL_RETRACT','CORRECT','RETRACT'].includes(g.operation)){
+    if(!deviceControl&&!["EXPORT_SAVED_SAMPLE_CSV",'P0_IMPORT_AND_ADOPT','P0_ADOPT_REPORT','IMPORT_REPORT','AMEND_REPORT','GARMIN_ACCEPT','GARMIN_KEEP','CREATE_SPACE','FILE_SAVE','FILE_SCHEMA_UPGRADE','MANUAL_SAVE','MANUAL_CORRECT','MANUAL_RETRACT','CORRECT','RETRACT'].includes(g.operation)){
       renderConfirmation(review,g,last.environment==='ENGINEERING',async(decision,value,original)=>{
         try{await api.invoke('connect_review',{response:{challenge:original.challenge,request:original.request,operation:original.operation,decision,value}})}
         catch(e){showError(e)}
@@ -523,6 +533,7 @@ export async function start(){
       return;
     }
     const names:Record<string,string>={
+      EXPORT_SAVED_SAMPLE_CSV: t("将这份已保存的步数样例导出到当前空间的 exports 文件夹", "Export this saved steps sample to the exports folder in this space"),
       P0_IMPORT_AND_ADOPT:t('保存报告和所选观测','Save report and selected observations'), P0_ADOPT_REPORT:t('采纳所选观测','Adopt selected observations'),
       IMPORT_REPORT:t('保存这份报告','Save this report'),AMEND_REPORT:t('保存报告更正','Save report correction'),
       FILE_SCHEMA_UPGRADE:t('升级此演练空间以保存表格定位','Upgrade this rehearsal space to save spreadsheet origins'),
@@ -585,6 +596,14 @@ export async function start(){
   }
   subscribe((v:View)=>{
     confirmView(v.review);
+    const exported = v.state?.sample_csv_export;
+    if (exported?.state === "PUBLISHED" && typeof exported.target === "string" && !content.querySelector("[data-sample-csv-export]")) {
+      const notice = dom("p", t("CSV 已导出到 ", "CSV exported to ") + exported.target);
+      notice.dataset.sampleCsvExport = "true";
+      notice.setAttribute("role", "status");
+      content.prepend(notice);
+    }
+
     const saved=v.review?.device_save;
     if(saved&&!review.querySelector('[data-soma-receipt]')){
       const notice=dom('p',t('Soma Loop 已保存到本机','Soma Loop saved locally')+' · '+saved.unit+' · '+saved.request);

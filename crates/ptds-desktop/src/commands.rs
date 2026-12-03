@@ -1415,7 +1415,7 @@ impl Controller {
     pub fn snapshot(&self) -> std::result::Result<Value, String> {
         let v = self.view.lock().map_err(|_| "HOST_UNAVAILABLE")?;
         Ok(
-            json!({"soma_exercise":cfg!(feature="engineering") && option_env!("PTDS_DEVICE_EXERCISE")==Some("1"),"device_exercise":cfg!(feature="engineering") && option_env!("PTDS_DEVICE_EXERCISE")==Some("1"),"png_imports":cfg!(feature="engineering") && option_env!("PTDS_REGULAR_OCR_DIR").is_some() && option_env!("PTDS_REGULAR_PYTHON").is_some(),"file_imports":!cfg!(feature="owner-acceptance") && cfg!(feature="engineering") && option_env!("PTDS_REGULAR_SYNTHETIC_ROOT").is_some(),"state":v.state,"review":v.review,"error":v.error,"busy":v.busy,"environment":v.environment}),
+            json!({"soma_exercise":cfg!(feature="engineering") && option_env!("PTDS_DEVICE_EXERCISE")==Some("1"),"device_exercise":cfg!(feature="engineering") && option_env!("PTDS_DEVICE_EXERCISE")==Some("1"),"png_imports":cfg!(feature="engineering") && option_env!("PTDS_REGULAR_OCR_DIR").is_some() && option_env!("PTDS_REGULAR_PYTHON").is_some(),"bundled_csv":bundled_sample_csv_enabled(),"file_imports":!cfg!(feature="owner-acceptance") && cfg!(feature="engineering") && option_env!("PTDS_REGULAR_SYNTHETIC_ROOT").is_some(),"state":v.state,"review":v.review,"error":v.error,"busy":v.busy,"environment":v.environment}),
         )
     }
     #[cfg(target_os="macos")]
@@ -1512,13 +1512,22 @@ pub fn connect_review(
     }
     c.respond(response)
 }
+pub(crate) const PREVIEW_CSV_SHA256: &str = "c78ea8356e922be0285fe17367a7ca20d486addc21bac36d20f095c8f6b07d8e";
+
+fn bundled_sample_csv_enabled() -> bool {
+    cfg!(all(feature = "owner-acceptance", feature = "engineering"))
+        && option_env!("PTDS_CATALOG_SAMPLE") == Some("1")
+}
+
 #[tauri::command]
 pub async fn catalog_choose(window:tauri::WebviewWindow,c:tauri::State<'_,Host>)->std::result::Result<Value,String>{
     if window.label()!="main" {return Err("WINDOW_DENIED".into());}
     #[cfg(feature="engineering")]
     {
         if option_env!("PTDS_CATALOG_SAMPLE")!=Some("1"){return Err("ACTION_NOT_AVAILABLE".into());}
-        if cfg!(feature="owner-acceptance") {return Err("SAMPLE_REPORT_ONLY".into());}
+        #[cfg(feature = "owner-acceptance")]
+        let paths = vec![crate::joint::sample_csv()?];
+        #[cfg(not(feature = "owner-acceptance"))]
         let paths=catalog_files::pick(&window,false).await.map_err(|e|e.code.to_owned())?;
         if paths.is_empty(){return Ok(json!([]));}
         return match c.inner(){Host::Local(h)=>h.register_native_files(&paths),

@@ -1,5 +1,7 @@
 # PTDS · 0.3.0-preview.1
 
+[Mac 离线样例与导出 / Mac sample and export guide](docs/preview-quickstart.md)
+
 PTDS 在本机保存记录及其来源。这个预览的桌面目标是 Apple Silicon Mac。Linux x86_64 用于核心开发和 SQLCipher 验证。Windows、Android 与报告 AST 采纳均未列入此次桌面试用。
 
 PTDS keeps records and their sources together on your device. The desktop preview targets Apple Silicon Macs. Linux x86_64 supports core development and SQLCipher verification. Report AST adoption stays disabled.

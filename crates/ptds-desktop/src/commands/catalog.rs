@@ -5,6 +5,7 @@ pub(super) fn file_change(action: &str) -> bool {
     matches!(action, "REPORT_CORRECT" | "REPORT_RETRACT")
 }
 pub fn known(action:&str)->bool{
+    if action == "EXPORT_SAVED_SAMPLE_CSV" { return super::bundled_sample_csv_enabled(); }
     #[cfg(all(target_os="macos",not(feature="engineering")))]
     if action=="CATALOG_COMPARE_PERSONAL_NODES"{return true;}
     if matches!(action,"CATALOG_GARMIN_PERSONAL_CONNECTION"|"DEVICE_HISTORY_START"|"DEVICE_SYNC_NOW"){return true;}
@@ -69,7 +70,7 @@ pub fn execute(s:&mut ConnectService,op:&str,q:&Value,bridge:&mut Bridge,clock:&
         "CATALOG_DEVICE_TIMELINE"=>&["brand","unit","offset"],
         "CATALOG_ANALYSIS" if args.contains_key("span")=>&["display_day","span","offset"],
         "CATALOG_POINT"=>&["observation","revision"],"CATALOG_ANALYSIS" if args.contains_key("display_day")=>&["display_day"],
-        "CATALOG_ANALYSIS"|"CATALOG_DELIVERY"=>&[],"CATALOG_ACK"=>&["request","ticket"],"CATALOG_REVEAL"=>&["original"],
+        "CATALOG_ANALYSIS"|"CATALOG_DELIVERY"=>&[],"CATALOG_ACK"=>&["request","ticket"],"CATALOG_REVEAL" | "EXPORT_SAVED_SAMPLE_CSV"=>&["original"],
         "CATALOG_PREVIEW_CHUNK"=>&["preview","offset"],"MANUAL_SAVE"=>&["form"],
         #[cfg(feature="engineering")] "GARMIN_ACCEPT"|"GARMIN_KEEP"=>&["original","proposal","revision"],
         "MANUAL_CORRECT"=>&["original","previous","form"],"MANUAL_RETRACT"=>&["original","previous"],_=>return Err(invalid())
@@ -203,6 +204,33 @@ pub fn execute(s:&mut ConnectService,op:&str,q:&Value,bridge:&mut Bridge,clock:&
                 "availability":store.analysis_availability(session,&utc)?});
 
         }
+        "EXPORT_SAVED_SAMPLE_CSV" => {
+            use ptds_app::ports::{Ids, Review};
+            if !super::bundled_sample_csv_enabled() {
+                return Err(Error::new("ACTION_NOT_AVAILABLE"));
+            }
+            let original = id(q, "original")?;
+            let location = store.catalog_file(session, original, &utc)?;
+            if location.length != 104 || location.digest != super::PREVIEW_CSV_SHA256 {
+                return Err(Error::new("SAMPLE_ORIGINAL_MISMATCH"));
+            }
+            let request = NativeIds.next()?;
+            bridge.confirm("EXPORT_SAVED_SAMPLE_CSV", &request, &json!({
+                "original": original, "bytes": location.length, "digest": location.digest
+            }).to_string())?;
+            let chunk = store.catalog_original(session, original, 0, &clock.utc())?;
+            let bytes: Vec<u8> = serde_json::from_value(chunk["bytes"].clone())
+                .map_err(|_| Error::new("SAMPLE_ORIGINAL_MISMATCH"))?;
+            if chunk["length"].as_u64() != Some(104) || bytes.len() != 104 ||
+                ptds_app::canonical::sha256(&bytes) != super::PREVIEW_CSV_SHA256 {
+                return Err(Error::new("SAMPLE_ORIGINAL_MISMATCH"));
+            }
+            let path = publish_saved_sample_csv(store.scope(), &request, &bytes, cancel)?;
+            state["sample_csv_export"] = json!({
+                "state": "PUBLISHED", "request": request, "target": path,
+                "bytes": bytes.len(), "original": original
+            });
+        }
         "CATALOG_CHUNK"=>state["original_chunk"]=store.catalog_original(session,id(q,"original")?,offset,&utc)?,
         "CATALOG_PREVIEW_CHUNK"=>{
             let p=session.get(id(q,"preview")?,clock)?;let bytes=&p.candidate.bytes;
@@ -239,4 +267,36 @@ pub fn execute(s:&mut ConnectService,op:&str,q:&Value,bridge:&mut Bridge,clock:&
         state["garmin_background"]=json!(super::garmin_personal::background_authority(s,clock).is_some());
     }
     Ok(state)
+}
+
+
+fn publish_saved_sample_csv(
+    scope: &ptds_sqlite::HostStorageScope,
+    request: &str,
+    bytes: &[u8],
+    cancel: &dyn Fn() -> bool,
+) -> Result<std::path::PathBuf> {
+    use std::{fs, io::Write};
+    #[cfg(unix)]
+    use std::os::unix::fs::OpenOptionsExt;
+
+    let target = scope.target("exports", &format!("preview-steps-{request}"))?.with_extension("csv");
+    scope.category(&target, "exports", true)?;
+    let staging = scope.target("exports", &format!("pending-sample-{request}"))?;
+    let io_error = |_| Error::new("EXPORT_WRITE_FAILED");
+    let mut options = fs::OpenOptions::new();
+    options.write(true).create_new(true);
+    #[cfg(unix)]
+    options.mode(0o600);
+    let mut file = options.open(&staging).map_err(io_error)?;
+    let result = (|| {
+        file.write_all(bytes).map_err(io_error)?;
+        file.sync_all().map_err(io_error)?;
+        if cancel() { return Err(Error::new("CANCELLED")); }
+        fs::hard_link(&staging, &target).map_err(io_error)?;
+        Ok(target)
+    })();
+    drop(file);
+    let _ = fs::remove_file(staging);
+    result
 }
