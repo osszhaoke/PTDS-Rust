@@ -1512,6 +1512,8 @@ pub fn connect_review(
     }
     c.respond(response)
 }
+pub(crate) const PREVIEW_CSV_SHA256: &str = "c78ea8356e922be0285fe17367a7ca20d486addc21bac36d20f095c8f6b07d8e";
+
 fn bundled_sample_csv_enabled() -> bool {
     cfg!(all(feature = "owner-acceptance", feature = "engineering"))
         && option_env!("PTDS_CATALOG_SAMPLE") == Some("1")

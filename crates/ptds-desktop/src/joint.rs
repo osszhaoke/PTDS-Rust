@@ -104,7 +104,7 @@ pub fn sample_report() -> Result<String, String> {
 pub(crate) fn sample_csv() -> Result<String, String> {
     sample_resource(
         "Resources/preview-steps.csv",
-        "c78ea8356e922be0285fe17367a7ca20d486addc21bac36d20f095c8f6b07d8e",
+        crate::commands::PREVIEW_CSV_SHA256,
         Some(104),
     )
 }
