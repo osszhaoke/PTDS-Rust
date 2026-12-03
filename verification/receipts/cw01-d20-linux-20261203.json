@@ -1,4 +1,10 @@
 {
+  "cloud_workspace": {
+    "evidence_directory": "/workspace/.cw01-d20-login-6oz24g62/evidence",
+    "platform": "Linux x86_64",
+    "private_checkout": "/workspace/.cw01-d20-login-6oz24g62/source",
+    "root": "/workspace"
+  },
   "completed_utc": "2026-12-03T11:12:35+00:00",
   "core_contract_tests": {
     "binaries": 3,
@@ -18,7 +24,16 @@
     "verified_archive_bytes": 23869855,
     "verified_crate_archives": 98
   },
+  "details_updated_utc": "2026-12-03T11:18:31+00:00",
   "evidence_level": "receiver execution; independent Auditor verdict pending",
+  "first_record_commit": "c5d9a4930e4fe5c27dfc712202844d4cf218e8fa",
+  "first_record_reopened_utc": "2026-12-03T11:13:20+00:00",
+  "first_record_sha256": "eb67d9a75781fb995092b7e89db6cb21663817fdb13135736a559cec2211315f",
+  "governance_checks": {
+    "external_authorization": "named D20 B2+ intake and metadata-only verification-branch return",
+    "five_field_body_check": "available; original validation body passed",
+    "legacy_full_governance_report": "not verifiable from this transfer: .ai-context/ACTIVE_TASK.json absent"
+  },
   "impact": "加密 Store 与核心契约可在隔离 Linux 环境验证；当前提交无法交付可运行的 Linux CLI 或通过 W1 完整性验收。",
   "intake": {
     "aggregate_format": "ordered by UTF-8 path bytes; path + NUL + lowercase ASCII blob SHA-256 + LF",
@@ -29,11 +44,46 @@
     "commit": "c6b0daab3d538f6722a761429e2d164445282aaf",
     "commits": 1,
     "exact_checkout_files": 566,
+    "git_file_modes": {
+      "gitlinks": 0,
+      "symlink_paths": 0,
+      "tree_modes": {
+        "100644": 561,
+        "100755": 5
+      },
+      "worktree_execute_bit_matches": 566,
+      "worktree_regular_files": 566
+    },
     "paths": 566,
     "strict_fsck_exit": 0,
     "tree": "80a62808309a1e460031cf9b2038947e5df78b7c",
     "trees": 109,
     "unique_blobs": 509
+  },
+  "mode_coverage": {
+    "cold_library_build": {
+      "built": 5,
+      "requested": 5
+    },
+    "cold_original_cli_build": {
+      "attempted": 1,
+      "exit": 101,
+      "passed": 0
+    },
+    "original_combined_key_reopen": {
+      "blocked_by": "W1 replay",
+      "planned": 1,
+      "ran": 0
+    },
+    "production_data": {
+      "exercised": false
+    },
+    "real_cli_runtime": {
+      "blocked_by": "native link",
+      "planned": 1,
+      "ran": 0
+    },
+    "test_inputs": "synthetic only, offline Linux"
   },
   "original_acceptance": {
     "command": [
@@ -92,6 +142,8 @@
     "source_mount": "read-only",
     "target": "x86_64-unknown-linux-gnu"
   },
+  "received_Asia_Bangkok": "2026-12-03T17:52:02+07:00",
+  "received_utc": "2026-12-03T10:52:02+00:00",
   "recommendation": "分别验证 Linux 独占重命名与供应方日历的等价语义，再重跑获准的原始验收配方。",
   "record": "CW01 Linux receiver verification",
   "report_host": {
@@ -228,7 +280,51 @@
     "scope": "pinned Linux build, Store and W1 synthetic verification",
     "status": "CHECKED"
   },
+  "test_scope_count_definition": "passed and failed are executed tests; filtered are separate frozen harness-discovered cases outside the named selection. W1 stages have their own denominator of 12.",
+  "test_scope_counts": {
+    "cipher_transaction_and_reopen": {
+      "failed": 0,
+      "filtered": 1,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 1
+    },
+    "core_contracts": {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 21
+    },
+    "held_report_gate": {
+      "failed": 0,
+      "filtered": 4,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 1
+    },
+    "library_targets": {
+      "emitted_rlibs": 5,
+      "requested": 5
+    },
+    "store_security": {
+      "failed": 0,
+      "filtered": 1,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 10
+    },
+    "terminology_contracts": {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 41
+    }
+  },
+  "verification_branch": "validation/cw01-d20-20261203-c6b0daab",
   "w1": {
+    "classification": "Etc/UTC data opens in the exact sandbox and the exact product library accepts it. The product calendar operation on a synthetic UTC timestamp returns EIGHT_ZONE_REQUIRED; the frozen non-macOS implementation returns unavailable.",
     "failed": 4,
     "not_run": 8,
     "packaged_combined_key_reopen": "NOT_RUN: requires successful replay evidence; independent Store security checks recorded separately",
@@ -309,7 +405,23 @@
         "stage": "scope-reopen",
         "status": "NOT_RUN"
       }
-    ]
+    ],
+    "timezone_diagnosis": {
+      "actual_product_calendar": "EIGHT_ZONE_REQUIRED",
+      "actual_product_zone_check": true,
+      "compile_exit": 0,
+      "non_macos_calendar_unavailable_in_frozen_source": true,
+      "runtime_exit": 0,
+      "system": {
+        "synthetic_utc_offset_seconds": 0,
+        "tzdb_release": "2026c",
+        "tzif_format": "2",
+        "tzif_magic": "TZif",
+        "zone": "Etc/UTC",
+        "zone_file_bytes": 114,
+        "zone_file_sha256": "8b85846791ab2c8a5463c83a5be3c043e2570d7448434d41398969ed47e3e6f2"
+      }
+    }
   },
   "write_scope": "one metadata receipt on a dedicated verification branch; no product source changes"
 }
