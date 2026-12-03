@@ -1,0 +1,42 @@
+{
+  "format": "PTDS-SKILL-REPLAY/1",
+  "synthetic": true,
+  "source": "Fictional Lab Timer",
+  "transport": "push",
+  "stream": "0000000000000000000000000000b101",
+  "deliveries": [
+    {
+      "id": "alpha-7",
+      "revision": "1",
+      "sequence": 1,
+      "payload": {
+        "format": "PTDS-SYNTHETIC-EVENT/1",
+        "metric_id": "EXAMPLE.DURATION",
+        "value": "1025",
+        "unit": "ms"
+      }
+    },
+    {
+      "id": "alpha-7",
+      "revision": "1",
+      "sequence": 1,
+      "payload": {
+        "format": "PTDS-SYNTHETIC-EVENT/1",
+        "metric_id": "EXAMPLE.DURATION",
+        "value": "1025",
+        "unit": "ms"
+      }
+    }
+  ],
+  "after_disconnect": {
+    "id": "alpha-8",
+    "revision": "1",
+    "sequence": 2,
+    "payload": {
+      "format": "PTDS-SYNTHETIC-EVENT/1",
+      "metric_id": "EXAMPLE.DURATION",
+      "value": "500",
+      "unit": "ms"
+    }
+  }
+}

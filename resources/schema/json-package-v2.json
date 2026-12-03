@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PTDS JSON-PACKAGE/2 manifest",
+  "type": "object",
+  "required": [
+    "format",
+    "schema",
+    "contract",
+    "package_id",
+    "space_id",
+    "principal_id",
+    "branch_id",
+    "data_revision",
+    "history_revision",
+    "policy_epoch",
+    "audit_cutoff",
+    "snapshot_protocol",
+    "snapshot_operation_state",
+    "entity_sets_digest",
+    "files"
+  ],
+  "properties": {
+    "format": {
+      "const": "JSON-PACKAGE/2"
+    },
+    "schema": {
+      "const": "2"
+    },
+    "contract": {
+      "const": "0.3.0"
+    },
+    "snapshot_protocol": {
+      "const": "POST_INTENT_SNAPSHOT/1"
+    },
+    "snapshot_operation_state": {
+      "const": "PENDING"
+    },
+    "files": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "bytes",
+          "sha256"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "bytes": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    }
+  },
+  "description": "Detailed closure and supported exact fields are verified by tools/r02-reconstruct.py. Self-declared hashes cannot establish trusted source-set completeness."
+}

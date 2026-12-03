@@ -1,0 +1,134 @@
+{
+  "outputs/loinc-2.83-zhCN5-ucum-2.2-p0-r03/difference-from-r02.json": {
+    "after": {
+      "mode": 420,
+      "sha256": "99958af37c80faa937cc846c1a47c4f994e672910a5b40309a14a3dbecaba1fb",
+      "size": 1363
+    },
+    "before": null
+  },
+  "outputs/loinc-2.83-zhCN5-ucum-2.2-p0-r03/p0-terminology-r03.json": {
+    "after": {
+      "mode": 420,
+      "sha256": "46f87701685599d4d048d8cd0c6b03ebb1bbcc53553b8c903037dd36b25c9ce3",
+      "size": 68597
+    },
+    "before": null
+  },
+  "workspace/crates/ptds-medical-normalization/resources/p0-terminology-r03.json": {
+    "after": {
+      "mode": 420,
+      "sha256": "46f87701685599d4d048d8cd0c6b03ebb1bbcc53553b8c903037dd36b25c9ce3",
+      "size": 68597
+    },
+    "before": null
+  },
+  "workspace/crates/ptds-medical-normalization/resources/restricted-units-v2.json": {
+    "after": {
+      "mode": 420,
+      "sha256": "64b062f202df8ecca054209d578152f902f7f91f1fc6dc00f3295e56ad79cc63",
+      "size": 5325
+    },
+    "before": null
+  },
+  "workspace/crates/ptds-medical-normalization/src/catalog.rs": {
+    "after": {
+      "mode": 420,
+      "sha256": "e5b85c7401a73e984870d839393cb27b8a448b686fae024ff262f429236797a6",
+      "size": 5514
+    },
+    "before": {
+      "mode": 420,
+      "sha256": "5a7ff9ffcefaf92e19c46aa656a3df432d086415fa1f0ef071138dea98996ced",
+      "size": 5514
+    }
+  },
+  "workspace/crates/ptds-medical-normalization/tests/fixtures/resource-set-r02.json": {
+    "after": {
+      "mode": 420,
+      "sha256": "59eba7232929e14d729aecace23222bf5de18a100b589076ed5ddfe701105319",
+      "size": 510
+    },
+    "before": null
+  },
+  "workspace/crates/ptds-medical-normalization/tests/fixtures/resource-set.json": {
+    "after": {
+      "mode": 420,
+      "sha256": "554fe294862f9dcbf9ea683f8fd2ccf617d807b5f3383c71be18c67b7fdf853c",
+      "size": 510
+    },
+    "before": {
+      "mode": 420,
+      "sha256": "59eba7232929e14d729aecace23222bf5de18a100b589076ed5ddfe701105319",
+      "size": 510
+    }
+  },
+  "workspace/crates/ptds-medical-normalization/tests/fixtures/reviewed-report.json": {
+    "after": {
+      "mode": 420,
+      "sha256": "d5d055ea2f6c893b38d60f4bf65c01b5c2b42c5695a981e375e6e4a4536237c1",
+      "size": 3516
+    },
+    "before": {
+      "mode": 420,
+      "sha256": "4387ccbdcdbd5c641801c38c7c492d115d9a0efc58baedbcea58823adabf8478",
+      "size": 3516
+    }
+  },
+  "workspace/crates/ptds-medical-normalization/tests/limits_and_identity.rs": {
+    "after": {
+      "mode": 420,
+      "sha256": "6b368f8cb369d2e06547fc39081458dc95ae6adad25cf725341f915fbe58d276",
+      "size": 10884
+    },
+    "before": {
+      "mode": 420,
+      "sha256": "b406ace32a387b5e83a72fa0562952ee7ac9f9d5676116d095db60a56730e39d",
+      "size": 10874
+    }
+  },
+  "workspace/crates/ptds-medical-normalization/tests/semantics.rs": {
+    "after": {
+      "mode": 420,
+      "sha256": "c798a3317474f055b9dbd10614b1148058bfa03c58b6e82fd50b9019a5a52635",
+      "size": 23186
+    },
+    "before": {
+      "mode": 420,
+      "sha256": "3cc57ff27027e40e6d2164e7d2913eb0b942dcc552284bdc6ad88295902598cd",
+      "size": 15815
+    }
+  },
+  "workspace/fixtures/p0/source-lock-r03.json": {
+    "after": {
+      "mode": 420,
+      "sha256": "45fb55d2105c305d73c298697a949c3b894ce00419c9278990af6200f4b70f56",
+      "size": 2836
+    },
+    "before": null
+  },
+  "workspace/tools/generate_p0.py": {
+    "after": {
+      "mode": 420,
+      "sha256": "1f6e9f007d3ce7489d560e4584ff5e4080c452c5bc5eae9223a7fd8b4523aa41",
+      "size": 9849
+    },
+    "before": {
+      "mode": 420,
+      "sha256": "fee6dded9ae96f0fa1baf1c790af94e4c6f0330b8bea02e80c0661bc1d21ef2c",
+      "size": 9105
+    }
+  },
+  "workspace/tools/verify_p0.py": {
+    "after": {
+      "mode": 420,
+      "sha256": "8b9068ac4e5f6aba20e3582c9a5454acde6a996c4994bee3d39384f318bad40d",
+      "size": 12394
+    },
+    "before": {
+      "mode": 420,
+      "sha256": "a7c81cd59f4f57a3d25cf241982c97d40a6ccbd86b1a8c42bcbf34a8c116007b",
+      "size": 9360
+    }
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "version": "PTDS-OBSERVATION-DOMAINS/1",
+  "parent_dictionary": "PTDS-CLOUD-METRICS/1.0.1",
+  "fields": [
+    {
+      "id": "ACTIVITY.STEPS",
+      "domain": "physiology",
+      "unit": "count",
+      "zh": "步数",
+      "en": "Steps",
+      "keys": []
+    },
+    {
+      "id": "SLEEP.PERIOD_DURATION",
+      "domain": "physiology",
+      "unit": "s",
+      "zh": "逐段睡眠时长",
+      "en": "Sleep duration per episode",
+      "keys": []
+    },
+    {
+      "id": "OXYGEN.SATURATION",
+      "domain": "physiology",
+      "unit": "%",
+      "zh": "血氧饱和度",
+      "en": "Oxygen saturation",
+      "keys": []
+    },
+    {
+      "id": "SLEEP.NIGHT_DURATION",
+      "domain": "physiology",
+      "unit": "s",
+      "zh": "当晚睡眠时长",
+      "en": "Nightly sleep duration",
+      "keys": [
+        "sleepDurationSeconds",
+        "sleep_duration_seconds",
+        "totalSleepSeconds",
+        "total_sleep_seconds"
+      ]
+    },
+    {
+      "id": "SLEEP.HEART_RATE",
+      "domain": "physiology",
+      "unit": "bpm",
+      "zh": "睡眠平均心率",
+      "en": "Mean sleeping heart rate",
+      "keys": [
+        "averageHeartRateBpm",
+        "average_heart_rate_bpm",
+        "avgHeartRateBpm"
+      ]
+    },
+    {
+      "id": "BODY.SKIN_TEMPERATURE",
+      "domain": "physiology",
+      "unit": "°C",
+      "zh": "皮肤温度",
+      "en": "Skin temperature",
+      "keys": [
+        "skinTemperatureC",
+        "skin_temperature_c"
+      ]
+    },
+    {
+      "id": "BODY.SKIN_TEMPERATURE_DELTA",
+      "domain": "physiology",
+      "unit": "°C",
+      "zh": "皮温变化量",
+      "en": "Skin temperature change",
+      "keys": [
+        "skinTemperatureDeltaC",
+        "skin_temperature_delta_c"
+      ]
+    },
+    {
+      "id": "ROOM.AIR_TEMPERATURE",
+      "domain": "environment",
+      "unit": "°C",
+      "zh": "室内空气温度",
+      "en": "Room air temperature",
+      "keys": [
+        "roomTemperatureC",
+        "room_temperature_c"
+      ],
+      "compat_keys": [
+        "tempRoomC"
+      ]
+    },
+    {
+      "id": "BED.SURFACE_TEMPERATURE",
+      "domain": "bed",
+      "unit": "°C",
+      "zh": "床面实测温度",
+      "en": "Measured bed surface temperature",
+      "keys": [
+        "bedSurfaceTemperatureC",
+        "bed_surface_temperature_c"
+      ],
+      "compat_keys": [
+        "tempBedC"
+      ]
+    },
+    {
+      "id": "BED.TARGET_TEMPERATURE",
+      "domain": "bed",
+      "unit": "°C",
+      "zh": "床温设定值",
+      "en": "Target bed temperature",
+      "keys": [
+        "targetTemperatureC",
+        "target_temperature_c"
+      ]
+    },
+    {
+      "id": "BED.THERMAL_LEVEL",
+      "domain": "bed",
+      "unit": "level",
+      "zh": "温控档位",
+      "en": "Temperature level",
+      "keys": [
+        "currentLevel",
+        "current_level"
+      ]
+    },
+    {
+      "id": "SLEEP.DAY_HRV",
+      "domain": "physiology",
+      "unit": "ms",
+      "zh": "睡眠日心率变异性",
+      "en": "Sleep-day HRV",
+      "keys": [],
+      "compat_keys": [
+        "dayHrvMs"
+      ]
+    },
+    {
+      "id": "SLEEP.DAY_BREATHING",
+      "domain": "physiology",
+      "unit": "breaths/min",
+      "zh": "睡眠日呼吸率",
+      "en": "Sleep-day respiratory rate",
+      "keys": [],
+      "compat_keys": [
+        "dayBreathsPerMinute"
+      ]
+    },
+    {
+      "id": "SLEEP.SAMPLED_HEART_RATE",
+      "domain": "physiology",
+      "unit": "bpm",
+      "zh": "睡眠心率采样",
+      "en": "Sleep heart rate sample",
+      "keys": [],
+      "compat_keys": [
+        "heartRate"
+      ]
+    },
+    {
+      "id": "SLEEP.SESSION_PROCESSING",
+      "domain": "physiology",
+      "unit": "flag",
+      "zh": "会话处理状态",
+      "en": "Session processing state",
+      "keys": [],
+      "compat_keys": [
+        "sessionProcessing"
+      ]
+    },
+    {
+      "id": "SLEEP.PRESENCE_DURATION",
+      "domain": "physiology",
+      "unit": "s",
+      "zh": "会话在床时长",
+      "en": "Session time in bed",
+      "keys": [],
+      "compat_keys": [
+        "sessionPresenceSeconds"
+      ]
+    },
+    {
+      "id": "BED.CURRENT_DEVICE_LEVEL",
+      "domain": "bed",
+      "unit": "level",
+      "zh": "当前设备档位",
+      "en": "Current device level",
+      "keys": [],
+      "compat_keys": [
+        "currentDeviceLevel"
+      ]
+    },
+    {
+      "id": "BED.TARGET_DEVICE_LEVEL",
+      "domain": "bed",
+      "unit": "level",
+      "zh": "目标设备档位",
+      "en": "Target device level",
+      "keys": [],
+      "compat_keys": [
+        "targetDeviceLevel"
+      ]
+    }
+  ]
+}

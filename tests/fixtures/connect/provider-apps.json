@@ -1,0 +1,52 @@
+{
+  "app": {
+    "app_id": "ptds.connect.synthetic",
+    "version": "1",
+    "providers": [
+      {
+        "id": "OURA",
+        "status": "SYNTHETIC_AVAILABLE",
+        "scopes": [
+          "daily"
+        ],
+        "collections": [
+          "daily_activity",
+          "sleep"
+        ],
+        "client_id": "SYNTHETIC-OURA",
+        "subject_strategy": "NEW_CONNECTION_ON_NEW_LOGIN"
+      },
+      {
+        "id": "WHOOP",
+        "status": "SYNTHETIC_AVAILABLE",
+        "scopes": [
+          "offline",
+          "read:sleep"
+        ],
+        "collections": [
+          "sleep"
+        ],
+        "client_id": "SYNTHETIC-WHOOP",
+        "subject_strategy": "VERIFIED_SYNTHETIC_SUBJECT"
+      },
+      {
+        "id": "GARMIN",
+        "status": "NOT_IMPLEMENTED",
+        "scopes": [],
+        "collections": [],
+        "client_id": "SYNTHETIC-NONE",
+        "subject_strategy": "NONE"
+      }
+    ]
+  },
+  "policy": {
+    "policy_id": "ptds.synthetic.local-assets",
+    "version": "1",
+    "rights_basis": "SELF_AUTHORED_FIXTURES/1",
+    "foreground_only": true,
+    "retention_deadline": null,
+    "export": true,
+    "encrypted_backup": true,
+    "isolated_restore": true
+  }
+}

@@ -1,0 +1,84 @@
+[package]
+name = "ptds-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+[[bin]]
+name = "ptds"
+path = "src/main.rs"
+[dependencies]
+serde = { version = "=1.0.228", default-features = false, features = ["std", "derive"] }
+ptds-core = { path = "../ptds-core" }
+ptds-app = { path = "../ptds-app" }
+serde_json = { version = "=1.0.145", default-features = false, features = ["std"] }
+getrandom = { version = "=0.3.4", default-features = false }
+
+ptds-sqlite = { path = "../ptds-sqlite", optional = true }
+
+[features]
+owner-acceptance = []
+garmin-exercise = ["live-oura"]
+default = []
+storage = ["dep:ptds-sqlite"]
+live-oura = ["storage", "dep:reqwest", "dep:tokio", "dep:rpassword", "dep:core-foundation"]
+
+[[test]]
+name = "r02_replay_control"
+path = "tests/r02_replay_control.rs"
+required-features = ["storage"]
+
+[dependencies.oauth2]
+version = "=5.0.0"
+default-features = false
+
+[dependencies.keyring]
+version = "=3.6.3"
+default-features = false
+features = ["apple-native", "windows-native"]
+
+[dependencies.httpdate]
+version = "=1.0.3"
+
+[dependencies.zeroize]
+version = "=1.8.2"
+default-features = false
+features = ["alloc"]
+
+# D-031/D-032: exact Mac graph admitted; locked/offline, synthetic execution only.
+[dependencies.reqwest]
+version = "=0.13.5"
+default-features = false
+features = ["rustls", "hickory-dns"]
+optional = true
+
+[dependencies.tokio]
+version = "=1.54.1"
+default-features = false
+features = ["rt", "net", "time", "sync", "io-util", "macros"]
+optional = true
+
+[dependencies.rpassword]
+version = "=7.5.4"
+default-features = false
+optional = true
+
+[target.'cfg(target_os = "macos")'.dependencies.core-foundation]
+version = "=0.10.1"
+default-features = false
+optional = true
+
+# D-063: same already-admitted package/features; offline release signing only.
+[dependencies.aws-lc-rs]
+version = "=1.19.0"
+default-features = false
+features = ["alloc", "non-fips"]
+
+[[bin]]
+name = "connect-release"
+path = "src/bin/connect-release.rs"
+required-features = ["storage"]
+
+# Integration tests inspect their own synthetic SQLCipher databases.
+[dev-dependencies]
+rusqlite = { version = "=0.42.0", default-features = false, features = ["bundled-sqlcipher", "backup"] }

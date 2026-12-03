@@ -1,0 +1,336 @@
+{
+  "version": "P0-UNITS/2",
+  "ucum": "2.2",
+  "rules": [
+    {
+      "id": "ferritin-mass",
+      "metrics": [
+        "FERRITIN"
+      ],
+      "aliases": [
+        "ng/mL",
+        "µg/L",
+        "μg/L",
+        "ug/L"
+      ],
+      "canonical": "ng/mL",
+      "factor": [
+        "1",
+        "1"
+      ],
+      "offset": [
+        "0",
+        "1"
+      ],
+      "places": 6,
+      "basis": null,
+      "property": null,
+      "loinc": null
+    },
+    {
+      "id": "blood-count",
+      "metrics": [
+        "ANC",
+        "PLT"
+      ],
+      "aliases": [
+        "×10^9/L",
+        "×10⁹/L",
+        "10^9/L",
+        "10*9/L",
+        "×10^3/μL",
+        "×10^3/µL",
+        "×10³/μL",
+        "×10³/µL",
+        "10^3/µL",
+        "10^3/μL",
+        "10*3/uL"
+      ],
+      "canonical": "×10^9/L",
+      "factor": [
+        "1",
+        "1"
+      ],
+      "offset": [
+        "0",
+        "1"
+      ],
+      "places": 6,
+      "basis": null,
+      "property": null,
+      "loinc": null
+    },
+    {
+      "id": "fib-mass",
+      "metrics": [
+        "FIB"
+      ],
+      "aliases": [
+        "mg/dL"
+      ],
+      "canonical": "mg/dL",
+      "factor": [
+        "1",
+        "1"
+      ],
+      "offset": [
+        "0",
+        "1"
+      ],
+      "places": 6,
+      "basis": null,
+      "property": null,
+      "loinc": null
+    },
+    {
+      "id": "fib-g-l",
+      "metrics": [
+        "FIB"
+      ],
+      "aliases": [
+        "g/L"
+      ],
+      "canonical": "mg/dL",
+      "factor": [
+        "100",
+        "1"
+      ],
+      "offset": [
+        "0",
+        "1"
+      ],
+      "places": 6,
+      "basis": null,
+      "property": null,
+      "loinc": null
+    },
+    {
+      "id": "hb-mass",
+      "metrics": [
+        "HB"
+      ],
+      "aliases": [
+        "g/L"
+      ],
+      "canonical": "g/L",
+      "factor": [
+        "1",
+        "1"
+      ],
+      "offset": [
+        "0",
+        "1"
+      ],
+      "places": 6,
+      "basis": null,
+      "property": null,
+      "loinc": null
+    },
+    {
+      "id": "hb-g-dl",
+      "metrics": [
+        "HB"
+      ],
+      "aliases": [
+        "g/dL"
+      ],
+      "canonical": "g/L",
+      "factor": [
+        "10",
+        "1"
+      ],
+      "offset": [
+        "0",
+        "1"
+      ],
+      "places": 6,
+      "basis": null,
+      "property": null,
+      "loinc": null
+    },
+    {
+      "id": "enzyme-catalytic",
+      "metrics": [
+        "AST",
+        "LDH"
+      ],
+      "aliases": [
+        "U/L"
+      ],
+      "canonical": "U/L",
+      "factor": [
+        "1",
+        "1"
+      ],
+      "offset": [
+        "0",
+        "1"
+      ],
+      "places": 6,
+      "basis": null,
+      "property": null,
+      "loinc": null
+    },
+    {
+      "id": "enzyme-iu-equivalent",
+      "metrics": [
+        "AST",
+        "LDH"
+      ],
+      "aliases": [
+        "IU/L"
+      ],
+      "canonical": "U/L",
+      "factor": [
+        "1",
+        "1"
+      ],
+      "offset": [
+        "0",
+        "1"
+      ],
+      "places": 6,
+      "basis": "catalytic-U:1-umol/min",
+      "property": null,
+      "loinc": null
+    },
+    {
+      "id": "assay-arbitrary",
+      "metrics": [
+        "SCD25"
+      ],
+      "aliases": [
+        "U/mL"
+      ],
+      "canonical": "U/mL",
+      "factor": [
+        "1",
+        "1"
+      ],
+      "offset": [
+        "0",
+        "1"
+      ],
+      "places": 6,
+      "basis": null,
+      "property": null,
+      "loinc": null
+    },
+    {
+      "id": "celsius",
+      "metrics": [
+        "TEMP"
+      ],
+      "aliases": [
+        "°C",
+        "℃",
+        "Cel"
+      ],
+      "canonical": "°C",
+      "factor": [
+        "1",
+        "1"
+      ],
+      "offset": [
+        "0",
+        "1"
+      ],
+      "places": 6,
+      "basis": null,
+      "property": null,
+      "loinc": null
+    },
+    {
+      "id": "fahrenheit",
+      "metrics": [
+        "TEMP"
+      ],
+      "aliases": [
+        "°F",
+        "℉",
+        "[degF]"
+      ],
+      "canonical": "°C",
+      "factor": [
+        "5",
+        "9"
+      ],
+      "offset": [
+        "-160",
+        "9"
+      ],
+      "places": 4,
+      "basis": null,
+      "property": null,
+      "loinc": null
+    },
+    {
+      "id": "tg-mass",
+      "metrics": [
+        "TG"
+      ],
+      "aliases": [
+        "mg/dL"
+      ],
+      "canonical": "mg/dL",
+      "factor": [
+        "1",
+        "1"
+      ],
+      "offset": [
+        "0",
+        "1"
+      ],
+      "places": 6,
+      "basis": null,
+      "property": null,
+      "loinc": null
+    },
+    {
+      "id": "tg-molar-sjia",
+      "metrics": [
+        "TG"
+      ],
+      "aliases": [
+        "mmol/L"
+      ],
+      "canonical": "mg/dL",
+      "factor": [
+        "8857",
+        "100"
+      ],
+      "offset": [
+        "0",
+        "1"
+      ],
+      "places": 6,
+      "basis": "sjia-mas/0.1:TG:88.57",
+      "property": "substance concentration",
+      "loinc": "14927-8"
+    },
+    {
+      "id": "ast-microkatal-per-liter",
+      "metrics": [
+        "AST"
+      ],
+      "aliases": [
+        "ukat/L",
+        "µkat/L",
+        "μkat/L"
+      ],
+      "canonical": "U/L",
+      "factor": [
+        "60",
+        "1"
+      ],
+      "offset": [
+        "0",
+        "1"
+      ],
+      "places": 6,
+      "basis": null,
+      "property": null,
+      "loinc": null
+    }
+  ]
+}

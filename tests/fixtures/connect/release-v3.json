@@ -1,0 +1,51 @@
+{
+  "envelope": {
+    "release": {
+      "app_policy": {
+        "app": {
+          "app_id": "ptds.connect.synthetic",
+          "providers": [
+            {
+              "client_id": "SYNTHETIC-OURA",
+              "collections": [
+                "daily_activity",
+                "sleep"
+              ],
+              "id": "OURA",
+              "scopes": [
+                "daily"
+              ],
+              "status": "SYNTHETIC_AVAILABLE",
+              "subject_strategy": "NEW_CONNECTION_ON_NEW_LOGIN"
+            }
+          ],
+          "version": "1"
+        },
+        "policy": {
+          "connection_scope": {
+            "basis_sha256": "9121d9cf64bfc0811ef6e96f33d09d83b84d8c3cc2aa62b9c70a07cf525132ac",
+            "service_origin": "http://127.0.0.1:18471"
+          },
+          "encrypted_backup": false,
+          "export": false,
+          "foreground_only": true,
+          "isolated_restore": false,
+          "policy_id": "ptds.synthetic.connection",
+          "retention_deadline": null,
+          "rights_basis": "CONNECTION_ONLY/1",
+          "version": "3"
+        }
+      },
+      "auth_origin": "http://127.0.0.1:18471",
+      "build_id": "CONNECT-0.1.0-SYNTHETIC",
+      "environment": "SYNTHETIC_TEST",
+      "expires_unix": "1825929600",
+      "format": "PTDS-CONNECT-RELEASE/3",
+      "issued_unix": "1794480000",
+      "new_access_enabled": true,
+      "vendor_origin": "http://127.0.0.1:18472"
+    },
+    "signature": "34b7ddfccb6dbd1e0b235fcd43bb394d3b4927b35a86eb1fec0b50a70242165de7306844f19e9629826931204ae9b36154311ecad5728e0475cfaf90ce8b4707"
+  },
+  "public_key": "4f3fc6a6dacff074b0a464d010a91f87b0df41dae2189dab597303b1d2d332cd"
+}

@@ -1,0 +1,1 @@
+{"first":{"records":[{"id":"SYNTHETIC-W-SLEEP-01","day":"2026-11-11","start":"2026-11-11T00:00:00Z","end":"2026-11-11T02:00:00Z","sleep_duration_milli":3600250}],"next_token":"SYNTHETIC-NEXT"},"second":{"records":[{"id":"SYNTHETIC-W-SLEEP-02","day":"2026-11-12","start":"2026-11-12T00:00:00Z","end":"2026-11-12T02:00:00Z","sleep_duration_milli":3600000}],"next_token":null}}

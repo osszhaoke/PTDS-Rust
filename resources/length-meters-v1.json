@@ -1,0 +1,15 @@
+{
+  "id": "length-meters",
+  "version": "1",
+  "metric_id": "EXAMPLE.LENGTH",
+  "dimension": "length",
+  "from_unit": "cm",
+  "to_unit": "m",
+  "numerator": "1",
+  "denominator": "100",
+  "nonnegative": true,
+  "operation": "SCALE_RATIO",
+  "numeric_profile": "NUM-DEC18-S6/1",
+  "time_profile": "TIME-FIXED-OFFSET/1",
+  "selection_profile": "REQUIRE_SINGLE/1"
+}

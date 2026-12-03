@@ -1,0 +1,154 @@
+{
+  "version": "FIXED-TABLE/1-RASTER-1",
+  "font": "NotoSansCJKsc-Regular",
+  "font_sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+  "upright_dimensions": [
+    1200,
+    1600
+  ],
+  "crops": [
+    [
+      95,
+      460,
+      600,
+      550
+    ],
+    [
+      620,
+      460,
+      920,
+      550
+    ],
+    [
+      940,
+      460,
+      1110,
+      550
+    ],
+    [
+      95,
+      620,
+      600,
+      710
+    ],
+    [
+      620,
+      620,
+      920,
+      710
+    ],
+    [
+      940,
+      620,
+      1110,
+      710
+    ],
+    [
+      340,
+      830,
+      1100,
+      920
+    ]
+  ],
+  "crop_fields": [
+    "metric",
+    "value",
+    "unit",
+    "metric",
+    "value",
+    "unit",
+    "time"
+  ],
+  "rotation": "Explicit source orientation supplied by synthetic fixture; normalize by inverse clockwise rotation. Not auto-orientation.",
+  "recipes": {
+    "NONE": {
+      "size": 36,
+      "gray": 0,
+      "dx": 0,
+      "dy": 0,
+      "dots": 0,
+      "seed": 1
+    },
+    "CONTROLLED-1": {
+      "size": 32,
+      "gray": 0,
+      "dx": 6,
+      "dy": 4,
+      "dots": 20,
+      "seed": 101
+    },
+    "CONTROLLED-2": {
+      "size": 36,
+      "gray": 0,
+      "dx": -6,
+      "dy": -4,
+      "dots": 40,
+      "seed": 102
+    },
+    "CONTROLLED-3": {
+      "size": 32,
+      "gray": 70,
+      "dx": 6,
+      "dy": 4,
+      "dots": 60,
+      "seed": 103
+    },
+    "CONTROLLED-4": {
+      "size": 36,
+      "gray": 0,
+      "dx": -6,
+      "dy": -4,
+      "dots": 80,
+      "seed": 104
+    },
+    "CONTROLLED-5": {
+      "size": 32,
+      "gray": 0,
+      "dx": 6,
+      "dy": 4,
+      "dots": 100,
+      "seed": 105
+    },
+    "CONTROLLED-6": {
+      "size": 36,
+      "gray": 70,
+      "dx": -6,
+      "dy": -4,
+      "dots": 120,
+      "seed": 106
+    },
+    "CONTROLLED-7": {
+      "size": 32,
+      "gray": 0,
+      "dx": 6,
+      "dy": 4,
+      "dots": 140,
+      "seed": 107
+    },
+    "CONTROLLED-8": {
+      "size": 36,
+      "gray": 0,
+      "dx": -6,
+      "dy": -4,
+      "dots": 160,
+      "seed": 108
+    },
+    "CONTROLLED-9": {
+      "size": 32,
+      "gray": 70,
+      "dx": 6,
+      "dy": 4,
+      "dots": 180,
+      "seed": 109
+    },
+    "CONTROLLED-10": {
+      "size": 36,
+      "gray": 0,
+      "dx": -6,
+      "dy": -4,
+      "dots": 200,
+      "seed": 110
+    }
+  },
+  "segmentation": "Same fixed cells and pixel arrays for both engines; no truth-driven boxes."
+}

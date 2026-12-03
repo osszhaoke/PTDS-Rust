@@ -1,0 +1,244 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PTDS CONNECT AppPolicy/1 synthetic support domain",
+  "type": "object",
+  "required": [
+    "app",
+    "policy"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "app": {
+      "type": "object",
+      "required": [
+        "app_id",
+        "version",
+        "providers"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "app_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "version": {
+          "type": "string",
+          "const": "1"
+        },
+        "providers": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "prefixItems": [
+            {
+              "type": "object",
+              "required": [
+                "id",
+                "status",
+                "scopes",
+                "collections",
+                "client_id",
+                "subject_strategy"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "const": "OURA"
+                },
+                "status": {
+                  "type": "string",
+                  "const": "SYNTHETIC_AVAILABLE"
+                },
+                "scopes": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "prefixItems": [
+                    {
+                      "type": "string",
+                      "const": "daily"
+                    }
+                  ],
+                  "items": false
+                },
+                "collections": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "prefixItems": [
+                    {
+                      "type": "string",
+                      "const": "daily_activity"
+                    },
+                    {
+                      "type": "string",
+                      "const": "sleep"
+                    }
+                  ],
+                  "items": false
+                },
+                "client_id": {
+                  "type": "string",
+                  "const": "SYNTHETIC-OURA"
+                },
+                "subject_strategy": {
+                  "type": "string",
+                  "const": "NEW_CONNECTION_ON_NEW_LOGIN"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "id",
+                "status",
+                "scopes",
+                "collections",
+                "client_id",
+                "subject_strategy"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "const": "WHOOP"
+                },
+                "status": {
+                  "type": "string",
+                  "const": "SYNTHETIC_AVAILABLE"
+                },
+                "scopes": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "prefixItems": [
+                    {
+                      "type": "string",
+                      "const": "offline"
+                    },
+                    {
+                      "type": "string",
+                      "const": "read:sleep"
+                    }
+                  ],
+                  "items": false
+                },
+                "collections": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "prefixItems": [
+                    {
+                      "type": "string",
+                      "const": "sleep"
+                    }
+                  ],
+                  "items": false
+                },
+                "client_id": {
+                  "type": "string",
+                  "const": "SYNTHETIC-WHOOP"
+                },
+                "subject_strategy": {
+                  "type": "string",
+                  "const": "VERIFIED_SYNTHETIC_SUBJECT"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "id",
+                "status",
+                "scopes",
+                "collections",
+                "client_id",
+                "subject_strategy"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "const": "GARMIN"
+                },
+                "status": {
+                  "type": "string",
+                  "const": "NOT_IMPLEMENTED"
+                },
+                "scopes": {
+                  "type": "array",
+                  "minItems": 0,
+                  "maxItems": 0,
+                  "prefixItems": [],
+                  "items": false
+                },
+                "collections": {
+                  "type": "array",
+                  "minItems": 0,
+                  "maxItems": 0,
+                  "prefixItems": [],
+                  "items": false
+                },
+                "client_id": {
+                  "type": "string",
+                  "const": "SYNTHETIC-NONE"
+                },
+                "subject_strategy": {
+                  "type": "string",
+                  "const": "NONE"
+                }
+              }
+            }
+          ],
+          "items": false
+        }
+      }
+    },
+    "policy": {
+      "type": "object",
+      "required": [
+        "policy_id",
+        "version",
+        "rights_basis",
+        "foreground_only",
+        "retention_deadline",
+        "export",
+        "encrypted_backup",
+        "isolated_restore"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "policy_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "version": {
+          "type": "string",
+          "const": "1"
+        },
+        "rights_basis": {
+          "type": "string",
+          "const": "SELF_AUTHORED_FIXTURES/1"
+        },
+        "foreground_only": {
+          "const": true
+        },
+        "retention_deadline": {
+          "const": null
+        },
+        "export": {
+          "const": true
+        },
+        "encrypted_backup": {
+          "const": true
+        },
+        "isolated_restore": {
+          "const": true
+        }
+      }
+    }
+  }
+}

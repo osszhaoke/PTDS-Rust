@@ -1,0 +1,549 @@
+{
+  "version": "SYNTHETIC/1",
+  "dictionary": "P0-METRICS/1",
+  "nature": "SYNTHETIC",
+  "numeric": [
+    {
+      "metric": "ANC",
+      "local_code": "SYN-ANC",
+      "names": [
+        "Synthetic absolute neutrophil count",
+        "ANC",
+        "中性粒细胞绝对计数",
+        "NEUT#",
+        "中性粒细胞绝对值",
+        "中性粒细胞计数",
+        "中性粒细胞数目",
+        "中性细胞计数",
+        "中性细胞绝对值"
+      ],
+      "specimens": [
+        "whole blood",
+        "全血"
+      ],
+      "methods": [
+        "automated count",
+        "自动计数"
+      ],
+      "property": "number concentration",
+      "loinc": "751-8"
+    },
+    {
+      "metric": "AST",
+      "local_code": "SYN-AST",
+      "names": [
+        "Synthetic AST",
+        "AST",
+        "天门冬氨酸氨基转移酶",
+        "谷草转氨酶",
+        "GOT"
+      ],
+      "specimens": [
+        "serum",
+        "plasma",
+        "血清",
+        "血浆"
+      ],
+      "methods": [
+        "catalytic activity",
+        "催化活性"
+      ],
+      "property": "catalytic activity concentration",
+      "loinc": "1920-8"
+    },
+    {
+      "metric": "FERRITIN",
+      "local_code": "SYN-FERRITIN",
+      "names": [
+        "Synthetic serum ferritin",
+        "FERRITIN",
+        "铁蛋白",
+        "Ferritin",
+        "血清铁蛋白",
+        "FER",
+        "SF"
+      ],
+      "specimens": [
+        "serum",
+        "plasma",
+        "血清",
+        "血浆"
+      ],
+      "methods": [],
+      "property": "mass concentration",
+      "loinc": "2276-4"
+    },
+    {
+      "metric": "FIB",
+      "local_code": "SYN-FIB",
+      "names": [
+        "Synthetic fibrinogen",
+        "FIB",
+        "纤维蛋白原",
+        "Fibrinogen",
+        "Fg"
+      ],
+      "specimens": [
+        "platelet-poor plasma",
+        "乏血小板血浆"
+      ],
+      "methods": [
+        "clotting assay",
+        "凝血法"
+      ],
+      "property": "mass concentration",
+      "loinc": "3255-7"
+    },
+    {
+      "metric": "HB",
+      "local_code": "SYN-HB",
+      "names": [
+        "Synthetic total hemoglobin",
+        "HB",
+        "血红蛋白",
+        "Hb",
+        "HGB",
+        "血红蛋白浓度",
+        "血红蛋白量"
+      ],
+      "specimens": [
+        "whole blood",
+        "全血"
+      ],
+      "methods": [],
+      "property": "mass concentration",
+      "loinc": "718-7"
+    },
+    {
+      "metric": "LDH",
+      "local_code": "SYN-LDH",
+      "names": [
+        "Synthetic LDH",
+        "LDH",
+        "乳酸脱氢酶",
+        "LD"
+      ],
+      "specimens": [
+        "serum",
+        "plasma",
+        "血清",
+        "血浆"
+      ],
+      "methods": [
+        "catalytic activity",
+        "催化活性"
+      ],
+      "property": "catalytic activity concentration",
+      "loinc": "2532-0"
+    },
+    {
+      "metric": "PLT",
+      "local_code": "SYN-PLT",
+      "names": [
+        "Synthetic platelet count",
+        "PLT",
+        "血小板计数",
+        "血小板数目",
+        "血小板"
+      ],
+      "specimens": [
+        "whole blood",
+        "全血"
+      ],
+      "methods": [
+        "automated count",
+        "自动计数"
+      ],
+      "property": "number concentration",
+      "loinc": "777-3"
+    },
+    {
+      "metric": "SCD25",
+      "local_code": "SYN-SCD25",
+      "names": [
+        "Synthetic soluble CD25",
+        "SCD25",
+        "可溶性 CD25（sIL-2R）",
+        "sCD25",
+        "sIL-2R",
+        "可溶性白介素2受体",
+        "可溶性CD25"
+      ],
+      "specimens": [
+        "serum",
+        "plasma",
+        "血清",
+        "血浆"
+      ],
+      "methods": [
+        "IL2R alpha immunoassay",
+        "IL2R α链免疫测定"
+      ],
+      "property": "arbitrary unit concentration",
+      "loinc": "44422-4"
+    },
+    {
+      "metric": "TEMP",
+      "local_code": "SYN-TEMP",
+      "names": [
+        "Synthetic temperature",
+        "TEMP",
+        "体温",
+        "T"
+      ],
+      "specimens": [],
+      "methods": [
+        "body thermometer",
+        "体温计"
+      ],
+      "property": "body temperature",
+      "loinc": "8310-5"
+    },
+    {
+      "metric": "TG",
+      "local_code": "SYN-TG",
+      "names": [
+        "Synthetic triglycerides",
+        "TG",
+        "甘油三酯",
+        "三酰甘油"
+      ],
+      "specimens": [
+        "serum",
+        "plasma",
+        "血清",
+        "血浆"
+      ],
+      "methods": [],
+      "property": "mass concentration",
+      "loinc": "2571-8"
+    }
+  ],
+  "manual": [
+    {
+      "id": "ARTHRITIS",
+      "names": [
+        "ARTHRITIS",
+        "活动性关节炎"
+      ]
+    },
+    {
+      "id": "CNS_INVOLVEMENT",
+      "names": [
+        "CNS_INVOLVEMENT",
+        "中枢神经系统受累"
+      ]
+    },
+    {
+      "id": "FEVER",
+      "names": [
+        "FEVER",
+        "发热"
+      ]
+    },
+    {
+      "id": "HEMOPHAGOCYTOSIS",
+      "names": [
+        "HEMOPHAGOCYTOSIS",
+        "噬血现象"
+      ]
+    },
+    {
+      "id": "HEMORRHAGE",
+      "names": [
+        "HEMORRHAGE",
+        "出血表现"
+      ]
+    },
+    {
+      "id": "LAB_NOT_OTHERWISE_EXPLAINED",
+      "names": [
+        "LAB_NOT_OTHERWISE_EXPLAINED",
+        "化验异常无其他解释"
+      ]
+    },
+    {
+      "id": "NK_LOW",
+      "names": [
+        "NK_LOW",
+        "NK 细胞活性降低或缺失"
+      ]
+    },
+    {
+      "id": "SJIA_KNOWN_OR_SUSPECTED",
+      "names": [
+        "SJIA_KNOWN_OR_SUSPECTED",
+        "已知或疑似 sJIA"
+      ]
+    },
+    {
+      "id": "SPLENOMEGALY",
+      "names": [
+        "SPLENOMEGALY",
+        "脾大"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "id": "AH_SLEEP",
+      "names": [
+        "AH_SLEEP",
+        "睡眠时长（苹果健康）"
+      ]
+    },
+    {
+      "id": "ALB",
+      "names": [
+        "ALB",
+        "白蛋白"
+      ]
+    },
+    {
+      "id": "ALP",
+      "names": [
+        "ALP",
+        "碱性磷酸酶"
+      ]
+    },
+    {
+      "id": "ALT",
+      "names": [
+        "ALT",
+        "丙氨酸氨基转移酶",
+        "谷丙转氨酶",
+        "GPT"
+      ]
+    },
+    {
+      "id": "APTT",
+      "names": [
+        "APTT",
+        "活化部分凝血活酶时间",
+        "活化部分凝血酶原时间"
+      ]
+    },
+    {
+      "id": "CREA",
+      "names": [
+        "CREA",
+        "肌酐",
+        "Cr"
+      ]
+    },
+    {
+      "id": "CRP",
+      "names": [
+        "CRP",
+        "C 反应蛋白",
+        "C反应蛋白",
+        "C-反应蛋白",
+        "全血CRP",
+        "全血C反应蛋白"
+      ]
+    },
+    {
+      "id": "DBIL",
+      "names": [
+        "DBIL",
+        "直接胆红素",
+        "结合胆红素",
+        "DB"
+      ]
+    },
+    {
+      "id": "DDIMER",
+      "names": [
+        "DDIMER",
+        "D-二聚体",
+        "D二聚体",
+        "D-D",
+        "血浆D-二聚体"
+      ]
+    },
+    {
+      "id": "GLU",
+      "names": [
+        "GLU",
+        "葡萄糖",
+        "化验血糖",
+        "血糖"
+      ]
+    },
+    {
+      "id": "HBA1C",
+      "names": [
+        "HBA1C",
+        "糖化血红蛋白",
+        "HbA1c"
+      ]
+    },
+    {
+      "id": "HDL_C",
+      "names": [
+        "HDL_C",
+        "高密度脂蛋白胆固醇",
+        "高密度脂蛋白",
+        "HDL-C",
+        "HDL"
+      ]
+    },
+    {
+      "id": "HSCRP",
+      "names": [
+        "HSCRP",
+        "超敏 C 反应蛋白",
+        "超敏C反应蛋白",
+        "hs-CRP",
+        "hsCRP",
+        "超敏CRP",
+        "超敏C-反应蛋白"
+      ]
+    },
+    {
+      "id": "INR",
+      "names": [
+        "INR",
+        "国际标准化比值",
+        "凝血酶原国际标准化比值",
+        "国际标准化比率"
+      ]
+    },
+    {
+      "id": "LYMPH",
+      "names": [
+        "LYMPH",
+        "淋巴细胞绝对值",
+        "LYMPH#",
+        "淋巴细胞计数",
+        "淋巴细胞数目"
+      ]
+    },
+    {
+      "id": "LYMPH_PCT",
+      "names": [
+        "LYMPH_PCT",
+        "淋巴细胞百分比",
+        "LYMPH%",
+        "淋巴细胞百分率",
+        "淋巴细胞比例"
+      ]
+    },
+    {
+      "id": "MCV",
+      "names": [
+        "MCV",
+        "平均红细胞体积",
+        "红细胞平均体积"
+      ]
+    },
+    {
+      "id": "OURA_BEDTIME_END",
+      "names": [
+        "OURA_BEDTIME_END",
+        "醒来时刻（Oura，距当天 0 点分钟）"
+      ]
+    },
+    {
+      "id": "OURA_BEDTIME_START",
+      "names": [
+        "OURA_BEDTIME_START",
+        "入睡时刻（Oura，距当天 0 点分钟）"
+      ]
+    },
+    {
+      "id": "OURA_HRV",
+      "names": [
+        "OURA_HRV",
+        "夜间心率变异性（Oura）"
+      ]
+    },
+    {
+      "id": "OURA_LOWEST_HR",
+      "names": [
+        "OURA_LOWEST_HR",
+        "夜间最低心率（Oura）"
+      ]
+    },
+    {
+      "id": "OURA_RESTING_HR",
+      "names": [
+        "OURA_RESTING_HR",
+        "静息心率（Oura）"
+      ]
+    },
+    {
+      "id": "OURA_TEMP_DEV",
+      "names": [
+        "OURA_TEMP_DEV",
+        "体温偏差（Oura）"
+      ]
+    },
+    {
+      "id": "OURA_TIME_IN_BED",
+      "names": [
+        "OURA_TIME_IN_BED",
+        "卧床时长（Oura）"
+      ]
+    },
+    {
+      "id": "OURA_TOTAL_SLEEP",
+      "names": [
+        "OURA_TOTAL_SLEEP",
+        "总睡眠时长（Oura）"
+      ]
+    },
+    {
+      "id": "OURA_WORKOUT_MIN",
+      "names": [
+        "OURA_WORKOUT_MIN",
+        "运动时长（Oura，每次）"
+      ]
+    },
+    {
+      "id": "PT",
+      "names": [
+        "PT",
+        "凝血酶原时间"
+      ]
+    },
+    {
+      "id": "RDW_CV",
+      "names": [
+        "RDW_CV",
+        "红细胞分布宽度 CV",
+        "红细胞分布宽度-CV",
+        "红细胞体积分布宽度CV",
+        "RDW-CV",
+        "红细胞分布宽度",
+        "红细胞分布宽度变异系数"
+      ]
+    },
+    {
+      "id": "TBIL",
+      "names": [
+        "TBIL",
+        "总胆红素",
+        "TB"
+      ]
+    },
+    {
+      "id": "TC",
+      "names": [
+        "TC",
+        "总胆固醇",
+        "CHOL",
+        "CHO"
+      ]
+    },
+    {
+      "id": "WBC",
+      "names": [
+        "WBC",
+        "白细胞计数",
+        "白细胞",
+        "白细胞数目"
+      ]
+    }
+  ]
+}

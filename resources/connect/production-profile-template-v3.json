@@ -1,0 +1,48 @@
+{
+  "release": {
+    "format": "PTDS-CONNECT-RELEASE/3",
+    "build_id": "CONNECT-0.2.0-PRODUCTION",
+    "environment": "PRODUCTION",
+    "app_policy": {
+      "app": {
+        "app_id": "REQUIRES_OPERATOR_DECISION",
+        "version": "2",
+        "providers": [
+          {
+            "id": "OURA",
+            "status": "AVAILABLE",
+            "scopes": [
+              "daily"
+            ],
+            "collections": [
+              "daily_activity",
+              "sleep"
+            ],
+            "client_id": "REQUIRES_OFFICIAL_REGISTRATION",
+            "subject_strategy": "NEW_CONNECTION_ON_NEW_LOGIN"
+          }
+        ]
+      },
+      "policy": {
+        "policy_id": "ptds.personal.connection",
+        "version": "3",
+        "rights_basis": "CONNECTION_ONLY/1",
+        "foreground_only": true,
+        "retention_deadline": null,
+        "export": false,
+        "encrypted_backup": false,
+        "isolated_restore": false,
+        "connection_scope": {
+          "service_origin": "https://auth.example.invalid",
+          "basis_sha256": "REQUIRES_CONFIRMED_ACCOUNT_AND_CREDENTIAL_PROCESSING_BASIS"
+        }
+      }
+    },
+    "issued_unix": "0",
+    "expires_unix": "0",
+    "new_access_enabled": false,
+    "auth_origin": "https://auth.example.invalid",
+    "vendor_origin": "https://api.ouraring.com"
+  },
+  "signature": "UNSIGNED_TEMPLATE_NOT_AUTHORIZATION"
+}

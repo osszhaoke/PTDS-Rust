@@ -1,0 +1,22 @@
+{
+  "version": "P0-RESOURCE-BASIS/1",
+  "nature": "SYNTHETIC",
+  "ucum": {
+    "version": "2.2",
+    "sha256": "dfccea1b5dc284245ebae97edd1dc03c45864da4e87df55bc9851797b4fd0b61"
+  },
+  "inventory_sha256": "221f87d4efbca39f0e2f3ed2349c61b0dc18d94ac664a6dd01bd255a28c95e8d",
+  "rulepack": {
+    "id": "sjia-mas/0.1",
+    "sha256": "326437fd6c0cb65ca522421a8fb6070dfa27a9f3322663342fa38e8659668d45"
+  },
+  "term_status": "CANDIDATE_ONLY",
+  "approved_coding_count": 0,
+  "term_version": "2.83",
+  "expert_review": {
+    "R1": "PENDING",
+    "R2": "PENDING",
+    "R3": "PENDING"
+  },
+  "calibration": "SYN-CD25-CAL/1"
+}

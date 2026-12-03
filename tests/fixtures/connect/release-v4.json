@@ -1,0 +1,59 @@
+{
+  "envelope": {
+    "release": {
+      "app_policy": {
+        "app": {
+          "app_id": "ptds.connect.synthetic",
+          "providers": [
+            {
+              "client_id": "SYNTHETIC-OURA",
+              "collections": [],
+              "id": "OURA",
+              "scopes": [
+                "daily"
+              ],
+              "status": "SYNTHETIC_AVAILABLE",
+              "subject_strategy": "NEW_CONNECTION_ON_NEW_LOGIN"
+            },
+            {
+              "client_id": "SYNTHETIC-WHOOP",
+              "collections": [],
+              "id": "WHOOP",
+              "scopes": [
+                "offline",
+                "read:sleep"
+              ],
+              "status": "SYNTHETIC_AVAILABLE",
+              "subject_strategy": "NEW_CONNECTION_ON_NEW_LOGIN"
+            }
+          ],
+          "version": "1"
+        },
+        "policy": {
+          "connection_scope": {
+            "basis_sha256": "b367df541ca2233a6465f4432833f3f347a12009f875d87018cecb3832825b1a",
+            "service_origin": "http://127.0.0.1:18764"
+          },
+          "encrypted_backup": false,
+          "export": false,
+          "foreground_only": true,
+          "isolated_restore": false,
+          "policy_id": "ptds.personal.connection",
+          "retention_deadline": null,
+          "rights_basis": "CONNECTION_ONLY/1",
+          "version": "4"
+        }
+      },
+      "auth_origin": "http://127.0.0.1:18764",
+      "build_id": "CONNECT-0.1.0-SYNTHETIC",
+      "environment": "SYNTHETIC_TEST",
+      "expires_unix": "1825929600",
+      "format": "PTDS-CONNECT-RELEASE/4",
+      "issued_unix": "1794480000",
+      "new_access_enabled": true,
+      "vendor_origin": "http://127.0.0.1:18765"
+    },
+    "signature": "fce2b851a2863277cab9786616bef8354a823176791b0fa6205f4f3065be406d67f2f0273da9bc7733a9f328e3c337b30248e07adeec8eb27bc572cfc426ca08"
+  },
+  "public_key": "68c1589043412d2fedf0c16a0eafe7e0ba178c6e78b48b1c4a88dcea99af2147"
+}

@@ -1,0 +1,153 @@
+{
+  "schema": "P0-NORM/1",
+  "nature": "SYNTHETIC",
+  "source_context": {
+    "anchor": {
+      "draft_id": "synthetic-draft-A"
+    },
+    "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "timezone": "UTC"
+  },
+  "resource_set_digest": "7c84944622d43cf4c0d8b26e13477aefe68a4c546fd45ba52ea656b11ea0e712",
+  "rows": [
+    {
+      "row_key": "synthetic-1",
+      "location": {
+        "page": "1",
+        "box": [
+          "100",
+          "100",
+          "200",
+          "125"
+        ]
+      },
+      "other_locations": [],
+      "raw_fields": {
+        "test": "Synthetic serum ferritin",
+        "result": "<5",
+        "unit": "µg/L",
+        "range": "",
+        "flag": ""
+      },
+      "reviewed_fields": {
+        "test": "Synthetic serum ferritin",
+        "result": "<5",
+        "unit": "µg/L",
+        "range": "",
+        "flag": ""
+      },
+      "review_status": "REVIEWED",
+      "clinical_time": {
+        "value": null,
+        "precision": "UNKNOWN",
+        "timezone": null
+      },
+      "report_time": null,
+      "entered_time": null,
+      "conditions": {
+        "catalog": {
+          "text": "SYNTHETIC/1",
+          "source_ref": "synthetic-catalog/1"
+        },
+        "specimen": {
+          "text": "serum",
+          "source_ref": "synthetic-sheet/1"
+        }
+      }
+    },
+    {
+      "row_key": "synthetic-2",
+      "location": {
+        "page": "1",
+        "box": [
+          "100",
+          "200",
+          "200",
+          "225"
+        ]
+      },
+      "other_locations": [],
+      "raw_fields": {
+        "test": "Synthetic platelet count",
+        "result": "0",
+        "unit": "10^9/L",
+        "range": "",
+        "flag": ""
+      },
+      "reviewed_fields": {
+        "test": "Synthetic platelet count",
+        "result": "0",
+        "unit": "10^9/L",
+        "range": "",
+        "flag": ""
+      },
+      "review_status": "REVIEWED",
+      "clinical_time": {
+        "value": null,
+        "precision": "UNKNOWN",
+        "timezone": null
+      },
+      "report_time": null,
+      "entered_time": null,
+      "conditions": {
+        "catalog": {
+          "text": "SYNTHETIC/1",
+          "source_ref": "synthetic-fixture/observed"
+        },
+        "specimen": {
+          "text": "whole blood",
+          "source_ref": "synthetic-fixture/observed"
+        },
+        "method": {
+          "text": "automated count",
+          "source_ref": "synthetic-fixture/observed"
+        }
+      }
+    },
+    {
+      "row_key": "synthetic-3",
+      "location": {
+        "page": "1",
+        "box": [
+          "100",
+          "300",
+          "200",
+          "325"
+        ]
+      },
+      "other_locations": [],
+      "raw_fields": {
+        "test": "Synthetic temperature",
+        "result": "33",
+        "unit": "°F",
+        "range": "",
+        "flag": ""
+      },
+      "reviewed_fields": {
+        "test": "Synthetic temperature",
+        "result": "33",
+        "unit": "°F",
+        "range": "",
+        "flag": ""
+      },
+      "review_status": "REVIEWED",
+      "clinical_time": {
+        "value": null,
+        "precision": "UNKNOWN",
+        "timezone": null
+      },
+      "report_time": null,
+      "entered_time": null,
+      "conditions": {
+        "catalog": {
+          "text": "SYNTHETIC/1",
+          "source_ref": "synthetic-fixture/observed"
+        },
+        "method": {
+          "text": "body thermometer",
+          "source_ref": "synthetic-fixture/observed"
+        }
+      }
+    }
+  ]
+}

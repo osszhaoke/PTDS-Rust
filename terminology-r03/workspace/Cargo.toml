@@ -1,0 +1,9 @@
+[workspace]
+resolver = "3"
+members = ["crates/ptds-medical-contract", "crates/ptds-medical-normalization"]
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.99"
+version = "0.1.0"
+publish = false

@@ -1,0 +1,252 @@
+[
+  {
+    "id": "ANC",
+    "name": "中性粒细胞绝对计数",
+    "kind": "number"
+  },
+  {
+    "id": "ARTHRITIS",
+    "name": "活动性关节炎",
+    "kind": "manual"
+  },
+  {
+    "id": "AST",
+    "name": "天门冬氨酸氨基转移酶",
+    "kind": "number"
+  },
+  {
+    "id": "CNS_INVOLVEMENT",
+    "name": "中枢神经系统受累",
+    "kind": "manual"
+  },
+  {
+    "id": "FERRITIN",
+    "name": "铁蛋白",
+    "kind": "number"
+  },
+  {
+    "id": "FEVER",
+    "name": "发热",
+    "kind": "manual"
+  },
+  {
+    "id": "FIB",
+    "name": "纤维蛋白原",
+    "kind": "number"
+  },
+  {
+    "id": "HB",
+    "name": "血红蛋白",
+    "kind": "number"
+  },
+  {
+    "id": "HEMOPHAGOCYTOSIS",
+    "name": "噬血现象",
+    "kind": "manual"
+  },
+  {
+    "id": "HEMORRHAGE",
+    "name": "出血表现",
+    "kind": "manual"
+  },
+  {
+    "id": "LAB_NOT_OTHERWISE_EXPLAINED",
+    "name": "化验异常无其他解释",
+    "kind": "manual"
+  },
+  {
+    "id": "LDH",
+    "name": "乳酸脱氢酶",
+    "kind": "number"
+  },
+  {
+    "id": "NK_LOW",
+    "name": "NK 细胞活性降低或缺失",
+    "kind": "manual"
+  },
+  {
+    "id": "PLT",
+    "name": "血小板计数",
+    "kind": "number"
+  },
+  {
+    "id": "SCD25",
+    "name": "可溶性 CD25（sIL-2R）",
+    "kind": "number"
+  },
+  {
+    "id": "SJIA_KNOWN_OR_SUSPECTED",
+    "name": "已知或疑似 sJIA",
+    "kind": "manual"
+  },
+  {
+    "id": "SPLENOMEGALY",
+    "name": "脾大",
+    "kind": "manual"
+  },
+  {
+    "id": "TEMP",
+    "name": "体温",
+    "kind": "number"
+  },
+  {
+    "id": "TG",
+    "name": "甘油三酯",
+    "kind": "number"
+  },
+  {
+    "id": "AH_SLEEP",
+    "name": "睡眠时长（苹果健康）",
+    "kind": "excluded"
+  },
+  {
+    "id": "ALB",
+    "name": "白蛋白",
+    "kind": "excluded"
+  },
+  {
+    "id": "ALP",
+    "name": "碱性磷酸酶",
+    "kind": "excluded"
+  },
+  {
+    "id": "ALT",
+    "name": "丙氨酸氨基转移酶",
+    "kind": "excluded"
+  },
+  {
+    "id": "APTT",
+    "name": "活化部分凝血活酶时间",
+    "kind": "excluded"
+  },
+  {
+    "id": "CREA",
+    "name": "肌酐",
+    "kind": "excluded"
+  },
+  {
+    "id": "CRP",
+    "name": "C 反应蛋白",
+    "kind": "excluded"
+  },
+  {
+    "id": "DBIL",
+    "name": "直接胆红素",
+    "kind": "excluded"
+  },
+  {
+    "id": "DDIMER",
+    "name": "D-二聚体",
+    "kind": "excluded"
+  },
+  {
+    "id": "GLU",
+    "name": "葡萄糖",
+    "kind": "excluded"
+  },
+  {
+    "id": "HBA1C",
+    "name": "糖化血红蛋白",
+    "kind": "excluded"
+  },
+  {
+    "id": "HDL_C",
+    "name": "高密度脂蛋白胆固醇",
+    "kind": "excluded"
+  },
+  {
+    "id": "HSCRP",
+    "name": "超敏 C 反应蛋白",
+    "kind": "excluded"
+  },
+  {
+    "id": "INR",
+    "name": "国际标准化比值",
+    "kind": "excluded"
+  },
+  {
+    "id": "LYMPH",
+    "name": "淋巴细胞绝对值",
+    "kind": "excluded"
+  },
+  {
+    "id": "LYMPH_PCT",
+    "name": "淋巴细胞百分比",
+    "kind": "excluded"
+  },
+  {
+    "id": "MCV",
+    "name": "平均红细胞体积",
+    "kind": "excluded"
+  },
+  {
+    "id": "OURA_BEDTIME_END",
+    "name": "醒来时刻（Oura，距当天 0 点分钟）",
+    "kind": "excluded"
+  },
+  {
+    "id": "OURA_BEDTIME_START",
+    "name": "入睡时刻（Oura，距当天 0 点分钟）",
+    "kind": "excluded"
+  },
+  {
+    "id": "OURA_HRV",
+    "name": "夜间心率变异性（Oura）",
+    "kind": "excluded"
+  },
+  {
+    "id": "OURA_LOWEST_HR",
+    "name": "夜间最低心率（Oura）",
+    "kind": "excluded"
+  },
+  {
+    "id": "OURA_RESTING_HR",
+    "name": "静息心率（Oura）",
+    "kind": "excluded"
+  },
+  {
+    "id": "OURA_TEMP_DEV",
+    "name": "体温偏差（Oura）",
+    "kind": "excluded"
+  },
+  {
+    "id": "OURA_TIME_IN_BED",
+    "name": "卧床时长（Oura）",
+    "kind": "excluded"
+  },
+  {
+    "id": "OURA_TOTAL_SLEEP",
+    "name": "总睡眠时长（Oura）",
+    "kind": "excluded"
+  },
+  {
+    "id": "OURA_WORKOUT_MIN",
+    "name": "运动时长（Oura，每次）",
+    "kind": "excluded"
+  },
+  {
+    "id": "PT",
+    "name": "凝血酶原时间",
+    "kind": "excluded"
+  },
+  {
+    "id": "RDW_CV",
+    "name": "红细胞分布宽度 CV",
+    "kind": "excluded"
+  },
+  {
+    "id": "TBIL",
+    "name": "总胆红素",
+    "kind": "excluded"
+  },
+  {
+    "id": "TC",
+    "name": "总胆固醇",
+    "kind": "excluded"
+  },
+  {
+    "id": "WBC",
+    "name": "白细胞计数",
+    "kind": "excluded"
+  }
+]

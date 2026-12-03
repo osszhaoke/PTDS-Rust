@@ -1,0 +1,111 @@
+# D-007: current target only; tooling policy is not product release approval.
+[graph]
+targets = ["aarch64-apple-darwin"]
+all-features = false
+no-default-features = false
+features = ["ptds-cli/storage", "ptds-cli/live-oura", "ptds-desktop/connect", "ptds-desktop/engineering", "ptds-auth-service/synthetic"]
+
+[advisories]
+db-path = ".tooling/quality/advisory-dbs"
+db-urls = ["https://github.com/RustSec/advisory-db"]
+yanked = "deny"
+unmaintained = "all"
+unsound = "all"
+maximum-db-staleness = "P7D"
+unused-ignored-advisory = "deny"
+ignore = []
+
+[licenses]
+allow = ["Apache-2.0", "MIT", "Unicode-3.0"]
+confidence-threshold = 0.95
+include-dev = true
+include-build = true
+unused-allowed-license = "warn"
+[licenses.private]
+# Only unpublished local workspace packages lack a selected distribution license.
+# Do not infer that public distribution is licensed or approved.
+ignore = true
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+# Private workspace path dependencies are intentional; registry wildcard is denied.
+allow-wildcard-paths = true
+highlight = "all"
+deny = []
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []
+
+# D-023 Owner-approved exact SQLCipher source bundle; no advisory exception.
+[[licenses.exceptions]]
+name = "sqlcipher-src"
+version = "=420.0.0"
+allow = ["MIT", "BSD-3-Clause", "blessing", "WTFPL"]
+
+# D-031 Owner-approved exact packages; full license obligations retained.
+
+[[licenses.exceptions]]
+name = "aws-lc-rs"
+version = "=1.19.0"
+allow = ["ISC", "Apache-2.0"]
+
+[[licenses.exceptions]]
+name = "aws-lc-sys"
+version = "=0.47.0"
+allow = ["ISC", "Apache-2.0", "MIT", "BSD-3-Clause"]
+
+[[licenses.exceptions]]
+name = "rustls-webpki"
+version = "=0.103.16"
+allow = ["ISC"]
+
+[[licenses.exceptions]]
+name = "subtle"
+version = "=2.6.1"
+allow = ["BSD-3-Clause"]
+
+[[licenses.exceptions]]
+name = "untrusted"
+version = "=0.9.0"
+allow = ["ISC"]
+
+# D-046 Owner approved exact seven packages; obligations retained.
+
+[[licenses.exceptions]]
+name = "cssparser"
+version = "=0.37.0"
+allow = ["MPL-2.0"]
+
+[[licenses.exceptions]]
+name = "cssparser-macros"
+version = "=0.7.1"
+allow = ["MPL-2.0"]
+
+[[licenses.exceptions]]
+name = "dtoa-short"
+version = "=0.3.5"
+allow = ["MPL-2.0"]
+
+[[licenses.exceptions]]
+name = "foldhash"
+version = "=0.2.0"
+allow = ["Zlib"]
+
+[[licenses.exceptions]]
+name = "matchit"
+version = "=0.8.4"
+allow = ["MIT", "BSD-3-Clause"]
+
+[[licenses.exceptions]]
+name = "option-ext"
+version = "=0.2.0"
+allow = ["MPL-2.0"]
+
+[[licenses.exceptions]]
+name = "selectors"
+version = "=0.38.0"
+allow = ["MPL-2.0"]

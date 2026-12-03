@@ -1,0 +1,2 @@
+metric_id,value_state,value,unit,time_kind,observed_at,observed_date,utc_offset,nature,trust_tier,trust_basis,note
+EXAMPLE.DURATION,EXACT,1500,ms,UNKNOWN,,,,SYNTHETIC,UNASSESSED,,fixture

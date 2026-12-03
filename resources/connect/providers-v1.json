@@ -1,0 +1,36 @@
+[
+  {
+    "id": "OURA",
+    "status": "SYNTHETIC_AVAILABLE",
+    "scopes": [
+      "daily"
+    ],
+    "collections": [
+      "daily_activity",
+      "sleep"
+    ],
+    "client_id": "SYNTHETIC-OURA",
+    "subject_strategy": "NEW_CONNECTION_ON_NEW_LOGIN"
+  },
+  {
+    "id": "WHOOP",
+    "status": "SYNTHETIC_AVAILABLE",
+    "scopes": [
+      "offline",
+      "read:sleep"
+    ],
+    "collections": [
+      "sleep"
+    ],
+    "client_id": "SYNTHETIC-WHOOP",
+    "subject_strategy": "VERIFIED_SYNTHETIC_SUBJECT"
+  },
+  {
+    "id": "GARMIN",
+    "status": "NOT_IMPLEMENTED",
+    "scopes": [],
+    "collections": [],
+    "client_id": "SYNTHETIC-NONE",
+    "subject_strategy": "NONE"
+  }
+]

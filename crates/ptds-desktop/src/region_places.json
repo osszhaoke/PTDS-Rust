@@ -1,0 +1,114 @@
+[
+  {
+    "id": "CN",
+    "market": "CN",
+    "zh": "中国大陆",
+    "en": "Chinese mainland",
+    "account": "https://www.garmin.cn/zh-CN/account/"
+  },
+  {
+    "id": "US",
+    "market": "US",
+    "zh": "美国",
+    "en": "United States",
+    "account": "https://www.garmin.com/en-US/account/"
+  },
+  {
+    "id": "DE",
+    "market": "EU",
+    "zh": "德国",
+    "en": "Germany",
+    "account": "https://www.garmin.com/de-DE/account/"
+  },
+  {
+    "id": "FR",
+    "market": "EU",
+    "zh": "法国",
+    "en": "France",
+    "account": "https://www.garmin.com/fr-FR/account/"
+  },
+  {
+    "id": "GB",
+    "market": "EU",
+    "zh": "英国",
+    "en": "United Kingdom",
+    "account": "https://www.garmin.com/en-GB/account/"
+  },
+  {
+    "id": "ES",
+    "market": "EU",
+    "zh": "西班牙",
+    "en": "Spain",
+    "account": "https://www.garmin.com/es-ES/account/"
+  },
+  {
+    "id": "IT",
+    "market": "EU",
+    "zh": "意大利",
+    "en": "Italy",
+    "account": "https://www.garmin.com/it-IT/account/"
+  },
+  {
+    "id": "NL",
+    "market": "EU",
+    "zh": "荷兰",
+    "en": "Netherlands",
+    "account": "https://www.garmin.com/nl-NL/account/"
+  },
+  {
+    "id": "CH",
+    "market": "EU",
+    "zh": "瑞士",
+    "en": "Switzerland",
+    "account": "https://www.garmin.com/de-CH/account/"
+  },
+  {
+    "id": "EU_OTHER",
+    "market": "EU",
+    "zh": "其他欧洲国家",
+    "en": "Another European country",
+    "account": null
+  },
+  {
+    "id": "CA",
+    "market": "OTHER",
+    "zh": "加拿大",
+    "en": "Canada",
+    "account": "https://www.garmin.com/en-CA/account/"
+  },
+  {
+    "id": "AU",
+    "market": "OTHER",
+    "zh": "澳大利亚",
+    "en": "Australia",
+    "account": "https://www.garmin.com/en-AU/account/"
+  },
+  {
+    "id": "JP",
+    "market": "OTHER",
+    "zh": "日本",
+    "en": "Japan",
+    "account": "https://www.garmin.com/ja-JP/account/"
+  },
+  {
+    "id": "TW",
+    "market": "OTHER",
+    "zh": "中国台湾",
+    "en": "Taiwan",
+    "account": "https://www.garmin.com/zh-TW/account/"
+  },
+  {
+    "id": "HK",
+    "market": "OTHER",
+    "zh": "中国香港",
+    "en": "Hong Kong",
+    "account": "https://www.garmin.com/zh-HK/account/"
+  },
+  {
+    "id": "OTHER",
+    "market": "OTHER",
+    "zh": "其他国家或地区",
+    "en": "Another country or region",
+    "account": null
+  }
+]

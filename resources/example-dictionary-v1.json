@@ -1,0 +1,15 @@
+{
+  "version": "1",
+  "metrics": [
+    {
+      "id": "EXAMPLE.DURATION",
+      "dimension": "duration",
+      "unit": "ms"
+    },
+    {
+      "id": "EXAMPLE.LENGTH",
+      "dimension": "length",
+      "unit": "cm"
+    }
+  ]
+}

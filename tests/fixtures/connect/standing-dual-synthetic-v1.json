@@ -1,0 +1,57 @@
+{
+  "release": {
+    "format": "PTDS-CONNECT-RELEASE/6-SYNTHETIC-DUAL-1",
+    "build_id": "CONNECT-0.1.0-SYNTHETIC",
+    "environment": "SYNTHETIC_TEST",
+    "app_policy": {
+      "app": {
+        "app_id": "ptds.connect.synthetic",
+        "version": "1",
+        "providers": [
+          {
+            "id": "OURA",
+            "status": "SYNTHETIC_AVAILABLE",
+            "scopes": [
+              "daily"
+            ],
+            "collections": [
+              "daily_activity",
+              "sleep"
+            ],
+            "client_id": "SYNTHETIC-OURA",
+            "subject_strategy": "NEW_CONNECTION_ON_NEW_LOGIN"
+          },
+          {
+            "id": "WHOOP",
+            "status": "SYNTHETIC_AVAILABLE",
+            "scopes": [
+              "offline",
+              "read:sleep"
+            ],
+            "collections": [
+              "sleep"
+            ],
+            "client_id": "SYNTHETIC-WHOOP",
+            "subject_strategy": "VERIFIED_SYNTHETIC_SUBJECT"
+          }
+        ]
+      },
+      "policy": {
+        "policy_id": "ptds.synthetic.oura-standing.whoop-foreground-sleep",
+        "version": "6",
+        "rights_basis": "SELF_AUTHORED_FIXTURES/1",
+        "foreground_only": false,
+        "retention_deadline": null,
+        "export": false,
+        "encrypted_backup": false,
+        "isolated_restore": false
+      }
+    },
+    "issued_unix": "1794480000",
+    "expires_unix": "1825929600",
+    "new_access_enabled": true,
+    "auth_origin": "http://127.0.0.1:19581",
+    "vendor_origin": "http://127.0.0.1:19582"
+  },
+  "signature": "2ed2a639a85552c9d7a009a23987cd7597e6042011d456347be72a58a3c61ebbb5ac1b32f6253fa3f2987d3143c045ededba3ae75ea0ed85682529e187bc2a07"
+}

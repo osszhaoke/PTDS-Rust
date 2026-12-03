@@ -1,0 +1,70 @@
+{
+  "baseline_module_sha256": "4adaea77c3bd7bb52ff1ab397557115cefc8ce597b84f11641bcd17289c4fb29",
+  "expanded_root": "external/Loinc_2.83",
+  "expanded_tree_sha256": "66f8424d321df6b013a49d83274605e6e9b8e8933cd9b3a2de8bdb49422b36e0",
+  "files": {
+    "local_basis": {
+      "bytes": 616,
+      "path": "workspace/crates/ptds-medical-normalization/resources/resource-basis-v1.json",
+      "sha256": "e0588f6a1059567afaa5fe8e0718e202df8bba4f85765c4f441cb335fceadd20"
+    },
+    "local_catalog": {
+      "bytes": 10289,
+      "path": "workspace/crates/ptds-medical-normalization/resources/synthetic-catalog-v1.json",
+      "sha256": "0330d394ecf861e3cca433964a897d3acd285f686916f9b5243ae413ba49f8d3"
+    },
+    "locales": {
+      "bytes": 2352,
+      "path": "external/Loinc_2.83/AccessoryFiles/LinguisticVariants/LinguisticVariants.csv",
+      "sha256": "d531712faf330fc53a877995029167e68da9645176388f3afc3aeb9233a02bc9"
+    },
+    "loinc": {
+      "bytes": 84205426,
+      "path": "external/Loinc_2.83/LoincTable/Loinc.csv",
+      "sha256": "5de1463f0fe65d6c97867153b43151a07ce3f8c8a86de681f98e110008032aba"
+    },
+    "loinc_license": {
+      "bytes": 25709,
+      "path": "external/Loinc_2.83/LoincLicense_5.8.txt",
+      "sha256": "05eb5069f8352b0513fe8c911d8a432e8ddc2d09f999b6f153617f2afd16ad85"
+    },
+    "map_to": {
+      "bytes": 122901,
+      "path": "external/Loinc_2.83/LoincTable/MapTo.csv",
+      "sha256": "775bab444c9c617edc7e6cf4e5f775a500f0391956552f40b2635ef7209ceeb0"
+    },
+    "p0_axes": {
+      "bytes": 1095,
+      "path": "workspace/fixtures/p0/candidate-axes.json",
+      "sha256": "bcf9d7556f5ccf5b2d532e04cf08172efbcaf5d83aa0d94583f34ef810d89233"
+    },
+    "ucum": {
+      "bytes": 82776,
+      "path": "external/ucum/2.2/ucum-essence-2.2.xml",
+      "sha256": "dfccea1b5dc284245ebae97edd1dc03c45864da4e87df55bc9851797b4fd0b61"
+    },
+    "ucum_license": {
+      "bytes": 14158,
+      "path": "external/ucum/2.2/UCUM-2.2-LICENSE.md",
+      "sha256": "b7989c84c68b7a80d42aad28cfdd824d756c2f70f26eaf1347d2e49f7838bbdf"
+    },
+    "unit_rules": {
+      "bytes": 5325,
+      "path": "workspace/crates/ptds-medical-normalization/resources/restricted-units-v2.json",
+      "sha256": "64b062f202df8ecca054209d578152f902f7f91f1fc6dc00f3295e56ad79cc63"
+    },
+    "zh": {
+      "bytes": 96195744,
+      "path": "external/Loinc_2.83/AccessoryFiles/LinguisticVariants/zhCN5LinguisticVariant.csv",
+      "sha256": "94527f0d89c455c427ac75e2ae6f5f9b19a92534e2b206768375819734a186e5"
+    }
+  },
+  "locale": "zh-CN, variant 5",
+  "loinc_version": "2.83",
+  "predecessor_terminology": {
+    "path": "workspace/crates/ptds-medical-normalization/resources/p0-terminology-r02.json",
+    "sha256": "f28347cd3b11ea45aca33769769766301da8e95947e0cc08f72de527b5446e0f"
+  },
+  "ucum_version": "2.2",
+  "version": "P0-SOURCE-LOCK/2"
+}

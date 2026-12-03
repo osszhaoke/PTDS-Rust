@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PTDS production release/3 for foreground Oura account connection",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "release",
+    "signature"
+  ],
+  "properties": {
+    "release": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "format",
+        "build_id",
+        "environment",
+        "issued_unix",
+        "expires_unix",
+        "auth_origin",
+        "vendor_origin",
+        "new_access_enabled",
+        "app_policy"
+      ],
+      "properties": {
+        "format": {
+          "const": "PTDS-CONNECT-RELEASE/3"
+        },
+        "build_id": {
+          "const": "CONNECT-0.2.0-PRODUCTION"
+        },
+        "environment": {
+          "const": "PRODUCTION"
+        },
+        "issued_unix": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)$"
+        },
+        "expires_unix": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)$"
+        },
+        "auth_origin": {
+          "type": "string",
+          "pattern": "^https://[A-Za-z0-9.-]+(?::[0-9]+)?$"
+        },
+        "vendor_origin": {
+          "const": "https://api.ouraring.com"
+        },
+        "new_access_enabled": {
+          "type": "boolean"
+        },
+        "app_policy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "app",
+            "policy"
+          ],
+          "properties": {
+            "app": {
+              "$ref": "app-profile-v2.schema.json#/properties/app"
+            },
+            "policy": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "policy_id",
+                "version",
+                "rights_basis",
+                "foreground_only",
+                "retention_deadline",
+                "export",
+                "encrypted_backup",
+                "isolated_restore",
+                "connection_scope"
+              ],
+              "properties": {
+                "policy_id": {
+                  "$ref": "app-profile-v2.schema.json#/properties/policy/properties/policy_id"
+                },
+                "version": {
+                  "const": "3"
+                },
+                "rights_basis": {
+                  "const": "CONNECTION_ONLY/1"
+                },
+                "foreground_only": {
+                  "const": true
+                },
+                "retention_deadline": {
+                  "type": "null"
+                },
+                "export": {
+                  "const": false
+                },
+                "encrypted_backup": {
+                  "const": false
+                },
+                "isolated_restore": {
+                  "const": false
+                },
+                "connection_scope": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "service_origin",
+                    "basis_sha256"
+                  ],
+                  "properties": {
+                    "service_origin": {
+                      "type": "string",
+                      "pattern": "^https://[A-Za-z0-9.-]+(?::[0-9]+)?$"
+                    },
+                    "basis_sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$",
+                      "not": {
+                        "const": "0000000000000000000000000000000000000000000000000000000000000000"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "signature": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{128}$"
+    }
+  }
+}

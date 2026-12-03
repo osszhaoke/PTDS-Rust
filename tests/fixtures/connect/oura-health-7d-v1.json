@@ -1,0 +1,38 @@
+{
+  "format": "PTDS-HEALTH7-SELF-AUTHORED-FIXTURE/1",
+  "window": {
+    "start_day": "2028-03-06",
+    "end_day": "2028-03-12",
+    "last_completed_vendor_day": "2028-03-12"
+  },
+  "daily_activity": {
+    "data": [
+      {
+        "id": "SYNTHETIC-HEALTH7-STEPS",
+        "day": "2028-03-06",
+        "steps": 12345,
+        "timestamp": "2028-03-06T00:00:00-08:00"
+      }
+    ],
+    "next_token": null
+  },
+  "sleep": {
+    "data": [
+      {
+        "id": "SYNTHETIC-HEALTH7-SLEEP",
+        "day": "2028-03-12",
+        "total_sleep_duration": 21600,
+        "bedtime_start": "2028-03-11T23:00:00-08:00",
+        "bedtime_end": "2028-03-12T07:00:00-07:00",
+        "type": "long_sleep"
+      }
+    ],
+    "next_token": null
+  },
+  "signed": {
+    "base_file": "{\"release\":{\"format\":\"PTDS-CONNECT-RELEASE/4-OURA-MOI-1\",\"build_id\":\"CONNECT-0.1.0-SYNTHETIC\",\"environment\":\"SYNTHETIC_TEST\",\"app_policy\":{\"app\":{\"app_id\":\"ptds.connect.synthetic\",\"version\":\"1\",\"providers\":[{\"id\":\"OURA\",\"status\":\"SYNTHETIC_AVAILABLE\",\"scopes\":[\"daily\"],\"collections\":[],\"client_id\":\"SYNTHETIC-OURA\",\"subject_strategy\":\"NEW_CONNECTION_ON_NEW_LOGIN\"},{\"id\":\"WHOOP\",\"status\":\"UNCONFIGURED\",\"scopes\":[\"offline\",\"read:sleep\"],\"collections\":[],\"client_id\":\"\",\"subject_strategy\":\"NEW_CONNECTION_ON_NEW_LOGIN\"}]},\"policy\":{\"policy_id\":\"ptds.personal.connection\",\"version\":\"4\",\"rights_basis\":\"CONNECTION_ONLY/1\",\"foreground_only\":true,\"retention_deadline\":null,\"export\":false,\"encrypted_backup\":false,\"isolated_restore\":false,\"connection_scope\":{\"service_origin\":\"http://127.0.0.1:18781\",\"basis_sha256\":\"0483d5cb01cce5631838d8802386e368f8b9bf1bfb53eed5f8a2b6018397e638\"}}},\"issued_unix\":\"1794480000\",\"expires_unix\":\"1825929600\",\"new_access_enabled\":true,\"auth_origin\":\"http://127.0.0.1:18781\",\"vendor_origin\":\"http://127.0.0.1:18782\"},\"signature\":\"9c3d9c1ad9bfa2ea8a784d6dec0e8395816bb2b38fe65b00fd75a1b40384671bce60cd5331f7d952b0cdc6208cafb7fef3ed578b463602fe351569f6eee3110e\"}",
+    "grant2_file": "{\"grant\":{\"format\":\"PTDS-OURA-HEALTH-GRANT/1\",\"revision\":\"2\",\"previous\":\"5e812072d9259ddbedc2ec9618e3b4680b9edf7c499a23c863fab0007e5f351b\",\"base_file_sha256\":\"dfd5bca42f9f00662291358e0d65ec7209d46a49b15309ee1ea0a7c2d80d99e8\",\"base_release_digest\":\"dae430d7b2b50939fb33cee3b381a0f741b063d07f7a7bf4fcab0c7f8f19bb3e\",\"asset_profile_digest\":\"235c7fee5f9ead1ba8e5afb6cc1dcafc1da4e8024b0c76d5c231d9fb3fbb2380\",\"issuer_key_sha256\":\"3537588d1ff1707dfaea197d415e1951679c0d10bff8d572148a39e09d08c425\",\"environment\":\"SYNTHETIC_TEST\",\"installation\":\"dddddddddddddddddddddddddddddddd\",\"space\":\"11111111111111111111111111111111\",\"principal\":\"22222222222222222222222222222222\",\"branch\":\"33333333333333333333333333333333\",\"epoch\":\"1\",\"provider\":\"OURA\",\"client_id\":\"SYNTHETIC-OURA\",\"projection\":\"OURA-HEALTH-7D-PROJECTION/1\",\"resource_origin\":\"https://api.ouraring.com\",\"collections\":[\"daily_activity\",\"sleep\"],\"window_policy\":\"EXPLICIT_CLOSED_VENDOR_D_MINUS_6_D/1\",\"rights\":{\"check_basis\":\"SELF_AUTHORED_TRANSIENT/1\",\"values_basis\":\"SELF_AUTHORED_VALUES/1\",\"raw_pages_basis\":\"SELF_AUTHORED_RAW/1\",\"revisions_basis\":\"SELF_AUTHORED_HISTORY/1\",\"deletion_basis\":\"SYNTHETIC_ONLY_NOT_PRODUCTION_DELETE/1\",\"date_boundary_basis\":\"SELF_AUTHORED_CLOSED_DATES/1\"},\"issued_unix\":\"1794480000\",\"expires_unix\":\"1825929600\",\"foreground_only\":true,\"export\":false,\"backup\":false,\"restore\":false,\"ai\":false},\"signature\":\"81f6b2d85b986ce7e4c72438c1a0fbf0c7469a28435db76a46b0f061027834aabe11a10ae0488dfc0dd0c3bab96f22353aac09d6affe486d0710df5ab1ccc10d\"}",
+    "grant_file": "{\"grant\":{\"format\":\"PTDS-OURA-HEALTH-GRANT/1\",\"revision\":\"1\",\"previous\":null,\"base_file_sha256\":\"dfd5bca42f9f00662291358e0d65ec7209d46a49b15309ee1ea0a7c2d80d99e8\",\"base_release_digest\":\"dae430d7b2b50939fb33cee3b381a0f741b063d07f7a7bf4fcab0c7f8f19bb3e\",\"asset_profile_digest\":\"235c7fee5f9ead1ba8e5afb6cc1dcafc1da4e8024b0c76d5c231d9fb3fbb2380\",\"issuer_key_sha256\":\"3537588d1ff1707dfaea197d415e1951679c0d10bff8d572148a39e09d08c425\",\"environment\":\"SYNTHETIC_TEST\",\"installation\":\"dddddddddddddddddddddddddddddddd\",\"space\":\"11111111111111111111111111111111\",\"principal\":\"22222222222222222222222222222222\",\"branch\":\"33333333333333333333333333333333\",\"epoch\":\"1\",\"provider\":\"OURA\",\"client_id\":\"SYNTHETIC-OURA\",\"projection\":\"OURA-HEALTH-7D-PROJECTION/1\",\"resource_origin\":\"https://api.ouraring.com\",\"collections\":[\"daily_activity\",\"sleep\"],\"window_policy\":\"EXPLICIT_CLOSED_VENDOR_D_MINUS_6_D/1\",\"rights\":{\"check_basis\":\"SELF_AUTHORED_TRANSIENT/1\",\"values_basis\":\"SELF_AUTHORED_VALUES/1\",\"raw_pages_basis\":\"SELF_AUTHORED_RAW/1\",\"revisions_basis\":\"SELF_AUTHORED_HISTORY/1\",\"deletion_basis\":\"SYNTHETIC_ONLY_NOT_PRODUCTION_DELETE/1\",\"date_boundary_basis\":\"SELF_AUTHORED_CLOSED_DATES/1\"},\"issued_unix\":\"1794480000\",\"expires_unix\":\"1825929600\",\"foreground_only\":true,\"export\":false,\"backup\":false,\"restore\":false,\"ai\":false},\"signature\":\"d3c92a867acabaf599db8e09b0b3711f94b565a8e7c1a1389d8beaff291991f20952827a3c6a38d4e1fab0effba815a2d9ca8875d68a5a3dbaa00159bf511f06\"}",
+    "public_key": "bed7d2ab668da3efad613998f06f7abf7875f3a6b7677a9f3ce947d77d7760a6"
+  }
+}

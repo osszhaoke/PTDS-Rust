@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PTDS JSON-PACKAGE/5 manifest",
+  "type": "object",
+  "required": [
+    "format",
+    "schema",
+    "contract",
+    "package_id",
+    "space_id",
+    "principal_id",
+    "branch_id",
+    "data_revision",
+    "history_revision",
+    "policy_epoch",
+    "audit_cutoff",
+    "snapshot_protocol",
+    "snapshot_operation_state",
+    "entity_sets_digest",
+    "files",
+    "admission",
+    "admission_digest"
+  ],
+  "properties": {
+    "format": {
+      "const": "JSON-PACKAGE/5"
+    },
+    "schema": {
+      "const": "5"
+    },
+    "contract": {
+      "const": "0.6.0"
+    },
+    "snapshot_protocol": {
+      "const": "POST_INTENT_SNAPSHOT/1"
+    },
+    "snapshot_operation_state": {
+      "const": "PENDING"
+    },
+    "files": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "bytes",
+          "sha256"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "bytes": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "admission": {
+      "type": "object",
+      "required": [
+        "format",
+        "nature",
+        "purpose",
+        "rights_basis",
+        "default_retention_deadline",
+        "preserve_projected_response",
+        "portable_export",
+        "encrypted_backup",
+        "isolated_restore"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "format": {
+          "const": "PTDS-ASSET-PROFILE/1"
+        },
+        "nature": {
+          "const": "SYNTHETIC"
+        },
+        "purpose": {
+          "const": "LOCAL_SYNTHETIC_OURA_O3"
+        },
+        "rights_basis": {
+          "const": "SELF_AUTHORED_FIXTURES/1"
+        },
+        "default_retention_deadline": {
+          "const": null
+        },
+        "preserve_projected_response": {
+          "const": true
+        },
+        "portable_export": {
+          "const": true
+        },
+        "encrypted_backup": {
+          "const": true
+        },
+        "isolated_restore": {
+          "const": true
+        }
+      }
+    },
+    "admission_digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  },
+  "description": "Version 5 adds a durable reviewed admission profile and ADMISSION job to the full v4 relationships. No account capability is restored; no default historical TTL. Internal closure and external trusted-source identity remain separate."
+}

@@ -1,0 +1,26 @@
+# Local development toolchains, caches and build output
+.tooling/
+target/
+**/__pycache__/
+*.py[cod]
+.DS_Store
+# Personal data, credentials and local agent state
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+runtime/
+private/
+secrets/
+node_modules/
+.claude/settings.local.json
+CLAUDE.local.md
+# Evidence binaries: keep textual proof, not executables
+/delivery/**/toolchain-smoke-*/smoke-bin
+
+*.sqlite3-wal
+*.sqlite3-shm

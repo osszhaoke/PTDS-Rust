@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.rs text eol=lf
+*.sh text eol=lf
+*.png binary
+*.jpg binary
+*.zip binary
+# Retained historical snapshots must preserve their exact original bytes.
+docs/reference/legacy/*.source.txt -text

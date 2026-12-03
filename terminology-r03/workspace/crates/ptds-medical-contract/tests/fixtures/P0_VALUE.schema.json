@@ -1,0 +1,498 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "urn:ptds:medical:p0-value:1",
+  "title": "P0-VALUE/1 · 采纳载荷中的值和内部指标",
+  "description": "仅规定值与指标的结构。源字面值、原单位、转换路径、语义采纳与原件证据由外围 P0-OBS/1 绑定。形状通过后还须核约分、数值范围、适用条件与授权。",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "P0-VALUE/1"
+        },
+        "metric_id": {
+          "enum": [
+            "ANC",
+            "AST",
+            "FERRITIN",
+            "FIB",
+            "HB",
+            "LDH",
+            "PLT",
+            "SCD25",
+            "TEMP",
+            "TG"
+          ]
+        },
+        "value": {
+          "oneOf": [
+            {
+              "$ref": "#/definitions/exact"
+            },
+            {
+              "$ref": "#/definitions/bound"
+            },
+            {
+              "$ref": "#/definitions/missing"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema",
+        "metric_id",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "P0-VALUE/1"
+        },
+        "metric_id": {
+          "enum": [
+            "ARTHRITIS",
+            "CNS_INVOLVEMENT",
+            "FEVER",
+            "HEMOPHAGOCYTOSIS",
+            "HEMORRHAGE",
+            "LAB_NOT_OTHERWISE_EXPLAINED",
+            "NK_LOW",
+            "SJIA_KNOWN_OR_SUSPECTED",
+            "SPLENOMEGALY"
+          ]
+        },
+        "value": {
+          "oneOf": [
+            {
+              "$ref": "#/definitions/flagKnown"
+            },
+            {
+              "$ref": "#/definitions/flagUnknown"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema",
+        "metric_id",
+        "value"
+      ],
+      "additionalProperties": false
+    }
+  ],
+  "definitions": {
+    "rational": {
+      "type": "object",
+      "properties": {
+        "numerator": {
+          "type": "string",
+          "pattern": "^(0|-?[1-9][0-9]{0,37})$"
+        },
+        "denominator": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]{0,37}$"
+        }
+      },
+      "required": [
+        "numerator",
+        "denominator"
+      ],
+      "additionalProperties": false
+    },
+    "exact": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "EXACT"
+        },
+        "amount": {
+          "$ref": "#/definitions/rational"
+        }
+      },
+      "required": [
+        "kind",
+        "amount"
+      ],
+      "additionalProperties": false
+    },
+    "bound": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "BOUND"
+        },
+        "operator": {
+          "enum": [
+            "LT",
+            "LE",
+            "GT",
+            "GE"
+          ]
+        },
+        "amount": {
+          "$ref": "#/definitions/rational"
+        }
+      },
+      "required": [
+        "kind",
+        "operator",
+        "amount"
+      ],
+      "additionalProperties": false
+    },
+    "missing": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "MISSING"
+        },
+        "reason": {
+          "enum": [
+            "NOT_MEASURED",
+            "WITHHELD",
+            "REPORTED_UNKNOWN"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "flagKnown": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "FLAG"
+        },
+        "state": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "kind",
+        "state"
+      ],
+      "additionalProperties": false
+    },
+    "flagUnknown": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "FLAG"
+        },
+        "state": {
+          "type": "null"
+        },
+        "reason": {
+          "enum": [
+            "NOT_ASSESSED",
+            "UNKNOWN_TO_REPORTER"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "state",
+        "reason"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "x-vectors": [
+    {
+      "id": "zero",
+      "layer": "shape",
+      "valid": true,
+      "instance": {
+        "schema": "P0-VALUE/1",
+        "metric_id": "PLT",
+        "value": {
+          "kind": "EXACT",
+          "amount": {
+            "numerator": "0",
+            "denominator": "1"
+          }
+        }
+      }
+    },
+    {
+      "id": "strict-bound",
+      "layer": "shape",
+      "valid": true,
+      "instance": {
+        "schema": "P0-VALUE/1",
+        "metric_id": "FERRITIN",
+        "value": {
+          "kind": "BOUND",
+          "amount": {
+            "numerator": "5",
+            "denominator": "1"
+          },
+          "operator": "LT"
+        }
+      }
+    },
+    {
+      "id": "affine-one-ninth",
+      "layer": "shape",
+      "valid": true,
+      "instance": {
+        "schema": "P0-VALUE/1",
+        "metric_id": "TEMP",
+        "value": {
+          "kind": "EXACT",
+          "amount": {
+            "numerator": "5",
+            "denominator": "9"
+          }
+        }
+      }
+    },
+    {
+      "id": "numeric-missing",
+      "layer": "shape",
+      "valid": true,
+      "instance": {
+        "schema": "P0-VALUE/1",
+        "metric_id": "HB",
+        "value": {
+          "kind": "MISSING",
+          "reason": "NOT_MEASURED"
+        }
+      }
+    },
+    {
+      "id": "explicit-false",
+      "layer": "shape",
+      "valid": true,
+      "instance": {
+        "schema": "P0-VALUE/1",
+        "metric_id": "FEVER",
+        "value": {
+          "kind": "FLAG",
+          "state": false
+        }
+      }
+    },
+    {
+      "id": "explicit-true",
+      "layer": "shape",
+      "valid": true,
+      "instance": {
+        "schema": "P0-VALUE/1",
+        "metric_id": "FEVER",
+        "value": {
+          "kind": "FLAG",
+          "state": true
+        }
+      }
+    },
+    {
+      "id": "unknown-flag",
+      "layer": "shape",
+      "valid": true,
+      "instance": {
+        "schema": "P0-VALUE/1",
+        "metric_id": "FEVER",
+        "value": {
+          "kind": "FLAG",
+          "state": null,
+          "reason": "NOT_ASSESSED"
+        }
+      }
+    },
+    {
+      "id": "numeric-as-flag",
+      "layer": "shape",
+      "valid": false,
+      "instance": {
+        "schema": "P0-VALUE/1",
+        "metric_id": "FEVER",
+        "value": {
+          "kind": "EXACT",
+          "amount": {
+            "numerator": "1",
+            "denominator": "1"
+          }
+        }
+      }
+    },
+    {
+      "id": "flag-as-value",
+      "layer": "shape",
+      "valid": false,
+      "instance": {
+        "schema": "P0-VALUE/1",
+        "metric_id": "TEMP",
+        "value": {
+          "kind": "FLAG",
+          "state": false
+        }
+      }
+    },
+    {
+      "id": "bound-without-operator",
+      "layer": "shape",
+      "valid": false,
+      "instance": {
+        "schema": "P0-VALUE/1",
+        "metric_id": "FERRITIN",
+        "value": {
+          "kind": "BOUND",
+          "amount": {
+            "numerator": "5",
+            "denominator": "1"
+          }
+        }
+      }
+    },
+    {
+      "id": "exact-with-operator",
+      "layer": "shape",
+      "valid": false,
+      "instance": {
+        "schema": "P0-VALUE/1",
+        "metric_id": "FERRITIN",
+        "value": {
+          "kind": "EXACT",
+          "amount": {
+            "numerator": "5",
+            "denominator": "1"
+          },
+          "operator": "LT"
+        }
+      }
+    },
+    {
+      "id": "missing-with-zero",
+      "layer": "shape",
+      "valid": false,
+      "instance": {
+        "schema": "P0-VALUE/1",
+        "metric_id": "HB",
+        "value": {
+          "kind": "MISSING",
+          "amount": {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          "reason": "NOT_MEASURED"
+        }
+      }
+    },
+    {
+      "id": "unknown-without-reason",
+      "layer": "shape",
+      "valid": false,
+      "instance": {
+        "schema": "P0-VALUE/1",
+        "metric_id": "FEVER",
+        "value": {
+          "kind": "FLAG",
+          "state": null
+        }
+      }
+    },
+    {
+      "id": "number-instead-of-string",
+      "layer": "shape",
+      "valid": false,
+      "instance": {
+        "schema": "P0-VALUE/1",
+        "metric_id": "PLT",
+        "value": {
+          "kind": "EXACT",
+          "amount": {
+            "numerator": 0,
+            "denominator": "1"
+          }
+        }
+      }
+    },
+    {
+      "id": "zero-denominator",
+      "layer": "shape",
+      "valid": false,
+      "instance": {
+        "schema": "P0-VALUE/1",
+        "metric_id": "HB",
+        "value": {
+          "kind": "EXACT",
+          "amount": {
+            "numerator": "5",
+            "denominator": "0"
+          }
+        }
+      }
+    },
+    {
+      "id": "outside-p0",
+      "layer": "shape",
+      "valid": false,
+      "instance": {
+        "schema": "P0-VALUE/1",
+        "metric_id": "NLR",
+        "value": {
+          "kind": "EXACT",
+          "amount": {
+            "numerator": "3",
+            "denominator": "1"
+          }
+        }
+      }
+    },
+    {
+      "id": "equivalent-but-not-reduced",
+      "layer": "semantic",
+      "valid": false,
+      "instance": {
+        "schema": "P0-VALUE/1",
+        "metric_id": "PLT",
+        "value": {
+          "kind": "EXACT",
+          "amount": {
+            "numerator": "6",
+            "denominator": "3"
+          }
+        }
+      }
+    },
+    {
+      "id": "zero-fraction-not-canonical",
+      "layer": "semantic",
+      "valid": false,
+      "instance": {
+        "schema": "P0-VALUE/1",
+        "metric_id": "PLT",
+        "value": {
+          "kind": "EXACT",
+          "amount": {
+            "numerator": "0",
+            "denominator": "7"
+          }
+        }
+      }
+    },
+    {
+      "id": "outside-canonical-magnitude",
+      "layer": "semantic",
+      "valid": false,
+      "instance": {
+        "schema": "P0-VALUE/1",
+        "metric_id": "PLT",
+        "value": {
+          "kind": "EXACT",
+          "amount": {
+            "numerator": "1000000000000",
+            "denominator": "1"
+          }
+        }
+      }
+    }
+  ]
+}

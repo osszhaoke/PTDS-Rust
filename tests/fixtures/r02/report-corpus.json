@@ -1,0 +1,530 @@
+{
+  "frozen_before_first_inference": true,
+  "source_manifest": "delivery/r02-ingest-arch-20261111-r01/corpus-manifest.json",
+  "render": {
+    "font_sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+    "renderer_sha256": "e565768a8bbf6973e34fb72cbfed106938ae0f6879c388751c7340147263ad74",
+    "source_sha256": "79e6d69f3efde78e7734574d85eaac36f0effe1a22bfe65168346da9796dd1cb",
+    "template_sha256": "d2f876e201b4d8db239a0a70a9e000cf2be1905cd551f77a90d8d38c9bc4ec3c",
+    "images": [
+      {
+        "id": "SYN-R02-01",
+        "set": "corpus",
+        "path": "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-01.png",
+        "sha256": "d0ab1234130dd284f12023dfe41ad14ee686365495ed40285f91b6d902f3d75b",
+        "bytes": 94853,
+        "rotation": "0",
+        "page_count": "1",
+        "pages": [
+          "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-01.png"
+        ]
+      },
+      {
+        "id": "SYN-R02-02",
+        "set": "corpus",
+        "path": "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-02.png",
+        "sha256": "c3e0f2d3e58ab93579de92ddaae1830efabecab1bc8b87c165afe402ab9da3f9",
+        "bytes": 94728,
+        "rotation": "0",
+        "page_count": "1",
+        "pages": [
+          "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-02.png"
+        ]
+      },
+      {
+        "id": "SYN-R02-03",
+        "set": "corpus",
+        "path": "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-03.png",
+        "sha256": "fac346b5b4afba63f23c5f0c0ffe17718600dff3076e49f978102c6ba9f2744f",
+        "bytes": 95408,
+        "rotation": "0",
+        "page_count": "1",
+        "pages": [
+          "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-03.png"
+        ]
+      },
+      {
+        "id": "SYN-R02-04",
+        "set": "corpus",
+        "path": "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-04.png",
+        "sha256": "87d5471a35ffc0a3ad2a4c3b7846100667033f31d629c3f13cec05ba63f012bc",
+        "bytes": 94374,
+        "rotation": "0",
+        "page_count": "1",
+        "pages": [
+          "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-04.png"
+        ]
+      },
+      {
+        "id": "SYN-R02-05",
+        "set": "corpus",
+        "path": "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-05.png",
+        "sha256": "7999badd3cfdce02ef3c9eccc380e4e04aa6aac3dbf61ea66190c9348cb068b8",
+        "bytes": 94498,
+        "rotation": "0",
+        "page_count": "1",
+        "pages": [
+          "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-05.png"
+        ]
+      },
+      {
+        "id": "SYN-R02-06",
+        "set": "corpus",
+        "path": "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-06.png",
+        "sha256": "4aca07696ca3d991e263ffc01e0faa521b4ded502b4ffd0e7a44d1a38a6eca86",
+        "bytes": 95177,
+        "rotation": "0",
+        "page_count": "1",
+        "pages": [
+          "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-06.png"
+        ]
+      },
+      {
+        "id": "SYN-R02-07",
+        "set": "corpus",
+        "path": "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-07.png",
+        "sha256": "66a793c20b0cb23bf072cdcdb09289231ea1b836141a5341722b3a2180d66fa7",
+        "bytes": 94311,
+        "rotation": "0",
+        "page_count": "1",
+        "pages": [
+          "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-07.png"
+        ]
+      },
+      {
+        "id": "SYN-R02-08",
+        "set": "corpus",
+        "path": "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-08.png",
+        "sha256": "5650370dfbcc39adf25a235111c3ae561e3911a5839500ba67df3aa70b537266",
+        "bytes": 95427,
+        "rotation": "0",
+        "page_count": "1",
+        "pages": [
+          "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-08.png"
+        ]
+      },
+      {
+        "id": "SYN-R02-09",
+        "set": "corpus",
+        "path": "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-09.png",
+        "sha256": "9bee861674ab894169e940d25d84a993635cf8a1d45407cc192c72c610782ccf",
+        "bytes": 95158,
+        "rotation": "0",
+        "page_count": "1",
+        "pages": [
+          "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-09.png"
+        ]
+      },
+      {
+        "id": "SYN-R02-10",
+        "set": "corpus",
+        "path": "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-10.png",
+        "sha256": "568f5999c1c2cefe24507fc12b668a17b1c9fc4df8b671ca6cd5363c12a5e177",
+        "bytes": 94837,
+        "rotation": "0",
+        "page_count": "1",
+        "pages": [
+          "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-10.png"
+        ]
+      },
+      {
+        "id": "SYN-R02-11",
+        "set": "corpus",
+        "path": "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-11.png",
+        "sha256": "4aeeaca04788878164dc5746f1d4f3f2e15236648c85936142beafb5e482ef52",
+        "bytes": 93714,
+        "rotation": "0",
+        "page_count": "1",
+        "pages": [
+          "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-11.png"
+        ]
+      },
+      {
+        "id": "SYN-R02-12",
+        "set": "corpus",
+        "path": "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-12.png",
+        "sha256": "f5d0004cb93feda564347c511fbbfc21f044b58a1425379faa58ff03d57d4507",
+        "bytes": 94118,
+        "rotation": "0",
+        "page_count": "1",
+        "pages": [
+          "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-12.png"
+        ]
+      },
+      {
+        "id": "SYN-R02-13",
+        "set": "corpus",
+        "path": "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-13.png",
+        "sha256": "4140fc4b4c244a78b1b500001db2d3214b6b409c1002cc7fd161698a2617bf55",
+        "bytes": 94784,
+        "rotation": "0",
+        "page_count": "1",
+        "pages": [
+          "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-13.png"
+        ]
+      },
+      {
+        "id": "SYN-R02-14",
+        "set": "corpus",
+        "path": "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-14.png",
+        "sha256": "5f032133bcfe6a698631ff2f20767a18db82de90051d269470692b5b0318f28d",
+        "bytes": 94519,
+        "rotation": "0",
+        "page_count": "1",
+        "pages": [
+          "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-14.png"
+        ]
+      },
+      {
+        "id": "SYN-R02-15",
+        "set": "corpus",
+        "path": "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-15.png",
+        "sha256": "b1b5348b413c89396d6c970174155debc6d82d8d2b7ce24ded7090661a0f86b3",
+        "bytes": 94110,
+        "rotation": "0",
+        "page_count": "1",
+        "pages": [
+          "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-15.png"
+        ]
+      },
+      {
+        "id": "SYN-R02-16",
+        "set": "corpus",
+        "path": "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-16.png",
+        "sha256": "787dbd7ca2f3323b35fbbf7776f0ee87f3ceb8574774d8c9cd53dfaff98ac311",
+        "bytes": 94496,
+        "rotation": "0",
+        "page_count": "1",
+        "pages": [
+          "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-16.png"
+        ]
+      },
+      {
+        "id": "SYN-R02-17",
+        "set": "corpus",
+        "path": "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-17.png",
+        "sha256": "9d7ff068439e70b045cf36dd0a89aa321f77ed6b0b88038baee5a893ad76fd41",
+        "bytes": 94096,
+        "rotation": "0",
+        "page_count": "1",
+        "pages": [
+          "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-17.png"
+        ]
+      },
+      {
+        "id": "SYN-R02-18",
+        "set": "corpus",
+        "path": "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-18.png",
+        "sha256": "400f81509b47b64c0c34e3b09f13e25a4a0c87aff7b83be699a9ab088aecebc7",
+        "bytes": 94862,
+        "rotation": "0",
+        "page_count": "1",
+        "pages": [
+          "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-18.png"
+        ]
+      },
+      {
+        "id": "SYN-R02-19",
+        "set": "corpus",
+        "path": "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-19.png",
+        "sha256": "190f9872dd8f5398374718feff54dfc6c668b8b840cb0d8649ee70c364b33144",
+        "bytes": 94492,
+        "rotation": "0",
+        "page_count": "1",
+        "pages": [
+          "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-19.png"
+        ]
+      },
+      {
+        "id": "SYN-R02-20",
+        "set": "corpus",
+        "path": "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-20.png",
+        "sha256": "0d38e6be5aae0caa3b8449d06f9ebd8b69c9f6cb3903cc566534aaa882477752",
+        "bytes": 94738,
+        "rotation": "0",
+        "page_count": "1",
+        "pages": [
+          "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-20.png"
+        ]
+      },
+      {
+        "id": "SYN-R02-21",
+        "set": "corpus",
+        "path": "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-21.png",
+        "sha256": "621ac47da45cffe6c2d9d167dc0ee5ababbdd218db083121cd72a7d92183d2c5",
+        "bytes": 93796,
+        "rotation": "0",
+        "page_count": "1",
+        "pages": [
+          "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-21.png"
+        ]
+      },
+      {
+        "id": "SYN-R02-22",
+        "set": "corpus",
+        "path": "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-22.png",
+        "sha256": "8f8a1886dfdc73a788f9df8b0f069a10d9e8031ca6f046dc66b790dbef889766",
+        "bytes": 94816,
+        "rotation": "0",
+        "page_count": "1",
+        "pages": [
+          "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-22.png"
+        ]
+      },
+      {
+        "id": "SYN-R02-23",
+        "set": "corpus",
+        "path": "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-23.png",
+        "sha256": "d409f2ea06463eb5b4339a1f2ec65615a04d938d483e6e5576d390bbaba24faa",
+        "bytes": 106294,
+        "rotation": "90",
+        "page_count": "1",
+        "pages": [
+          "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-23.png"
+        ]
+      },
+      {
+        "id": "SYN-R02-24",
+        "set": "corpus",
+        "path": "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-24.png",
+        "sha256": "6f2ae5e47df88691e42230216b3023a2184d4e154554ccb9f69811f425f86b5a",
+        "bytes": 109425,
+        "rotation": "90",
+        "page_count": "1",
+        "pages": [
+          "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-24.png"
+        ]
+      },
+      {
+        "id": "SYN-R02-25",
+        "set": "corpus",
+        "path": "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-25.png",
+        "sha256": "383ae5c76279ef1d56142a2381d2c225f6265a7cea5e58f52670dbb26e46d781",
+        "bytes": 96204,
+        "rotation": "180",
+        "page_count": "1",
+        "pages": [
+          "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-25.png"
+        ]
+      },
+      {
+        "id": "SYN-R02-26",
+        "set": "corpus",
+        "path": "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-26.png",
+        "sha256": "8aee89a2cb77bf74e883c7da461cc5a18417081bdf4610bc0e8e25acf8ace7a4",
+        "bytes": 96891,
+        "rotation": "180",
+        "page_count": "1",
+        "pages": [
+          "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-26.png"
+        ]
+      },
+      {
+        "id": "SYN-R02-27",
+        "set": "corpus",
+        "path": "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-27.png",
+        "sha256": "05c7921ac11ceba9dd2d371917ef0fcf963e9d8e5aef5df52d38d7e6b739a03f",
+        "bytes": 107948,
+        "rotation": "270",
+        "page_count": "1",
+        "pages": [
+          "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-27.png"
+        ]
+      },
+      {
+        "id": "SYN-R02-28",
+        "set": "corpus",
+        "path": "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-28.png",
+        "sha256": "51e088378e7cf429e4306cd32ddebd58db94af8498d4a6949a4bb2cbcc0ed99a",
+        "bytes": 110701,
+        "rotation": "270",
+        "page_count": "1",
+        "pages": [
+          "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-28.png"
+        ]
+      },
+      {
+        "id": "SYN-R02-29",
+        "set": "corpus",
+        "path": "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-29.png",
+        "sha256": "581f9091872d5b6239646e4a89d7c25b76d387a7fbb00369b36d9bda8251de19",
+        "bytes": 95433,
+        "rotation": "0",
+        "page_count": "1",
+        "pages": [
+          "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-29.png"
+        ]
+      },
+      {
+        "id": "SYN-R02-30",
+        "set": "corpus",
+        "path": "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-30.png",
+        "sha256": "70b0af5674f710215e197a2698a22664602f49a371e3ec08beef2de5a59f5510",
+        "bytes": 98175,
+        "rotation": "0",
+        "page_count": "1",
+        "pages": [
+          "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-30.png"
+        ]
+      },
+      {
+        "id": "SYN-R02-31",
+        "set": "corpus",
+        "path": "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-31.png",
+        "sha256": "3d2df24900ef80f4a2e819999a56270d92dbd2120f2ee3fb3f29938aebbffa0d",
+        "bytes": 93994,
+        "rotation": "0",
+        "page_count": "1",
+        "pages": [
+          "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-31.png"
+        ]
+      },
+      {
+        "id": "SYN-R02-32",
+        "set": "corpus",
+        "path": "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-32.png",
+        "sha256": "5401b073d8664d62b42cba5fee6935b07f410bdd641d169fb834de857a6a919b",
+        "bytes": 94268,
+        "rotation": "0",
+        "page_count": "1",
+        "pages": [
+          "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-32.png"
+        ]
+      },
+      {
+        "id": "SYN-R02-33",
+        "set": "corpus",
+        "path": "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-33.png",
+        "sha256": "cb3fce8ea2fa14ad78306dbc72a092f65e999ac65e90c84c3d114d31888191ef",
+        "bytes": 94199,
+        "rotation": "0",
+        "page_count": "1",
+        "pages": [
+          "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-33.png"
+        ]
+      },
+      {
+        "id": "SYN-R02-34",
+        "set": "corpus",
+        "path": "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-34.png",
+        "sha256": "04fe29eb85482272306abbbf58576a2d80a479cee2d47a7b7c91c70d377c324f",
+        "bytes": 98134,
+        "rotation": "0",
+        "page_count": "1",
+        "pages": [
+          "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-34.png"
+        ]
+      },
+      {
+        "id": "SYN-R02-35",
+        "set": "corpus",
+        "path": "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-35.png",
+        "sha256": "5939462f55730be628bcad327be1e3bd7ff9d05da95506c19a687c732985cebb",
+        "bytes": 96811,
+        "rotation": "0",
+        "page_count": "1",
+        "pages": [
+          "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-35.png"
+        ]
+      },
+      {
+        "id": "SYN-R02-36",
+        "set": "corpus",
+        "path": "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-36.png",
+        "sha256": "a9cce17e9a6556ec7c0282556cc8af9604e4cfa4c1db53e065ab70a6c6925751",
+        "bytes": 94013,
+        "rotation": "0",
+        "page_count": "1",
+        "pages": [
+          "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-36.png"
+        ]
+      },
+      {
+        "id": "SYN-R02-37",
+        "set": "corpus",
+        "path": "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-37.png",
+        "sha256": "26eef05b50d0c98b41a1e381557082578583c59f934f3b421994d696241cadcb",
+        "bytes": 95284,
+        "rotation": "0",
+        "page_count": "1",
+        "pages": [
+          "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-37.png"
+        ]
+      },
+      {
+        "id": "SYN-R02-38",
+        "set": "corpus",
+        "path": "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-38.png",
+        "sha256": "79db2eea9da5aab320cd70988e54f059747331e0478c7d6084391ffeb9361ddb",
+        "bytes": 96050,
+        "rotation": "0",
+        "page_count": "2",
+        "pages": [
+          "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-38.png",
+          "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-38.png"
+        ]
+      },
+      {
+        "id": "SYN-R02-39",
+        "set": "corpus",
+        "path": "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-39.png",
+        "sha256": "a4f96af689d57563f314e97bbc273d5d4e1574efb64d2bcb0f002e8c8387bef9",
+        "bytes": 109757,
+        "rotation": "0",
+        "page_count": "1",
+        "pages": [
+          "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-39.png"
+        ]
+      },
+      {
+        "id": "SYN-R02-40",
+        "set": "corpus",
+        "path": "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-40.png",
+        "sha256": "aa7f0dadae30178566470733c46d2542d6c2c782b6d314beb752df49acfb2996",
+        "bytes": 94321,
+        "rotation": "0",
+        "page_count": "1",
+        "pages": [
+          "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/corpus/SYN-R02-40.png"
+        ]
+      },
+      {
+        "id": "DEV-R02-1",
+        "set": "development",
+        "path": "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/development/DEV-R02-1.png",
+        "sha256": "6b7109377c5cd39b65eaa637580658ffbcb983e514e6bef6494519d0aaf7b2cc",
+        "bytes": 95036,
+        "rotation": "0",
+        "page_count": "1",
+        "pages": [
+          "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/development/DEV-R02-1.png"
+        ]
+      },
+      {
+        "id": "DEV-R02-2",
+        "set": "development",
+        "path": "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/development/DEV-R02-2.png",
+        "sha256": "2a360e63b3a85276ef5c91c88a37ec3fe982c9e3af5de3fb854518b9b0ae14dd",
+        "bytes": 95284,
+        "rotation": "0",
+        "page_count": "1",
+        "pages": [
+          "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/development/DEV-R02-2.png"
+        ]
+      },
+      {
+        "id": "DEV-R02-3",
+        "set": "development",
+        "path": "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/development/DEV-R02-3.png",
+        "sha256": "73c1c394f3df2e297469492744dfbfff0f4dfdbe22fc824563c211ca33d4fb0c",
+        "bytes": 94788,
+        "rotation": "0",
+        "page_count": "1",
+        "pages": [
+          "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B0/development/DEV-R02-3.png"
+        ]
+      }
+    ]
+  },
+  "scope": "40 reports, 40 unique files, report38 references same PNG twice and must reject entire report; separate3 dev images"
+}

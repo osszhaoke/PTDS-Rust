@@ -1,0 +1,182 @@
+{
+  "status": "PINNED_TRIAL_ASSETS",
+  "model_claim": "Paddle official cards Apache2; not truth or formal product admission",
+  "assets": [
+    {
+      "url": "https://raw.githubusercontent.com/notofonts/noto-cjk/523d033d6cb47f4a80c58a35753646f5c3608a78/LICENSE",
+      "path": ".tooling/r02-ocr/font/LICENSE",
+      "bytes": 4301,
+      "git_blob": "d952d62c065f3f35fb83a173496e90b21525aef3",
+      "status": "VERIFIED",
+      "actual_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+      "actual_git_blob": "d952d62c065f3f35fb83a173496e90b21525aef3",
+      "actual_bytes": 4301,
+      "seconds": 1.4855301250063349
+    },
+    {
+      "url": "https://raw.githubusercontent.com/notofonts/noto-cjk/523d033d6cb47f4a80c58a35753646f5c3608a78/Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Regular.otf",
+      "path": ".tooling/r02-ocr/font/NotoSansCJKsc-Regular.otf",
+      "bytes": 16437364,
+      "git_blob": "dc15562470b4f842321894787a0d066879ccff8b",
+      "status": "VERIFIED",
+      "actual_sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+      "actual_git_blob": "dc15562470b4f842321894787a0d066879ccff8b",
+      "actual_bytes": 16437364,
+      "seconds": 4.854799459004425
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/65727574dfcd264acbb0c3e07860e4e9e9b22185/LICENSE",
+      "path": ".tooling/r02-ocr/tessdata/LICENSE",
+      "bytes": 11358,
+      "git_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "status": "VERIFIED",
+      "actual_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "actual_git_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "actual_bytes": 11358,
+      "seconds": 0.6167812920029974
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/65727574dfcd264acbb0c3e07860e4e9e9b22185/chi_sim.traineddata",
+      "path": ".tooling/r02-ocr/tessdata/chi_sim.traineddata",
+      "bytes": 2469156,
+      "git_blob": "388bac276d033d06e5ed5ba7a7ad14ae58f97dab",
+      "status": "VERIFIED",
+      "actual_sha256": "a5fcb6f0db1e1d6d8522f39db4e848f05984669172e584e8d76b6b3141e1f730",
+      "actual_git_blob": "388bac276d033d06e5ed5ba7a7ad14ae58f97dab",
+      "actual_bytes": 2469156,
+      "seconds": 0.940290583006572
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/65727574dfcd264acbb0c3e07860e4e9e9b22185/eng.traineddata",
+      "path": ".tooling/r02-ocr/tessdata/eng.traineddata",
+      "bytes": 4113088,
+      "git_blob": "bbef4675053b5b468cdb477053e28b1c698ba08e",
+      "status": "VERIFIED",
+      "actual_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+      "actual_git_blob": "bbef4675053b5b468cdb477053e28b1c698ba08e",
+      "actual_bytes": 4113088,
+      "seconds": 2.322790874997736
+    },
+    {
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv6_small_det/resolve/106c97591b235f607453300d9fc8c1cad1b25488/README.md",
+      "path": ".tooling/r02-ocr/models/det/README.md",
+      "bytes": 23234,
+      "git_blob": "4d51992af1c6574d4a6d7920fdb32b06929c41b6",
+      "status": "VERIFIED",
+      "actual_sha256": "525eef5858b48c009772cd9df422e8a440e1cc3d0cd7e0b5d4fbe8400dc2ecd1",
+      "actual_git_blob": "4d51992af1c6574d4a6d7920fdb32b06929c41b6",
+      "actual_bytes": 23234,
+      "seconds": 0.9322491659986554
+    },
+    {
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv6_small_det/resolve/106c97591b235f607453300d9fc8c1cad1b25488/inference.json",
+      "path": ".tooling/r02-ocr/models/det/inference.json",
+      "bytes": 229307,
+      "git_blob": "c3805787b0f6dc65189991f52c0a2ca757918113",
+      "status": "VERIFIED",
+      "actual_sha256": "89240f689a4a77aad75ef55a8df0a15c8e1d4980a327d17e58f24bbadde5aeab",
+      "actual_git_blob": "c3805787b0f6dc65189991f52c0a2ca757918113",
+      "actual_bytes": 229307,
+      "seconds": 0.9976825830090092
+    },
+    {
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv6_small_det/resolve/106c97591b235f607453300d9fc8c1cad1b25488/inference.pdiparams",
+      "path": ".tooling/r02-ocr/models/det/inference.pdiparams",
+      "bytes": 9817888,
+      "sha256": "5043d4ccc8d63402ccea8feefcee4db57077431a873e78d2191836a178a492da",
+      "status": "VERIFIED",
+      "actual_sha256": "5043d4ccc8d63402ccea8feefcee4db57077431a873e78d2191836a178a492da",
+      "actual_git_blob": "e2bc1fb21c2e4b9650f56cfe6c50405d13c78583",
+      "actual_bytes": 9817888,
+      "seconds": 5.625398791991756
+    },
+    {
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv6_small_det/resolve/106c97591b235f607453300d9fc8c1cad1b25488/inference.yml",
+      "path": ".tooling/r02-ocr/models/det/inference.yml",
+      "bytes": 885,
+      "git_blob": "9ce7e05c2621f968d47d4011c04c30cbd91be173",
+      "status": "VERIFIED",
+      "actual_sha256": "193f435274bf9f0b5f71a929bbfbcf148282df7e633b34e7c373e8f44741b516",
+      "actual_git_blob": "9ce7e05c2621f968d47d4011c04c30cbd91be173",
+      "actual_bytes": 885,
+      "seconds": 0.9404781659977743
+    },
+    {
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv6_small_rec/resolve/bd619643acac4b9650c040234da8d944476ee3f1/README.md",
+      "path": ".tooling/r02-ocr/models/rec/README.md",
+      "bytes": 23473,
+      "git_blob": "57cf82de840da9c778b2d0caab308552d6fa6dcb",
+      "status": "VERIFIED",
+      "actual_sha256": "832f68feddefeffd63ba133b961b7c44a9603d5cde20c14c87383c9440694f7a",
+      "actual_git_blob": "57cf82de840da9c778b2d0caab308552d6fa6dcb",
+      "actual_bytes": 23473,
+      "seconds": 1.0405204580019927
+    },
+    {
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv6_small_rec/resolve/bd619643acac4b9650c040234da8d944476ee3f1/inference.json",
+      "path": ".tooling/r02-ocr/models/rec/inference.json",
+      "bytes": 208004,
+      "git_blob": "89267025ba75ceca5c06787979079406a9d92591",
+      "status": "VERIFIED",
+      "actual_sha256": "f0bf53c853937a917affdd74467472167727f8ab0f0f7bded01c4a16c27e46e6",
+      "actual_git_blob": "89267025ba75ceca5c06787979079406a9d92591",
+      "actual_bytes": 208004,
+      "seconds": 1.03015404198959
+    },
+    {
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv6_small_rec/resolve/bd619643acac4b9650c040234da8d944476ee3f1/inference.pdiparams",
+      "path": ".tooling/r02-ocr/models/rec/inference.pdiparams",
+      "bytes": 21074618,
+      "sha256": "406e1e689c9a7fbb04178007a3fe10cf852afe7bf8bb3bc6dbb9d532b13bd907",
+      "status": "VERIFIED",
+      "actual_sha256": "406e1e689c9a7fbb04178007a3fe10cf852afe7bf8bb3bc6dbb9d532b13bd907",
+      "actual_git_blob": "77a78ba55ca057f69acf6087708f67ed63cfe3e9",
+      "actual_bytes": 21074618,
+      "seconds": 14.544144416009658
+    },
+    {
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv6_small_rec/resolve/bd619643acac4b9650c040234da8d944476ee3f1/inference.yml",
+      "path": ".tooling/r02-ocr/models/rec/inference.yml",
+      "bytes": 150579,
+      "git_blob": "f1887595d177511e6af56fabd0baa25756d33bd8",
+      "status": "VERIFIED",
+      "actual_sha256": "ab078671bb49f06228eadccd34f1bb501e157f7a047095ffb943ba81512c77d1",
+      "actual_git_blob": "f1887595d177511e6af56fabd0baa25756d33bd8",
+      "actual_bytes": 150579,
+      "seconds": 1.1294084169931011
+    },
+    {
+      "url": "https://files.pythonhosted.org/packages/9d/64/d31e61620ddaecb7039dc7b8f62eb75b95d2281f2d2016b6d6b22396e16f/bce_python_sdk-0.9.79.tar.gz",
+      "path": ".tooling/r02-ocr/sources/bce_python_sdk-0.9.79.tar.gz",
+      "bytes": 322059,
+      "sha256": "cd77476b43347ed28d0211d5ad557e524e1ec648bd093d57c6a6d3de075a7508",
+      "status": "VERIFIED",
+      "actual_sha256": "cd77476b43347ed28d0211d5ad557e524e1ec648bd093d57c6a6d3de075a7508",
+      "actual_git_blob": "68ed33d6dd1fb09110e6a70df369285174ddcbba",
+      "actual_bytes": 322059,
+      "seconds": 0.7095268749981187
+    },
+    {
+      "url": "https://github.com/DanBloomberg/leptonica/releases/download/1.87.0/leptonica-1.87.0.tar.gz",
+      "path": ".tooling/r02-ocr/sources/leptonica-1.87.0.tar.gz",
+      "bytes": 14802808,
+      "sha256": "c73363397f96eb1295602bf44d708a994ad42046c791bf03ea0505d829bdb6a7",
+      "status": "VERIFIED",
+      "actual_sha256": "c73363397f96eb1295602bf44d708a994ad42046c791bf03ea0505d829bdb6a7",
+      "actual_git_blob": "feefcdbdd1adaf68a39e3dcf80be088867a640dd",
+      "actual_bytes": 14802808,
+      "seconds": 16.964753834006842
+    },
+    {
+      "url": "https://codeload.github.com/tesseract-ocr/tesseract/tar.gz/7e548e6eff172f38f97664afe7f7ce40db36c8d6",
+      "path": ".tooling/r02-ocr/sources/tesseract-5.5.4.tar.gz",
+      "max_bytes": 20971520,
+      "authority": "HTTPS exact source commit; archive SHA first acquisition, not published signature",
+      "status": "VERIFIED",
+      "actual_sha256": "445603ab1d0a63df552e193a600d9d5c4021aff36e144f3091af149e5efb381a",
+      "actual_git_blob": "a690b360f043d8c87b508842184d84049805a7ca",
+      "actual_bytes": 1971321,
+      "seconds": 2.221739875007188
+    }
+  ]
+}

@@ -1,0 +1,2278 @@
+{
+  "error.whoop_waiting_for_data": {"zh":"WHOOP 尚无可保存的周期步数或已评分睡眠。稍后会继续同步。","en":"WHOOP has no cycle step counts or scored sleep to save yet. Sync will continue."},
+  "error.whoop_sleep_unscorable": {"zh":"WHOOP 暂无可保存的步数。此次睡眠无法评分。","en":"WHOOP has no step count to save. This sleep could not be scored."},
+  "whoop.install.standing": {"zh":"开启后，Mac 直接读取 WHOOP 生理周期步数和睡眠，并保存到本机。授权服务负责连接和续期。","en":"When enabled, your Mac reads cycle steps and sleep directly from WHOOP and saves them locally. The authorization service connects and renews access."},
+  "whoop.start.title": {"zh":"开启 WHOOP 持续接入","en":"Start WHOOP continuous sync"},
+  "whoop.stop.title": {"zh":"停止 WHOOP 持续接入","en":"Stop WHOOP sync"},
+  "error.WHOOP_AUTHORIZATION_PARAMETERS": {"zh":"WHOOP 授权页的应用、回调或权限与已安装配置不符。请返回数源，由管理员核对配置。","en":"The WHOOP authorization link did not match the installed app, callback or permissions. Return to Sources and have the administrator check the configuration."},
+  "whoop.start.detail": {"zh":"Mac 登录且唤醒时，每五分钟同步周期步数及睡眠。查询时区为 {zone}。可随时停止。","en":"While your Mac is awake and signed in, cycle steps and sleep sync every five minutes. Query time zone: {zone}. You can stop at any time."},
+  "whoop.stop.detail": {"zh":"停止新的 WHOOP 抓取并阻止在途结果写入。已保存历史仍可回查。","en":"Stop new WHOOP requests and prevent pending results from being saved. Previously saved records remain available."},
+  "whoop.cycle.steps": {"zh":"生理周期步数","en":"Steps per physiological cycle"},
+  "whoop.cycle.open": {"zh":"本周期尚未结束","en":"Cycle still open"},
+  "error.whoop_cycle_revision_conflict": {"zh":"同一个 WHOOP 生理周期在相同更新时间返回了不同步数。本窗口尚未保存，原保存可回查。","en":"WHOOP returned different step counts for the same cycle and update time. This window was not saved. Earlier saves remain available."},
+  "error.whoop_cycle_revision_stale": {"zh":"WHOOP 返回的生理周期修订早于本机版本。本窗口尚未保存，可稍后同步。","en":"WHOOP returned an older cycle revision. This window was not saved. Try syncing later."},
+  "error.whoop_sleep_revision_conflict": {"zh":"WHOOP 在同一更新时间返回了不同的睡眠记录。本窗口没有保存，可稍后再同步。","en":"WHOOP returned different sleep records with the same update time. This window was not saved. Try again later."},
+  "error.whoop_sleep_revision_stale": {"zh":"WHOOP 返回了比本机已存修订更旧的睡眠记录。本窗口没有保存，可稍后再同步。","en":"WHOOP returned an older sleep revision. This window was not saved. Try again later."},
+  "error.whoop_sleep_paused": {"zh":"WHOOP 同步已暂停。可以查看历史，或恢复后重新检查。","en":"WHOOP sync is paused. View your saved history, or resume to start a new check."},
+  "analysis.active.count": {
+    "zh": "当前有效输入 {count} 条 · 偏移 {offset} · 数据版本 {revision}",
+    "en": "{count} current records · Offset {offset} · Data version {revision}"
+  },
+  "analysis.active.one": {
+    "zh": "当前有效输入 {count} 条 · 偏移 {offset} · 数据版本 {revision}",
+    "en": "{count} current record · Offset {offset} · Data version {revision}"
+  },
+  "asset.original.view": {
+    "zh": "查看已保存原件",
+    "en": "View saved original"
+  },
+  "asset.original.title": {
+    "zh": "首次保存的文件原件",
+    "en": "Original file from the first save"
+  },
+  "asset.original.image": {
+    "zh": "首次保存的 PNG 原图",
+    "en": "Original PNG from the first save"
+  },
+  "file.ocr.raw": {"zh":"识别原文　","en":"Text read from the image: "},
+  "file.ocr.edit": {"zh":"核对后的数值","en":"Verified value"},
+  "file.ocr.apply": {"zh":"应用此行更正","en":"Apply this correction"},
+  "file.ocr.review": {"zh":"有数值待核对。请对照右侧原图更正，或取消这份预览。","en":"A value needs checking. Compare it with the original on the right, then correct it or cancel the preview."},
+  "asset.original.unavailable": {"zh":"无法读取此版本的文件原件。请从当前空间重新打开该记录。","en":"The original file could not be read. Reopen this record in the current space."},
+  "asset.page.count": {
+    "zh": "本地记录 · 当前查询 {total} 条（本页 {visible} 条） · 偏移 {offset}",
+    "en": "Local records · {total} results · Showing {visible} · Offset {offset}"
+  },
+  "asset.page.one": {
+    "zh": "本地记录 · 当前查询 {total} 条（本页 {visible} 条） · 偏移 {offset}",
+    "en": "Local records · {total} result · Showing {visible} · Offset {offset}"
+  },
+  "asset.value.unknown": {
+    "zh": "数值未知（{state}）",
+    "en": "Unknown value ({state})"
+  },
+  "asset.version.provenance": {
+    "zh": "{status} · 修订 {revision} / 当前 {currentRevision} · 来源 {sourceType} · {sourceId} · {nature} · {trustTier} · {trustBasis} · 记录于 {recorded} · 观测时间 {observed}",
+    "en": "{status} · Revision {revision} / current {currentRevision} · Source {sourceType} · {sourceId} · {nature} · {trustTier} · {trustBasis} · Recorded {recorded} · Observed {observed}"
+  },
+  "browser.AdditionalField": {
+    "zh": "返回中有尚未支持的附加字段。请返回 PTDS 查看原请求。",
+    "en": "The callback included an unsupported field. Token exchange did not start. Check the original request in PTDS."
+  },
+  "browser.IssuerBinding": {
+    "zh": "无法确认返回来自本次指定的授权服务。请返回 PTDS 查看原请求。",
+    "en": "The issuer does not match the selected authorization service. Token exchange did not start. Check the original request in PTDS."
+  },
+  "browser.IssuerField": {
+    "zh": "返回中有尚未支持的签发方字段。请返回 PTDS 查看原请求。",
+    "en": "This version does not support the issuer field in this callback. Token exchange did not start. Check the original request in PTDS."
+  },
+  "browser.ProviderError": {
+    "zh": "授权服务返回错误。请返回 PTDS 查看原请求。",
+    "en": "The authorization service returned an error. Token exchange did not start. Check the original request in PTDS."
+  },
+  "browser.Scope": {
+    "zh": "返回的权限范围与本次配置允许的范围不一致。请返回 PTDS 查看原请求。",
+    "en": "The returned scope differs from the configured scope. Token exchange did not start. Check the original request in PTDS."
+  },
+  "browser.SessionField": {
+    "zh": "返回中有尚未支持的会话字段。请返回 PTDS 查看原请求。",
+    "en": "This version does not support the session field in this callback. Token exchange did not start. Check the original request in PTDS."
+  },
+  "browser.cancel": {
+    "zh": "本次授权已取消。可关闭此页，返回 PTDS。",
+    "en": "Authorization was cancelled. Close this page and return to PTDS."
+  },
+  "browser.done": {
+    "zh": "授权页面已返回。请关闭此页，返回 PTDS 查看连接结果。",
+    "en": "Authorization returned. Close this page and check the connection in PTDS."
+  },
+  "browser.unknown": {
+    "zh": "无法核对这次授权返回。请关闭此页，返回 PTDS 查看状态。",
+    "en": "This callback could not be verified. Close this page and check the original request in PTDS."
+  },
+  "callback.callback_issuer_binding": {
+    "zh": "无法确认返回来自本次指定的授权服务。PTDS 已在换票前停止。",
+    "en": "The issuer does not match the selected authorization service. Token exchange did not start."
+  },
+  "callback.callback_issuer_parameter": {
+    "zh": "返回中有当前版本未支持的签发方字段（iss）。PTDS 已在换票前停止。",
+    "en": "This version does not support the issuer field in this callback. Token exchange did not start."
+  },
+  "callback.callback_provider_error": {
+    "zh": "授权服务返回错误。PTDS 已在换票前停止。",
+    "en": "The authorization service returned an error. Token exchange did not start."
+  },
+  "callback.callback_scope_not_approved": {
+    "zh": "返回的权限范围与本次配置允许的范围不一致。PTDS 已在换票前停止。",
+    "en": "The returned scope differs from the configured scope. Token exchange did not start."
+  },
+  "callback.callback_session_parameter": {
+    "zh": "返回中有当前版本未支持的会话字段（session_state）。PTDS 已在换票前停止。",
+    "en": "This version does not support the session field in this callback. Token exchange did not start."
+  },
+  "callback.callback_unexpected_parameter": {
+    "zh": "返回中有当前版本未支持的附加字段。PTDS 已在换票前停止。",
+    "en": "The callback included an unsupported field. Token exchange did not start."
+  },
+  "connect.a.readable.export.does.not.include.a": {
+    "zh": "可读导出不是完整加密备份。",
+    "en": "A readable export does not include a full encrypted backup."
+  },
+  "connect.access.ends.at": {
+    "zh": " 准入至 ",
+    "en": " Access ends at "
+  },
+  "connect.app.credential": {
+    "zh": " 应用凭据",
+    "en": " app credential"
+  },
+  "connect.app.credential.updated.and.verified": {
+    "zh": " 应用凭据已更正并读回核对",
+    "en": " app credential updated and verified"
+  },
+  "connect.authorization": {
+    "zh": " 授权请求",
+    "en": " authorization"
+  },
+  "connect.authorization.2": {
+    "zh": " 授权",
+    "en": " authorization"
+  },
+  "connect.authorization.callback": {
+    "zh": "授权返回",
+    "en": "Authorization callback"
+  },
+  "connect.available.with.your.authorization": {
+    "zh": "允许发起，仍需本人授权",
+    "en": "Available with your authorization"
+  },
+  "connect.cancel.this.action": {
+    "zh": "取消当前操作",
+    "en": "Cancel this action"
+  },
+  "connect.cancelled": {
+    "zh": "已取消",
+    "en": "Cancelled"
+  },
+  "connect.check.control.result": {
+    "zh": "CHECK · 控制结果",
+    "en": "Check · Control result"
+  },
+  "connect.check.result.no.observations.or.source.documents": {
+    "zh": "CHECK 结果 · 尚未保存观测或原件",
+    "en": "Check result · No observations or source documents saved"
+  },
+  "connect.check.the.app.and.provider.terms.installing": {
+    "zh": "安装不授予登录、检查或保存许可。核对应用及厂商依据，安装后正常退出并重开。",
+    "en": "Check the app and provider terms. Installing this configuration grants no login, check or save permission. Quit normally and reopen after installation."
+  },
+  "connect.check.the.authorized.source.response.against.this": {
+    "zh": "读取已授权厂商响应并检查范围，尚不保存观测或原件。",
+    "en": "Check the authorized source response against this scope. Records and source pages are not saved."
+  },
+  "connect.check.the.fictional.response.against.this.scope": {
+    "zh": "读取自造响应并检查范围。此步骤不会保存观测或原件。",
+    "en": "Check the fictional response against this scope. Records and source pages are not saved."
+  },
+  "connect.check.this.installation.original.space.subject.branch": {
+    "zh": "核对当前安装、原空间、主体、分支、代次、补充件前序及已验签配置。确认后在本机显示12项，并生成仅供本机管理员使用的文件。会记录控制审计，不访问健康接口。",
+    "en": "Check this installation, original space, subject, branch, generation, previous supplement and verified configuration. Confirmation shows 12 binding fields and creates a file for the local administrator. A control event is recorded. No health request is sent."
+  },
+  "connect.checking.does.not.save.records.or.source": {
+    "zh": "CHECK 不保存观测或原件；仍需另行明确 SAVE。",
+    "en": "Checking does not save records or source documents. Saving requires separate confirmation."
+  },
+  "connect.confirm.seven.day.window.and.check": {
+    "zh": "确认七日范围并 CHECK",
+    "en": "Confirm seven-day window and check"
+  },
+  "connect.confirm.that": {
+    "zh": "请确认 ",
+    "en": "Confirm that "
+  },
+  "connect.connect": {
+    "zh": "连接",
+    "en": "Connect "
+  },
+  "connect.connected.check.the.separate.health.permission.and": {
+    "zh": "已授权；健康操作见独立许可与原请求",
+    "en": "Connected. Check the separate health permission and the original request for health actions."
+  },
+  "connect.connected.health.checks.and.saves.are.off": {
+    "zh": "已授权，健康数据检查与保存尚未启用",
+    "en": "Connected. Health checks and saves are off."
+  },
+  "connect.connection": {
+    "zh": " 连接",
+    "en": " connection"
+  },
+  "connect.connection.binding.exists.see.the.current.action": {
+    "zh": "已有连接绑定，当前状态见操作提示",
+    "en": "Connection binding exists. See the current action status."
+  },
+  "connect.connection.receipt.published.local.time": {
+    "zh": "连接回执发布时间（本机） · ",
+    "en": "Connection receipt published (local time) · "
+  },
+  "connect.continue.the.original.erasure.request": {
+    "zh": "继续原删除请求",
+    "en": "Continue the original erasure request"
+  },
+  "connect.continue.using.the.original.request": {
+    "zh": "。请沿原请求继续。",
+    "en": ". Continue using the original request."
+  },
+  "connect.contract": {
+    "zh": " · 契约 ",
+    "en": " · Contract "
+  },
+  "connect.daily.mismatch": {
+    "zh": "daily（不匹配）",
+    "en": "daily (mismatch)"
+  },
+  "connect.daily.steps": {
+    "zh": "每日步数",
+    "en": "Daily steps"
+  },
+  "connect.dates.outside.the.supported.range": {
+    "zh": "日期范围不兼容",
+    "en": "Dates outside the supported range"
+  },
+  "connect.delete.all.steps.and.sleep.history.for": {
+    "zh": "删除本连接的全部步数和睡眠记录 · ",
+    "en": "Delete all steps and sleep history for this connection · "
+  },
+  "connect.device.binding.delivered": {
+    "zh": "已交付本机控制绑定",
+    "en": "Device binding delivered"
+  },
+  "connect.device.cleanup.complete": {
+    "zh": "。本机受控清理已完成。",
+    "en": ". Device cleanup complete."
+  },
+  "connect.direct.connection.on.this.device.account.connection": {
+    "zh": "本机直连，仅连接账号。",
+    "en": "Direct connection on this device. Account connection only."
+  },
+  "connect.disconnect": {
+    "zh": "断开 ",
+    "en": "Disconnect "
+  },
+  "connect.e.os.local.node.original.moi.connection": {
+    "zh": "E-OS Local Node · 原 MOI 连接。读取每日步数与逐段睡眠时长，仅保存指标值、单位、厂商日期、记录标识与来源。完整响应页不保存；当厂商更正已有值时保留本机原值并提示待处理；同窗首次出现的有效记录仍可保存。安装后仍需你点击「开启持续接入」。每五分钟检查最近三个完整七日窗口；停止后保留历史，清除历史需要另行确认。",
+    "en": "E-OS Local Node · Original MOI connection. Read daily steps and sleep duration per episode. Save only values, units, vendor dates, record IDs and sources. Full response pages are discarded. When the provider revises a saved value, keep its earlier value and flag the correction. New records in the same window can still be saved. Choose Start sync after installation. Check the three most recent completed seven-day windows every five minutes. Stopping keeps history. Deleting it requires separate confirmation."
+  },
+  "connect.end": {
+    "zh": "结束 ",
+    "en": "End "
+  },
+  "connect.enter.the.full.year.month.and.day": {
+    "zh": "请先填完整的年、月、日，再点「核对日期并继续」。",
+    "en": "Enter the full year, month and day, then choose Confirm date and continue."
+  },
+  "connect.erased.by.this.request": {
+    "zh": " · 已由此删除请求擦除",
+    "en": " · Erased by this request"
+  },
+  "connect.erasure.request": {
+    "zh": "删除请求 ",
+    "en": "Erasure request "
+  },
+  "connect.every.five.minutes.check.steps.and.sleep": {
+    "zh": "每五分钟从独立合成源核对步数和睡眠时长。点「后台」后同步继续。点「退出」会结束本次后台运行。你可以随时停止同步。",
+    "en": "Every five minutes, check steps and sleep duration from the fictional source. Choose Run in background to keep syncing with the window closed. Quit also closes the sync service. You can stop syncing at any time."
+  },
+  "connect.every.five.minutes.read.daily.steps.and": {
+    "zh": "每五分钟读取本连接的每日步数和逐段睡眠，保存到当前空间。点「后台」后同步继续。点「退出」会结束本次后台运行。你可以随时停止同步。",
+    "en": "Every five minutes, read daily steps and sleep episodes for this connection and save them in this space. Choose Run in background to keep syncing with the window closed. Quit also closes the sync service. You can stop syncing at any time."
+  },
+  "connect.export.backup.or.isolated.restore.result": {
+    "zh": "导出／加密备份／隔离恢复结果",
+    "en": "Export, backup or isolated restore result"
+  },
+  "connect.export.backup.restore.ai.and.background.sync": {
+    "zh": " 不开放导出、备份、恢复、AI或后台同步。",
+    "en": " Export, backup, restore, AI and background sync are off."
+  },
+  "connect.extapi.daily.match": {
+    "zh": "extapi:daily（匹配）",
+    "en": "extapi:daily (match)"
+  },
+  "connect.fetch.again.and.save": {
+    "zh": "重新抓取并 SAVE",
+    "en": "Fetch again and save"
+  },
+  "connect.full.committed.receipt": {
+    "zh": "完整 COMMITTED 回执",
+    "en": "Full COMMITTED receipt"
+  },
+  "connect.garmin": {
+    "zh": "佳明 Garmin",
+    "en": "Garmin"
+  },
+  "connect.health.checks.and.saves.are.off": {
+    "zh": " · 健康数据检查与保存尚未启用。",
+    "en": " · Health checks and saves are off."
+  },
+  "connect.health.permission.withdrawn": {
+    "zh": "健康许可已撤回。",
+    "en": "Health permission withdrawn."
+  },
+  "connect.health.reads.saving.and.data.portability.are": {
+    "zh": "健康读取、保存及资产携带均未开启。",
+    "en": "Health reads, saving and data portability are off."
+  },
+  "connect.health.supplement.installed.checking.and.saving.require": {
+    "zh": " · 健康补充件已安装；读取与保存分别确认。",
+    "en": " · Health supplement installed. Checking and saving require their own confirmation."
+  },
+  "connect.includes.all.its.windows.versions.and.source": {
+    "zh": "。包括全部窗口、历史版本及对应原件。保留其他连接、其他来源和账号授权。逻辑擦除后需完成本机清理，进度可按原请求回查。",
+    "en": ". Includes all its windows, versions and source documents. Other connections, sources and account authorization are kept. After logical erasure, look up the same request to finish device cleanup."
+  },
+  "connect.incomplete.window.or.limit.reached": {
+    "zh": "窗口未完整或超过上限",
+    "en": "Incomplete window or limit reached"
+  },
+  "connect.install.a.signed.health.supplement": {
+    "zh": "安装已签健康补充件",
+    "en": "Install a signed health supplement"
+  },
+  "connect.installation.does.not.access.health.data.checking": {
+    "zh": "安装不访问健康数据。CHECK 另行确认，不持久保存正文。",
+    "en": "Installation does not access health data. Checking requires separate confirmation and keeps no response content."
+  },
+  "connect.is.the.time.zone.for.dates.on": {
+    "zh": " 是本 Oura 连接计算厂商日期的时区；如不一致请取消。每五分钟读取三个已结束七日窗口。点「后台」后同步继续。点「退出」会结束本次后台运行。",
+    "en": " is the time zone for dates on this Oura connection. Cancel if it differs. Every five minutes, check three completed seven-day windows. Choose Run in background to keep syncing with the window closed. Quit also closes the sync service."
+  },
+  "connect.keep.the.encrypted.backup.recovery.passphrase.separately": {
+    "zh": "加密备份需独立保管恢复口令。",
+    "en": "Keep the encrypted backup recovery passphrase separately."
+  },
+  "connect.local.processing.failed": {
+    "zh": "本机处理失败",
+    "en": "Local processing failed"
+  },
+  "connect.local.space.schema": {
+    "zh": "本地空间 schema",
+    "en": "Local space schema "
+  },
+  "connect.logical.erasure.committed.quit.normally.and.reopen": {
+    "zh": "。逻辑擦除已提交。正常退出并重开后，继续原删除请求完成清理。",
+    "en": ". Logical erasure committed. Quit normally and reopen, then continue the original request to finish cleanup."
+  },
+  "connect.look.up": {
+    "zh": "回查 ",
+    "en": "Look up "
+  },
+  "connect.look.up.health.request": {
+    "zh": "回查健康请求",
+    "en": "Look up health request"
+  },
+  "connect.member.export": {
+    "zh": "本人官方导出 · ",
+    "en": "Member export · "
+  },
+  "connect.missing": {
+    "zh": "缺失",
+    "en": "Missing"
+  },
+  "connect.missing.measurement": {
+    "zh": "值为空",
+    "en": "Missing measurement"
+  },
+  "connect.missing.sleep.type": {
+    "zh": "睡眠类型为空",
+    "en": "Missing sleep type"
+  },
+  "connect.multiple.scopes.mismatch": {
+    "zh": "多项（不匹配）",
+    "en": "Multiple scopes (mismatch)"
+  },
+  "connect.nature.unknown": {
+    "zh": "性质未知",
+    "en": "Nature unknown"
+  },
+  "connect.new.access.stops.then": {
+    "zh": "，到期停止新访问。",
+    "en": ". New access stops then."
+  },
+  "connect.no.additional.basis": {
+    "zh": "无额外依据",
+    "en": "No additional basis"
+  },
+  "connect.no.health.supplement.installed": {
+    "zh": "尚无健康补充许可。",
+    "en": "No health supplement installed."
+  },
+  "connect.no.predecessor": {
+    "zh": "无前序",
+    "en": "No predecessor"
+  },
+  "connect.no.usable.connection.confirmed": {
+    "zh": "尚未确认可用连接",
+    "en": "No usable connection confirmed"
+  },
+  "connect.not.returned": {
+    "zh": "未返回",
+    "en": "Not returned"
+  },
+  "connect.not.started": {
+    "zh": "未开始",
+    "en": "Not started"
+  },
+  "connect.off": {
+    "zh": "关闭",
+    "en": "Off"
+  },
+  "connect.ongoing.read.permission.withdrawn": {
+    "zh": "持续读取许可已撤回。",
+    "en": "Ongoing read permission withdrawn."
+  },
+  "connect.only.this.app.credential.on.this.device": {
+    "zh": "。仅更换本机此应用的凭据，不更换用户令牌。确认后在系统安全输入框填写。",
+    "en": ". Only this app credential on this device will change. Your user token is kept. Enter the replacement in the secure system prompt after confirming."
+  },
+  "connect.original.connection.request": {
+    "zh": "原连接请求 ",
+    "en": "Original connection request "
+  },
+  "connect.original.request.for.this.confirmation": {
+    "zh": "本次确认的原请求",
+    "en": "Original request for this confirmation"
+  },
+  "connect.original.save": {
+    "zh": "原 SAVE ",
+    "en": "Original save "
+  },
+  "connect.original.space.upgrade": {
+    "zh": "原库升级",
+    "en": "Original space upgrade"
+  },
+  "connect.other.columns.are.kept.in.the.original": {
+    "zh": " 条。文件内的其他列也将作为原件保留。取消不会保存。",
+    "en": ". Other columns are kept in the original file. Cancel to leave the file unsaved."
+  },
+  "connect.other.mismatch": {
+    "zh": "其他（不匹配）",
+    "en": "Other (mismatch)"
+  },
+  "connect.oura.api.match": {
+    "zh": "Oura API（匹配）",
+    "en": "Oura API (match)"
+  },
+  "connect.oura.api.mismatch": {
+    "zh": "Oura API（不匹配）",
+    "en": "Oura API (mismatch)"
+  },
+  "connect.oura.connection": {
+    "zh": "Oura 连接 ",
+    "en": "Oura connection "
+  },
+  "connect.oura.daily.steps.and.sleep.duration.per": {
+    "zh": "范围：Oura 每日步数与逐段睡眠时长，前台手动同步，历史长期保留及获准携带。",
+    "en": "Oura daily steps and sleep duration per episode. Manual foreground sync, long-term local history and authorized portability."
+  },
+  "connect.oura.health.access": {
+    "zh": "Oura 健康接入配置",
+    "en": "Oura health access"
+  },
+  "connect.oura.moi.match": {
+    "zh": "Oura MOI（匹配）",
+    "en": "Oura MOI (match)"
+  },
+  "connect.oura.moi.mismatch": {
+    "zh": "Oura MOI（不匹配）",
+    "en": "Oura MOI (mismatch)"
+  },
+  "connect.page": {
+    "zh": "第 ",
+    "en": "Page "
+  },
+  "connect.permission.expired": {
+    "zh": "本次能力已失效",
+    "en": "Permission expired"
+  },
+  "connect.prepare.device.binding.for.sync": {
+    "zh": "准备持续接入的设备绑定",
+    "en": "Prepare device binding for sync"
+  },
+  "connect.preview.and.deliver.the.device.binding": {
+    "zh": "预览并交付本机绑定",
+    "en": "Preview and deliver the device binding"
+  },
+  "connect.provider.deletion.marker": {
+    "zh": "厂商删除标记",
+    "en": "Provider deletion marker"
+  },
+  "connect.rate.limited": {
+    "zh": "请求受限",
+    "en": "Rate limited"
+  },
+  "connect.refresh": {
+    "zh": "刷新 ",
+    "en": "Refresh "
+  },
+  "connect.request.recorded": {
+    "zh": "已登记请求",
+    "en": "Request recorded"
+  },
+  "connect.resource.access.denied": {
+    "zh": "资源访问被拒绝",
+    "en": "Resource access denied"
+  },
+  "connect.resource.credential.was.not.accepted": {
+    "zh": "资源访问凭据未被接受",
+    "en": "Resource credential was not accepted"
+  },
+  "connect.result.not.yet.verified": {
+    "zh": "结果待核对",
+    "en": "Result not yet verified"
+  },
+  "connect.review.seven.day.health.permission": {
+    "zh": "核对七日健康补充许可",
+    "en": "Review seven-day health permission"
+  },
+  "connect.save.stored.records": {
+    "zh": "SAVE · 正式数据",
+    "en": "Save · Stored records"
+  },
+  "connect.save.the.entire.selected.csv.on.this": {
+    "zh": "将整个所选 CSV 保存在本机，并导入步数 ",
+    "en": "Save the entire selected CSV on this Mac. Daily step records: "
+  },
+  "connect.saving.keeps.the.complete.original.file.and": {
+    "zh": " 条记录；保存时保留整个原文件和来源。",
+    "en": ". Saving keeps the complete original file and source."
+  },
+  "connect.see.my.sources.save.history.for.the": {
+    "zh": "。健康数据的提交时间见「接入 → 历史保存」。",
+    "en": ". See My Sources → Save history for the time the data was saved."
+  },
+  "connect.selected.records": {
+    "zh": "已选 ",
+    "en": "Selected records: "
+  },
+  "connect.sleep.duration.per.episode": {
+    "zh": "逐段睡眠时长",
+    "en": "Sleep duration per episode"
+  },
+  "connect.sleep.episodes": {
+    "zh": " 条、逐段睡眠 ",
+    "en": ". Sleep episodes: "
+  },
+  "connect.space": {
+    "zh": " 页",
+    "en": ""
+  },
+  "connect.start.sync": {
+    "zh": "确认",
+    "en": "Confirm"
+  },
+  "connect.started": {
+    "zh": "已开始",
+    "en": "Started"
+  },
+  "connect.status.unknown": {
+    "zh": "状态未知",
+    "en": "Status unknown"
+  },
+  "connect.steps": {
+    "zh": " 步",
+    "en": " steps"
+  },
+  "connect.stop.new.health.processing.now.saved.history": {
+    "zh": "立即停止新的健康处理，保留已保存历史及原连接；这不等于删除资料。",
+    "en": "Stop new health processing now. Saved history and the original connection are kept."
+  },
+  "connect.stop.new.requests.and.block.in.flight": {
+    "zh": "停止新请求并拒绝迟到结果。已保存的历史仍可查看。",
+    "en": "Stop new requests and block in-flight saves. Existing history stays available."
+  },
+  "connect.stop.sync": {
+    "zh": "确认",
+    "en": "Confirm"
+  },
+  "connect.structure.and.dates.are.supported.no.records": {
+    "zh": "结构及日期兼容；尚未保存",
+    "en": "Structure and dates are supported. No records saved yet."
+  },
+  "connect.supplement.control": {
+    "zh": "补充控制",
+    "en": "Supplement control"
+  },
+  "connect.supplement.installed.each.read.and.save.requires": {
+    "zh": "补充件已安装；每次读取与保存仍需独立确认。",
+    "en": "Supplement installed. Each read and save requires separate confirmation."
+  },
+  "connect.sync.supplement.installed.after.you.start.it": {
+    "zh": "同步设置已就绪。开启后每五分钟同步一次。点「后台」后同步继续。点「退出」会结束本次后台运行。你可以随时停止同步。",
+    "en": "Sync is ready to start. Once started, PTDS syncs every five minutes. Choose Run in background to keep syncing with the window closed. Quit also closes the sync service. You can stop syncing at any time."
+  },
+  "connect.the.binding.preview.records.only.device.control": {
+    "zh": " 绑定预览只采集本机控制元数据，会留下审计记录。七日是首次回填范围。携带、AI与后台读取关闭。",
+    "en": " The binding preview records only device control metadata and an audit event. Seven days is the initial backfill period. Portability, AI and background reads are off."
+  },
+  "connect.the.health.request.outcome.is.unknown.look": {
+    "zh": "本次健康回查未知；沿原请求回查，不重新保存。",
+    "en": "The health request outcome is unknown. Look up the original request without starting another save."
+  },
+  "connect.the.isolated.space.inherits.no.account.access": {
+    "zh": "隔离空间不继承账号能力、旧CHECK或保存许可。",
+    "en": "The isolated space inherits no account access, previous check or save permission."
+  },
+  "connect.the.one.check.allowed.by.this.supplement": {
+    "zh": "本补充件的一次 CHECK 已登记。可离线回查原请求。",
+    "en": "The one check allowed by this supplement has been recorded. You can look up the original request offline."
+  },
+  "connect.the.provider.outcome.is.still.unknown.the": {
+    "zh": " · 厂商结果仍未知。不会重发旧授权码、刷新令牌或删除原回执。之后可手动发起新的官方授权。",
+    "en": " · The provider outcome is still unknown. The previous code and refresh token will not be replayed. The original receipt is kept. You can start a new authorization later."
+  },
+  "connect.this.action.applies.to.the.selected.local": {
+    "zh": "仅操作当前明确批准的本地加密空间。",
+    "en": "This action applies to the selected local encrypted space."
+  },
+  "connect.this.file.was.saved.previously": {
+    "zh": " · 此文件此前已保存",
+    "en": " · This file was saved previously"
+  },
+  "connect.this.original.request.failed.no.detailed.reason": {
+    "zh": "这笔原请求已记录为失败，当前没有可回查的详细原因。",
+    "en": "This original request failed. No detailed reason is available for lookup."
+  },
+  "connect.this.permission.allows.one.check.saving.and": {
+    "zh": " 本许可只准一次 CHECK；保存和删除关闭。",
+    "en": " This permission allows one check. Saving and erasure are off."
+  },
+  "connect.this.receipt.belongs.to.the.saved.original": {
+    "zh": "这是原请求已保存回执，不是新的保存许可。",
+    "en": "This receipt belongs to the saved original request. It grants no new save permission."
+  },
+  "connect.this.space.contains.local.records.or.source": {
+    "zh": "该空间存在本地记录或原件。",
+    "en": "This space contains local records or source documents."
+  },
+  "connect.this.space.has.no.saved.health.records": {
+    "zh": "本空间没有正式健康记录或响应原件。",
+    "en": "This space has no saved health records or response documents."
+  },
+  "connect.this.space.requires.its.installed.base.configuration": {
+    "zh": "。本空间依赖已安装的基础配置，仅可重复安装原文件。",
+    "en": ". This space requires its installed base configuration. Only the original file can be installed again."
+  },
+  "connect.time.unknown": {
+    "zh": "未知时间",
+    "en": "Time unknown"
+  },
+  "connect.token.request": {
+    "zh": "换票请求",
+    "en": "Token request"
+  },
+  "connect.token.response": {
+    "zh": "换票响应",
+    "en": "Token response"
+  },
+  "connect.transport.failed": {
+    "zh": "传输失败",
+    "en": "Transport failed"
+  },
+  "connect.trust.level.unknown": {
+    "zh": "信度未知",
+    "en": "Trust level unknown"
+  },
+  "connect.unknown": {
+    "zh": "未知",
+    "en": "Unknown"
+  },
+  "connect.unknown.sleep.type": {
+    "zh": "未知睡眠类型",
+    "en": "Unknown sleep type"
+  },
+  "connect.unresolved.attempt": {
+    "zh": " 的未知尝试",
+    "en": " unresolved attempt"
+  },
+  "connect.unsupported.response.structure": {
+    "zh": "响应结构未受支持",
+    "en": "Unsupported response structure"
+  },
+  "connect.unsupported.rest.episode": {
+    "zh": "rest类型未受支持",
+    "en": "Unsupported rest episode"
+  },
+  "connect.unverified": {
+    "zh": "未核实",
+    "en": "Unverified"
+  },
+  "connect.update": {
+    "zh": "更正 ",
+    "en": "Update "
+  },
+  "connect.upgrade.the.original.database.from.schema.8": {
+    "zh": "将原库从 schema8 升级到 schema9（本地契约 0.10.0）。原连接、密钥和历史保留。旧版程序将无法打开升级后的空间。确认前可取消。",
+    "en": "Upgrade the original database from schema 8 to schema 9 (local contract 0.10.0). Its connection, keys and history are kept. Older apps cannot open the upgraded space. You can cancel before confirming."
+  },
+  "error.asset_capability_not_admitted": {
+    "zh": "当前连接空间没有获准携带的健康资产。",
+    "en": "This space has no health assets approved for portability."
+  },
+  "error.audit_unavailable": {
+    "zh": "无法核对读取结果。请稍后回查原请求。",
+    "en": "The read could not be verified. Look up the original request later."
+  },
+  "error.auth_pending": {
+    "zh": "等待官方或工程授权页面完成，可取消。",
+    "en": "Waiting for the authorization page. You can cancel."
+  },
+  "error.binding_mismatch": {
+    "zh": "输入不属于当前请求，请重新发起本次操作。",
+    "en": "The input does not belong to the current request. Start the action again."
+  },
+  "error.callback_declined": {
+    "zh": "本次授权已取消。可以从此来源重新连接。",
+    "en": "Authorization was cancelled. You can reconnect from this source."
+  },
+  "error.callback_unavailable": {
+    "zh": "本机登记的回调端口不可用。请关闭占用该端口的应用后再连接。",
+    "en": "The registered callback port is unavailable. Close the app using it before connecting again."
+  },
+  "error.cancelled": {
+    "zh": "本次操作已取消。",
+    "en": "You cancelled this action."
+  },
+  "error.check_binding_mismatch": {
+    "zh": "检查与当前操作不匹配，请重新检查。",
+    "en": "This check does not match the current operation. Check again."
+  },
+  "error.check_expired": {
+    "zh": "本次检查已过期，请点击检查响应，重新核对日期，再确认保存。",
+    "en": "The check expired. Check the dates again before confirming a save."
+  },
+  "error.check_required": {
+    "zh": "需要先完成本次检查。",
+    "en": "Complete a check first."
+  },
+  "error.configuration_busy": {
+    "zh": "接入配置正在使用，请稍后再打开安装预览。",
+    "en": "The configuration is in use. Open its installation preview again later."
+  },
+  "error.configuration_changed": {
+    "zh": "接入配置或空间已变化，请重新核对安装预览。",
+    "en": "The configuration or space has changed. Open the installation preview again."
+  },
+  "error.configuration_health_base_pinned": {
+    "zh": "此健康空间依赖原基础配置。请保留已安装的文件，可继续回查原请求。",
+    "en": "This space requires its original base configuration. Keep the installed file. The original request remains available."
+  },
+  "error.configuration_required": {
+    "zh": "请先安装已签名的接入配置。",
+    "en": "Install a signed source configuration first."
+  },
+  "error.configuration_space_unverified": {
+    "zh": "无法核实所有既有空间的格式。已保留原配置，请重开原空间后核对。",
+    "en": "The format of an existing space could not be verified. The configuration was kept. Reopen the original space to check."
+  },
+  "error.confirmation_declined": {
+    "zh": "你已取消确认，没有确认新的保存。",
+    "en": "You cancelled confirmation. No new save was confirmed."
+  },
+  "error.confirmation_expired": {
+    "zh": "本次确认已过期，请重新发起操作；旧检查和保存许可不会自动续期。",
+    "en": "Confirmation expired. Start the action again. Previous check and save permissions have expired."
+  },
+  "error.credential_save_unknown": {
+    "zh": "无法确认凭据是否成功保存；没有确认更正成功。请从原连接继续核对。",
+    "en": "The credential change could not be verified. Check the original connection."
+  },
+  "error.credential_store_unavailable": {
+    "zh": "本机凭据库暂时不可用。请检查系统是否已解锁，再回查原请求（CREDENTIAL_STORE_UNAVAILABLE）。",
+    "en": "The local credential store is unavailable. Check that the system is unlocked, then look up the original request (CREDENTIAL_STORE_UNAVAILABLE)."
+  },
+  "error.delivery_unknown": {
+    "zh": "结果未知，请回查原请求，不要重复提交。",
+    "en": "Outcome unknown. Look up the original request without resubmitting it."
+  },
+  "error.health7_access_expired": {
+    "zh": "本次健康能力已失效，请重新核对日期并检查。",
+    "en": "Health permission has expired. Review the dates and check again."
+  },
+  "error.health7_base_not_admitted": {
+    "zh": "当前基础配置未获准进行这次七日检查。请核对已安装的原始 MOI 配置。",
+    "en": "This base configuration does not allow a seven-day check. Check the installed original MOI configuration."
+  },
+  "error.health7_basis": {
+    "zh": "补充件未提供本次临时检查与控制记录的有效用途依据。",
+    "en": "The supplement has no applicable basis for this check and its control record."
+  },
+  "error.health7_binding": {
+    "zh": "补充件或操作与当前连接、空间、配置不匹配。",
+    "en": "The supplement or action does not match the connection, space or configuration."
+  },
+  "error.health7_binding_changed": {
+    "zh": "本机绑定已变化，请重新预览。",
+    "en": "The local binding has changed. Preview the binding again."
+  },
+  "error.health7_binding_delivery": {
+    "zh": "本机绑定文件交付未确认。请核对本机文件后重新预览。",
+    "en": "Binding file delivery was not confirmed. Check the local file, then preview again."
+  },
+  "error.health7_check_already_used": {
+    "zh": "本补充件的一次 CHECK 已登记。请回查原请求。",
+    "en": "This supplement's one check was recorded. Look up the original request."
+  },
+  "error.health7_interactive_review_required": {
+    "zh": "请在本机确认卡核对本次操作。",
+    "en": "Review and confirm this action on the device."
+  },
+  "error.health7_null_sleep_type": {
+    "zh": "睡眠类型为空，本窗口未保存。",
+    "en": "The sleep type was missing. This window was not saved."
+  },
+  "error.health7_null_value": {
+    "zh": "响应包含不支持的空值，本窗口未保存。",
+    "en": "The response contained an unsupported null value. This window was not saved."
+  },
+  "error.health7_required": {
+    "zh": "请先安装适用于当前空间的已签健康补充件。",
+    "en": "Install a signed health supplement for this space first."
+  },
+  "error.health7_rest_not_accepted": {
+    "zh": "本窗口包含不支持的rest类型，未保存。",
+    "en": "The window contains an unsupported rest episode. It was not saved."
+  },
+  "error.health7_revision": {
+    "zh": "该修订不接续当前补充件，请回查原安装请求。",
+    "en": "This revision does not follow the installed supplement. Look up its original installation request."
+  },
+  "error.health7_save_basis_pending": {
+    "zh": "长期值、投影原件、修订或删除依据尚未齐备，保存未获准。",
+    "en": "The conditions for retaining measurements, source pages and revisions or for erasure are incomplete. Saving is blocked."
+  },
+  "error.health7_selective_delete_unavailable": {
+    "zh": "本版本尚不能完成准确范围的资料删除，真实保存保持阻断。",
+    "en": "Selective erasure is unavailable for this scope. Saving real data is blocked."
+  },
+  "error.health7_signature": {
+    "zh": "健康补充件签名未通过。",
+    "en": "Health supplement signature verification failed."
+  },
+  "error.health7_unknown_sleep_type": {
+    "zh": "睡眠类型未受支持，本窗口未保存。",
+    "en": "An unsupported sleep type was returned. This window was not saved."
+  },
+  "error.health7_vendor_deletion": {
+    "zh": "厂商返回删除标记，本窗口停止；已有历史未自动删除。",
+    "en": "The source returned a deletion marker. Sync stopped for this window. Saved history is kept."
+  },
+  "error.health7_withdrawn": {
+    "zh": "健康补充许可已撤回；连接与历史继续保留。",
+    "en": "Health permission was withdrawn. The connection and saved history are kept."
+  },
+  "error.health9_controlled_copy": {
+    "zh": "发现尚未核实的受控副本，本次操作保持未完成。",
+    "en": "A controlled copy still needs verification. Cleanup is incomplete."
+  },
+  "error.health9_erasure_pending": {
+    "zh": "本连接正在删除，先回查原删除请求。",
+    "en": "This connection has an erasure in progress. Look up the original erasure request."
+  },
+  "error.health9_shared_relation": {
+    "zh": "存在无法按连接分开的引用，本次删除已停止。",
+    "en": "Records shared between connections could not be separated. Erasure stopped."
+  },
+  "error.health9_snapshot_changed": {
+    "zh": "空间已变化，请重新核对本次范围。",
+    "en": "The space changed. Review the scope again."
+  },
+  "error.health9_upgrade_required": {
+    "zh": "请先核对并确认升级当前健康空间。",
+    "en": "Review and confirm the upgrade of this health space first."
+  },
+  "error.health9_view_busy": {
+    "zh": "当前有读取者，清理尚未完成。关闭该读取后回查原删除请求。",
+    "en": "A reader is active. Cleanup is pending. Close the reader and look up the original erasure request."
+  },
+  "error.health_capability_not_admitted": {
+    "zh": "当前仅允许连接账号。健康数据检查与保存尚未启用。",
+    "en": "The configuration allows account connection only. Health checks and saves are off."
+  },
+  "error.host_busy": {
+    "zh": "本机正在处理前一项操作。请稍候，再查看其结果。",
+    "en": "The local service is handling the previous action. Wait, then check its outcome."
+  },
+  "error.import_binding": {
+    "zh": "此工程版本只可预览已登记的样本。请选择随包样本。当前文件未保存。",
+    "en": "This engineering build can preview only its registered samples. Choose a supplied sample. This file was not saved."
+  },
+  "error.import_read": {
+    "zh": "无法读取所选文件。请在本机重新选择原件。",
+    "en": "The selected file could not be read. Select the original file again."
+  },
+  "error.invalid_date": {
+    "zh": "请输入准确的已结束厂商日期。",
+    "en": "Enter a completed date on the provider calendar."
+  },
+  "error.metric_revision_not_admitted": {
+    "zh": "厂商更正了已有记录，本轮没有可新增的记录。旧值保留，等待处理。",
+    "en": "The source changed an existing record. No new record was saved in this window. The previous value remains available."
+  },
+  "error.oauth_client_rejected": {
+    "zh": "厂商未接受应用凭据。请核对或更正本机应用凭据，再发起新的授权。",
+    "en": "The provider did not accept the app credential. Check or correct it locally before starting a new authorization."
+  },
+  "error.oauth_request_rejected": {
+    "zh": "厂商明确拒绝本次请求；请核对后重新授权。",
+    "en": "The provider declined this request. Review the connection before authorizing again."
+  },
+  "error.ocr_schema": {
+    "zh": "识别结果的结构无法核对。请对照原件并检查受支持的字段。",
+    "en": "The recognized fields could not be verified. Compare them with the original and check the supported fields."
+  },
+  "error.ocr_timeout": {
+    "zh": "本次文字识别超时，文件未保存。可取消后重新预览。",
+    "en": "Text recognition timed out. The file was not saved. Cancel and preview again."
+  },
+  "error.ocr_unavailable": {
+    "zh": "本机文字识别工具不可用。保留原文件，可改选支持的表格。",
+    "en": "Local text recognition is unavailable. Keep the original file or choose a supported table."
+  },
+  "error.oura_export_no_supported_metric": {
+    "zh": "此文件没有可导入的步数或带标识的逐段睡眠。日睡眠总量不会当作一个睡眠段。",
+    "en": "The file has no supported steps or identified sleep episodes. Daily sleep totals cannot be imported as individual episodes."
+  },
+  "error.oura_export_shape": {
+    "zh": "文件结构、日期或单位不受支持，未保存。",
+    "en": "Unsupported file structure, date or unit. The file was not saved."
+  },
+  "error.oura_export_sleep_duration": {
+    "zh": "睡眠秒数超过实际起止间隔。请核对文件内的时长和时区，此文件未保存。",
+    "en": "Sleep duration exceeds the elapsed interval. Check the duration and UTC offsets. The file was not saved."
+  },
+  "error.oura_export_sleep_interval": {
+    "zh": "睡眠结束早于开始。请核对文件内的时间和时区，此文件未保存。",
+    "en": "Sleep ended before it started. Check the times and UTC offsets in the file. The file was not saved."
+  },
+  "error.oura_vendor_zone_changed": {
+    "zh": "Mac 时区已改变，已暂停取数。请核对 Oura 时区后停止并重新开启。",
+    "en": "The Mac time zone changed. Fetching is paused. Check the Oura time zone before stopping and restarting sync."
+  },
+  "error.oura_vendor_zone_required": {
+    "zh": "尚未确认这条 Oura 连接的厂商时区。请核对 Mac 时区，停止旧指令后重新开启。",
+    "en": "Confirm the time zone for this Oura connection. Stop the old instruction, then start sync again."
+  },
+  "error.outside_window": {
+    "zh": "厂商日期超出确认窗口，本窗口未保存。",
+    "en": "A provider date is outside the confirmed window. This window was not saved."
+  },
+  "error.production_configuration_required": {
+    "zh": "生产配置尚未启用；没有进行真实访问。",
+    "en": "Production configuration is unavailable. No provider access occurred."
+  },
+  "error.production_trust_required": {
+    "zh": "此程序未装入正式发行验证公钥，无法安装接入配置。",
+    "en": "The app lacks the release verification key. The configuration cannot be installed."
+  },
+  "error.provider_access_denied": {
+    "zh": "厂商拒绝访问；请核对应用权限，本地历史仍保留。",
+    "en": "The provider denied access. Check the app permissions. Your local history remains available."
+  },
+  "error.provider_duration_conflict": {
+    "zh": "值或时长不在本轮支持范围，本窗口未保存。可回查这次请求，待来源数据更正后重新检查。",
+    "en": "The value or duration is outside the supported range. This window was not saved. Look up this request and check again after the source is corrected."
+  },
+  "error.provider_http": {
+    "zh": "来源未能完成请求。已保存的历史可继续查看。",
+    "en": "The source could not complete the request. Your saved history is available."
+  },
+  "error.provider_permission_inactive": {
+    "zh": "本次保存许可未生效，请重新检查并确认。",
+    "en": "Save permission is inactive. Check again and explicitly confirm the save."
+  },
+  "error.provider_rate_limited": {
+    "zh": "厂商限制请求频率；本次未完成，请稍后主动重试，不自动重复提交。",
+    "en": "The provider rate-limited this request. Try again later. The original action will not be resubmitted automatically."
+  },
+  "error.provider_schema": {
+    "zh": "响应不符合两份精确投影；本窗口未保存。",
+    "en": "The response does not match the supported fields. This window was not saved."
+  },
+  "error.provider_value_not_exact": {
+    "zh": "值或时长不在本轮支持范围，本窗口未保存。可回查这次请求，待来源数据更正后重新检查。",
+    "en": "The value or duration is outside the supported range. This window was not saved. Look up this request and check again after the source is corrected."
+  },
+  "error.query_original_auth_first": {
+    "zh": "请先回查原授权请求，再按结果继续。",
+    "en": "Look up the original authorization request before continuing."
+  },
+  "error.reauth_required": {
+    "zh": "请重新授权；本地历史仍可读取。",
+    "en": "Reconnect this source. You can still read the local history."
+  },
+  "error.recovery_confirmation_mismatch": {
+    "zh": "两次恢复口令不一致；未开始备份。",
+    "en": "The two recovery passphrases differ. Backup did not start."
+  },
+  "error.recovery_secret_too_short": {
+    "zh": "恢复口令至少24字节；未创建恢复目标。",
+    "en": "Use at least 24 bytes for the recovery passphrase. No restore target was created."
+  },
+  "error.review_absent": {
+    "zh": "当前确认已结束。请查看原请求。",
+    "en": "This confirmation has ended. Look up the original request."
+  },
+  "error.review_expired": {
+    "zh": "输入已过期，请重新检查。",
+    "en": "Your input expired. Start a new check."
+  },
+  "error.select_backup_first": {
+    "zh": "当前空间未找到可选择的加密备份。",
+    "en": "No eligible encrypted backup was found for this space."
+  },
+  "error.sleep_after_window": {
+    "zh": "睡眠段的厂商日期晚于窗口结束日的次日，本窗口未保存。",
+    "en": "A sleep episode falls beyond the first day after the window. This window was not saved."
+  },
+  "error.sleep_before_window": {
+    "zh": "睡眠段的厂商日期早于窗口起点，本窗口未保存。",
+    "en": "A sleep episode date precedes the start of the window. This window was not saved."
+  },
+  "error.sleep_on_following_day": {
+    "zh": "睡眠段的厂商日期是窗口结束日的次日，本窗口未保存。",
+    "en": "A sleep episode falls on the day after the window ends. This window was not saved."
+  },
+  "error.space_busy": {
+    "zh": "空间正由另一项操作使用。请稍候并回查原请求。",
+    "en": "This space is in use. Wait, then look up the original request."
+  },
+  "error.standing_owner_unknown": {
+    "zh": "无法核对后台服务的回显。请按原请求号查回，勿重复提交。",
+    "en": "The background service could not confirm the reply. Look up the original request without resubmitting."
+  },
+  "error.steps_after_window": {
+    "zh": "步数的厂商日期晚于窗口结束日的次日，本窗口未保存。",
+    "en": "A steps date falls beyond the first day after the window. This window was not saved."
+  },
+  "error.steps_before_window": {
+    "zh": "步数的厂商日期早于窗口起点，本窗口未保存。",
+    "en": "A steps date precedes the start of the window. This window was not saved."
+  },
+  "error.steps_on_following_day": {
+    "zh": "步数的厂商日期是窗口结束日的次日，本窗口未保存。",
+    "en": "A steps date falls on the day after the window ends. This window was not saved."
+  },
+  "error.token_delivery_unknown": {
+    "zh": "授权结果未知，请先回查原请求。",
+    "en": "Authorization outcome unknown. Look up the original request."
+  },
+  "error.unknown": {
+    "zh": "当前结果尚未核实。请回查原请求。",
+    "en": "This outcome has not been verified. Look up the original request."
+  },
+  "error.whoop_account_mismatch": {
+    "zh": "返回的睡眠属于另一账户，本窗口未保存。请核对已连接的 WHOOP 账户。",
+    "en": "The sleep belongs to another WHOOP account. This window was not saved. Check the connected account."
+  },
+  "error.whoop_waiting_for_scored_sleep": {
+    "zh": "WHOOP 尚无已评分的睡眠。请先在 WHOOP 应用同步，待睡眠评分后再检查。",
+    "en": "WHOOP has not scored a sleep yet. Sync the band in the WHOOP app and check after a scored sleep appears."
+  },
+  "file.confirm.many": {
+    "zh": "已选 {count} 条记录。本次保存保留整个原文件及来源。",
+    "en": "{count} records selected. The original file and its source will be kept."
+  },
+  "file.confirm.one": {
+    "zh": "已选 {count} 条记录。本次保存保留整个原文件及来源。",
+    "en": "{count} record selected. The original file and its source will be kept."
+  },
+  "health.save.counts": {
+    "zh": "本次读取记录：{read}；新增事实：{added}；追加修订：{revised}；当前版本相同：{unchanged}；来源页：{pages}。请在数据页查看完整历史。",
+    "en": "Records read: {read}. New facts: {added}. Added revisions: {revised}. Unchanged: {unchanged}. Source pages: {pages}. See Data for the full history."
+  },
+  "installation.account.scope": {
+    "zh": "仅连接 Oura 账号，申请范围：{scope}。",
+    "en": "Connect the Oura account only. Requested scope: {scope}."
+  },
+  "installation.app": {
+    "zh": "应用：{app}。",
+    "en": "App: {app}."
+  },
+  "installation.endpoints": {
+    "zh": "{profile} · 签发方 {issuer}。授权地址 {authorization}。换票地址 {token}。S256 PKCE，客户端凭据只交给该换票地址。",
+    "en": "{profile}. Issuer: {issuer}. Authorization endpoint: {authorization}. Token endpoint: {token}. S256 PKCE is required. The client credential is sent only to that token endpoint."
+  },
+  "installation.new.access": {
+    "zh": "新访问：{permission}。",
+    "en": "New access: {permission}."
+  },
+  "installation.provider.scope": {
+    "zh": "{provider} · {scope}。本机回调：{callback}。",
+    "en": "{provider} · {scope}. Local callback: {callback}."
+  },
+  "installation.provider.unconfigured": {
+    "zh": "{provider} · 未配置。",
+    "en": "{provider} · Not configured."
+  },
+  "installation.service": {
+    "zh": "认证服务：{origin}。",
+    "en": "Authorization service: {origin}."
+  },
+  "language.failed": {
+    "zh": "无法保存语言设置，请重试。",
+    "en": "Could not save the language setting. Try again."
+  },
+  "language.toggle": {
+    "zh": "切换为英语",
+    "en": "Switch to Chinese"
+  },
+  "native.cancel": {
+    "zh": "取消",
+    "en": "Cancel"
+  },
+  "native.choose.backup": {
+    "zh": "选择已有加密备份",
+    "en": "Choose an encrypted backup"
+  },
+  "native.choose.export": {
+    "zh": "选择本人从 Oura 导出的 CSV 文件",
+    "en": "Choose your personal CSV export from Oura"
+  },
+  "native.eight.node_profile": {
+    "zh": "选择供当前节点使用的 Eight Sleep 客户端配置文件",
+    "en": "Choose the Eight Sleep client configuration for this node"
+  },
+  "native.eight.client_key": {
+    "zh": "输入该本机客户端配置配套的应用密钥。账号密码将在点击登录时单独输入。",
+    "en": "Enter the application key for this local client profile. Account sign-in follows separately."
+  },
+  "native.choose.release": {
+    "zh": "选择管理员提供的已签名接入配置（不包含凭据）",
+    "en": "Choose the signed source configuration supplied by your administrator (no credentials)"
+  },
+  "native.choose.supplement": {
+    "zh": "选择管理员提供的已签健康补充件",
+    "en": "Choose the signed health supplement supplied by your administrator"
+  },
+  "native.continue": {
+    "zh": "继续",
+    "en": "Continue"
+  },
+  "native.done": {
+    "zh": "完成",
+    "en": "Done"
+  },
+  "native.whoop.setup.secret": {
+    "zh": "填写 WHOOP 应用的 Client Secret，然后点「完成」返回连接页。",
+    "en": "Enter the Client Secret for your WHOOP app, then choose Done to return to setup."
+  },
+  "native.credential": {
+    "zh": "在本机钥匙串登记你持有的 {provider} 应用凭据。账号密码仅在厂商官方页面输入。",
+    "en": "Store your {provider} app credential in the local keychain. Enter your account password only on the official provider page."
+  },
+  "native.passphrase": {
+    "zh": "输入独立恢复口令（至少24字节）。仅用于该备份或恢复，请自行保管。",
+    "en": "Enter the recovery passphrase (at least 24 bytes). Keep it separately for this backup or restore."
+  },
+  "native.passphrase.again": {
+    "zh": "再次输入相同的恢复口令以确认备份。",
+    "en": "Re-enter the same recovery passphrase to confirm the backup."
+  },
+  "native.restore.scope": {
+    "zh": "选择本机备份。恢复将创建隔离空间，账号能力不会继承。",
+    "en": "Choose a local backup. Restoring creates a separate space without inheriting account access."
+  },
+  "native.store": {
+    "zh": "登记",
+    "en": "Store"
+  },
+  "native.title": {
+    "zh": "PTDS · 本地数据资产",
+    "en": "PTDS · Local data assets"
+  },
+  "oauth.connection.summary": {
+    "zh": "Oura · daily · 每日步数与逐段睡眠时长 · {status}。授权不等于保存许可。",
+    "en": "Oura · daily · Daily steps and sleep duration per episode · {status}. Account authorization grants no save permission."
+  },
+  "oauth.diagnostic": {
+    "zh": "{profile} · {stage}。签发方：{issuer}。返回权限：{callbackScope}。换票：{exchange}。令牌权限：{tokenScope}。",
+    "en": "{profile} · {stage}. Issuer: {issuer}. Callback scope: {callbackScope}. Token exchange: {exchange}. Token scope: {tokenScope}."
+  },
+  "page.all": {
+    "zh": "全部",
+    "en": "All"
+  },
+  "page.analysis": {
+    "zh": "分析",
+    "en": "Analysis"
+  },
+  "page.cards.use.saved.observations.missing.or.conflicting": {
+    "zh": "卡片只读取正式保存的观测；没有输入、缺失、冲突或未知时明确显示状态，不补零或编造分数。",
+    "en": "Cards use saved observations. Missing or conflicting values are shown explicitly."
+  },
+  "page.check.dates.and.data": {
+    "zh": "核对日期并检查响应",
+    "en": "Check dates and data"
+  },
+  "page.choose.member.export": {
+    "zh": "选择本人官方导出文件",
+    "en": "Choose member export"
+  },
+  "page.choose.the.csv.you.downloaded.from.oura": {
+    "zh": "选择自己从 Oura 下载的 CSV。日汇总不能证明逐段睡眠。",
+    "en": "Choose the CSV you downloaded from Oura. A daily summary has no individual sleep episodes."
+  },
+  "page.connect.a.source.check.the.available.data": {
+    "zh": "运行模式见上方提示；授权、检查和保存分别确认。",
+    "en": "Connect a source, check the available data, then confirm a save."
+  },
+  "page.connect.demo.whoop": {
+    "zh": "模拟 WHOOP 授权",
+    "en": "Connect demo WHOOP"
+  },
+  "page.connect.oura": {
+    "zh": "允许访问并授权",
+    "en": "Connect Oura"
+  },
+  "page.create.local.space": {
+    "zh": "创建本地空间",
+    "en": "Create local space"
+  },
+  "page.daily.steps.and.sleep.episodes.the.first": {
+    "zh": "支持每日步数与逐段睡眠时长。窗口：首次为本人核对的最近七个已结束厂商日；后续依据已提交窗口推进。",
+    "en": "Daily steps and sleep episodes. The first check covers seven completed vendor dates."
+  },
+  "page.data": {
+    "zh": "数据",
+    "en": "Data"
+  },
+  "page.date": {
+    "zh": "日期",
+    "en": "Date"
+  },
+  "page.disconnect": {
+    "zh": "断开连接",
+    "en": "Disconnect"
+  },
+  "page.encrypted.backup": {
+    "zh": "加密备份",
+    "en": "Encrypted backup"
+  },
+  "page.end.date": {
+    "zh": "截止日期",
+    "en": "End date"
+  },
+  "page.enter.a.recovery.passphrase.in.the.native": {
+    "zh": "可读导出与加密备份用途不同；恢复口令通过原生窗口输入，不进入页面状态。",
+    "en": "Enter a recovery passphrase in the native prompt when restoring an encrypted backup."
+  },
+  "page.every.five.minutes.sync.the.three.most": {
+    "zh": "每五分钟核对最近三个完整七日窗口的步数与逐段睡眠时长。点「后台」后同步继续。点「退出」会结束本次后台运行。「停止接入」阻止新的抓取和在途保存。已有历史仍可在「数据」查看，正式撤回授权会停止相关访问；删除已有历史需另行选择并确认。本配置只保存指标、厂商日期、记录标识及来源，不保存响应原页。",
+    "en": "Every five minutes, sync the three most recent completed seven-day windows. Choose Run in background to keep syncing with the window closed. Quit also closes the sync service. Stop sync blocks new requests and in-flight saves. You can view existing records in Data. Revoking access and deleting history are separate actions. Only measurements, vendor dates, record IDs and sources are saved."
+  },
+  "page.export.readable.data": {
+    "zh": "导出可读数据",
+    "en": "Export readable data"
+  },
+  "page.filter.the.local.history.including.previous.revisions": {
+    "zh": "历史资产独立保留；账号与同步许可失效不会删除历史。以下筛选覆盖本地全部历史版本，每页最多200条。",
+    "en": "Filter the local history, including previous revisions. Each page shows up to 200 records."
+  },
+  "page.install.signed.source.configuration": {
+    "zh": "安装已签名接入配置",
+    "en": "Install signed source configuration"
+  },
+  "page.look.up.latest.save": {
+    "zh": "回查最近一次入库",
+    "en": "Look up latest save"
+  },
+  "page.look.up.original.request": {
+    "zh": "回查原请求",
+    "en": "Look up original request"
+  },
+  "page.look.up.saved.export": {
+    "zh": "回查官方文件保存",
+    "en": "Look up saved export"
+  },
+  "page.metric": {
+    "zh": "指标",
+    "en": "Metric"
+  },
+  "page.my.sources": {
+    "zh": "我的数源",
+    "en": "My Sources"
+  },
+  "page.oura.sync": {
+    "zh": "Oura 持续接入",
+    "en": "Oura sync"
+  },
+  "page.pause.sync": {
+    "zh": "暂停同步",
+    "en": "Pause sync"
+  },
+  "page.read.saved.observations": {
+    "zh": "重新读取当前观察",
+    "en": "Read saved observations"
+  },
+  "page.reconnect.and.verify.account": {
+    "zh": "重新授权并核对同一主体",
+    "en": "Reconnect and verify account"
+  },
+  "page.refresh.connection": {
+    "zh": "刷新授权",
+    "en": "Refresh connection"
+  },
+  "page.restore.a.backup.into.a.separate.space": {
+    "zh": "选择已有备份并隔离恢复",
+    "en": "Restore a backup into a separate space"
+  },
+  "page.review.and.save": {
+    "zh": "核对并保存",
+    "en": "Review and save"
+  },
+  "page.save.history": {
+    "zh": "历史保存",
+    "en": "Save history"
+  },
+  "page.seven.day.trend": {
+    "zh": "七日趋势",
+    "en": "Seven-day trend"
+  },
+  "page.show.seven.days": {
+    "zh": "查看七日",
+    "en": "Show seven days"
+  },
+  "page.source.id": {
+    "zh": "来源ID",
+    "en": "Source ID"
+  },
+  "page.source.id.contains": {
+    "zh": "来源ID包含",
+    "en": "Source ID contains"
+  },
+  "page.source.type": {
+    "zh": "来源类别",
+    "en": "Source type"
+  },
+  "page.start.sync": {
+    "zh": "开启持续接入",
+    "en": "Start sync"
+  },
+  "page.stop.sync": {
+    "zh": "停止接入",
+    "en": "Stop sync"
+  },
+  "page.the.demo.uses.a.fictional.sleep.source": {
+    "zh": "仅自造睡眠响应，两页及不同授权范围。真实 WHOOP 尚未启用。",
+    "en": "The demo uses a fictional sleep source."
+  },
+  "page.unavailable.in.this.build": {
+    "zh": "尚未实施",
+    "en": "Unavailable in this build"
+  },
+  "page.view.local.records": {
+    "zh": "查看本地记录",
+    "en": "View local records"
+  },
+  "page.waiting.for.saved.sleep.episodes": {
+    "zh": "等待正式保存的 SLEEP.PERIOD_DURATION 观测。",
+    "en": "Waiting for saved sleep episodes."
+  },
+  "page.waiting.for.saved.step.records": {
+    "zh": "等待正式保存的 ACTIVITY.STEPS 观测。",
+    "en": "Waiting for saved step records."
+  },
+  "receipt.local.location": {
+    "zh": "本机位置：{target}。{effect}",
+    "en": "Local location: {target}. {effect}"
+  },
+  "receipt.user.selected": {
+    "en": "Select a save from history to verify its original request.",
+    "zh": "请在历史保存中选中要核对的原请求。"
+  },
+  "receipt.window": {
+    "zh": "本次请求窗口：{start} 至 {end}。{outcome}",
+    "en": "Requested window: {start} to {end}. {outcome}"
+  },
+  "review.check_scope": {
+    "zh": "检查 Oura 日期范围",
+    "en": "Check the Oura date range"
+  },
+  "review.collect_bindings": {
+    "zh": "核对设备绑定",
+    "en": "Review device binding"
+  },
+  "review.delete_history": {
+    "zh": "删除所选 Oura 连接的历史",
+    "en": "Delete history for the selected Oura connection"
+  },
+  "review.end_unknown": {
+    "zh": "结束本地授权尝试",
+    "en": "End this local authorization attempt"
+  },
+  "review.install_supplement": {
+    "zh": "安装持续接入补充件",
+    "en": "Install the sync supplement"
+  },
+  "review.official_export": {
+    "zh": "保存本人官方导出",
+    "en": "Save my official export"
+  },
+  "review.replace_credentials": {
+    "zh": "更正应用凭据",
+    "en": "Replace app credentials"
+  },
+  "review.reply.absent": {
+    "zh": "原保存请求 {request} · ABSENT_CONFIRMED。已核实本次没有保存记录。若仍需保存，请重新预览文件并确认。",
+    "en": "Original save request {request} · ABSENT_CONFIRMED. No records were saved for this request. To save the file, preview it again and explicitly confirm."
+  },
+  "review.reply.pending": {
+    "zh": "原保存请求 {request} · PENDING。请求仍在等待处理。请稍后按原号回查，查明前不要再次保存。",
+    "en": "Original save request {request} · PENDING. The request is still pending. Check the same request again before saving again."
+  },
+  "review.reply.unresolved": {
+    "zh": "原保存请求 {request} · UNKNOWN。仍无法核实保存结果。请按原号回查，查明前不要再次保存。",
+    "en": "Original save request {request} · UNKNOWN. The save outcome is still unverified. Check the same request again before saving again."
+  },
+  "review.reply.expired": {
+    "zh": "确认已过期，本次确认未生效。请重新核对操作范围。",
+    "en": "This confirmation expired before delivery and did not take effect. Review the operation again."
+  },
+  "review.reply.found": {
+    "zh": "已回查原保存请求 {request} · {state}。",
+    "en": "Original save request {request} · {state}."
+  },
+  "review.reply.lookup": {
+    "zh": "回查原保存请求 {request}",
+    "en": "Look up original save request {request}"
+  },
+  "review.reply.rejected": {
+    "zh": "本次确认与请求不符，已拒绝。请核对当前操作。",
+    "en": "This confirmation was rejected. Check the current request before continuing."
+  },
+  "review.reply.unknown": {
+    "zh": "确认结果未知。请回查原请求 {request}，查明前不要重复确认。",
+    "en": "The confirmation outcome is unknown. Look up original request {request} before confirming again."
+  },
+  "review.reply.unknown_no_id": {
+    "zh": "尚未收到确认结果。请先查看原操作的历史记录，查明前不要再次确认。",
+    "en": "The confirmation outcome is unknown. Check the history for the original operation before confirming again."
+  },
+  "review.reply.unknown_save": {
+    "zh": "保存可能已经完成。请回查原保存请求 {request}，查明前不要再次保存。",
+    "en": "The save may already have completed. Look up original save request {request} before saving again."
+  },
+  "review.restore.scope": {
+    "en": "Restore this backup into a separate local space. Account access is not inherited. Cancelling keeps the original space and backup intact.",
+    "zh": "将所选备份恢复到独立的本地空间。账号访问能力不会继承。取消后保留原空间及备份。"
+  },
+  "review.restore.target": {
+    "en": "Restore destination",
+    "zh": "恢复位置"
+  },
+  "review.restore.title": {
+    "en": "Review isolated restore",
+    "zh": "核对隔离恢复"
+  },
+  "review.save_scope": {
+    "zh": "保存 Oura 窗口",
+    "en": "Save the Oura window"
+  },
+  "review.signed_base": {
+    "zh": "核对接入配置",
+    "en": "Review connection configuration"
+  },
+  "review.sync_start": {
+    "zh": "开启 Oura 持续接入",
+    "en": "Start ongoing Oura sync"
+  },
+  "review.sync_stop": {
+    "zh": "停止 Oura 持续接入",
+    "en": "Stop ongoing Oura sync"
+  },
+  "review.upgrade_space": {
+    "zh": "升级当前空间",
+    "en": "Upgrade this space"
+  },
+  "review.whoop_check": {
+    "zh": "检查 WHOOP 睡眠",
+    "en": "Check WHOOP sleep"
+  },
+  "review.whoop_save": {
+    "zh": "保存 WHOOP 睡眠",
+    "en": "Save WHOOP sleep"
+  },
+  "review.withdraw.connection": {
+    "zh": "本次撤回适用于 E-OS Local Node 的 Oura 连接 {connection}。",
+    "en": "This withdrawal applies to Oura connection {connection} in E-OS Local Node."
+  },
+  "review.withdraw.current": {
+    "zh": "本次撤回适用于 E-OS Local Node 在本空间的原 Oura MOI 连接。",
+    "en": "This withdrawal applies to the original Oura MOI connection in this E-OS Local Node space."
+  },
+  "review.withdraw.effects": {
+    "zh": "确认后，立即停止这项许可下的步数和逐段睡眠读取；在途结果也无法再保存。已有记录、保存回执及 Oura 账号连接保留。取消将保留当前许可。",
+    "en": "Confirming immediately stops step and sleep-episode reads under this permission and blocks in-flight results from being saved. Existing records, save receipts and the Oura account connection are kept. Cancelling keeps the current permission."
+  },
+  "review.withdraw.receipt": {
+    "zh": "确认后可点「回查健康请求」，核对此次撤回的原请求号 {request}。",
+    "en": "After confirming, select “Look up health request” and check this withdrawal’s original request ID {request}."
+  },
+  "review.withdraw_permission": {
+    "zh": "撤回健康接入许可",
+    "en": "Withdraw health access permission"
+  },
+  "shell.language.busy": {
+    "zh": "操作进行中。先完成或取消当前操作，再切换语言。",
+    "en": "Finish or cancel the current action before switching languages."
+  },
+  "state.ack_pending": {
+    "zh": "授权已保存，交付确认待恢复",
+    "en": "Authorization recorded. Delivery acknowledgement is pending."
+  },
+  "state.authorized_not_saved": {
+    "zh": "授权完成 · 尚未保存",
+    "en": "Authorized · No records saved"
+  },
+  "state.authorizing": {
+    "zh": "正在授权",
+    "en": "Authorizing"
+  },
+  "state.backed_up": {
+    "zh": "加密备份完成",
+    "en": "Encrypted backup complete"
+  },
+  "state.cancelled": {
+    "zh": "已取消",
+    "en": "Cancelled"
+  },
+  "state.check_required": {
+    "zh": "需要重新检查",
+    "en": "Run a new check"
+  },
+  "state.checked_not_saved": {
+    "zh": "检查完成 · 等待你确认保存",
+    "en": "Check complete. Review and confirm the save."
+  },
+  "state.checking": {
+    "zh": "正在检查响应 · 尚未保存",
+    "en": "Checking the response · No records saved yet"
+  },
+  "state.committed": {
+    "zh": "已正式保存 · COMMITTED",
+    "en": "Saved · COMMITTED"
+  },
+  "state.configuration_installed_restart_required": {
+    "zh": "配置已安装，请正常退出并重开；没有恢复账号或保存许可",
+    "en": "Configuration installed. Quit normally and reopen. Check the account and save permissions separately."
+  },
+  "state.configuration_required": {
+    "zh": "请在接入页安装已签名配置；尚未启用访问",
+    "en": "Install a signed source configuration in My Sources to enable access."
+  },
+  "state.connection_published": {
+    "zh": "连接回执已发布",
+    "en": "Connection receipt published"
+  },
+  "state.delivery_unknown": {
+    "zh": "结果未知，请回查原请求",
+    "en": "Outcome unknown. Look up the original request."
+  },
+  "state.disconnected": {
+    "zh": "尚未授权",
+    "en": "Not authorized"
+  },
+  "state.failed": {
+    "zh": "操作失败",
+    "en": "Operation failed"
+  },
+  "state.history": {
+    "zh": "已读取本地历史",
+    "en": "Local history loaded"
+  },
+  "state.no_request": {
+    "zh": "没有同步请求",
+    "en": "No sync request"
+  },
+  "state.paused": {
+    "zh": "已暂停 · 历史继续保留",
+    "en": "Sync paused. Your saved history is available."
+  },
+  "state.pending": {
+    "zh": "原请求仍在处理中，请稍后回查",
+    "en": "The original request is pending. Look it up again later."
+  },
+  "state.processing": {
+    "zh": "正在执行本次操作",
+    "en": "Processing this request"
+  },
+  "state.published": {
+    "zh": "导出完成",
+    "en": "Export published"
+  },
+  "state.ready": {
+    "zh": "本地空间已就绪",
+    "en": "Local space ready"
+  },
+  "state.reauth_required": {
+    "zh": "需要重新授权 · 历史继续保留",
+    "en": "Authorization is required again. Your saved history is available."
+  },
+  "state.refreshing": {
+    "zh": "正在刷新授权",
+    "en": "Refreshing authorization"
+  },
+  "state.reopened_no_save_permission": {
+    "zh": "已重开 · 旧保存许可未恢复",
+    "en": "Space reopened. Confirm a new check before saving."
+  },
+  "state.request_status_unknown": {
+    "zh": "本次回查未取得结果，可沿原请求再次回查",
+    "en": "The request lookup did not return a result. Look up the same request again."
+  },
+  "state.restored_isolated": {
+    "zh": "已隔离恢复 · 未恢复账号能力",
+    "en": "Restored to an isolated space. Account access was not restored."
+  },
+  "state.space_not_created": {
+    "zh": "尚未创建本地空间",
+    "en": "No local space has been created"
+  },
+  "state.syncing": {
+    "zh": "正在保存完整窗口",
+    "en": "Saving the complete window"
+  },
+  "state.unknown": {
+    "zh": "当前状态待核对",
+    "en": "Status not yet verified"
+  },
+  "supplement.scope": {
+    "zh": "Oura MOI · 补充修订 {revision}。仅每日步数与逐段睡眠时长；本人指定七个已结束厂商日。资源主机 {origin}。绑定当前基础配置、安装、空间与分支。",
+    "en": "Oura MOI · Supplement revision {revision}. Daily steps and sleep duration per episode for seven completed vendor dates you select. Resource host: {origin}. Bound to this base configuration, installation, space and branch."
+  },
+  "sync.page": {
+    "zh": "第 {page} 页",
+    "en": "Page {page}"
+  },
+  "ui.action.unavailable": {
+    "zh": "未执行 · ",
+    "en": "Action unavailable · "
+  },
+  "ui.add.device": {
+    "zh": "添加设备",
+    "en": "Add device"
+  },
+  "ui.authorization.did.not.finish.you.can.reconnect": {
+    "zh": "授权未完成，可重新连接",
+    "en": "Authorization did not finish. You can reconnect."
+  },
+  "ui.both.examinations.have.the.same.date.check": {
+    "zh": "同日检查，先核对检查时间。",
+    "en": "Both examinations have the same date. Check their examination times."
+  },
+  "ui.cancel": {
+    "zh": "取消",
+    "en": "Cancel"
+  },
+  "ui.cancel.this.check": {
+    "zh": "取消本次检查",
+    "en": "Cancel this check"
+  },
+  "ui.cancel.this.preview": {
+    "zh": "取消这份预览",
+    "en": "Cancel this preview"
+  },
+  "ui.change.since.prior.examination": {
+    "zh": "较上次变化 ",
+    "en": "Change since prior examination "
+  },
+  "ui.check.each.metric.date.and.unit.saving": {
+    "zh": " · 核对指标、日期和单位。保存将保留整个原文件。",
+    "en": " · Check each metric, date and unit. Saving also keeps the original file."
+  },
+  "ui.check.the.source.and.the.scope.of": {
+    "zh": "请核对来源及本次保存范围。",
+    "en": "Check the source and the scope of this save."
+  },
+  "ui.check.the.source.for.this.request": {
+    "zh": "请核对本次来源",
+    "en": "Check the source for this request"
+  },
+  "ui.checking.the.runtime.mode": {
+    "zh": "正在核对运行模式",
+    "en": "Checking the runtime mode"
+  },
+  "ui.choose.a.completed.day.on.the.vendor": {
+    "zh": "按厂商日历输入 YYYY-MM-DD。旧检查已失效；提交日期后还需确认检查，尚不保存。",
+    "en": "Choose a completed day on the vendor calendar. Confirm the check on the next screen."
+  },
+  "ui.choose.a.csv.file.or.png.screenshot": {
+    "zh": "选择 CSV 或 PNG 截图",
+    "en": "Choose a CSV file or PNG screenshot"
+  },
+  "ui.choose.a.csv.table.or.a.png": {
+    "zh": "当前可导入 CSV 表格和 PNG 设备截图。XLSX、PDF、JPEG 暂未支持。",
+    "en": "Choose a CSV table or a PNG device screenshot. XLSX, PDF and JPEG are unavailable in this build."
+  },
+  "ui.choose.a.nonempty.file.of.10.mb": {
+    "zh": "请选择非空且不超过 10 MiB 的文件。",
+    "en": "Choose a non-empty file no larger than 10 MiB."
+  },
+  "ui.choose.the.most.recently.completed.vendor.date": {
+    "zh": "核对最近已结束的厂商日期",
+    "en": "Choose the most recently completed vendor date"
+  },
+  "ui.choose.up.to.20.files.at.a": {
+    "zh": "一次最多选择 20 份文件。",
+    "en": "Choose up to 20 files at a time."
+  },
+  "ui.completed.vendor.date": {
+    "zh": "已结束厂商日期",
+    "en": "Completed vendor date"
+  },
+  "ui.confirm": {
+    "zh": "确认",
+    "en": "Confirm"
+  },
+  "ui.confirm.and.save": {
+    "zh": "确认并保存",
+    "en": "Confirm and save"
+  },
+  "ui.confirm.check": {
+    "zh": "允许本次检查（尚不保存）",
+    "en": "Confirm check"
+  },
+  "ui.confirm.date.and.continue": {
+    "zh": "核对日期并继续",
+    "en": "Confirm date and continue"
+  },
+  "ui.confirm.examination.correction": {
+    "zh": "确认更正检查结果",
+    "en": "Confirm examination correction"
+  },
+  "ui.confirm.examination.retraction": {
+    "zh": "确认撤回检查结果",
+    "en": "Confirm examination retraction"
+  },
+  "ui.confirm.save": {
+    "zh": "确认本次正式保存",
+    "en": "Confirm save"
+  },
+  "ui.confirm.this.action": {
+    "zh": "确认本次操作",
+    "en": "Confirm this action"
+  },
+  "ui.conflict": {
+    "zh": "冲突",
+    "en": "Conflict"
+  },
+  "ui.conflicting.value": {
+    "zh": "冲突值",
+    "en": "Conflicting value"
+  },
+  "ui.connect": {
+    "zh": "前往授权",
+    "en": "Connect"
+  },
+  "ui.connected": {
+    "zh": "已连接",
+    "en": "Connected"
+  },
+  "ui.connected.device": {
+    "zh": "设备连接",
+    "en": "Connected device"
+  },
+  "ui.connected.health.access.follows.your.installed.permissions": {
+    "zh": "已授权；健康操作由独立补充许可和确认控制",
+    "en": " connected. Health access follows your installed permissions."
+  },
+  "ui.connected.health.checks.and.saves.are.off": {
+    "zh": "已授权，健康数据检查与保存尚未启用",
+    "en": " connected. Health checks and saves are off."
+  },
+  "ui.connecting.to.the.local.service": {
+    "zh": "正在连接本机服务…",
+    "en": "Connecting to the local service…"
+  },
+  "ui.correct.this.examination": {
+    "zh": "更正这笔检查",
+    "en": "Correct this examination"
+  },
+  "ui.corrected.examination.value": {
+    "zh": "更正后的检查值",
+    "en": "Corrected examination value"
+  },
+  "ui.could.not.read.observations.read.the.saved": {
+    "zh": "观察读取失败；未确认当前输入，请重新读取。",
+    "en": "Could not read observations. Read the saved records again."
+  },
+  "ui.could.not.read.these.records.read.them": {
+    "zh": "读取失败；未确认当前记录，请重新读取。",
+    "en": "Could not read these records. Read them again."
+  },
+  "ui.create.encrypted.local.space": {
+    "zh": "创建本地加密空间",
+    "en": "Create encrypted local space"
+  },
+  "ui.csv.file": {
+    "zh": "CSV 文件",
+    "en": "CSV file"
+  },
+  "ui.current": {
+    "zh": "当前有效",
+    "en": "Current"
+  },
+  "ui.current.saved.values.by.source": {
+    "zh": " · 展示每个来源当前有效的保存值。",
+    "en": " · Current saved values by source."
+  },
+  "ui.current.source": {
+    "zh": "当前连接",
+    "en": "Current source"
+  },
+  "ui.daily.steps": {
+    "zh": "步数 ",
+    "en": "Daily steps "
+  },
+  "ui.daily.steps.and.sleep.duration.per.episode": {
+    "zh": "每日步数与逐段睡眠时长（活动、睡眠两集合）",
+    "en": "Daily steps and sleep duration per episode (activity and sleep collections)"
+  },
+  "ui.date.unavailable": {
+    "zh": "日期未知",
+    "en": "Date unavailable"
+  },
+  "ui.different.metrics.units.methods.or.time.zones": {
+    "zh": "指标、单位、方法或时区不同，分别展示。",
+    "en": "Different metrics, units, methods or time zones are shown separately."
+  },
+  "ui.earlier.saves": {
+    "zh": "更早的保存",
+    "en": "Earlier saves"
+  },
+  "ui.end.of.the.results": {
+    "zh": "已到当前查询末页。",
+    "en": "End of the results."
+  },
+  "ui.engineering.demo.synthetic.data": {
+    "zh": "工程合成环境 · 非真实接入",
+    "en": "Engineering demo · Synthetic data"
+  },
+  "ui.engineering.mode.synthetic.sources": {
+    "zh": "合成工程模式 · 非真实连接或本人验收",
+    "en": "Engineering mode · Synthetic sources"
+  },
+  "ui.extracted.results": {
+    "zh": "读取结果",
+    "en": "Extracted results"
+  },
+  "ui.getting.ready": {
+    "zh": "正在准备",
+    "en": "Getting ready"
+  },
+  "ui.image": {
+    "zh": "截图",
+    "en": "Image"
+  },
+  "ui.import.a.table.or.report": {
+    "zh": "导入表格或检测报告",
+    "en": "Import a table or report"
+  },
+  "ui.last.successful.save": {
+    "zh": "最近成功保存 · ",
+    "en": "Last successful save · "
+  },
+  "ui.last.sync": {
+    "zh": " · 最近同步（",
+    "en": " · Last sync ("
+  },
+  "ui.last.sync.ended.local.time": {
+    "zh": "最近同步结束（本机） ",
+    "en": "Last sync ended (local time) "
+  },
+  "ui.local.data.assets": {
+    "zh": "本地数据资产",
+    "en": "Local data assets"
+  },
+  "ui.look.up.original.save": {
+    "zh": "回查原保存号",
+    "en": "Look up original save"
+  },
+  "ui.look.up.this.authorization.request": {
+    "zh": "本次授权结果待回查",
+    "en": "Look up this authorization request"
+  },
+  "ui.look.up.this.receipt": {
+    "zh": "核对原保存号",
+    "en": "Look up this receipt"
+  },
+  "ui.look.up.this.save": {
+    "zh": "回查这次文件保存",
+    "en": "Look up this save"
+  },
+  "ui.look.up.whoop.saves": {
+    "zh": "回查 WHOOP 保存",
+    "en": "Look up WHOOP saves"
+  },
+  "ui.main.sleep": {
+    "zh": "主睡眠",
+    "en": "Main sleep"
+  },
+  "ui.manual.correction": {
+    "zh": "手工更正",
+    "en": "Manual correction"
+  },
+  "ui.member.export": {
+    "zh": "本人官方导出",
+    "en": "Member export"
+  },
+  "ui.missing.value": {
+    "zh": "缺失值",
+    "en": "Missing value"
+  },
+  "ui.my.sources": {
+    "zh": "接入",
+    "en": "My Sources"
+  },
+  "ui.nap": {
+    "zh": "小睡",
+    "en": "Nap"
+  },
+  "ui.nature.unavailable": {
+    "zh": "性质未知",
+    "en": "Nature unavailable"
+  },
+  "ui.new.records.saved.provider.corrections.are.pending": {
+    "zh": " · 新记录已保存，厂商更正的旧值待处理",
+    "en": " · New records saved. Provider corrections are pending."
+  },
+  "ui.new.records.were.saved.earlier.values.are": {
+    "zh": "本笔已保存新增记录。厂商更正的旧记录保留原值，等待处理。",
+    "en": "New records were saved. Earlier values are retained while provider corrections are pending."
+  },
+  "ui.next.page": {
+    "zh": "下一页",
+    "en": "Next page"
+  },
+  "ui.next.page.of.saved.records": {
+    "zh": "下一页保存记录",
+    "en": "Next page of saved records"
+  },
+  "ui.no.active.records.for.this.metric": {
+    "zh": "没有当前有效的正式保存输入；不补零，不以旧版代替已撤回记录。",
+    "en": "No active records for this metric."
+  },
+  "ui.no.changes": {
+    "zh": "无新增",
+    "en": "No changes"
+  },
+  "ui.no.changes.2": {
+    "zh": "本次无新增",
+    "en": "No changes"
+  },
+  "ui.no.dated.records.are.available": {
+    "zh": "尚无可按日期分析的正式记录。",
+    "en": "No dated records are available."
+  },
+  "ui.no.examination.results.yet": {
+    "zh": "还没有可比较的检查记录。",
+    "en": "No examination results yet."
+  },
+  "ui.no.local.save.receipt.yet": {
+    "zh": "尚无可核对的本机保存回执",
+    "en": "No local save receipt yet"
+  },
+  "ui.no.record": {
+    "zh": "无记录",
+    "en": "No record"
+  },
+  "ui.no.save.receipt.yet": {
+    "zh": "尚无入库回执",
+    "en": "No save receipt yet"
+  },
+  "ui.no.steps.or.sleep.records.were.saved": {
+    "zh": "所选七日没有已保存的步数或睡眠记录。",
+    "en": "No steps or sleep records were saved for these seven days."
+  },
+  "ui.no.sync.save.receipt.yet": {
+    "zh": "尚无本机持续入库回执",
+    "en": "No sync save receipt yet"
+  },
+  "ui.no.whoop.sleep.has.been.saved.locally": {
+    "zh": "尚无 WHOOP 睡眠保存回执。",
+    "en": "No WHOOP sleep has been saved locally."
+  },
+  "ui.not.authorized": {
+    "zh": "尚未授权",
+    "en": "Not authorized"
+  },
+  "ui.not.connected": {
+    "zh": "尚未连接",
+    "en": "Not connected"
+  },
+  "ui.one.examination.is.available": {
+    "zh": "目前只有一次检查。",
+    "en": "One examination is available."
+  },
+  "ui.open.this.examination.record": {
+    "zh": "打开这笔检查记录",
+    "en": "Open this examination record"
+  },
+  "ui.original.file": {
+    "zh": "所选原件",
+    "en": "Original file"
+  },
+  "ui.original.image": {
+    "zh": " 原图",
+    "en": " original image"
+  },
+  "ui.original.save": {
+    "zh": " · 原保存 ",
+    "en": " · Original save "
+  },
+  "ui.original.save.receipt": {
+    "zh": "原保存回执 ",
+    "en": "Original save receipt "
+  },
+  "ui.original.save.request": {
+    "zh": "原保存请求 ",
+    "en": "Original save request "
+  },
+  "ui.oura.connected.sync.is.on": {
+    "zh": "Oura已授权 · 持续接入已开启",
+    "en": "Oura connected · Sync is on"
+  },
+  "ui.oura.connected.sync.is.stopped.choose.start": {
+    "zh": "Oura已授权 · 持续接入已停止，可在下方开启",
+    "en": "Oura connected · Sync is stopped. Choose Start sync to resume."
+  },
+  "ui.pairing.pending": {
+    "zh": "腕带配对尚未开放",
+    "en": "Pairing pending"
+  },
+  "ui.preview": {
+    "zh": "预览 ",
+    "en": "Preview "
+  },
+  "ui.previous.page": {
+    "zh": "上一页",
+    "en": "Previous page"
+  },
+  "ui.previous.version": {
+    "zh": "历史版本",
+    "en": "Previous version"
+  },
+  "ui.production.authorized.sources.only": {
+    "zh": "生产模式 · 仅获准范围",
+    "en": "Production · Authorized sources only"
+  },
+  "ui.production.confirmed.operations.only": {
+    "zh": "生产模式 · 仅执行已确认的操作",
+    "en": "Production · Confirmed operations only"
+  },
+  "ui.production.oura.sync.is.on": {
+    "zh": "生产模式 · 按已开启的 Oura 指令保存",
+    "en": "Production · Oura sync is on"
+  },
+  "ui.push.setup.pending": {
+    "zh": "推送接入尚未开放",
+    "en": "Push setup pending"
+  },
+  "ui.quit.normally": {
+    "zh": "正常退出",
+    "en": "Quit normally"
+  },
+  "ui.recent.examinations": {
+    "zh": "最近检查",
+    "en": "Recent examinations"
+  },
+  "ui.remove.this.result.from.the.analysis.its": {
+    "zh": "撤回此结果并更新分析。历史修订可回查。",
+    "en": "Remove this result from the analysis. Its revision history remains available."
+  },
+  "ui.retract.this.examination": {
+    "zh": "撤回这笔检查",
+    "en": "Retract this examination"
+  },
+  "ui.retracted": {
+    "zh": "当前已撤回",
+    "en": "Retracted"
+  },
+  "ui.review.and.save.file": {
+    "zh": "核对并保存文件",
+    "en": "Review and save file"
+  },
+  "ui.revision": {
+    "zh": "修订 ",
+    "en": "Revision "
+  },
+  "ui.s": {
+    "zh": " 秒",
+    "en": " s"
+  },
+  "ui.save.a.new.revision.and.update.the": {
+    "zh": "保存新修订并更新分析。",
+    "en": "Save a new revision and update the analysis."
+  },
+  "ui.save.request": {
+    "zh": "入库原请求 ",
+    "en": "Save request "
+  },
+  "ui.save.this.file.locally": {
+    "zh": "确认把这份文件保存至本地",
+    "en": "Save this file locally"
+  },
+  "ui.saved": {
+    "zh": "已保存",
+    "en": "Saved"
+  },
+  "ui.saved.local.time": {
+    "zh": "提交时间（本机） · ",
+    "en": "Saved (local time) · "
+  },
+  "ui.saved.local.time.2": {
+    "zh": " · 提交时间（本机） ",
+    "en": " · Saved (local time) "
+  },
+  "ui.saved.local.time.3": {
+    "zh": "提交时间（本机） ",
+    "en": "Saved (local time) "
+  },
+  "ui.see.the.record.for.its.provenance": {
+    "zh": "输入依据见记录详情",
+    "en": "See the record for its provenance"
+  },
+  "ui.select.a.device": {
+    "zh": "选择设备",
+    "en": "Select a device"
+  },
+  "ui.selected.file": {
+    "zh": "已选文件",
+    "en": "Selected file"
+  },
+  "ui.setup.required": {
+    "zh": "本空间尚未配置",
+    "en": "Setup required"
+  },
+  "ui.sleep.duration.per.episode.sleep.collection": {
+    "zh": "逐段睡眠时长（睡眠集合）",
+    "en": "Sleep duration per episode (sleep collection)"
+  },
+  "ui.sleep.per.episode": {
+    "zh": "逐段睡眠 ",
+    "en": "Sleep per episode "
+  },
+  "ui.source.unavailable": {
+    "zh": "来源未知",
+    "en": "Source unavailable"
+  },
+  "ui.space": {
+    "zh": "） · ",
+    "en": ") · "
+  },
+  "ui.sync.complete.no.new.records.committed": {
+    "zh": "同步完成 · 无新增记录 · COMMITTED",
+    "en": "Sync complete · No new records · COMMITTED"
+  },
+  "ui.sync.did.not.complete": {
+    "zh": "最近一次同步未完成",
+    "en": "Sync did not complete"
+  },
+  "ui.sync.is.on": {
+    "zh": "持续接入已开启",
+    "en": "Sync is on"
+  },
+  "ui.sync.is.stopped": {
+    "zh": "持续接入已停止",
+    "en": "Sync is stopped"
+  },
+  "ui.synthetic.event": {
+    "zh": "合成事件",
+    "en": "Synthetic event"
+  },
+  "ui.the.app.will.fetch.and.validate.this": {
+    "zh": "将重新抓取并复验该窗口。保存以上范围、对应来源页和历史，本次许可最长 10 分钟。",
+    "en": "The app will fetch and validate this window again. Saving keeps the listed records, source pages and history. Permission lasts up to 10 minutes."
+  },
+  "ui.the.desktop.service.is.unavailable.check.the": {
+    "zh": "本机入口暂不可用；没有确认新的保存结果。",
+    "en": "The desktop service is unavailable. Check the original save request when it reconnects."
+  },
+  "ui.the.original.could.not.be.displayed.select": {
+    "zh": "原件显示失败，请重新选择文件。",
+    "en": "The original could not be displayed. Select the file again."
+  },
+  "ui.this.action.uses.fictional.data.in.the": {
+    "zh": "只操作本机合成验收空间。不会访问真实账号或资料。",
+    "en": "This action uses fictional data in the local demo space."
+  },
+  "ui.this.check.does.not.save.records.or": {
+    "zh": "此次检查不保存观测或原件。",
+    "en": "This check does not save records or source pages."
+  },
+  "ui.this.space.has.no.oura.api.sync": {
+    "zh": "本空间还没有 Oura API 持续入库回执。",
+    "en": "This space has no Oura API sync saves yet."
+  },
+  "ui.time.unavailable": {
+    "zh": "时间未记录",
+    "en": "Time unavailable"
+  },
+  "ui.time.unavailable.2": {
+    "zh": "时间未知",
+    "en": "Time unavailable"
+  },
+  "ui.to": {
+    "zh": " 至 ",
+    "en": " to "
+  },
+  "ui.trust.level.unavailable": {
+    "zh": "信度未知",
+    "en": "Trust level unavailable"
+  },
+  "ui.unavailable": {
+    "zh": "当前不可连接",
+    "en": "Unavailable"
+  },
+  "ui.up.to.200.records.per.page.filters": {
+    "zh": "每页最多200条；筛选覆盖整个Store，历史版本分别显示，不合并来源。",
+    "en": "Up to 200 records per page. Filters include all local versions and sources."
+  },
+  "ui.view.connection": {
+    "zh": "查看连接",
+    "en": "View connection"
+  },
+  "ui.view.record.source.and.version": {
+    "zh": "查看记录的来源与版本",
+    "en": "View record source and version"
+  },
+  "ui.view.records.from.this.save": {
+    "zh": "查看本次保存的数据",
+    "en": "View records from this save"
+  },
+  "ui.view.save": {
+    "zh": "查看保存 ",
+    "en": "View save "
+  },
+  "ui.view.saved.records": {
+    "zh": "查看已保存资产",
+    "en": "View saved records"
+  },
+  "ui.waiting.for.local.records": {
+    "zh": "尚未读取本地记录。",
+    "en": "Waiting for local records."
+  },
+  "ui.waiting.for.provider.app.registration": {
+    "zh": "等待登记此厂商应用",
+    "en": "Waiting for provider app registration"
+  },
+  "ui.waiting.for.saved.inputs": {
+    "zh": "尚未读取当前输入。",
+    "en": "Waiting for saved inputs."
+  },
+  "ui.waiting.for.the.seven.day.trend": {
+    "zh": "尚未取得七日趋势。",
+    "en": "Waiting for the seven-day trend."
+  }
+}

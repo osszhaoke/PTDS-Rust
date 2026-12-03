@@ -1,0 +1,90 @@
+{
+  "14927-8": [
+    "Triglyceride",
+    "SCnc",
+    "Pt",
+    "Ser/Plas",
+    "Qn",
+    ""
+  ],
+  "1920-8": [
+    "Aspartate aminotransferase",
+    "CCnc",
+    "Pt",
+    "Ser/Plas",
+    "Qn",
+    ""
+  ],
+  "2276-4": [
+    "Ferritin",
+    "MCnc",
+    "Pt",
+    "Ser/Plas",
+    "Qn",
+    ""
+  ],
+  "2532-0": [
+    "Lactate dehydrogenase",
+    "CCnc",
+    "Pt",
+    "Ser/Plas",
+    "Qn",
+    ""
+  ],
+  "2571-8": [
+    "Triglyceride",
+    "MCnc",
+    "Pt",
+    "Ser/Plas",
+    "Qn",
+    ""
+  ],
+  "3255-7": [
+    "Fibrinogen",
+    "MCnc",
+    "Pt",
+    "PPP",
+    "Qn",
+    "Coag"
+  ],
+  "44422-4": [
+    "Interleukin 2 receptor alpha chain.soluble",
+    "ACnc",
+    "Pt",
+    "Ser/Plas",
+    "Qn",
+    ""
+  ],
+  "718-7": [
+    "Hemoglobin",
+    "MCnc",
+    "Pt",
+    "Bld",
+    "Qn",
+    ""
+  ],
+  "751-8": [
+    "Neutrophils",
+    "NCnc",
+    "Pt",
+    "Bld",
+    "Qn",
+    "Automated count"
+  ],
+  "777-3": [
+    "Platelets",
+    "NCnc",
+    "Pt",
+    "Bld",
+    "Qn",
+    "Automated count"
+  ],
+  "8310-5": [
+    "Body temperature",
+    "Temp",
+    "Pt",
+    "^Patient",
+    "Qn",
+    ""
+  ]
+}

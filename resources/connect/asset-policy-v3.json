@@ -1,0 +1,10 @@
+{
+  "policy_id": "ptds.synthetic.local-assets",
+  "version": "1",
+  "rights_basis": "SELF_AUTHORED_FIXTURES/1",
+  "foreground_only": true,
+  "retention_deadline": null,
+  "export": true,
+  "encrypted_backup": true,
+  "isolated_restore": true
+}

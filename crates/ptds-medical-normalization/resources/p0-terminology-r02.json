@@ -1,0 +1,2112 @@
+{
+  "approved_coding_count": 0,
+  "baseline_module_sha256": "ad29c1a45d429f11aa3f5eae2e2a2c6c9d0a94ba391d612360410250539fff78",
+  "edition": "loinc-2.83-zhCN5-ucum-2.2-p0-r02",
+  "local_catalog": "SYNTHETIC/1",
+  "locale": {
+    "fields": {
+      "ID": "5",
+      "ISO_COUNTRY": "CN",
+      "ISO_LANGUAGE": "zh",
+      "LANGUAGE_NAME": "Chinese (CHINA)",
+      "PRODUCER": "Lin Zhang, A LOINC volunteer from China"
+    },
+    "record": 5
+  },
+  "loinc_version": "2.83",
+  "manual_only": [
+    {
+      "id": "ARTHRITIS",
+      "names": [
+        "ARTHRITIS",
+        "活动性关节炎"
+      ]
+    },
+    {
+      "id": "CNS_INVOLVEMENT",
+      "names": [
+        "CNS_INVOLVEMENT",
+        "中枢神经系统受累"
+      ]
+    },
+    {
+      "id": "FEVER",
+      "names": [
+        "FEVER",
+        "发热"
+      ]
+    },
+    {
+      "id": "HEMOPHAGOCYTOSIS",
+      "names": [
+        "HEMOPHAGOCYTOSIS",
+        "噬血现象"
+      ]
+    },
+    {
+      "id": "HEMORRHAGE",
+      "names": [
+        "HEMORRHAGE",
+        "出血表现"
+      ]
+    },
+    {
+      "id": "LAB_NOT_OTHERWISE_EXPLAINED",
+      "names": [
+        "LAB_NOT_OTHERWISE_EXPLAINED",
+        "化验异常无其他解释"
+      ]
+    },
+    {
+      "id": "NK_LOW",
+      "names": [
+        "NK_LOW",
+        "NK 细胞活性降低或缺失"
+      ]
+    },
+    {
+      "id": "SJIA_KNOWN_OR_SUSPECTED",
+      "names": [
+        "SJIA_KNOWN_OR_SUSPECTED",
+        "已知或疑似 sJIA"
+      ]
+    },
+    {
+      "id": "SPLENOMEGALY",
+      "names": [
+        "SPLENOMEGALY",
+        "脾大"
+      ]
+    }
+  ],
+  "rule_expert_review": {
+    "R1": "PENDING",
+    "R2": "PENDING",
+    "R3": "PENDING"
+  },
+  "source_tree_sha256": "66f8424d321df6b013a49d83274605e6e9b8e8933cd9b3a2de8bdb49422b36e0",
+  "sources": {
+    "local_basis": {
+      "bytes": 616,
+      "path": "workspace/crates/ptds-medical-normalization/resources/resource-basis-v1.json",
+      "sha256": "e0588f6a1059567afaa5fe8e0718e202df8bba4f85765c4f441cb335fceadd20"
+    },
+    "local_catalog": {
+      "bytes": 10289,
+      "path": "workspace/crates/ptds-medical-normalization/resources/synthetic-catalog-v1.json",
+      "sha256": "0330d394ecf861e3cca433964a897d3acd285f686916f9b5243ae413ba49f8d3"
+    },
+    "locales": {
+      "bytes": 2352,
+      "path": "external/Loinc_2.83/AccessoryFiles/LinguisticVariants/LinguisticVariants.csv",
+      "sha256": "d531712faf330fc53a877995029167e68da9645176388f3afc3aeb9233a02bc9"
+    },
+    "loinc": {
+      "bytes": 84205426,
+      "path": "external/Loinc_2.83/LoincTable/Loinc.csv",
+      "sha256": "5de1463f0fe65d6c97867153b43151a07ce3f8c8a86de681f98e110008032aba"
+    },
+    "loinc_license": {
+      "bytes": 25709,
+      "path": "external/Loinc_2.83/LoincLicense_5.8.txt",
+      "sha256": "05eb5069f8352b0513fe8c911d8a432e8ddc2d09f999b6f153617f2afd16ad85"
+    },
+    "map_to": {
+      "bytes": 122901,
+      "path": "external/Loinc_2.83/LoincTable/MapTo.csv",
+      "sha256": "775bab444c9c617edc7e6cf4e5f775a500f0391956552f40b2635ef7209ceeb0"
+    },
+    "p0_axes": {
+      "bytes": 1095,
+      "path": "workspace/fixtures/p0/candidate-axes.json",
+      "sha256": "bcf9d7556f5ccf5b2d532e04cf08172efbcaf5d83aa0d94583f34ef810d89233"
+    },
+    "ucum": {
+      "bytes": 82776,
+      "path": "external/ucum/2.2/ucum-essence-2.2.xml",
+      "sha256": "dfccea1b5dc284245ebae97edd1dc03c45864da4e87df55bc9851797b4fd0b61"
+    },
+    "ucum_license": {
+      "bytes": 14158,
+      "path": "external/ucum/2.2/UCUM-2.2-LICENSE.md",
+      "sha256": "b7989c84c68b7a80d42aad28cfdd824d756c2f70f26eaf1347d2e49f7838bbdf"
+    },
+    "unit_rules": {
+      "bytes": 4932,
+      "path": "workspace/crates/ptds-medical-normalization/resources/restricted-units-v1.json",
+      "sha256": "cd49a6f43f4303f42eec575e3bf918dc6df046ce08ea598a74ab99a366238e5e"
+    },
+    "zh": {
+      "bytes": 96195744,
+      "path": "external/Loinc_2.83/AccessoryFiles/LinguisticVariants/zhCN5LinguisticVariant.csv",
+      "sha256": "94527f0d89c455c427ac75e2ae6f5f9b19a92534e2b206768375819734a186e5"
+    }
+  },
+  "terms": {
+    "14927-8": {
+      "approved_coding": [],
+      "axes_expected_by_local_candidate": {
+        "COMPONENT": "Triglyceride",
+        "METHOD_TYP": "",
+        "PROPERTY": "SCnc",
+        "SCALE_TYP": "Qn",
+        "SYSTEM": "Ser/Plas",
+        "TIME_ASPCT": "Pt"
+      },
+      "axis_differences": {},
+      "code": "14927-8",
+      "display": {
+        "field": "LONG_COMMON_NAME",
+        "language": "en",
+        "text": "Triglyceride [Moles/volume] in Serum or Plasma"
+      },
+      "disposition": "CANDIDATE_ONLY",
+      "mapping": {
+        "catalog": "SYNTHETIC/1",
+        "dictionary": "P0-METRICS/1",
+        "input_property": "substance concentration",
+        "local_code": "SYN-TG",
+        "local_item": {
+          "local_code": "SYN-TG",
+          "loinc": "2571-8",
+          "methods": [],
+          "metric": "TG",
+          "names": [
+            "Synthetic triglycerides",
+            "TG",
+            "甘油三酯",
+            "三酰甘油"
+          ],
+          "property": "mass concentration",
+          "specimens": [
+            "serum",
+            "plasma",
+            "血清",
+            "血浆"
+          ]
+        },
+        "metric": "TG",
+        "required_calibration": null,
+        "unit_rules": [
+          {
+            "aliases": [
+              "mmol/L"
+            ],
+            "basis": "sjia-mas/0.1:TG:88.57",
+            "canonical": "mg/dL",
+            "factor": [
+              "8857",
+              "100"
+            ],
+            "id": "tg-molar-sjia",
+            "loinc": "14927-8",
+            "metrics": [
+              "TG"
+            ],
+            "offset": [
+              "0",
+              "1"
+            ],
+            "places": 6,
+            "property": "substance concentration"
+          }
+        ]
+      },
+      "official": {
+        "fields": {
+          "AskAtOrderEntry": "",
+          "AssociatedObservations": "95405-7",
+          "CHANGE_REASON_PUBLIC": "",
+          "CHNG_TYPE": "MIN",
+          "CLASS": "CHEM",
+          "CLASSTYPE": "1",
+          "COMMON_ORDER_RANK": "0",
+          "COMMON_TEST_RANK": "2195",
+          "COMPONENT": "Triglyceride",
+          "CONSUMER_NAME": "",
+          "DefinitionDescription": "",
+          "DisplayName": "Triglyceride [Moles/Vol]",
+          "EXAMPLE_UCUM_UNITS": "mmol/L",
+          "EXAMPLE_UNITS": "mmol/L",
+          "EXMPL_ANSWERS": "",
+          "EXTERNAL_COPYRIGHT_LINK": "",
+          "EXTERNAL_COPYRIGHT_NOTICE": "",
+          "FORMULA": "",
+          "HL7_ATTACHMENT_STRUCTURE": "",
+          "HL7_FIELD_SUBFIELD_ID": "",
+          "LOINC_NUM": "14927-8",
+          "LONG_COMMON_NAME": "Triglyceride [Moles/volume] in Serum or Plasma",
+          "METHOD_TYP": "",
+          "ORDER_OBS": "Both",
+          "PROPERTY": "SCnc",
+          "PanelType": "",
+          "RELATEDNAMES2": "Cardio; Cardiology; Chemistry; Heart Disease; Level; Pl; Plasma; Plsm; Point in time; QNT; Quan; Quant; Quantitative; Random; SerP; SerPl; SerPlas; Serum; Serum or plasma; SR; Substance concentration; Tg; Trig; Trigly; Triglycerides; Triglycrides",
+          "SCALE_TYP": "Qn",
+          "SHORTNAME": "Trigl SerPl-sCnc",
+          "STATUS": "ACTIVE",
+          "STATUS_REASON": "",
+          "STATUS_TEXT": "",
+          "SURVEY_QUEST_SRC": "",
+          "SURVEY_QUEST_TEXT": "",
+          "SYSTEM": "Ser/Plas",
+          "TIME_ASPCT": "Pt",
+          "UNITSREQUIRED": "Y",
+          "ValidHL7AttachmentRequest": "",
+          "VersionFirstReleased": "1.0k",
+          "VersionLastChanged": "2.73"
+        },
+        "record": 19752
+      },
+      "official_map_to": [],
+      "official_zh_long_name_present": false,
+      "professional_status": "PENDING",
+      "source_refs": {
+        "chinese": {
+          "LOINC_NUM": "14927-8",
+          "file": "zh",
+          "record": 7317
+        },
+        "english": {
+          "LOINC_NUM": "14927-8",
+          "file": "loinc",
+          "record": 19752
+        },
+        "local_mapping": {
+          "file": "local_catalog",
+          "local_code": "SYN-TG"
+        },
+        "local_units": {
+          "file": "unit_rules",
+          "ids": [
+            "tg-molar-sjia"
+          ]
+        },
+        "replacement_records": []
+      },
+      "translation_row": "PRESENT",
+      "zh_CN_5": {
+        "fields": {
+          "CLASS": "化学试验类",
+          "COMPONENT": "甘油三酯",
+          "ConsumerName": "",
+          "LOINC_NUM": "14927-8",
+          "LONG_COMMON_NAME": "",
+          "LinguisticVariantDisplayName": "",
+          "METHOD_TYP": "",
+          "PROPERTY": "物质的量浓度",
+          "RELATEDNAMES2": "TG;Trigly;甘油三脂;甘油三酸酯;三酸甘油酯;甘油三酸脂;三酸甘油脂 克分子浓度;克分子浓度(单位体积);摩尔浓度;摩尔浓度(单位体积);物质的量浓度(单位体积) 化学;化学检验项目;化学检验项目类;化学类;化学试验;非刺激耐受型化学检验项目;非刺激耐受型化学检验项目类;非刺激耐受型化学试验;非刺激耐受型化学试验类 可用数量表示的;定量性;数值型;数量型;连续数值型标尺 时刻;随机;随意;瞬间 血清或血浆",
+          "SCALE_TYP": "定量型",
+          "SHORTNAME": "",
+          "SYSTEM": "血清/血浆",
+          "TIME_ASPCT": "时间点"
+        },
+        "record": 7317
+      }
+    },
+    "1920-8": {
+      "approved_coding": [],
+      "axes_expected_by_local_candidate": {
+        "COMPONENT": "Aspartate aminotransferase",
+        "METHOD_TYP": "",
+        "PROPERTY": "CCnc",
+        "SCALE_TYP": "Qn",
+        "SYSTEM": "Ser/Plas",
+        "TIME_ASPCT": "Pt"
+      },
+      "axis_differences": {},
+      "code": "1920-8",
+      "display": {
+        "field": "LONG_COMMON_NAME",
+        "language": "en",
+        "text": "Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma"
+      },
+      "disposition": "CANDIDATE_ONLY",
+      "mapping": {
+        "catalog": "SYNTHETIC/1",
+        "dictionary": "P0-METRICS/1",
+        "input_property": "catalytic activity concentration",
+        "local_code": "SYN-AST",
+        "local_item": {
+          "local_code": "SYN-AST",
+          "loinc": "1920-8",
+          "methods": [
+            "catalytic activity",
+            "催化活性"
+          ],
+          "metric": "AST",
+          "names": [
+            "Synthetic AST",
+            "AST",
+            "天门冬氨酸氨基转移酶",
+            "谷草转氨酶",
+            "GOT"
+          ],
+          "property": "catalytic activity concentration",
+          "specimens": [
+            "serum",
+            "plasma",
+            "血清",
+            "血浆"
+          ]
+        },
+        "metric": "AST",
+        "required_calibration": null,
+        "unit_rules": [
+          {
+            "aliases": [
+              "U/L"
+            ],
+            "basis": null,
+            "canonical": "U/L",
+            "factor": [
+              "1",
+              "1"
+            ],
+            "id": "enzyme-catalytic",
+            "loinc": null,
+            "metrics": [
+              "AST",
+              "LDH"
+            ],
+            "offset": [
+              "0",
+              "1"
+            ],
+            "places": 6,
+            "property": null
+          },
+          {
+            "aliases": [
+              "IU/L"
+            ],
+            "basis": "catalytic-U:1-umol/min",
+            "canonical": "U/L",
+            "factor": [
+              "1",
+              "1"
+            ],
+            "id": "enzyme-iu-equivalent",
+            "loinc": null,
+            "metrics": [
+              "AST",
+              "LDH"
+            ],
+            "offset": [
+              "0",
+              "1"
+            ],
+            "places": 6,
+            "property": null
+          }
+        ]
+      },
+      "official": {
+        "fields": {
+          "AskAtOrderEntry": "",
+          "AssociatedObservations": "",
+          "CHANGE_REASON_PUBLIC": "",
+          "CHNG_TYPE": "MIN",
+          "CLASS": "CHEM",
+          "CLASSTYPE": "1",
+          "COMMON_ORDER_RANK": "102",
+          "COMMON_TEST_RANK": "27",
+          "COMPONENT": "Aspartate aminotransferase",
+          "CONSUMER_NAME": "",
+          "DefinitionDescription": "",
+          "DisplayName": "AST [Catalytic activity/Vol]",
+          "EXAMPLE_UCUM_UNITS": "U/L",
+          "EXAMPLE_UNITS": "arb U/L",
+          "EXMPL_ANSWERS": "",
+          "EXTERNAL_COPYRIGHT_LINK": "",
+          "EXTERNAL_COPYRIGHT_NOTICE": "",
+          "FORMULA": "",
+          "HL7_ATTACHMENT_STRUCTURE": "",
+          "HL7_FIELD_SUBFIELD_ID": "",
+          "LOINC_NUM": "1920-8",
+          "LONG_COMMON_NAME": "Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+          "METHOD_TYP": "",
+          "ORDER_OBS": "Both",
+          "PROPERTY": "CCnc",
+          "PanelType": "",
+          "RELATEDNAMES2": "Asp; Aspartate amino transferase; Aspartate transaminase; Aspartic acid; AST; Catalytic Concentration; Chemistry; Glutamic oxaloacetic transaminase; Hepatology; Liver; Pl; Plasma; Plsm; Point in time; QNT; Quan; Quant; Quantitative; Random; SerP; SerPl; SerPlas; Serum; Serum or plasma; SGOT; SR; UniversalLabOrders",
+          "SCALE_TYP": "Qn",
+          "SHORTNAME": "AST SerPl-cCnc",
+          "STATUS": "ACTIVE",
+          "STATUS_REASON": "",
+          "STATUS_TEXT": "",
+          "SURVEY_QUEST_SRC": "",
+          "SURVEY_QUEST_TEXT": "",
+          "SYSTEM": "Ser/Plas",
+          "TIME_ASPCT": "Pt",
+          "UNITSREQUIRED": "Y",
+          "ValidHL7AttachmentRequest": "",
+          "VersionFirstReleased": "1.0",
+          "VersionLastChanged": "2.73"
+        },
+        "record": 24340
+      },
+      "official_map_to": [],
+      "official_zh_long_name_present": false,
+      "professional_status": "PENDING",
+      "source_refs": {
+        "chinese": {
+          "LOINC_NUM": "1920-8",
+          "file": "zh",
+          "record": 11655
+        },
+        "english": {
+          "LOINC_NUM": "1920-8",
+          "file": "loinc",
+          "record": 24340
+        },
+        "local_mapping": {
+          "file": "local_catalog",
+          "local_code": "SYN-AST"
+        },
+        "local_units": {
+          "file": "unit_rules",
+          "ids": [
+            "enzyme-catalytic",
+            "enzyme-iu-equivalent"
+          ]
+        },
+        "replacement_records": []
+      },
+      "translation_row": "PRESENT",
+      "zh_CN_5": {
+        "fields": {
+          "CLASS": "化学试验类",
+          "COMPONENT": "天冬氨酸氨基转移酶",
+          "ConsumerName": "",
+          "LOINC_NUM": "1920-8",
+          "LONG_COMMON_NAME": "",
+          "LinguisticVariantDisplayName": "",
+          "METHOD_TYP": "",
+          "PROPERTY": "催化浓度",
+          "RELATEDNAMES2": "Asp;天冬氨酸;门冬氨酸 AST;SGOT;天冬氨酸转氨酶;天门冬氨酸氨基转移酶;谷氨酸-草酰乙酸氨基转移酶;谷氨酸-草酰乙酸转氨酶;谷草;谷草转氨酶;门冬氨酸氨基转移酶;门冬氨酸转氨酶 催化浓度(单位体积);单位体积内酶的单位数 化学;化学检验项目;化学检验项目类;化学类;化学试验;非刺激耐受型化学检验项目;非刺激耐受型化学检验项目类;非刺激耐受型化学试验;非刺激耐受型化学试验类 可用数量表示的;定量性;数值型;数量型;连续数值型标尺 时刻;随机;随意;瞬间 血清或血浆",
+          "SCALE_TYP": "定量型",
+          "SHORTNAME": "",
+          "SYSTEM": "血清/血浆",
+          "TIME_ASPCT": "时间点"
+        },
+        "record": 11655
+      }
+    },
+    "2276-4": {
+      "approved_coding": [],
+      "axes_expected_by_local_candidate": {
+        "COMPONENT": "Ferritin",
+        "METHOD_TYP": "",
+        "PROPERTY": "MCnc",
+        "SCALE_TYP": "Qn",
+        "SYSTEM": "Ser/Plas",
+        "TIME_ASPCT": "Pt"
+      },
+      "axis_differences": {},
+      "code": "2276-4",
+      "display": {
+        "field": "LONG_COMMON_NAME",
+        "language": "en",
+        "text": "Ferritin [Mass/volume] in Serum or Plasma"
+      },
+      "disposition": "CANDIDATE_ONLY",
+      "mapping": {
+        "catalog": "SYNTHETIC/1",
+        "dictionary": "P0-METRICS/1",
+        "input_property": "mass concentration",
+        "local_code": "SYN-FERRITIN",
+        "local_item": {
+          "local_code": "SYN-FERRITIN",
+          "loinc": "2276-4",
+          "methods": [],
+          "metric": "FERRITIN",
+          "names": [
+            "Synthetic serum ferritin",
+            "FERRITIN",
+            "铁蛋白",
+            "Ferritin",
+            "血清铁蛋白",
+            "FER",
+            "SF"
+          ],
+          "property": "mass concentration",
+          "specimens": [
+            "serum",
+            "plasma",
+            "血清",
+            "血浆"
+          ]
+        },
+        "metric": "FERRITIN",
+        "required_calibration": null,
+        "unit_rules": [
+          {
+            "aliases": [
+              "ng/mL",
+              "µg/L",
+              "μg/L",
+              "ug/L"
+            ],
+            "basis": null,
+            "canonical": "ng/mL",
+            "factor": [
+              "1",
+              "1"
+            ],
+            "id": "ferritin-mass",
+            "loinc": null,
+            "metrics": [
+              "FERRITIN"
+            ],
+            "offset": [
+              "0",
+              "1"
+            ],
+            "places": 6,
+            "property": null
+          }
+        ]
+      },
+      "official": {
+        "fields": {
+          "AskAtOrderEntry": "",
+          "AssociatedObservations": "95405-7",
+          "CHANGE_REASON_PUBLIC": "",
+          "CHNG_TYPE": "MIN",
+          "CLASS": "CHEM",
+          "CLASSTYPE": "1",
+          "COMMON_ORDER_RANK": "95",
+          "COMMON_TEST_RANK": "151",
+          "COMPONENT": "Ferritin",
+          "CONSUMER_NAME": "",
+          "DefinitionDescription": "",
+          "DisplayName": "Ferritin [Mass/Vol]",
+          "EXAMPLE_UCUM_UNITS": "ng/mL",
+          "EXAMPLE_UNITS": "ug/L;ng/mL",
+          "EXMPL_ANSWERS": "",
+          "EXTERNAL_COPYRIGHT_LINK": "",
+          "EXTERNAL_COPYRIGHT_NOTICE": "",
+          "FORMULA": "",
+          "HL7_ATTACHMENT_STRUCTURE": "",
+          "HL7_FIELD_SUBFIELD_ID": "",
+          "LOINC_NUM": "2276-4",
+          "LONG_COMMON_NAME": "Ferritin [Mass/volume] in Serum or Plasma",
+          "METHOD_TYP": "",
+          "ORDER_OBS": "Both",
+          "PROPERTY": "MCnc",
+          "PanelType": "",
+          "RELATEDNAMES2": "Chemistry; Ferr; Level; Mass concentration; Pl; Plasma; Plsm; Point in time; QNT; Quan; Quant; Quantitative; Random; SerP; SerPl; SerPlas; Serum; Serum or plasma; SR; UniversalLabOrders",
+          "SCALE_TYP": "Qn",
+          "SHORTNAME": "Ferritin SerPl-mCnc",
+          "STATUS": "ACTIVE",
+          "STATUS_REASON": "",
+          "STATUS_TEXT": "",
+          "SURVEY_QUEST_SRC": "",
+          "SURVEY_QUEST_TEXT": "",
+          "SYSTEM": "Ser/Plas",
+          "TIME_ASPCT": "Pt",
+          "UNITSREQUIRED": "Y",
+          "ValidHL7AttachmentRequest": "",
+          "VersionFirstReleased": "1.0",
+          "VersionLastChanged": "2.73"
+        },
+        "record": 28224
+      },
+      "official_map_to": [],
+      "official_zh_long_name_present": false,
+      "professional_status": "PENDING",
+      "source_refs": {
+        "chinese": {
+          "LOINC_NUM": "2276-4",
+          "file": "zh",
+          "record": 15036
+        },
+        "english": {
+          "LOINC_NUM": "2276-4",
+          "file": "loinc",
+          "record": 28224
+        },
+        "local_mapping": {
+          "file": "local_catalog",
+          "local_code": "SYN-FERRITIN"
+        },
+        "local_units": {
+          "file": "unit_rules",
+          "ids": [
+            "ferritin-mass"
+          ]
+        },
+        "replacement_records": []
+      },
+      "translation_row": "PRESENT",
+      "zh_CN_5": {
+        "fields": {
+          "CLASS": "化学试验类",
+          "COMPONENT": "铁蛋白",
+          "ConsumerName": "",
+          "LOINC_NUM": "2276-4",
+          "LONG_COMMON_NAME": "",
+          "LinguisticVariantDisplayName": "",
+          "METHOD_TYP": "",
+          "PROPERTY": "质量浓度",
+          "RELATEDNAMES2": "化学;化学检验项目;化学检验项目类;化学类;化学试验;非刺激耐受型化学检验项目;非刺激耐受型化学检验项目类;非刺激耐受型化学试验;非刺激耐受型化学试验类 可用数量表示的;定量性;数值型;数量型;连续数值型标尺 时刻;随机;随意;瞬间 水平;浓度;质量浓度(单位体积) 血清或血浆 铁朊",
+          "SCALE_TYP": "定量型",
+          "SHORTNAME": "",
+          "SYSTEM": "血清/血浆",
+          "TIME_ASPCT": "时间点"
+        },
+        "record": 15036
+      }
+    },
+    "2532-0": {
+      "approved_coding": [],
+      "axes_expected_by_local_candidate": {
+        "COMPONENT": "Lactate dehydrogenase",
+        "METHOD_TYP": "",
+        "PROPERTY": "CCnc",
+        "SCALE_TYP": "Qn",
+        "SYSTEM": "Ser/Plas",
+        "TIME_ASPCT": "Pt"
+      },
+      "axis_differences": {},
+      "code": "2532-0",
+      "display": {
+        "field": "LONG_COMMON_NAME",
+        "language": "en",
+        "text": "Lactate dehydrogenase [Enzymatic activity/volume] in Serum or Plasma"
+      },
+      "disposition": "HOLD_OFFICIAL_STATUS",
+      "mapping": {
+        "catalog": "SYNTHETIC/1",
+        "dictionary": "P0-METRICS/1",
+        "input_property": "catalytic activity concentration",
+        "local_code": "SYN-LDH",
+        "local_item": {
+          "local_code": "SYN-LDH",
+          "loinc": "2532-0",
+          "methods": [
+            "catalytic activity",
+            "催化活性"
+          ],
+          "metric": "LDH",
+          "names": [
+            "Synthetic LDH",
+            "LDH",
+            "乳酸脱氢酶",
+            "LD"
+          ],
+          "property": "catalytic activity concentration",
+          "specimens": [
+            "serum",
+            "plasma",
+            "血清",
+            "血浆"
+          ]
+        },
+        "metric": "LDH",
+        "required_calibration": null,
+        "unit_rules": [
+          {
+            "aliases": [
+              "U/L"
+            ],
+            "basis": null,
+            "canonical": "U/L",
+            "factor": [
+              "1",
+              "1"
+            ],
+            "id": "enzyme-catalytic",
+            "loinc": null,
+            "metrics": [
+              "AST",
+              "LDH"
+            ],
+            "offset": [
+              "0",
+              "1"
+            ],
+            "places": 6,
+            "property": null
+          },
+          {
+            "aliases": [
+              "IU/L"
+            ],
+            "basis": "catalytic-U:1-umol/min",
+            "canonical": "U/L",
+            "factor": [
+              "1",
+              "1"
+            ],
+            "id": "enzyme-iu-equivalent",
+            "loinc": null,
+            "metrics": [
+              "AST",
+              "LDH"
+            ],
+            "offset": [
+              "0",
+              "1"
+            ],
+            "places": 6,
+            "property": null
+          }
+        ]
+      },
+      "official": {
+        "fields": {
+          "AskAtOrderEntry": "",
+          "AssociatedObservations": "",
+          "CHANGE_REASON_PUBLIC": "",
+          "CHNG_TYPE": "MIN",
+          "CLASS": "CHEM",
+          "CLASSTYPE": "1",
+          "COMMON_ORDER_RANK": "123",
+          "COMMON_TEST_RANK": "238",
+          "COMPONENT": "Lactate dehydrogenase",
+          "CONSUMER_NAME": "",
+          "DefinitionDescription": "",
+          "DisplayName": "LDH [Catalytic activity/Vol]",
+          "EXAMPLE_UCUM_UNITS": "U/L",
+          "EXAMPLE_UNITS": "arb U/L",
+          "EXMPL_ANSWERS": "",
+          "EXTERNAL_COPYRIGHT_LINK": "",
+          "EXTERNAL_COPYRIGHT_NOTICE": "",
+          "FORMULA": "",
+          "HL7_ATTACHMENT_STRUCTURE": "",
+          "HL7_FIELD_SUBFIELD_ID": "",
+          "LOINC_NUM": "2532-0",
+          "LONG_COMMON_NAME": "Lactate dehydrogenase [Enzymatic activity/volume] in Serum or Plasma",
+          "METHOD_TYP": "",
+          "ORDER_OBS": "Both",
+          "PROPERTY": "CCnc",
+          "PanelType": "",
+          "RELATEDNAMES2": "2-Hydroxypropanoic acid; 2-hydroxy-propionate; 2-hydroxy-propionic acid; Catalytic Concentration; Chemistry; Dehydrog; Dehyrdogenase; L.D.H; Lact; Lactic acid; Lactic acid dehydrogenase; LD; LDH; L-lactate; L-lactate dehydrogenase; Pl; Plasma; Plsm; Point in time; QNT; Quan; Quant; Quantitative; Random; SerP; SerPl; SerPlas; Serum; Serum or plasma; SR; Tumor marker",
+          "SCALE_TYP": "Qn",
+          "SHORTNAME": "LDH SerPl-cCnc",
+          "STATUS": "DISCOURAGED",
+          "STATUS_REASON": "",
+          "STATUS_TEXT": "Because there is a 3-fold difference in normal range between L>P and P>L methods, the use of the methodless term is not recommended.",
+          "SURVEY_QUEST_SRC": "",
+          "SURVEY_QUEST_TEXT": "",
+          "SYSTEM": "Ser/Plas",
+          "TIME_ASPCT": "Pt",
+          "UNITSREQUIRED": "Y",
+          "ValidHL7AttachmentRequest": "",
+          "VersionFirstReleased": "1.0",
+          "VersionLastChanged": "2.73"
+        },
+        "record": 30991
+      },
+      "official_map_to": [
+        {
+          "fields": {
+            "COMMENT": "",
+            "LOINC": "2532-0",
+            "MAP_TO": "14804-9"
+          },
+          "record": 2090
+        },
+        {
+          "fields": {
+            "COMMENT": "",
+            "LOINC": "2532-0",
+            "MAP_TO": "14805-6"
+          },
+          "record": 2091
+        }
+      ],
+      "official_zh_long_name_present": false,
+      "professional_status": "PENDING",
+      "source_refs": {
+        "chinese": {
+          "LOINC_NUM": "2532-0",
+          "file": "zh",
+          "record": 17457
+        },
+        "english": {
+          "LOINC_NUM": "2532-0",
+          "file": "loinc",
+          "record": 30991
+        },
+        "local_mapping": {
+          "file": "local_catalog",
+          "local_code": "SYN-LDH"
+        },
+        "local_units": {
+          "file": "unit_rules",
+          "ids": [
+            "enzyme-catalytic",
+            "enzyme-iu-equivalent"
+          ]
+        },
+        "replacement_records": [
+          {
+            "file": "map_to",
+            "record": 2090
+          },
+          {
+            "file": "map_to",
+            "record": 2091
+          }
+        ]
+      },
+      "translation_row": "PRESENT",
+      "zh_CN_5": {
+        "fields": {
+          "CLASS": "化学试验类",
+          "COMPONENT": "乳酸脱氢酶",
+          "ConsumerName": "",
+          "LOINC_NUM": "2532-0",
+          "LONG_COMMON_NAME": "",
+          "LinguisticVariantDisplayName": "",
+          "METHOD_TYP": "",
+          "PROPERTY": "催化浓度",
+          "RELATEDNAMES2": "2-羟基-丙酸;Lact;L-乳酸 L.D.H;LD;LDH;L-乳酸脱氢酶 催化浓度(单位体积);单位体积内酶的单位数 化学;化学检验项目;化学检验项目类;化学类;化学试验;非刺激耐受型化学检验项目;非刺激耐受型化学检验项目类;非刺激耐受型化学试验;非刺激耐受型化学试验类 去氢酶 可用数量表示的;定量性;数值型;数量型;连续数值型标尺 时刻;随机;随意;瞬间 血清或血浆",
+          "SCALE_TYP": "定量型",
+          "SHORTNAME": "",
+          "SYSTEM": "血清/血浆",
+          "TIME_ASPCT": "时间点"
+        },
+        "record": 17457
+      }
+    },
+    "2571-8": {
+      "approved_coding": [],
+      "axes_expected_by_local_candidate": {
+        "COMPONENT": "Triglyceride",
+        "METHOD_TYP": "",
+        "PROPERTY": "MCnc",
+        "SCALE_TYP": "Qn",
+        "SYSTEM": "Ser/Plas",
+        "TIME_ASPCT": "Pt"
+      },
+      "axis_differences": {},
+      "code": "2571-8",
+      "display": {
+        "field": "LONG_COMMON_NAME",
+        "language": "en",
+        "text": "Triglyceride [Mass/volume] in Serum or Plasma"
+      },
+      "disposition": "CANDIDATE_ONLY",
+      "mapping": {
+        "catalog": "SYNTHETIC/1",
+        "dictionary": "P0-METRICS/1",
+        "input_property": "mass concentration",
+        "local_code": "SYN-TG",
+        "local_item": {
+          "local_code": "SYN-TG",
+          "loinc": "2571-8",
+          "methods": [],
+          "metric": "TG",
+          "names": [
+            "Synthetic triglycerides",
+            "TG",
+            "甘油三酯",
+            "三酰甘油"
+          ],
+          "property": "mass concentration",
+          "specimens": [
+            "serum",
+            "plasma",
+            "血清",
+            "血浆"
+          ]
+        },
+        "metric": "TG",
+        "required_calibration": null,
+        "unit_rules": [
+          {
+            "aliases": [
+              "mg/dL"
+            ],
+            "basis": null,
+            "canonical": "mg/dL",
+            "factor": [
+              "1",
+              "1"
+            ],
+            "id": "tg-mass",
+            "loinc": null,
+            "metrics": [
+              "TG"
+            ],
+            "offset": [
+              "0",
+              "1"
+            ],
+            "places": 6,
+            "property": null
+          }
+        ]
+      },
+      "official": {
+        "fields": {
+          "AskAtOrderEntry": "",
+          "AssociatedObservations": "95405-7",
+          "CHANGE_REASON_PUBLIC": "",
+          "CHNG_TYPE": "MIN",
+          "CLASS": "CHEM",
+          "CLASSTYPE": "1",
+          "COMMON_ORDER_RANK": "134",
+          "COMMON_TEST_RANK": "66",
+          "COMPONENT": "Triglyceride",
+          "CONSUMER_NAME": "",
+          "DefinitionDescription": "",
+          "DisplayName": "Triglyceride [Mass/Vol]",
+          "EXAMPLE_UCUM_UNITS": "mg/dL",
+          "EXAMPLE_UNITS": "mg/dL",
+          "EXMPL_ANSWERS": "",
+          "EXTERNAL_COPYRIGHT_LINK": "",
+          "EXTERNAL_COPYRIGHT_NOTICE": "",
+          "FORMULA": "",
+          "HL7_ATTACHMENT_STRUCTURE": "",
+          "HL7_FIELD_SUBFIELD_ID": "",
+          "LOINC_NUM": "2571-8",
+          "LONG_COMMON_NAME": "Triglyceride [Mass/volume] in Serum or Plasma",
+          "METHOD_TYP": "",
+          "ORDER_OBS": "Both",
+          "PROPERTY": "MCnc",
+          "PanelType": "",
+          "RELATEDNAMES2": "Cardio; Cardiology; Chemistry; Heart Disease; Level; Mass concentration; Pl; Plasma; Plsm; Point in time; QNT; Quan; Quant; Quantitative; Random; SerP; SerPl; SerPlas; Serum; Serum or plasma; SR; Tg; Trig; Trigly; Triglycerides; Triglycrides; UniversalLabOrders",
+          "SCALE_TYP": "Qn",
+          "SHORTNAME": "Trigl SerPl-mCnc",
+          "STATUS": "ACTIVE",
+          "STATUS_REASON": "",
+          "STATUS_TEXT": "",
+          "SURVEY_QUEST_SRC": "",
+          "SURVEY_QUEST_TEXT": "",
+          "SYSTEM": "Ser/Plas",
+          "TIME_ASPCT": "Pt",
+          "UNITSREQUIRED": "Y",
+          "ValidHL7AttachmentRequest": "",
+          "VersionFirstReleased": "1.0",
+          "VersionLastChanged": "2.73"
+        },
+        "record": 31411
+      },
+      "official_map_to": [],
+      "official_zh_long_name_present": false,
+      "professional_status": "PENDING",
+      "source_refs": {
+        "chinese": {
+          "LOINC_NUM": "2571-8",
+          "file": "zh",
+          "record": 17840
+        },
+        "english": {
+          "LOINC_NUM": "2571-8",
+          "file": "loinc",
+          "record": 31411
+        },
+        "local_mapping": {
+          "file": "local_catalog",
+          "local_code": "SYN-TG"
+        },
+        "local_units": {
+          "file": "unit_rules",
+          "ids": [
+            "tg-mass"
+          ]
+        },
+        "replacement_records": []
+      },
+      "translation_row": "PRESENT",
+      "zh_CN_5": {
+        "fields": {
+          "CLASS": "化学试验类",
+          "COMPONENT": "甘油三酯",
+          "ConsumerName": "",
+          "LOINC_NUM": "2571-8",
+          "LONG_COMMON_NAME": "",
+          "LinguisticVariantDisplayName": "",
+          "METHOD_TYP": "",
+          "PROPERTY": "质量浓度",
+          "RELATEDNAMES2": "TG;Trigly;甘油三脂;甘油三酸酯;三酸甘油酯;甘油三酸脂;三酸甘油脂 化学;化学检验项目;化学检验项目类;化学类;化学试验;非刺激耐受型化学检验项目;非刺激耐受型化学检验项目类;非刺激耐受型化学试验;非刺激耐受型化学试验类 可用数量表示的;定量性;数值型;数量型;连续数值型标尺 时刻;随机;随意;瞬间 水平;浓度;质量浓度(单位体积) 血清或血浆",
+          "SCALE_TYP": "定量型",
+          "SHORTNAME": "",
+          "SYSTEM": "血清/血浆",
+          "TIME_ASPCT": "时间点"
+        },
+        "record": 17840
+      }
+    },
+    "3255-7": {
+      "approved_coding": [],
+      "axes_expected_by_local_candidate": {
+        "COMPONENT": "Fibrinogen",
+        "METHOD_TYP": "Coag",
+        "PROPERTY": "MCnc",
+        "SCALE_TYP": "Qn",
+        "SYSTEM": "PPP",
+        "TIME_ASPCT": "Pt"
+      },
+      "axis_differences": {},
+      "code": "3255-7",
+      "display": {
+        "field": "LONG_COMMON_NAME",
+        "language": "en",
+        "text": "Fibrinogen [Mass/volume] in Platelet poor plasma by Coagulation assay"
+      },
+      "disposition": "CANDIDATE_ONLY",
+      "mapping": {
+        "catalog": "SYNTHETIC/1",
+        "dictionary": "P0-METRICS/1",
+        "input_property": "mass concentration",
+        "local_code": "SYN-FIB",
+        "local_item": {
+          "local_code": "SYN-FIB",
+          "loinc": "3255-7",
+          "methods": [
+            "clotting assay",
+            "凝血法"
+          ],
+          "metric": "FIB",
+          "names": [
+            "Synthetic fibrinogen",
+            "FIB",
+            "纤维蛋白原",
+            "Fibrinogen",
+            "Fg"
+          ],
+          "property": "mass concentration",
+          "specimens": [
+            "platelet-poor plasma",
+            "乏血小板血浆"
+          ]
+        },
+        "metric": "FIB",
+        "required_calibration": null,
+        "unit_rules": [
+          {
+            "aliases": [
+              "mg/dL"
+            ],
+            "basis": null,
+            "canonical": "mg/dL",
+            "factor": [
+              "1",
+              "1"
+            ],
+            "id": "fib-mass",
+            "loinc": null,
+            "metrics": [
+              "FIB"
+            ],
+            "offset": [
+              "0",
+              "1"
+            ],
+            "places": 6,
+            "property": null
+          },
+          {
+            "aliases": [
+              "g/L"
+            ],
+            "basis": null,
+            "canonical": "mg/dL",
+            "factor": [
+              "100",
+              "1"
+            ],
+            "id": "fib-g-l",
+            "loinc": null,
+            "metrics": [
+              "FIB"
+            ],
+            "offset": [
+              "0",
+              "1"
+            ],
+            "places": 6,
+            "property": null
+          }
+        ]
+      },
+      "official": {
+        "fields": {
+          "AskAtOrderEntry": "",
+          "AssociatedObservations": "",
+          "CHANGE_REASON_PUBLIC": "",
+          "CHNG_TYPE": "MIN",
+          "CLASS": "COAG",
+          "CLASSTYPE": "1",
+          "COMMON_ORDER_RANK": "155",
+          "COMMON_TEST_RANK": "303",
+          "COMPONENT": "Fibrinogen",
+          "CONSUMER_NAME": "",
+          "DefinitionDescription": "",
+          "DisplayName": "Fibrinogen Coag (PPP) [Mass/Vol]",
+          "EXAMPLE_UCUM_UNITS": "mg/dL",
+          "EXAMPLE_UNITS": "g/L;mg/dL",
+          "EXMPL_ANSWERS": "",
+          "EXTERNAL_COPYRIGHT_LINK": "",
+          "EXTERNAL_COPYRIGHT_NOTICE": "",
+          "FORMULA": "",
+          "HL7_ATTACHMENT_STRUCTURE": "",
+          "HL7_FIELD_SUBFIELD_ID": "",
+          "LOINC_NUM": "3255-7",
+          "LONG_COMMON_NAME": "Fibrinogen [Mass/volume] in Platelet poor plasma by Coagulation assay",
+          "METHOD_TYP": "Coag",
+          "ORDER_OBS": "Both",
+          "PROPERTY": "MCnc",
+          "PanelType": "",
+          "RELATEDNAMES2": "Clot; Clottable; COAGULATION; Coagulation assay; Coagulation factor I; FGN; Hematology; Heme; Level; Mass concentration; Plas; Platelet poor plasma; Point in time; QNT; Quan; Quant; Quantitative; Random; Tilt tube; UniversalLabOrders",
+          "SCALE_TYP": "Qn",
+          "SHORTNAME": "Fibrinogen PPP-mCnc",
+          "STATUS": "ACTIVE",
+          "STATUS_REASON": "",
+          "STATUS_TEXT": "",
+          "SURVEY_QUEST_SRC": "",
+          "SURVEY_QUEST_TEXT": "",
+          "SYSTEM": "PPP",
+          "TIME_ASPCT": "Pt",
+          "UNITSREQUIRED": "Y",
+          "ValidHL7AttachmentRequest": "",
+          "VersionFirstReleased": "1.0",
+          "VersionLastChanged": "2.73"
+        },
+        "record": 38941
+      },
+      "official_map_to": [],
+      "official_zh_long_name_present": false,
+      "professional_status": "PENDING",
+      "source_refs": {
+        "chinese": {
+          "LOINC_NUM": "3255-7",
+          "file": "zh",
+          "record": 24476
+        },
+        "english": {
+          "LOINC_NUM": "3255-7",
+          "file": "loinc",
+          "record": 38941
+        },
+        "local_mapping": {
+          "file": "local_catalog",
+          "local_code": "SYN-FIB"
+        },
+        "local_units": {
+          "file": "unit_rules",
+          "ids": [
+            "fib-mass",
+            "fib-g-l"
+          ]
+        },
+        "replacement_records": []
+      },
+      "translation_row": "PRESENT",
+      "zh_CN_5": {
+        "fields": {
+          "CLASS": "凝血功能试验类",
+          "COMPONENT": "纤维蛋白原",
+          "ConsumerName": "",
+          "LOINC_NUM": "3255-7",
+          "LONG_COMMON_NAME": "",
+          "LinguisticVariantDisplayName": "",
+          "METHOD_TYP": "凝血功能分析",
+          "PROPERTY": "质量浓度",
+          "RELATEDNAMES2": "FGN;凝血因子 I;第一凝血因子;第一因子;纤维朊原;血纤维蛋白原 乏血小板血浆;Platelet poor plasma;PPP 倾斜试管;倾斜试管法;凝固测定;凝血功能测定;凝血测定;快速凝固试验;快速凝血试验;快速凝集试验 凝血功能;凝血功能试验;凝血过程;血液凝固;血液凝固功能;血液凝固过程 可用数量表示的;定量性;数值型;数量型;连续数值型标尺 时刻;随机;随意;瞬间 水平;浓度;质量浓度(单位体积)",
+          "SCALE_TYP": "定量型",
+          "SHORTNAME": "",
+          "SYSTEM": "贫血小板血浆",
+          "TIME_ASPCT": "时间点"
+        },
+        "record": 24476
+      }
+    },
+    "44422-4": {
+      "approved_coding": [],
+      "axes_expected_by_local_candidate": {
+        "COMPONENT": "Interleukin 2 receptor alpha chain.soluble",
+        "METHOD_TYP": "",
+        "PROPERTY": "ACnc",
+        "SCALE_TYP": "Qn",
+        "SYSTEM": "Ser/Plas",
+        "TIME_ASPCT": "Pt"
+      },
+      "axis_differences": {},
+      "code": "44422-4",
+      "display": {
+        "field": "LONG_COMMON_NAME",
+        "language": "en",
+        "text": "Interleukin 2 receptor alpha chain soluble [Units/volume] in Serum or Plasma"
+      },
+      "disposition": "CANDIDATE_ONLY",
+      "mapping": {
+        "catalog": "SYNTHETIC/1",
+        "dictionary": "P0-METRICS/1",
+        "input_property": "arbitrary unit concentration",
+        "local_code": "SYN-SCD25",
+        "local_item": {
+          "local_code": "SYN-SCD25",
+          "loinc": "44422-4",
+          "methods": [
+            "IL2R alpha immunoassay",
+            "IL2R α链免疫测定"
+          ],
+          "metric": "SCD25",
+          "names": [
+            "Synthetic soluble CD25",
+            "SCD25",
+            "可溶性 CD25（sIL-2R）",
+            "sCD25",
+            "sIL-2R",
+            "可溶性白介素2受体",
+            "可溶性CD25"
+          ],
+          "property": "arbitrary unit concentration",
+          "specimens": [
+            "serum",
+            "plasma",
+            "血清",
+            "血浆"
+          ]
+        },
+        "metric": "SCD25",
+        "required_calibration": "SYN-CD25-CAL/1",
+        "unit_rules": [
+          {
+            "aliases": [
+              "U/mL"
+            ],
+            "basis": null,
+            "canonical": "U/mL",
+            "factor": [
+              "1",
+              "1"
+            ],
+            "id": "assay-arbitrary",
+            "loinc": null,
+            "metrics": [
+              "SCD25"
+            ],
+            "offset": [
+              "0",
+              "1"
+            ],
+            "places": 6,
+            "property": null
+          }
+        ]
+      },
+      "official": {
+        "fields": {
+          "AskAtOrderEntry": "",
+          "AssociatedObservations": "",
+          "CHANGE_REASON_PUBLIC": "",
+          "CHNG_TYPE": "MIN",
+          "CLASS": "CHEM",
+          "CLASSTYPE": "1",
+          "COMMON_ORDER_RANK": "0",
+          "COMMON_TEST_RANK": "9325",
+          "COMPONENT": "Interleukin 2 receptor alpha chain.soluble",
+          "CONSUMER_NAME": "",
+          "DefinitionDescription": "",
+          "DisplayName": "Interleukin 2 receptor alpha chain soluble Qn",
+          "EXAMPLE_UCUM_UNITS": "[arb'U]/mL",
+          "EXAMPLE_UNITS": "arb U/mL",
+          "EXMPL_ANSWERS": "",
+          "EXTERNAL_COPYRIGHT_LINK": "",
+          "EXTERNAL_COPYRIGHT_NOTICE": "",
+          "FORMULA": "",
+          "HL7_ATTACHMENT_STRUCTURE": "",
+          "HL7_FIELD_SUBFIELD_ID": "",
+          "LOINC_NUM": "44422-4",
+          "LONG_COMMON_NAME": "Interleukin 2 receptor alpha chain soluble [Units/volume] in Serum or Plasma",
+          "METHOD_TYP": "",
+          "ORDER_OBS": "Both",
+          "PROPERTY": "ACnc",
+          "PanelType": "",
+          "RELATEDNAMES2": "Alfa; Arbitrary concentration; Chains; Chemistry; Chn; Costimulator; II; IL; IL2; IL-2; IL-2 sRα; IL2R; IL-2R; Il2Recep; ILR2; Lymphocyte Mitogenic Factor; Pl; Plasma; Plsm; Point in time; QNT; Quan; Quant; Quantitative; Random; Rec; Recept; Receptors; Recp; Recptr; SerP; SerPl; SerPlas; Serum; Serum or plasma; Sol IL2RA; SR; T-Cell Growth Factor; T-Cell Stimulating Factor; TCGF; Thymocyte Stimulating Factor",
+          "SCALE_TYP": "Qn",
+          "SHORTNAME": "Sol IL2RA SerPl-aCnc",
+          "STATUS": "ACTIVE",
+          "STATUS_REASON": "",
+          "STATUS_TEXT": "",
+          "SURVEY_QUEST_SRC": "",
+          "SURVEY_QUEST_TEXT": "",
+          "SYSTEM": "Ser/Plas",
+          "TIME_ASPCT": "Pt",
+          "UNITSREQUIRED": "N",
+          "ValidHL7AttachmentRequest": "",
+          "VersionFirstReleased": "2.17",
+          "VersionLastChanged": "2.73"
+        },
+        "record": 51900
+      },
+      "official_map_to": [],
+      "official_zh_long_name_present": false,
+      "professional_status": "PENDING",
+      "source_refs": {
+        "chinese": {
+          "LOINC_NUM": "44422-4",
+          "file": "zh",
+          "record": 36525
+        },
+        "english": {
+          "LOINC_NUM": "44422-4",
+          "file": "loinc",
+          "record": 51900
+        },
+        "local_mapping": {
+          "file": "local_catalog",
+          "local_code": "SYN-SCD25"
+        },
+        "local_units": {
+          "file": "unit_rules",
+          "ids": [
+            "assay-arbitrary"
+          ]
+        },
+        "replacement_records": []
+      },
+      "translation_row": "PRESENT",
+      "zh_CN_5": {
+        "fields": {
+          "CLASS": "化学试验类",
+          "COMPONENT": "白细胞介素 2 受体 Alpha 链.可溶性",
+          "ConsumerName": "",
+          "LOINC_NUM": "44422-4",
+          "LONG_COMMON_NAME": "",
+          "LinguisticVariantDisplayName": "",
+          "METHOD_TYP": "",
+          "PROPERTY": "任意型浓度",
+          "RELATEDNAMES2": "Ⅱ II IL Il2;IL-2;T 细胞刺激因子;T 细胞生长因子;TCGF;共刺激因子;淋巴细胞丝裂原因子;淋巴细胞有丝分裂原因子;白介素 2;白介素-2;白细胞介素-2;胸腺细胞刺激因子 IL2R;IL-2R;ILR2;白介素 2 受体;白介素-2 受体;白细胞介素-2 受体 Sol IL2RA;可溶性白介素 2 受体 Alpha 链;可溶性白介素 2 受体α链;可溶性白介素-2 受体 Alpha 链;可溶性白介素-2 受体α链;可溶性白细胞介素 2 受体 Alpha 链;可溶性白细胞介素 2 受体α链;可溶性白细胞介素-2 受体 Alpha 链;可溶性白细胞介素-2 受体α链;白介素 2 受体 Alpha 链.可溶性;白介素 2 受体α链.可溶性;白介素-2 受体 Alpha 链.可溶性;白介素-2 受体α链.可溶性;白细胞介素 2 受体α链.可溶性;白细胞介素-2 受体 A α 任意型浓度(单位体积);任意浓度;单位体积的任意单位数;人工型浓度 化学;化学检验项目;化学检验项目类;化学类;化学试验;非刺激耐受型化学检验项目;非刺激耐受型化学检验项目类;非刺激耐受型化学试验;非刺激耐受型化学试验类 可用数量表示的;定量性;数值型;数量型;连续数值型标尺 时刻;随机;随意;瞬间 白介 白介素 白细胞介素（Interleukin，白介素，IL） 血清或血浆 阿尔法",
+          "SCALE_TYP": "定量型",
+          "SHORTNAME": "",
+          "SYSTEM": "血清/血浆",
+          "TIME_ASPCT": "时间点"
+        },
+        "record": 36525
+      }
+    },
+    "718-7": {
+      "approved_coding": [],
+      "axes_expected_by_local_candidate": {
+        "COMPONENT": "Hemoglobin",
+        "METHOD_TYP": "",
+        "PROPERTY": "MCnc",
+        "SCALE_TYP": "Qn",
+        "SYSTEM": "Bld",
+        "TIME_ASPCT": "Pt"
+      },
+      "axis_differences": {},
+      "code": "718-7",
+      "display": {
+        "field": "LONG_COMMON_NAME",
+        "language": "en",
+        "text": "Hemoglobin [Mass/volume] in Blood"
+      },
+      "disposition": "CANDIDATE_ONLY",
+      "mapping": {
+        "catalog": "SYNTHETIC/1",
+        "dictionary": "P0-METRICS/1",
+        "input_property": "mass concentration",
+        "local_code": "SYN-HB",
+        "local_item": {
+          "local_code": "SYN-HB",
+          "loinc": "718-7",
+          "methods": [],
+          "metric": "HB",
+          "names": [
+            "Synthetic total hemoglobin",
+            "HB",
+            "血红蛋白",
+            "Hb",
+            "HGB",
+            "血红蛋白浓度",
+            "血红蛋白量"
+          ],
+          "property": "mass concentration",
+          "specimens": [
+            "whole blood",
+            "全血"
+          ]
+        },
+        "metric": "HB",
+        "required_calibration": null,
+        "unit_rules": [
+          {
+            "aliases": [
+              "g/L"
+            ],
+            "basis": null,
+            "canonical": "g/L",
+            "factor": [
+              "1",
+              "1"
+            ],
+            "id": "hb-mass",
+            "loinc": null,
+            "metrics": [
+              "HB"
+            ],
+            "offset": [
+              "0",
+              "1"
+            ],
+            "places": 6,
+            "property": null
+          },
+          {
+            "aliases": [
+              "g/dL"
+            ],
+            "basis": null,
+            "canonical": "g/L",
+            "factor": [
+              "10",
+              "1"
+            ],
+            "id": "hb-g-dl",
+            "loinc": null,
+            "metrics": [
+              "HB"
+            ],
+            "offset": [
+              "0",
+              "1"
+            ],
+            "places": 6,
+            "property": null
+          }
+        ]
+      },
+      "official": {
+        "fields": {
+          "AskAtOrderEntry": "",
+          "AssociatedObservations": "",
+          "CHANGE_REASON_PUBLIC": "",
+          "CHNG_TYPE": "MIN",
+          "CLASS": "HEM/BC",
+          "CLASSTYPE": "1",
+          "COMMON_ORDER_RANK": "66",
+          "COMMON_TEST_RANK": "17",
+          "COMPONENT": "Hemoglobin",
+          "CONSUMER_NAME": "",
+          "DefinitionDescription": "",
+          "DisplayName": "Hemoglobin (Bld) [Mass/Vol]",
+          "EXAMPLE_UCUM_UNITS": "g/dL",
+          "EXAMPLE_UNITS": "g/dL",
+          "EXMPL_ANSWERS": "",
+          "EXTERNAL_COPYRIGHT_LINK": "",
+          "EXTERNAL_COPYRIGHT_NOTICE": "",
+          "FORMULA": "",
+          "HL7_ATTACHMENT_STRUCTURE": "",
+          "HL7_FIELD_SUBFIELD_ID": "",
+          "LOINC_NUM": "718-7",
+          "LONG_COMMON_NAME": "Hemoglobin [Mass/volume] in Blood",
+          "METHOD_TYP": "",
+          "ORDER_OBS": "Both",
+          "PROPERTY": "MCnc",
+          "PanelType": "",
+          "RELATEDNAMES2": "Blood; Haemoglobin; Hb; HEMATOLOGY/CELL COUNTS; Hgb; Level; Mass concentration; Point in time; QNT; Quan; Quant; Quantitative; Random; UniversalLabOrders; WB; Whole blood",
+          "SCALE_TYP": "Qn",
+          "SHORTNAME": "Hgb Bld-mCnc",
+          "STATUS": "ACTIVE",
+          "STATUS_REASON": "",
+          "STATUS_TEXT": "",
+          "SURVEY_QUEST_SRC": "",
+          "SURVEY_QUEST_TEXT": "",
+          "SYSTEM": "Bld",
+          "TIME_ASPCT": "Pt",
+          "UNITSREQUIRED": "Y",
+          "ValidHL7AttachmentRequest": "",
+          "VersionFirstReleased": "1.0",
+          "VersionLastChanged": "2.73"
+        },
+        "record": 81935
+      },
+      "official_map_to": [],
+      "official_zh_long_name_present": false,
+      "professional_status": "PENDING",
+      "source_refs": {
+        "chinese": {
+          "LOINC_NUM": "718-7",
+          "file": "zh",
+          "record": 59406
+        },
+        "english": {
+          "LOINC_NUM": "718-7",
+          "file": "loinc",
+          "record": 81935
+        },
+        "local_mapping": {
+          "file": "local_catalog",
+          "local_code": "SYN-HB"
+        },
+        "local_units": {
+          "file": "unit_rules",
+          "ids": [
+            "hb-mass",
+            "hb-g-dl"
+          ]
+        },
+        "replacement_records": []
+      },
+      "translation_row": "PRESENT",
+      "zh_CN_5": {
+        "fields": {
+          "CLASS": "血液学/细胞计数类",
+          "COMPONENT": "血红蛋白",
+          "ConsumerName": "",
+          "LOINC_NUM": "718-7",
+          "LONG_COMMON_NAME": "",
+          "LinguisticVariantDisplayName": "",
+          "METHOD_TYP": "",
+          "PROPERTY": "质量浓度",
+          "RELATEDNAMES2": "可用数量表示的;定量性;数值型;数量型;连续数值型标尺 时刻;随机;随意;瞬间 氧血红蛋白;血红朊;血红素;血色素 水平;浓度;质量浓度(单位体积) 血;血液 血液学/细胞计数;血液学与细胞计数",
+          "SCALE_TYP": "定量型",
+          "SHORTNAME": "",
+          "SYSTEM": "全血",
+          "TIME_ASPCT": "时间点"
+        },
+        "record": 59406
+      }
+    },
+    "751-8": {
+      "approved_coding": [],
+      "axes_expected_by_local_candidate": {
+        "COMPONENT": "Neutrophils",
+        "METHOD_TYP": "Automated count",
+        "PROPERTY": "NCnc",
+        "SCALE_TYP": "Qn",
+        "SYSTEM": "Bld",
+        "TIME_ASPCT": "Pt"
+      },
+      "axis_differences": {},
+      "code": "751-8",
+      "display": {
+        "field": "LONG_COMMON_NAME",
+        "language": "en",
+        "text": "Neutrophils [#/volume] in Blood by Automated count"
+      },
+      "disposition": "CANDIDATE_ONLY",
+      "mapping": {
+        "catalog": "SYNTHETIC/1",
+        "dictionary": "P0-METRICS/1",
+        "input_property": "number concentration",
+        "local_code": "SYN-ANC",
+        "local_item": {
+          "local_code": "SYN-ANC",
+          "loinc": "751-8",
+          "methods": [
+            "automated count",
+            "自动计数"
+          ],
+          "metric": "ANC",
+          "names": [
+            "Synthetic absolute neutrophil count",
+            "ANC",
+            "中性粒细胞绝对计数",
+            "NEUT#",
+            "中性粒细胞绝对值",
+            "中性粒细胞计数",
+            "中性粒细胞数目",
+            "中性细胞计数",
+            "中性细胞绝对值"
+          ],
+          "property": "number concentration",
+          "specimens": [
+            "whole blood",
+            "全血"
+          ]
+        },
+        "metric": "ANC",
+        "required_calibration": null,
+        "unit_rules": [
+          {
+            "aliases": [
+              "×10^9/L",
+              "×10⁹/L",
+              "10^9/L",
+              "10*9/L",
+              "×10^3/μL",
+              "×10^3/µL",
+              "×10³/μL",
+              "×10³/µL",
+              "10^3/µL",
+              "10^3/μL",
+              "10*3/uL"
+            ],
+            "basis": null,
+            "canonical": "×10^9/L",
+            "factor": [
+              "1",
+              "1"
+            ],
+            "id": "blood-count",
+            "loinc": null,
+            "metrics": [
+              "ANC",
+              "PLT"
+            ],
+            "offset": [
+              "0",
+              "1"
+            ],
+            "places": 6,
+            "property": null
+          }
+        ]
+      },
+      "official": {
+        "fields": {
+          "AskAtOrderEntry": "",
+          "AssociatedObservations": "",
+          "CHANGE_REASON_PUBLIC": "",
+          "CHNG_TYPE": "MIN",
+          "CLASS": "HEM/BC",
+          "CLASSTYPE": "1",
+          "COMMON_ORDER_RANK": "0",
+          "COMMON_TEST_RANK": "30",
+          "COMPONENT": "Neutrophils",
+          "CONSUMER_NAME": "",
+          "DefinitionDescription": "",
+          "DisplayName": "Neutrophils Auto (Bld) [#/Vol]",
+          "EXAMPLE_UCUM_UNITS": "10*3/uL",
+          "EXAMPLE_UNITS": "10*9/L",
+          "EXMPL_ANSWERS": "",
+          "EXTERNAL_COPYRIGHT_LINK": "",
+          "EXTERNAL_COPYRIGHT_NOTICE": "",
+          "FORMULA": "",
+          "HL7_ATTACHMENT_STRUCTURE": "",
+          "HL7_FIELD_SUBFIELD_ID": "",
+          "LOINC_NUM": "751-8",
+          "LONG_COMMON_NAME": "Neutrophils [#/volume] in Blood by Automated count",
+          "METHOD_TYP": "Automated count",
+          "ORDER_OBS": "Observation",
+          "PROPERTY": "NCnc",
+          "PanelType": "",
+          "RELATEDNAMES2": "#; ABS; absolute; absolutes; Auto; Automated detection; Blood; Cnt; Count; Count/volume; CT; Elec; Elect; Electr; HEMATOLOGY/CELL COUNTS; Neut; Neutr; Neutrophil; Number concentration; Number Concentration (count/vol); PMN; PNM; Point in time; QNT; Quan; Quant; Quantitative; Random; WB; Whole blood",
+          "SCALE_TYP": "Qn",
+          "SHORTNAME": "Neutrophils # Bld Auto",
+          "STATUS": "ACTIVE",
+          "STATUS_REASON": "",
+          "STATUS_TEXT": "",
+          "SURVEY_QUEST_SRC": "",
+          "SURVEY_QUEST_TEXT": "",
+          "SYSTEM": "Bld",
+          "TIME_ASPCT": "Pt",
+          "UNITSREQUIRED": "Y",
+          "ValidHL7AttachmentRequest": "",
+          "VersionFirstReleased": "1.0",
+          "VersionLastChanged": "2.73"
+        },
+        "record": 85575
+      },
+      "official_map_to": [],
+      "official_zh_long_name_present": false,
+      "professional_status": "PENDING",
+      "source_refs": {
+        "chinese": {
+          "LOINC_NUM": "751-8",
+          "file": "zh",
+          "record": 62477
+        },
+        "english": {
+          "LOINC_NUM": "751-8",
+          "file": "loinc",
+          "record": 85575
+        },
+        "local_mapping": {
+          "file": "local_catalog",
+          "local_code": "SYN-ANC"
+        },
+        "local_units": {
+          "file": "unit_rules",
+          "ids": [
+            "blood-count"
+          ]
+        },
+        "replacement_records": []
+      },
+      "translation_row": "PRESENT",
+      "zh_CN_5": {
+        "fields": {
+          "CLASS": "血液学/细胞计数类",
+          "COMPONENT": "嗜中性粒细胞",
+          "ConsumerName": "",
+          "LOINC_NUM": "751-8",
+          "LONG_COMMON_NAME": "",
+          "LinguisticVariantDisplayName": "",
+          "METHOD_TYP": "自动化计数方法",
+          "PROPERTY": "计数型浓度",
+          "RELATEDNAMES2": "中性;中性粒;中性粒细胞;嗜中性 单位体积内的数量或计数;数量型浓度(单位体积);数量或计数型浓度(计数/体积);数量或计数型浓度(单位体积);计数型浓度(单位体积) 可用数量表示的;定量性;数值型;数量型;连续数值型标尺 时刻;随机;随意;瞬间 电子化 自动 自动化计数;自动化计数类实验室方法;自动化计数类方法;自动化计数类检验方法;自动计数;自动计数方法;自动计数法;自动计数类实验室方法;自动计数类方法;自动计数类检验方法 自动型 自动法;自动化 血;血液 血液学/细胞计数;血液学与细胞计数",
+          "SCALE_TYP": "定量型",
+          "SHORTNAME": "",
+          "SYSTEM": "全血",
+          "TIME_ASPCT": "时间点"
+        },
+        "record": 62477
+      }
+    },
+    "777-3": {
+      "approved_coding": [],
+      "axes_expected_by_local_candidate": {
+        "COMPONENT": "Platelets",
+        "METHOD_TYP": "Automated count",
+        "PROPERTY": "NCnc",
+        "SCALE_TYP": "Qn",
+        "SYSTEM": "Bld",
+        "TIME_ASPCT": "Pt"
+      },
+      "axis_differences": {},
+      "code": "777-3",
+      "display": {
+        "field": "LONG_COMMON_NAME",
+        "language": "en",
+        "text": "Platelets [#/volume] in Blood by Automated count"
+      },
+      "disposition": "CANDIDATE_ONLY",
+      "mapping": {
+        "catalog": "SYNTHETIC/1",
+        "dictionary": "P0-METRICS/1",
+        "input_property": "number concentration",
+        "local_code": "SYN-PLT",
+        "local_item": {
+          "local_code": "SYN-PLT",
+          "loinc": "777-3",
+          "methods": [
+            "automated count",
+            "自动计数"
+          ],
+          "metric": "PLT",
+          "names": [
+            "Synthetic platelet count",
+            "PLT",
+            "血小板计数",
+            "血小板数目",
+            "血小板"
+          ],
+          "property": "number concentration",
+          "specimens": [
+            "whole blood",
+            "全血"
+          ]
+        },
+        "metric": "PLT",
+        "required_calibration": null,
+        "unit_rules": [
+          {
+            "aliases": [
+              "×10^9/L",
+              "×10⁹/L",
+              "10^9/L",
+              "10*9/L",
+              "×10^3/μL",
+              "×10^3/µL",
+              "×10³/μL",
+              "×10³/µL",
+              "10^3/µL",
+              "10^3/μL",
+              "10*3/uL"
+            ],
+            "basis": null,
+            "canonical": "×10^9/L",
+            "factor": [
+              "1",
+              "1"
+            ],
+            "id": "blood-count",
+            "loinc": null,
+            "metrics": [
+              "ANC",
+              "PLT"
+            ],
+            "offset": [
+              "0",
+              "1"
+            ],
+            "places": 6,
+            "property": null
+          }
+        ]
+      },
+      "official": {
+        "fields": {
+          "AskAtOrderEntry": "",
+          "AssociatedObservations": "",
+          "CHANGE_REASON_PUBLIC": "",
+          "CHNG_TYPE": "MIN",
+          "CLASS": "HEM/BC",
+          "CLASSTYPE": "1",
+          "COMMON_ORDER_RANK": "0",
+          "COMMON_TEST_RANK": "20",
+          "COMPONENT": "Platelets",
+          "CONSUMER_NAME": "",
+          "DefinitionDescription": "",
+          "DisplayName": "Platelets Auto (Bld) [#/Vol]",
+          "EXAMPLE_UCUM_UNITS": "10*3/uL",
+          "EXAMPLE_UNITS": "10*9/L",
+          "EXMPL_ANSWERS": "",
+          "EXTERNAL_COPYRIGHT_LINK": "",
+          "EXTERNAL_COPYRIGHT_NOTICE": "",
+          "FORMULA": "",
+          "HL7_ATTACHMENT_STRUCTURE": "",
+          "HL7_FIELD_SUBFIELD_ID": "",
+          "LOINC_NUM": "777-3",
+          "LONG_COMMON_NAME": "Platelets [#/volume] in Blood by Automated count",
+          "METHOD_TYP": "Automated count",
+          "ORDER_OBS": "Both",
+          "PROPERTY": "NCnc",
+          "PanelType": "",
+          "RELATEDNAMES2": "#; ABS; absolute; absolutes; Auto; Automated detection; Blood; Cnt; Count; Count/volume; CT; Elec; Elect; Electr; HEMATOLOGY/CELL COUNTS; Number concentration; Number Concentration (count/vol); Platelet; Platelet count; Platelt; Plt; Point in time; QNT; Quan; Quant; Quantitative; Random; Thrb; Thrombocyte; Thrombocytes; UniversalLabOrders; WB; Whole blood",
+          "SCALE_TYP": "Qn",
+          "SHORTNAME": "Platelet # Bld Auto",
+          "STATUS": "ACTIVE",
+          "STATUS_REASON": "",
+          "STATUS_TEXT": "",
+          "SURVEY_QUEST_SRC": "",
+          "SURVEY_QUEST_TEXT": "",
+          "SYSTEM": "Bld",
+          "TIME_ASPCT": "Pt",
+          "UNITSREQUIRED": "Y",
+          "ValidHL7AttachmentRequest": "",
+          "VersionFirstReleased": "1.0",
+          "VersionLastChanged": "2.73"
+        },
+        "record": 88333
+      },
+      "official_map_to": [],
+      "official_zh_long_name_present": false,
+      "professional_status": "PENDING",
+      "source_refs": {
+        "chinese": {
+          "LOINC_NUM": "777-3",
+          "file": "zh",
+          "record": 64360
+        },
+        "english": {
+          "LOINC_NUM": "777-3",
+          "file": "loinc",
+          "record": 88333
+        },
+        "local_mapping": {
+          "file": "local_catalog",
+          "local_code": "SYN-PLT"
+        },
+        "local_units": {
+          "file": "unit_rules",
+          "ids": [
+            "blood-count"
+          ]
+        },
+        "replacement_records": []
+      },
+      "translation_row": "PRESENT",
+      "zh_CN_5": {
+        "fields": {
+          "CLASS": "血液学/细胞计数类",
+          "COMPONENT": "血小板",
+          "ConsumerName": "",
+          "LOINC_NUM": "777-3",
+          "LONG_COMMON_NAME": "",
+          "LinguisticVariantDisplayName": "",
+          "METHOD_TYP": "自动化计数方法",
+          "PROPERTY": "计数型浓度",
+          "RELATEDNAMES2": "凝血细胞;血栓细胞;血小板类;血液制品 - 血小板 单位体积内的数量或计数;数量型浓度(单位体积);数量或计数型浓度(计数/体积);数量或计数型浓度(单位体积);计数型浓度(单位体积) 可用数量表示的;定量性;数值型;数量型;连续数值型标尺 时刻;随机;随意;瞬间 电子化 自动 自动化计数;自动化计数类实验室方法;自动化计数类方法;自动化计数类检验方法;自动计数;自动计数方法;自动计数法;自动计数类实验室方法;自动计数类方法;自动计数类检验方法 自动型 自动法;自动化 血;血液 血小板 NCnc 血小板数量浓度 血小板计数 血液学/细胞计数;血液学与细胞计数",
+          "SCALE_TYP": "定量型",
+          "SHORTNAME": "",
+          "SYSTEM": "全血",
+          "TIME_ASPCT": "时间点"
+        },
+        "record": 64360
+      }
+    },
+    "8310-5": {
+      "approved_coding": [],
+      "axes_expected_by_local_candidate": {
+        "COMPONENT": "Body temperature",
+        "METHOD_TYP": "",
+        "PROPERTY": "Temp",
+        "SCALE_TYP": "Qn",
+        "SYSTEM": "^Patient",
+        "TIME_ASPCT": "Pt"
+      },
+      "axis_differences": {},
+      "code": "8310-5",
+      "display": {
+        "field": "LONG_COMMON_NAME",
+        "language": "en",
+        "text": "Body temperature"
+      },
+      "disposition": "CANDIDATE_ONLY",
+      "mapping": {
+        "catalog": "SYNTHETIC/1",
+        "dictionary": "P0-METRICS/1",
+        "input_property": "body temperature",
+        "local_code": "SYN-TEMP",
+        "local_item": {
+          "local_code": "SYN-TEMP",
+          "loinc": "8310-5",
+          "methods": [
+            "body thermometer",
+            "体温计"
+          ],
+          "metric": "TEMP",
+          "names": [
+            "Synthetic temperature",
+            "TEMP",
+            "体温",
+            "T"
+          ],
+          "property": "body temperature",
+          "specimens": []
+        },
+        "metric": "TEMP",
+        "required_calibration": null,
+        "unit_rules": [
+          {
+            "aliases": [
+              "°C",
+              "℃",
+              "Cel"
+            ],
+            "basis": null,
+            "canonical": "°C",
+            "factor": [
+              "1",
+              "1"
+            ],
+            "id": "celsius",
+            "loinc": null,
+            "metrics": [
+              "TEMP"
+            ],
+            "offset": [
+              "0",
+              "1"
+            ],
+            "places": 6,
+            "property": null
+          },
+          {
+            "aliases": [
+              "°F",
+              "℉",
+              "[degF]"
+            ],
+            "basis": null,
+            "canonical": "°C",
+            "factor": [
+              "5",
+              "9"
+            ],
+            "id": "fahrenheit",
+            "loinc": null,
+            "metrics": [
+              "TEMP"
+            ],
+            "offset": [
+              "-160",
+              "9"
+            ],
+            "places": 4,
+            "property": null
+          }
+        ]
+      },
+      "official": {
+        "fields": {
+          "AskAtOrderEntry": "",
+          "AssociatedObservations": "89263-8",
+          "CHANGE_REASON_PUBLIC": "",
+          "CHNG_TYPE": "MIN",
+          "CLASS": "BDYTMP.ATOM",
+          "CLASSTYPE": "2",
+          "COMMON_ORDER_RANK": "0",
+          "COMMON_TEST_RANK": "49",
+          "COMPONENT": "Body temperature",
+          "CONSUMER_NAME": "",
+          "DefinitionDescription": "",
+          "DisplayName": "",
+          "EXAMPLE_UCUM_UNITS": "Cel",
+          "EXAMPLE_UNITS": "deg C",
+          "EXMPL_ANSWERS": "",
+          "EXTERNAL_COPYRIGHT_LINK": "",
+          "EXTERNAL_COPYRIGHT_NOTICE": "",
+          "FORMULA": "",
+          "HL7_ATTACHMENT_STRUCTURE": "",
+          "HL7_FIELD_SUBFIELD_ID": "",
+          "LOINC_NUM": "8310-5",
+          "LONG_COMMON_NAME": "Body temperature",
+          "METHOD_TYP": "",
+          "ORDER_OBS": "",
+          "PROPERTY": "Temp",
+          "PanelType": "",
+          "RELATEDNAMES2": "Bdy temp; bod; Bodies; BODY TEMPERATURE.ATOM; Point in time; QNT; Quan; Quant; Quantitative; Random; Temp; Temperature",
+          "SCALE_TYP": "Qn",
+          "SHORTNAME": "Body temperature",
+          "STATUS": "ACTIVE",
+          "STATUS_REASON": "",
+          "STATUS_TEXT": "",
+          "SURVEY_QUEST_SRC": "",
+          "SURVEY_QUEST_TEXT": "",
+          "SYSTEM": "^Patient",
+          "TIME_ASPCT": "Pt",
+          "UNITSREQUIRED": "",
+          "ValidHL7AttachmentRequest": "",
+          "VersionFirstReleased": "1.0h(2)",
+          "VersionLastChanged": "2.73"
+        },
+        "record": 94239
+      },
+      "official_map_to": [],
+      "official_zh_long_name_present": false,
+      "professional_status": "PENDING",
+      "source_refs": {
+        "chinese": {
+          "LOINC_NUM": "8310-5",
+          "file": "zh",
+          "record": 69372
+        },
+        "english": {
+          "LOINC_NUM": "8310-5",
+          "file": "loinc",
+          "record": 94239
+        },
+        "local_mapping": {
+          "file": "local_catalog",
+          "local_code": "SYN-TEMP"
+        },
+        "local_units": {
+          "file": "unit_rules",
+          "ids": [
+            "celsius",
+            "fahrenheit"
+          ]
+        },
+        "replacement_records": []
+      },
+      "translation_row": "PRESENT",
+      "zh_CN_5": {
+        "fields": {
+          "CLASS": "体温.原子型",
+          "COMPONENT": "体温",
+          "ConsumerName": "",
+          "LOINC_NUM": "8310-5",
+          "LONG_COMMON_NAME": "",
+          "LinguisticVariantDisplayName": "",
+          "METHOD_TYP": "",
+          "PROPERTY": "温度",
+          "RELATEDNAMES2": "一般体温 体温 医疗服务对象;客户;病人;病患;病号;超系统 - 病人 可用数量表示的;定量性;数值型;数量型;连续数值型标尺 时刻;随机;随意;瞬间 物体 身体温度",
+          "SCALE_TYP": "定量型",
+          "SHORTNAME": "",
+          "SYSTEM": "^患者",
+          "TIME_ASPCT": "时间点"
+        },
+        "record": 69372
+      }
+    }
+  },
+  "ucum": {
+    "revision": "N/A",
+    "revision-date": "2024-06-17",
+    "version": "2.2"
+  },
+  "version": "PTDS-P0-TERMINOLOGY/2"
+}

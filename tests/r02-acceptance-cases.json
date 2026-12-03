@@ -1,0 +1,1796 @@
+{
+  "schema_version": 2,
+  "task": "R02-C-SYNTHETIC-INGEST-01",
+  "classification": "AUTHOR_ENGINEERING_NOT_INDEPENDENT_OR_HUMAN_ACCEPTANCE",
+  "active_r01_definition_modified": false,
+  "cases": [
+    {
+      "id": "R02-01",
+      "slices": [
+        "A"
+      ],
+      "clauses": [
+        "I01",
+        "I02"
+      ],
+      "lifecycle": [
+        "admit",
+        "save"
+      ],
+      "positive": "严格CSV继续按原定位保存；图像mock保留真实来源变体",
+      "negative": "OCR/BLE伪CSV、未知SourceKind、非SYNTHETIC均拒绝",
+      "required_evidence": "typed DTO/source/DB identity comparison",
+      "status": "AUTHOR_ENGINEERING_VERIFIED_IN_SCOPE",
+      "independent_review": "NOT_RUN",
+      "human": "NOT_RUN",
+      "currently_conditionally_in_scope": true,
+      "deferred_components": [],
+      "implemented_slices": [
+        "A"
+      ],
+      "evidence": [
+        "delivery/r02-ingest-implement-20261111-r01/A-slice/ENGINEERING_GATE.json",
+        "delivery/r02-ingest-implement-20261111-r01/B0-slice/ENGINEERING_GATE.json",
+        "delivery/r02-ingest-implement-20261111-r01/B1-slice/ENGINEERING_GATE.json"
+      ]
+    },
+    {
+      "id": "R02-02",
+      "slices": [
+        "A",
+        "B1"
+      ],
+      "clauses": [
+        "I03",
+        "I04"
+      ],
+      "lifecycle": [
+        "confirm",
+        "save"
+      ],
+      "positive": "同一候选新鲜确认单次保存",
+      "negative": "无确认、编辑/选集/坐标变更后旧challenge、过期/跨会话均拒绝",
+      "required_evidence": "before-after state, zero partial facts",
+      "status": "AUTHOR_ENGINEERING_VERIFIED_IN_SCOPE",
+      "independent_review": "NOT_RUN",
+      "human": "NOT_RUN",
+      "currently_conditionally_in_scope": true,
+      "deferred_components": [],
+      "implemented_slices": [
+        "A",
+        "B1"
+      ],
+      "evidence": [
+        "delivery/r02-ingest-implement-20261111-r01/A-slice/ENGINEERING_GATE.json",
+        "delivery/r02-ingest-implement-20261111-r01/B0-slice/ENGINEERING_GATE.json",
+        "delivery/r02-ingest-implement-20261111-r01/B1-slice/ENGINEERING_GATE.json"
+      ]
+    },
+    {
+      "id": "R02-03",
+      "slices": [
+        "A",
+        "B1"
+      ],
+      "clauses": [
+        "I02",
+        "I03"
+      ],
+      "lifecycle": [
+        "query",
+        "audit",
+        "export"
+      ],
+      "positive": "按region回查原图及原识别/更正链",
+      "negative": "声明尺寸与解码权威不符、坏坐标、旋转逆映射错误拒绝",
+      "required_evidence": "four-corner vectors; original bytes and lineage set",
+      "status": "AUTHOR_ENGINEERING_VERIFIED_IN_SCOPE",
+      "independent_review": "NOT_RUN",
+      "human": "NOT_RUN",
+      "currently_conditionally_in_scope": true,
+      "deferred_components": [],
+      "implemented_slices": [
+        "A",
+        "B1"
+      ],
+      "evidence": [
+        "delivery/r02-ingest-implement-20261111-r01/A-slice/ENGINEERING_GATE.json",
+        "delivery/r02-ingest-implement-20261111-r01/B0-slice/ENGINEERING_GATE.json",
+        "delivery/r02-ingest-implement-20261111-r01/B1-slice/ENGINEERING_GATE.json"
+      ]
+    },
+    {
+      "id": "R02-04",
+      "slices": [
+        "A",
+        "B1",
+        "C"
+      ],
+      "clauses": [
+        "I02",
+        "I07"
+      ],
+      "lifecycle": [
+        "save",
+        "query"
+      ],
+      "positive": "不同来源同字节/同值独立保留",
+      "negative": "相同request同摘要不得重复写；异摘要拒绝；相同event换batch拒绝",
+      "required_evidence": "receipt and source/event set equality",
+      "status": "AUTHOR_ENGINEERING_VERIFIED_IN_SCOPE",
+      "independent_review": "NOT_RUN",
+      "human": "NOT_RUN",
+      "currently_conditionally_in_scope": true,
+      "deferred_components": [
+        "C"
+      ],
+      "implemented_slices": [
+        "A",
+        "B1"
+      ],
+      "evidence": [
+        "delivery/r02-ingest-implement-20261111-r01/A-slice/ENGINEERING_GATE.json",
+        "delivery/r02-ingest-implement-20261111-r01/B0-slice/ENGINEERING_GATE.json",
+        "delivery/r02-ingest-implement-20261111-r01/B1-slice/ENGINEERING_GATE.json"
+      ]
+    },
+    {
+      "id": "R02-05",
+      "slices": [
+        "A",
+        "B1",
+        "C"
+      ],
+      "clauses": [
+        "I07",
+        "I08"
+      ],
+      "lifecycle": [
+        "save",
+        "query",
+        "recover"
+      ],
+      "positive": "提交后断响应可查COMMITTED原回执",
+      "negative": "提交前故障无半包；PENDING intent后崩溃为INTERRUPTED不自动重放",
+      "required_evidence": "process exit and new-process original-id query",
+      "status": "AUTHOR_ENGINEERING_VERIFIED_IN_SCOPE",
+      "independent_review": "NOT_RUN",
+      "human": "NOT_RUN",
+      "currently_conditionally_in_scope": true,
+      "deferred_components": [
+        "C"
+      ],
+      "implemented_slices": [
+        "A",
+        "B1"
+      ],
+      "evidence": [
+        "delivery/r02-ingest-implement-20261111-r01/A-slice/ENGINEERING_GATE.json",
+        "delivery/r02-ingest-implement-20261111-r01/B0-slice/ENGINEERING_GATE.json",
+        "delivery/r02-ingest-implement-20261111-r01/B1-slice/ENGINEERING_GATE.json"
+      ]
+    },
+    {
+      "id": "R02-06",
+      "slices": [
+        "A",
+        "B1",
+        "C"
+      ],
+      "clauses": [
+        "I08"
+      ],
+      "lifecycle": [
+        "query",
+        "audit"
+      ],
+      "positive": "维护发布与保存/批次/许可控制正确区分；保存后同会话立即/page/source/取消/重开查询均为同一COMMITTED回执，真未提交预览PENDING/VOLATILE",
+      "negative": "只有receipt缺行不能ABSENT；审计失败不释放DTO；目标已发布写回失败DELIVERY_UNKNOWN；旧内存预览不能掩盖持久回执/UNKNOWN，正式审计失败不得返回volatile候选，不能仅检查REQUEST_STATUS事件名",
+      "required_evidence": "all request kind state cross product and audit fault",
+      "status": "AUTHOR_ENGINEERING_VERIFIED_IN_SCOPE",
+      "independent_review": "NOT_RUN",
+      "human": "NOT_RUN",
+      "currently_conditionally_in_scope": true,
+      "deferred_components": [
+        "C"
+      ],
+      "implemented_slices": [
+        "A",
+        "B1"
+      ],
+      "evidence": [
+        "delivery/r02-ingest-implement-20261111-r01/A-slice/ENGINEERING_GATE.json",
+        "delivery/r02-ingest-implement-20261111-r01/B0-slice/ENGINEERING_GATE.json",
+        "delivery/r02-ingest-implement-20261111-r01/B1-slice/ENGINEERING_GATE.json"
+      ],
+      "targeted_fix": {
+        "finding": "B1-IR-001",
+        "task": "R02-B1-AUDIT-FIX-01",
+        "engineering": "PASS_SAME_CANDIDATE",
+        "independent_review": "NOT_RUN",
+        "tests": [
+          "tests/r02_request_status.py",
+          "tests/r02_ocr_journey.py"
+        ],
+        "evidence_root": "delivery/r02-b1-request-status-fix-20261111-r01",
+        "human": "NOT_RUN",
+        "before": "39 checks, 17 failed safety/semantic assertions; no harness error",
+        "after": "same 39 checks pass; GUI semantics, unknown and response loss also exercised"
+      }
+    },
+    {
+      "id": "R02-07",
+      "slices": [
+        "A",
+        "B1",
+        "C"
+      ],
+      "clauses": [
+        "I09"
+      ],
+      "lifecycle": [
+        "export",
+        "recover"
+      ],
+      "positive": "完整包关系集合与可信源快照匹配",
+      "negative": "删除/替换确认、提取、locator、edit、grant、batch、receipt历史、审计、计算结果后重算Hash仍拒绝可判定缺失",
+      "required_evidence": "file/internal/trusted three-level outcomes; coherent rewrite requires external anchor",
+      "status": "AUTHOR_ENGINEERING_VERIFIED_IN_SCOPE",
+      "independent_review": "NOT_RUN",
+      "human": "NOT_RUN",
+      "currently_conditionally_in_scope": true,
+      "deferred_components": [
+        "C"
+      ],
+      "implemented_slices": [
+        "A",
+        "B1"
+      ],
+      "evidence": [
+        "delivery/r02-ingest-implement-20261111-r01/A-slice/ENGINEERING_GATE.json",
+        "delivery/r02-ingest-implement-20261111-r01/B0-slice/ENGINEERING_GATE.json",
+        "delivery/r02-ingest-implement-20261111-r01/B1-slice/ENGINEERING_GATE.json"
+      ],
+      "trusted_source_condition": "external published receipt manifest SHA anchors package only; not a claim of independent database/full-world truth"
+    },
+    {
+      "id": "R02-08",
+      "slices": [
+        "A",
+        "B1",
+        "C"
+      ],
+      "clauses": [
+        "I09",
+        "I12"
+      ],
+      "lifecycle": [
+        "recover"
+      ],
+      "positive": "同schema备份身份逐项核DB权威、恢复隔离分支",
+      "negative": "逐项篡改space_id/principal_id/data_revision/history_revision/contract/schema/branch_id（七字段）与备份DB不一致，创建正式目标/消费确认前拒绝；缺history_revision拒绝；备份检查至复制换字节拒绝；旧能力不恢复",
+      "required_evidence": "7 individual manifest/DB mismatch controls; target absent; positive new branch + origin_snapshot, epoch/history revision advance, source unchanged",
+      "status": "AUTHOR_ENGINEERING_VERIFIED_IN_SCOPE",
+      "independent_review": "NOT_RUN",
+      "human": "NOT_RUN",
+      "currently_conditionally_in_scope": true,
+      "deferred_components": [
+        "C"
+      ],
+      "implemented_slices": [
+        "A",
+        "B1"
+      ],
+      "evidence": [
+        "delivery/r02-ingest-implement-20261111-r01/A-slice/ENGINEERING_GATE.json",
+        "delivery/r02-ingest-implement-20261111-r01/B0-slice/ENGINEERING_GATE.json",
+        "delivery/r02-ingest-implement-20261111-r01/B1-slice/ENGINEERING_GATE.json"
+      ]
+    },
+    {
+      "id": "R02-09",
+      "slices": [
+        "B0",
+        "B1"
+      ],
+      "clauses": [
+        "I03"
+      ],
+      "lifecycle": [
+        "admit",
+        "confirm"
+      ],
+      "positive": "同模板准确数值/单位，人工核对后提交与真值一致",
+      "negative": "小数点、O/0、列错、空白、<、>、区间、模糊时间、未知单位不能静默精确化",
+      "required_evidence": "common 40 corpus per-field outcomes, rejected counts",
+      "status": "AUTHOR_ENGINEERING_VERIFIED_IN_SCOPE",
+      "independent_review": "NOT_RUN",
+      "human": "NOT_RUN",
+      "currently_conditionally_in_scope": true,
+      "deferred_components": [],
+      "implemented_slices": [
+        "B0",
+        "B1"
+      ],
+      "evidence": [
+        "delivery/r02-ingest-implement-20261111-r01/A-slice/ENGINEERING_GATE.json",
+        "delivery/r02-ingest-implement-20261111-r01/B0-slice/ENGINEERING_GATE.json",
+        "delivery/r02-ingest-implement-20261111-r01/B1-slice/ENGINEERING_GATE.json"
+      ]
+    },
+    {
+      "id": "R02-10",
+      "slices": [
+        "B0",
+        "B1"
+      ],
+      "clauses": [
+        "I03",
+        "I10"
+      ],
+      "lifecycle": [
+        "admit",
+        "cancel"
+      ],
+      "positive": "合法PNG在支持域可定位，超域明确拒绝",
+      "negative": "重复页、解码炸弹、恶意文本、控制字符、worker超时/崩溃/晚到输出不触发保存或网络",
+      "required_evidence": "input size/pixel boundary and worker terminal evidence",
+      "status": "AUTHOR_ENGINEERING_VERIFIED_IN_SCOPE",
+      "independent_review": "NOT_RUN",
+      "human": "NOT_RUN",
+      "currently_conditionally_in_scope": true,
+      "deferred_components": [],
+      "implemented_slices": [
+        "B0",
+        "B1"
+      ],
+      "evidence": [
+        "delivery/r02-ingest-implement-20261111-r01/A-slice/ENGINEERING_GATE.json",
+        "delivery/r02-ingest-implement-20261111-r01/B0-slice/ENGINEERING_GATE.json",
+        "delivery/r02-ingest-implement-20261111-r01/B1-slice/ENGINEERING_GATE.json"
+      ]
+    },
+    {
+      "id": "R02-11",
+      "slices": [
+        "B0"
+      ],
+      "clauses": [
+        "I03",
+        "I11"
+      ],
+      "lifecycle": [
+        "admit",
+        "query"
+      ],
+      "positive": "同40PNG/分割模板：Paddle候选与Tesseract fast固定配置离线比较；五项联合字段、全部失败、M4冷暖端到端/RSS/体积、编辑负担；选择前移动调查",
+      "negative": "更换输入/删失败/读真值/fast冒best上限/自动编辑冒真人耗时/资料或Mac冒移动实跑拒绝结论",
+      "required_evidence": "frozen rules + 40 PNG hashes + config-specific full outcomes; ENGINEERING_TRIAL_ADMISSION/COMPARISON/B1_SELECTION/FINAL_ADOPTION/MOBILE_VALIDATION separated; real human time NOT_RUN if not measured",
+      "status": "AUTHOR_COMPARISON_COMPLETE_MEMORY_TARGET_MISSED",
+      "independent_review": "NOT_RUN",
+      "human": "NOT_RUN",
+      "currently_conditionally_in_scope": true,
+      "deferred_components": [],
+      "implemented_slices": [
+        "B0"
+      ],
+      "evidence": [
+        "delivery/r02-ingest-implement-20261111-r01/A-slice/ENGINEERING_GATE.json",
+        "delivery/r02-ingest-implement-20261111-r01/B0-slice/ENGINEERING_GATE.json",
+        "delivery/r02-ingest-implement-20261111-r01/B1-slice/ENGINEERING_GATE.json"
+      ],
+      "limits": "cold3 first-report process runs, three warm passes each40; human time NOT_RUN; no target-device test"
+    },
+    {
+      "id": "R02-12",
+      "slices": [
+        "C"
+      ],
+      "clauses": [
+        "I05"
+      ],
+      "lifecycle": [
+        "confirm",
+        "save",
+        "query",
+        "audit"
+      ],
+      "positive": "明确有限grant控制有持久回执，范围内批次通过",
+      "negative": "无许可/到期/额度耗尽/换来源/换目的/REAL样本拒绝",
+      "required_evidence": "grant revision/receipt/audit and batch members",
+      "status": "DEFERRED_NOT_AUTHORIZED_NOT_RUN",
+      "independent_review": "NOT_RUN",
+      "human": "NOT_RUN",
+      "currently_conditionally_in_scope": false,
+      "deferred_components": [
+        "C"
+      ],
+      "implemented_slices": []
+    },
+    {
+      "id": "R02-13",
+      "slices": [
+        "C"
+      ],
+      "clauses": [
+        "I05",
+        "I07"
+      ],
+      "lifecycle": [
+        "save",
+        "cancel",
+        "query"
+      ],
+      "positive": "撤销回执后零新提交；已提交末批原回执可查",
+      "negative": "入队有效但提交已撤销、撤销落库失败不得显示成功，停止新接纳",
+      "required_evidence": "deterministic race ordering + audit/storage faults",
+      "status": "DEFERRED_NOT_AUTHORIZED_NOT_RUN",
+      "independent_review": "NOT_RUN",
+      "human": "NOT_RUN",
+      "currently_conditionally_in_scope": false,
+      "deferred_components": [
+        "C"
+      ],
+      "implemented_slices": []
+    },
+    {
+      "id": "R02-14",
+      "slices": [
+        "C"
+      ],
+      "clauses": [
+        "I05",
+        "I06"
+      ],
+      "lifecycle": [
+        "admit",
+        "recover"
+      ],
+      "positive": "断连暂停、同会话显式恢复新connection_generation",
+      "negative": "重启/挂起恢复旧确认或自动续grant；补造device time/seq；缺包伪补齐均拒绝",
+      "required_evidence": "clock roles, UNKNOWN gap, restart identities",
+      "status": "DEFERRED_NOT_AUTHORIZED_NOT_RUN",
+      "independent_review": "NOT_RUN",
+      "human": "NOT_RUN",
+      "currently_conditionally_in_scope": false,
+      "deferred_components": [
+        "C"
+      ],
+      "implemented_slices": []
+    },
+    {
+      "id": "R02-15",
+      "slices": [
+        "C"
+      ],
+      "clauses": [
+        "I06"
+      ],
+      "lifecycle": [
+        "admit",
+        "save"
+      ],
+      "positive": "0048两次不同event均保留，012c01结构UINT16正确",
+      "negative": "RFU/截断/多余尾/可选字段长度错误整帧拒绝，不按值吞样本",
+      "required_evidence": "golden byte-span vectors, no physical BLE claim",
+      "status": "DEFERRED_NOT_AUTHORIZED_NOT_RUN",
+      "independent_review": "NOT_RUN",
+      "human": "NOT_RUN",
+      "currently_conditionally_in_scope": false,
+      "deferred_components": [
+        "C"
+      ],
+      "implemented_slices": []
+    },
+    {
+      "id": "R02-16",
+      "slices": [
+        "C"
+      ],
+      "clauses": [
+        "I07",
+        "I11"
+      ],
+      "lifecycle": [
+        "admit",
+        "cancel"
+      ],
+      "positive": "队列上界/暂停生产可观测，1000/10000事件完整",
+      "negative": "超队列/业务审计预警/内存限额不得静默丢事件或无限积压",
+      "required_evidence": "queue high-water, known dropped vs unknown link gap, N/10N samples",
+      "status": "DEFERRED_NOT_AUTHORIZED_NOT_RUN",
+      "independent_review": "NOT_RUN",
+      "human": "NOT_RUN",
+      "currently_conditionally_in_scope": false,
+      "deferred_components": [
+        "C"
+      ],
+      "implemented_slices": []
+    },
+    {
+      "id": "R02-17",
+      "slices": [
+        "C"
+      ],
+      "clauses": [
+        "I07",
+        "I09"
+      ],
+      "lifecycle": [
+        "audit",
+        "export",
+        "recover"
+      ],
+      "positive": "业务容量预警仍可受审计维护导出",
+      "negative": "999935/999936、1批在途、并发导出BUSY、存储满、中断/恢复；无审计不释放",
+      "required_evidence": "cost bound 32*2; maintenance atomic intent; real storage fault",
+      "status": "DEFERRED_NOT_AUTHORIZED_NOT_RUN",
+      "independent_review": "NOT_RUN",
+      "human": "NOT_RUN",
+      "currently_conditionally_in_scope": false,
+      "deferred_components": [
+        "C"
+      ],
+      "implemented_slices": []
+    },
+    {
+      "id": "R02-18",
+      "slices": [
+        "A",
+        "B1",
+        "D"
+      ],
+      "clauses": [
+        "I10",
+        "I11"
+      ],
+      "lifecycle": [
+        "admit",
+        "cancel",
+        "recover"
+      ],
+      "positive": "单物理空间一个OS lease Owner；正常close并新PID读回",
+      "negative": "第二宿主/路径绕过/旧句柄/伪EXIT_READY/kill冒正常退出拒绝",
+      "required_evidence": "actual wait/exit/new process ids; physical identity unchanged",
+      "status": "AUTHOR_ENGINEERING_VERIFIED_IN_SCOPE",
+      "independent_review": "NOT_RUN",
+      "human": "NOT_RUN",
+      "currently_conditionally_in_scope": true,
+      "deferred_components": [
+        "D"
+      ],
+      "implemented_slices": [
+        "A",
+        "B1"
+      ],
+      "evidence": [
+        "delivery/r02-ingest-implement-20261111-r01/A-slice/ENGINEERING_GATE.json",
+        "delivery/r02-ingest-implement-20261111-r01/B0-slice/ENGINEERING_GATE.json",
+        "delivery/r02-ingest-implement-20261111-r01/B1-slice/ENGINEERING_GATE.json"
+      ]
+    },
+    {
+      "id": "R02-19",
+      "slices": [
+        "D"
+      ],
+      "clauses": [
+        "I04",
+        "I10"
+      ],
+      "lifecycle": [
+        "confirm",
+        "query",
+        "cancel"
+      ],
+      "positive": "同一结构化review经C ABI到核心，buffer配对释放",
+      "negative": "坏版本/超长/旧generation/重复响应/取消后发布、非法权限扩大拒绝",
+      "required_evidence": "C/Swift wrapper ownership tests; independent FFI delta review",
+      "status": "DEFERRED_NOT_AUTHORIZED_NOT_RUN",
+      "independent_review": "NOT_RUN",
+      "human": "NOT_RUN",
+      "currently_conditionally_in_scope": false,
+      "deferred_components": [
+        "D"
+      ],
+      "implemented_slices": []
+    },
+    {
+      "id": "R02-20",
+      "slices": [
+        "D"
+      ],
+      "clauses": [
+        "I09",
+        "I11"
+      ],
+      "lifecycle": [
+        "save",
+        "query",
+        "export",
+        "recover",
+        "cancel"
+      ],
+      "positive": "iPhone模拟器离线合成闭环、挂起后新许可、新进程原回执存在",
+      "negative": "模拟器/编译结果冒充真机；后台继续采集；OS终止自动重演许可",
+      "required_evidence": "simulator actual run and separate device NOT_RUN",
+      "status": "DEFERRED_NOT_AUTHORIZED_NOT_RUN",
+      "independent_review": "NOT_RUN",
+      "human": "NOT_RUN",
+      "currently_conditionally_in_scope": false,
+      "deferred_components": [
+        "D"
+      ],
+      "implemented_slices": []
+    },
+    {
+      "id": "R02-21",
+      "slices": [
+        "B1"
+      ],
+      "clauses": [
+        "I04"
+      ],
+      "lifecycle": [
+        "confirm",
+        "query"
+      ],
+      "positive": "用户可点原图、更正一项、准确确认、查原识别/更正",
+      "negative": "占位符照抄/大小写陷阱/不可理解Hash确认不得算CLI-UX关闭",
+      "required_evidence": "human task observations; CLI-UX-001 closure evidence",
+      "status": "AUTHOR_UI_JOURNEY_PASS_HUMAN_PENDING",
+      "independent_review": "NOT_RUN",
+      "human": "NOT_RUN",
+      "currently_conditionally_in_scope": true,
+      "deferred_components": [],
+      "implemented_slices": [
+        "B1"
+      ],
+      "evidence": [
+        "delivery/r02-ingest-implement-20261111-r01/A-slice/ENGINEERING_GATE.json",
+        "delivery/r02-ingest-implement-20261111-r01/B0-slice/ENGINEERING_GATE.json",
+        "delivery/r02-ingest-implement-20261111-r01/B1-slice/ENGINEERING_GATE.json"
+      ],
+      "technical_debt": "CLI-UX-001 remains OPEN until actual user feedback after independent acceptance"
+    },
+    {
+      "id": "R02-22",
+      "slices": [
+        "A",
+        "B1",
+        "C",
+        "D"
+      ],
+      "clauses": [
+        "I01",
+        "I12"
+      ],
+      "lifecycle": [
+        "admit"
+      ],
+      "positive": "每片准入/授权/依赖/独审范围分别登记",
+      "negative": "架构自检冒产品运行、模型卡冒全依赖准入、SYNTHETIC标签冒真实数据许可均拒绝",
+      "required_evidence": "separate source/build/runtime/audit/human manifests",
+      "status": "AUTHOR_ENGINEERING_VERIFIED_IN_SCOPE",
+      "independent_review": "NOT_RUN",
+      "human": "NOT_RUN",
+      "currently_conditionally_in_scope": true,
+      "deferred_components": [
+        "C",
+        "D"
+      ],
+      "implemented_slices": [
+        "A",
+        "B1"
+      ],
+      "evidence": [
+        "delivery/r02-ingest-implement-20261111-r01/A-slice/ENGINEERING_GATE.json",
+        "delivery/r02-ingest-implement-20261111-r01/B0-slice/ENGINEERING_GATE.json",
+        "delivery/r02-ingest-implement-20261111-r01/B1-slice/ENGINEERING_GATE.json"
+      ]
+    },
+    {
+      "id": "R02-23",
+      "slices": [
+        "A",
+        "B1",
+        "C"
+      ],
+      "clauses": [
+        "I08",
+        "I09"
+      ],
+      "lifecycle": [
+        "query",
+        "audit",
+        "export",
+        "cancel"
+      ],
+      "positive": "POST_INTENT_SNAPSHOT/1：当前维护confirmation/PENDING intent/RELEASE_INTENT包含在S，终态在S之后；自身进度仅内存不假失效，纯审计追加不无谓失效",
+      "negative": "跨页或发布前任意导出历史变化，虽data_revision未变也STALE；省略自身已包含intent或混入S后终态拒绝；撤权已接纳但仍发布拒绝",
+      "required_evidence": "snapshot identities, per-page/final checks, own-operation positive, other job terminal history mutation, C grant/batch variant deferred",
+      "status": "AUTHOR_ENGINEERING_VERIFIED_IN_SCOPE",
+      "independent_review": "NOT_RUN",
+      "human": "NOT_RUN",
+      "currently_conditionally_in_scope": true,
+      "deferred_components": [
+        "C"
+      ],
+      "implemented_slices": [
+        "A",
+        "B1"
+      ],
+      "evidence": [
+        "delivery/r02-ingest-implement-20261111-r01/A-slice/ENGINEERING_GATE.json",
+        "delivery/r02-ingest-implement-20261111-r01/B0-slice/ENGINEERING_GATE.json",
+        "delivery/r02-ingest-implement-20261111-r01/B1-slice/ENGINEERING_GATE.json"
+      ]
+    },
+    {
+      "id": "R02-24",
+      "slices": [
+        "A",
+        "B1"
+      ],
+      "clauses": [
+        "I09"
+      ],
+      "lifecycle": [
+        "export",
+        "cancel",
+        "audit"
+      ],
+      "positive": "正常完整导出包含当前PENDING维护确认/intent/审计，发布后原请求查PUBLISHED",
+      "negative": "自己的进度持久更新导致假STALE；错误排除当前已提交维护记录；S后终态伪装在S内",
+      "required_evidence": "full expected set + own operation state before/after; no self-invalidating export",
+      "status": "AUTHOR_ENGINEERING_VERIFIED_IN_SCOPE",
+      "independent_review": "NOT_RUN",
+      "human": "NOT_RUN",
+      "currently_conditionally_in_scope": true,
+      "deferred_components": [],
+      "implemented_slices": [
+        "A",
+        "B1"
+      ],
+      "evidence": [
+        "delivery/r02-ingest-implement-20261111-r01/A-slice/ENGINEERING_GATE.json",
+        "delivery/r02-ingest-implement-20261111-r01/B0-slice/ENGINEERING_GATE.json",
+        "delivery/r02-ingest-implement-20261111-r01/B1-slice/ENGINEERING_GATE.json"
+      ]
+    },
+    {
+      "id": "R02-25",
+      "slices": [
+        "A",
+        "B1"
+      ],
+      "clauses": [
+        "I09"
+      ],
+      "lifecycle": [
+        "export",
+        "cancel",
+        "query"
+      ],
+      "positive": "两种确定顺序：撤权接纳在rename前零发布；rename先发生则记录已释放边界",
+      "negative": "撤权等普通业务队列被维护模式饿死；rename后更新失败误报ABSENT；审计失败仍放行",
+      "required_evidence": "controlled interleavings and real target state/DELIVERY_UNKNOWN query; terminal process proof",
+      "status": "AUTHOR_ENGINEERING_VERIFIED_IN_SCOPE",
+      "independent_review": "NOT_RUN",
+      "human": "NOT_RUN",
+      "currently_conditionally_in_scope": true,
+      "deferred_components": [],
+      "implemented_slices": [
+        "A",
+        "B1"
+      ],
+      "evidence": [
+        "delivery/r02-ingest-implement-20261111-r01/A-slice/ENGINEERING_GATE.json",
+        "delivery/r02-ingest-implement-20261111-r01/B0-slice/ENGINEERING_GATE.json",
+        "delivery/r02-ingest-implement-20261111-r01/B1-slice/ENGINEERING_GATE.json"
+      ]
+    },
+    {
+      "id": "R02-26",
+      "slices": [
+        "A",
+        "B1"
+      ],
+      "clauses": [
+        "I09"
+      ],
+      "lifecycle": [
+        "export",
+        "recover"
+      ],
+      "positive": "相同S的独立DB集合对照或包外可信manifest锚分别说明证明范围",
+      "negative": "删换确认/历史/locator/计算结果/必要审计重算自声明Hash；整包一致重写无可信锚不得报可信PASS",
+      "required_evidence": "FILE_BYTES/INTERNAL_RELATIONS/TRUSTED_SOURCE_SET separate; selective mutations rejected; coherent rewrite unverified or trusted mismatch",
+      "status": "AUTHOR_ENGINEERING_VERIFIED_IN_SCOPE",
+      "independent_review": "NOT_RUN",
+      "human": "NOT_RUN",
+      "currently_conditionally_in_scope": true,
+      "deferred_components": [],
+      "implemented_slices": [
+        "A",
+        "B1"
+      ],
+      "evidence": [
+        "delivery/r02-ingest-implement-20261111-r01/A-slice/ENGINEERING_GATE.json",
+        "delivery/r02-ingest-implement-20261111-r01/B0-slice/ENGINEERING_GATE.json",
+        "delivery/r02-ingest-implement-20261111-r01/B1-slice/ENGINEERING_GATE.json"
+      ],
+      "trusted_source_condition": "external published receipt manifest SHA anchors package only; not a claim of independent database/full-world truth"
+    },
+    {
+      "id": "R02-27",
+      "slices": [
+        "B0",
+        "B1"
+      ],
+      "clauses": [
+        "I03",
+        "I10",
+        "I12"
+      ],
+      "lifecycle": [
+        "admit",
+        "cancel"
+      ],
+      "positive": "五状态分开；B0移动调查在B1选择前；B1只用一个工程准入引擎",
+      "negative": "两引擎长期集成/未经许可runtime回退/先做Tesseract iOS再选择/两候选失败强行选定",
+      "required_evidence": "selection record with dependency/config hashes, bounded comparison and mobile blockers; unselected engine absent from product launch",
+      "status": "AUTHOR_ENGINEERING_VERIFIED_IN_SCOPE",
+      "independent_review": "NOT_RUN",
+      "human": "NOT_RUN",
+      "currently_conditionally_in_scope": true,
+      "deferred_components": [],
+      "implemented_slices": [
+        "B0",
+        "B1"
+      ],
+      "evidence": [
+        "delivery/r02-ingest-implement-20261111-r01/A-slice/ENGINEERING_GATE.json",
+        "delivery/r02-ingest-implement-20261111-r01/B0-slice/ENGINEERING_GATE.json",
+        "delivery/r02-ingest-implement-20261111-r01/B1-slice/ENGINEERING_GATE.json"
+      ]
+    },
+    {
+      "id": "R02-28",
+      "slices": [
+        "A",
+        "B0",
+        "B1"
+      ],
+      "clauses": [
+        "I10",
+        "I12"
+      ],
+      "lifecycle": [
+        "admit",
+        "save",
+        "recover"
+      ],
+      "positive": "Cargo JSON实际R02 executable+SHA与harness一致，运行根归当前片，R01二进制前后未变",
+      "negative": "环境变量被wrapper覆盖仍声称target/r02；旧debug/release回退；前片文件按new覆盖",
+      "required_evidence": "build-plan exact argv, actual artifacts and rejected old-path/mismatched-hash fixtures",
+      "status": "AUTHOR_ENGINEERING_VERIFIED_IN_SCOPE",
+      "independent_review": "NOT_RUN",
+      "human": "NOT_RUN",
+      "currently_conditionally_in_scope": true,
+      "deferred_components": [],
+      "implemented_slices": [
+        "A",
+        "B0",
+        "B1"
+      ],
+      "evidence": [
+        "delivery/r02-ingest-implement-20261111-r01/A-slice/ENGINEERING_GATE.json",
+        "delivery/r02-ingest-implement-20261111-r01/B0-slice/ENGINEERING_GATE.json",
+        "delivery/r02-ingest-implement-20261111-r01/B1-slice/ENGINEERING_GATE.json"
+      ]
+    },
+    {
+      "id": "R02-29",
+      "slices": [
+        "B1"
+      ],
+      "clauses": [
+        "I03",
+        "I04",
+        "I08",
+        "I09",
+        "I11"
+      ],
+      "lifecycle": [
+        "confirm",
+        "save",
+        "query",
+        "audit",
+        "export",
+        "recover",
+        "cancel"
+      ],
+      "positive": "选择合成图→原区域→更正→新确认→保存→真退出新PID读回原识别/更正/回执",
+      "negative": "旧确认、worker取消/超时/晚到触发保存、只EXIT_READY无进程终态、自动化签HUMAN",
+      "required_evidence": "author full journey + export/restore closure; independent review later; one-person minimal task only after independent acceptance",
+      "status": "AUTHOR_ENGINEERING_VERIFIED_IN_SCOPE",
+      "independent_review": "NOT_RUN",
+      "human": "NOT_RUN",
+      "currently_conditionally_in_scope": true,
+      "deferred_components": [],
+      "implemented_slices": [
+        "B1"
+      ],
+      "evidence": [
+        "delivery/r02-ingest-implement-20261111-r01/A-slice/ENGINEERING_GATE.json",
+        "delivery/r02-ingest-implement-20261111-r01/B0-slice/ENGINEERING_GATE.json",
+        "delivery/r02-ingest-implement-20261111-r01/B1-slice/ENGINEERING_GATE.json"
+      ]
+    }
+  ],
+  "shared_inputs": "delivery/r02-ingest-arch-20261111-r01/corpus-manifest.json",
+  "risk": "CRITICAL",
+  "independent_delta_review_required": true,
+  "conditional_scope": [
+    "C_SYNTHETIC_EVENT"
+  ],
+  "excluded_scope": [
+    "HRS_ADAPTER_LICENSE_PENDING",
+    "D",
+    "REAL_DATA",
+    "REAL_DEVICE",
+    "MOBILE",
+    "RELEASE"
+  ],
+  "snapshot_protocol": "POST_INTENT_SNAPSHOT/1",
+  "task_id": "R02-C-SYNTHETIC-INGEST-01",
+  "contract": "0.4.0",
+  "schema": "3",
+  "evidence_root": "delivery/r02-c-synthetic-20261111-r01",
+  "prior_task_metadata": {
+    "task": "R02-ARCH-DELTA-01",
+    "task_id": "R02-INGEST-IMPLEMENT-01",
+    "contract": "0.3.0",
+    "schema": "2",
+    "evidence_root": "delivery/r02-ingest-implement-20261111-r01",
+    "conditional_scope": [
+      "A",
+      "B0",
+      "B1"
+    ],
+    "excluded_scope": [
+      "C",
+      "D"
+    ]
+  },
+  "c_cases": [
+    {
+      "id": "C01",
+      "area": "grant confirmation scope",
+      "positive": "fresh human grant binds space/principal/session/generation/stream/purpose/metric/quota",
+      "negative": "missing/edited/expired/cross-session confirmation; no grant capability",
+      "engineering": "AUTHOR_ENGINEERING_VERIFIED_IN_SCOPE",
+      "independent_review": "NOT_RUN",
+      "human": "NOT_RUN",
+      "slices": [
+        "C"
+      ],
+      "status": "AUTHOR_ENGINEERING_VERIFIED_IN_SCOPE",
+      "command_ids": [
+        "C3-GRANT-LIB-TEST",
+        "C3-CONTRACT-TEST-FINAL"
+      ],
+      "evidence": [
+        "delivery/r02-c-synthetic-20261111-r01/EXECUTION_RESULTS.json"
+      ]
+    },
+    {
+      "id": "C02",
+      "area": "state and quota",
+      "positive": "active/pause/resume/revoke/expire; monotonic clock and first quota limit",
+      "negative": "resume after restart/new generation prohibited; historical ACTIVE is not capability",
+      "engineering": "AUTHOR_ENGINEERING_VERIFIED_IN_SCOPE",
+      "independent_review": "NOT_RUN",
+      "human": "NOT_RUN",
+      "slices": [
+        "C"
+      ],
+      "status": "AUTHOR_ENGINEERING_VERIFIED_IN_SCOPE",
+      "command_ids": [
+        "C3-CONTRACT-TEST-FINAL",
+        "C3-CLI-CONTROLS-FINAL"
+      ],
+      "evidence": [
+        "delivery/r02-c-synthetic-20261111-r01/EXECUTION_RESULTS.json"
+      ]
+    },
+    {
+      "id": "C03",
+      "area": "revocation linearization",
+      "positive": "single Owner; commits before revoke remain COMMITTED; after effective revoke none",
+      "negative": "revoke audit/storage failure immediately blocks new writes, UNKNOWN not durable success",
+      "engineering": "AUTHOR_ENGINEERING_VERIFIED_IN_SCOPE",
+      "independent_review": "NOT_RUN",
+      "human": "NOT_RUN",
+      "slices": [
+        "C"
+      ],
+      "status": "AUTHOR_ENGINEERING_VERIFIED_IN_SCOPE",
+      "command_ids": [
+        "C3-CONTRACT-TEST-FINAL",
+        "C3-CLI-CONTROLS-FINAL"
+      ],
+      "evidence": [
+        "delivery/r02-c-synthetic-20261111-r01/EXECUTION_RESULTS.json"
+      ]
+    },
+    {
+      "id": "C04",
+      "area": "owned synthetic JSON and provenance",
+      "positive": "PTDS-SYNTHETIC-EVENT/1 strict4fields, exact bytes and distinct host identity/order/UTC/monotonic time",
+      "negative": "duplicates/extra fields/wrong unit/unsupported number rejected; no device identity/time/sequence fabricated",
+      "engineering": "AUTHOR_ENGINEERING_VERIFIED_IN_SCOPE",
+      "independent_review": "NOT_RUN",
+      "human": "NOT_RUN",
+      "slices": [
+        "C"
+      ],
+      "status": "AUTHOR_ENGINEERING_VERIFIED_IN_SCOPE",
+      "command_ids": [
+        "C3-CONTRACT-TEST-FINAL"
+      ],
+      "evidence": [
+        "delivery/r02-c-synthetic-20261111-r01/EXECUTION_RESULTS.json"
+      ],
+      "scope_delta": "D018 Owner explicitly replaced HRS with owned synthetic format; not HRS coverage"
+    },
+    {
+      "id": "C05",
+      "area": "identity versus same value",
+      "positive": "two identical payload occurrences preserve distinct events/sources",
+      "negative": "same receive_event_id duplicate delivery and same batch same digest do not duplicate; conflicting digest rejected",
+      "engineering": "AUTHOR_ENGINEERING_VERIFIED_IN_SCOPE",
+      "independent_review": "NOT_RUN",
+      "human": "NOT_RUN",
+      "slices": [
+        "C"
+      ],
+      "status": "AUTHOR_ENGINEERING_VERIFIED_IN_SCOPE",
+      "command_ids": [
+        "C3-CONTRACT-TEST-FINAL",
+        "C3-CLI-JOURNEY-FINAL"
+      ],
+      "evidence": [
+        "delivery/r02-c-synthetic-20261111-r01/EXECUTION_RESULTS.json"
+      ]
+    },
+    {
+      "id": "C06",
+      "area": "bounded acceptance",
+      "positive": "two batches at most32 events each, metadata-inclusive byte limits; pause producer when full",
+      "negative": "volatile queue not durable; overflow/unadmitted input cannot pretend success; equal values not compressed",
+      "engineering": "AUTHOR_ENGINEERING_VERIFIED_IN_SCOPE",
+      "independent_review": "NOT_RUN",
+      "human": "NOT_RUN",
+      "slices": [
+        "C"
+      ],
+      "status": "AUTHOR_ENGINEERING_VERIFIED_IN_SCOPE",
+      "command_ids": [
+        "C3-CONTRACT-TEST-FINAL",
+        "C3-SCALE-10N-FINAL"
+      ],
+      "evidence": [
+        "delivery/r02-c-synthetic-20261111-r01/EXECUTION_RESULTS.json"
+      ]
+    },
+    {
+      "id": "C07",
+      "area": "intent and commit recovery",
+      "positive": "intent audit first; atomic facts/source/receipt/audit/versions; read original request after lost response",
+      "negative": "crash before intent/after intent/before commit/after commit; no half package/no newID retry",
+      "engineering": "AUTHOR_ENGINEERING_VERIFIED_IN_SCOPE",
+      "independent_review": "NOT_RUN",
+      "human": "NOT_RUN",
+      "slices": [
+        "C"
+      ],
+      "status": "AUTHOR_ENGINEERING_VERIFIED_IN_SCOPE",
+      "command_ids": [
+        "C3-CONTRACT-TEST-FINAL",
+        "C3-CLI-CONTROLS-FINAL"
+      ],
+      "evidence": [
+        "delivery/r02-c-synthetic-20261111-r01/EXECUTION_RESULTS.json"
+      ]
+    },
+    {
+      "id": "C08",
+      "area": "unified status and audit",
+      "positive": "one Store authoritative path for grant control/batch/save/maintenance; durable wins over memory",
+      "negative": "missing ordinary receipt not ABSENT; UNKNOWN/error cannot become PENDING; audit failure no DTO",
+      "engineering": "AUTHOR_ENGINEERING_VERIFIED_IN_SCOPE",
+      "independent_review": "NOT_RUN",
+      "human": "NOT_RUN",
+      "slices": [
+        "C"
+      ],
+      "status": "AUTHOR_ENGINEERING_VERIFIED_IN_SCOPE",
+      "command_ids": [
+        "C3-NAMESPACE-BEFORE-TEST",
+        "C3-NAMESPACE-AFTER-TEST",
+        "C3-CONTRACT-TEST-FINAL",
+        "C3-CLI-JOURNEY-FINAL"
+      ],
+      "evidence": [
+        "delivery/r02-c-synthetic-20261111-r01/EXECUTION_RESULTS.json"
+      ]
+    },
+    {
+      "id": "C09",
+      "area": "export sets and trust",
+      "positive": "schema3 closed sets grant revisions/control receipts/batch intents/events/facts/refs/audits",
+      "negative": "delete/replace/duplicate each required class and rehash; reject logical loss; self rewritten package needs external trusted anchor",
+      "engineering": "AUTHOR_ENGINEERING_VERIFIED_IN_SCOPE",
+      "independent_review": "NOT_RUN",
+      "human": "NOT_RUN",
+      "slices": [
+        "C"
+      ],
+      "status": "AUTHOR_ENGINEERING_VERIFIED_IN_SCOPE",
+      "command_ids": [
+        "C3-RECONSTRUCTION-FINAL",
+        "C3-V2-READONLY-RECONSTRUCTION"
+      ],
+      "evidence": [
+        "delivery/r02-c-synthetic-20261111-r01/EXECUTION_RESULTS.json"
+      ]
+    },
+    {
+      "id": "C10",
+      "area": "backup identities and inactive restore",
+      "positive": "space/principal/data/history/contract/schema/branch cross-check then isolated restore",
+      "negative": "wrong manifest/DB authority rejected before target; no activity/confirmation/connection resurrection",
+      "engineering": "AUTHOR_ENGINEERING_VERIFIED_IN_SCOPE",
+      "independent_review": "NOT_RUN",
+      "human": "NOT_RUN",
+      "slices": [
+        "C"
+      ],
+      "status": "AUTHOR_ENGINEERING_VERIFIED_IN_SCOPE",
+      "command_ids": [
+        "C3-CONTRACT-TEST-FINAL",
+        "C3-CLI-JOURNEY-FINAL"
+      ],
+      "evidence": [
+        "delivery/r02-c-synthetic-20261111-r01/EXECUTION_RESULTS.json"
+      ]
+    },
+    {
+      "id": "C11",
+      "area": "audit reserve",
+      "positive": "derive actual worst per-request cost and reserve, including control and pending completion",
+      "negative": "boundary below/at threshold, in-flight storage failure, maintenance exports remain audited or explicit failure",
+      "engineering": "AUTHOR_ENGINEERING_VERIFIED_IN_SCOPE",
+      "independent_review": "NOT_RUN",
+      "human": "NOT_RUN",
+      "slices": [
+        "C"
+      ],
+      "status": "AUTHOR_ENGINEERING_VERIFIED_IN_SCOPE",
+      "command_ids": [
+        "C3-CONTRACT-TEST-FINAL",
+        "C3-CLI-JOURNEY-FINAL"
+      ],
+      "evidence": [
+        "delivery/r02-c-synthetic-20261111-r01/EXECUTION_RESULTS.json"
+      ]
+    },
+    {
+      "id": "C12",
+      "area": "real process lifecycle",
+      "positive": "grant -> replay -> query -> revoke -> export/backup -> normal quit -> newPID readback",
+      "negative": "pause/disconnect/cancel/late output; resources joined; forced failure exit not normal",
+      "engineering": "AUTHOR_ENGINEERING_VERIFIED_IN_SCOPE",
+      "independent_review": "NOT_RUN",
+      "human": "NOT_RUN",
+      "slices": [
+        "C"
+      ],
+      "status": "AUTHOR_ENGINEERING_VERIFIED_IN_SCOPE",
+      "command_ids": [
+        "C3-CLI-JOURNEY-FINAL",
+        "C3-CLI-CONTROLS-FINAL"
+      ],
+      "evidence": [
+        "delivery/r02-c-synthetic-20261111-r01/EXECUTION_RESULTS.json"
+      ]
+    },
+    {
+      "id": "C13",
+      "area": "N/10N",
+      "positive": "1000/10000 synthetic events; raw time/memory/DB/package/counters with exact build and inputs",
+      "negative": "growth measured honestly; no performance PASS from language choice",
+      "engineering": "AUTHOR_ENGINEERING_VERIFIED_IN_SCOPE",
+      "independent_review": "NOT_RUN",
+      "human": "NOT_RUN",
+      "slices": [
+        "C"
+      ],
+      "status": "AUTHOR_ENGINEERING_VERIFIED_IN_SCOPE",
+      "command_ids": [
+        "C3-SCALE-N-FINAL",
+        "C3-SCALE-10N-FINAL"
+      ],
+      "evidence": [
+        "delivery/r02-c-synthetic-20261111-r01/EXECUTION_RESULTS.json"
+      ]
+    },
+    {
+      "id": "C14",
+      "area": "current consumer preservation",
+      "positive": "CSV/image shared types and original query semantics tested in new isolated fixtures; B1 frozen binaries unchanged",
+      "negative": "schema2 spaces not migrated or used as test DBs; old UNKNOWN masking must remain rejected",
+      "engineering": "AUTHOR_ENGINEERING_VERIFIED_IN_SCOPE",
+      "independent_review": "NOT_RUN",
+      "human": "NOT_RUN",
+      "slices": [
+        "C"
+      ],
+      "status": "AUTHOR_ENGINEERING_VERIFIED_IN_SCOPE",
+      "command_ids": [
+        "C3-CONTRACT-TEST-FINAL",
+        "C3-V2-READONLY-RECONSTRUCTION"
+      ],
+      "evidence": [
+        "delivery/r02-c-synthetic-20261111-r01/EXECUTION_RESULTS.json"
+      ]
+    }
+  ],
+  "c_case_schema": "C01-C14 approved draft plus explicit owned-format delta; previous cases retained as historical A/B0/B1 evidence",
+  "oura_task": {
+    "task_id": "R02-OURA-INGEST-01",
+    "contract": "0.5.0",
+    "schema": "4",
+    "evidence_root": "delivery/r02-oura-ingest-20261112-r01",
+    "source": "tests/acceptance-cases.json OA01-OA18",
+    "existing_c_cases": "HISTORICAL_UNMODIFIED"
+  },
+  "oura_cases": [
+    {
+      "id": "OA01",
+      "phase": "R02_OURA_O1_O2",
+      "principles": [
+        "P01",
+        "P04",
+        "P07",
+        "P08",
+        "P09",
+        "P10"
+      ],
+      "title": "explicit scope and separate OAuth/local-save permission",
+      "positive": "explicit scope and separate OAuth/local-save permission",
+      "negative": "cancel, missing scope, omitted scope all-request prevented; no implicit save",
+      "status": "PASS_ENGINEERING_BOUNDED",
+      "command": [
+        "O2-OAUTH-PLATFORM-FINAL",
+        "O1-O2-STORAGE-FINAL"
+      ],
+      "evidence": [
+        "delivery/r02-oura-ingest-20261112-r01/attempts/20261112T042520111723Z-jkz7gcmg",
+        "delivery/r02-oura-ingest-20261112-r01/attempts/20261112T042435758781Z-_4zzhg2_"
+      ],
+      "implementation_status": "IMPLEMENTED_IN_SCOPE",
+      "runtime_status": "PASS_ENGINEERING_BOUNDED",
+      "independent_review": "NOT_RUN",
+      "independent_reaudit": "NOT_RUN",
+      "human_acceptance": "NOT_RUN",
+      "entrypoint_status": "SYNTHETIC_CLI_AND_NON_CLI_SERVICE",
+      "limitations": "Mac/synthetic/serial only; OA12 real retention/export basis pending; OAuth uses fake Wire, no live network adapter; Windows not run"
+    },
+    {
+      "id": "OA02",
+      "phase": "R02_OURA_O1_O2",
+      "principles": [
+        "P01",
+        "P04",
+        "P07",
+        "P08",
+        "P09",
+        "P10"
+      ],
+      "title": "state/PKCE/target binding",
+      "positive": "state/PKCE/target binding",
+      "negative": "wrong/reused/expired state, incorrect verifier, changed space/generation rejected without token request",
+      "status": "PASS_ENGINEERING_BOUNDED",
+      "command": [
+        "O2-OAUTH-PLATFORM-FINAL"
+      ],
+      "evidence": [
+        "delivery/r02-oura-ingest-20261112-r01/attempts/20261112T042520111723Z-jkz7gcmg"
+      ],
+      "implementation_status": "IMPLEMENTED_IN_SCOPE",
+      "runtime_status": "PASS_ENGINEERING_BOUNDED",
+      "independent_review": "NOT_RUN",
+      "independent_reaudit": "NOT_RUN",
+      "human_acceptance": "NOT_RUN",
+      "entrypoint_status": "SYNTHETIC_CLI_AND_NON_CLI_SERVICE",
+      "limitations": "Mac/synthetic/serial only; OA12 real retention/export basis pending; OAuth uses fake Wire, no live network adapter; Windows not run"
+    },
+    {
+      "id": "OA03",
+      "phase": "R02_OURA_O1_O2",
+      "principles": [
+        "P01",
+        "P04",
+        "P07",
+        "P08",
+        "P09",
+        "P10"
+      ],
+      "title": "single-use refresh ownership",
+      "positive": "single-use refresh ownership",
+      "negative": "one owner only; lost response or save failure UNKNOWN/reauth required, no blind old-token retry",
+      "status": "PASS_ENGINEERING_BOUNDED",
+      "command": [
+        "O2-OAUTH-PLATFORM-FINAL",
+        "O1-O2-STORAGE-FINAL"
+      ],
+      "evidence": [
+        "delivery/r02-oura-ingest-20261112-r01/attempts/20261112T042520111723Z-jkz7gcmg",
+        "delivery/r02-oura-ingest-20261112-r01/attempts/20261112T042435758781Z-_4zzhg2_"
+      ],
+      "implementation_status": "IMPLEMENTED_IN_SCOPE",
+      "runtime_status": "PASS_ENGINEERING_BOUNDED",
+      "independent_review": "NOT_RUN",
+      "independent_reaudit": "NOT_RUN",
+      "human_acceptance": "NOT_RUN",
+      "entrypoint_status": "SYNTHETIC_CLI_AND_NON_CLI_SERVICE",
+      "limitations": "Mac/synthetic/serial only; OA12 real retention/export basis pending; OAuth uses fake Wire, no live network adapter; Windows not run"
+    },
+    {
+      "id": "OA04",
+      "phase": "R02_OURA_O1_O2",
+      "principles": [
+        "P01",
+        "P04",
+        "P07",
+        "P08",
+        "P09",
+        "P10"
+      ],
+      "title": "minimal projection and source bytes",
+      "positive": "minimal projection and source bytes",
+      "negative": "only requested fields; unexpected sensitive fields not logged or silently saved; exact projected response bytes and locators",
+      "status": "PASS_ENGINEERING_BOUNDED",
+      "command": [
+        "O1-CONTRACT-LIMITS-FINAL"
+      ],
+      "evidence": [
+        "delivery/r02-oura-ingest-20261112-r01/attempts/20261112T042843189459Z-et23uk97"
+      ],
+      "implementation_status": "IMPLEMENTED_IN_SCOPE",
+      "runtime_status": "PASS_ENGINEERING_BOUNDED",
+      "independent_review": "NOT_RUN",
+      "independent_reaudit": "NOT_RUN",
+      "human_acceptance": "NOT_RUN",
+      "entrypoint_status": "SYNTHETIC_CLI_AND_NON_CLI_SERVICE",
+      "limitations": "Mac/synthetic/serial only; OA12 real retention/export basis pending; OAuth uses fake Wire, no live network adapter; Windows not run"
+    },
+    {
+      "id": "OA05",
+      "phase": "R02_OURA_O1_O2",
+      "principles": [
+        "P01",
+        "P04",
+        "P07",
+        "P08",
+        "P09",
+        "P10"
+      ],
+      "title": "source and retry identity",
+      "positive": "source and retry identity",
+      "negative": "same vendor ID/version no duplicate; changed version append; different IDs with same value distinct; new connection not auto-merged",
+      "status": "PASS_ENGINEERING_BOUNDED",
+      "command": [
+        "O1-O2-STORAGE-FINAL"
+      ],
+      "evidence": [
+        "delivery/r02-oura-ingest-20261112-r01/attempts/20261112T042435758781Z-_4zzhg2_"
+      ],
+      "implementation_status": "IMPLEMENTED_IN_SCOPE",
+      "runtime_status": "PASS_ENGINEERING_BOUNDED",
+      "independent_review": "NOT_RUN",
+      "independent_reaudit": "NOT_RUN",
+      "human_acceptance": "NOT_RUN",
+      "entrypoint_status": "SYNTHETIC_CLI_AND_NON_CLI_SERVICE",
+      "limitations": "Mac/synthetic/serial only; OA12 real retention/export basis pending; OAuth uses fake Wire, no live network adapter; Windows not run"
+    },
+    {
+      "id": "OA06",
+      "phase": "R02_OURA_O1_O2",
+      "principles": [
+        "P01",
+        "P04",
+        "P07",
+        "P08",
+        "P09",
+        "P10"
+      ],
+      "title": "complete window",
+      "positive": "complete window",
+      "negative": "cursor loop, page cap, truncated body, second-page error, empty page with nonempty cursor cannot report full success",
+      "status": "PASS_ENGINEERING_BOUNDED",
+      "command": [
+        "O1-CONTRACT-LIMITS-FINAL"
+      ],
+      "evidence": [
+        "delivery/r02-oura-ingest-20261112-r01/attempts/20261112T042843189459Z-et23uk97"
+      ],
+      "implementation_status": "IMPLEMENTED_IN_SCOPE",
+      "runtime_status": "PASS_ENGINEERING_BOUNDED",
+      "independent_review": "NOT_RUN",
+      "independent_reaudit": "NOT_RUN",
+      "human_acceptance": "NOT_RUN",
+      "entrypoint_status": "SYNTHETIC_CLI_AND_NON_CLI_SERVICE",
+      "limitations": "Mac/synthetic/serial only; OA12 real retention/export basis pending; OAuth uses fake Wire, no live network adapter; Windows not run"
+    },
+    {
+      "id": "OA07",
+      "phase": "R02_OURA_O1_O2",
+      "principles": [
+        "P01",
+        "P04",
+        "P07",
+        "P08",
+        "P09",
+        "P10"
+      ],
+      "title": "atomic commit and unified query",
+      "positive": "atomic commit and unified query",
+      "negative": "wrong kind request collision including early-retry branch rejects; committed response loss returns original receipt after recovery",
+      "status": "PASS_ENGINEERING_BOUNDED",
+      "command": [
+        "O1-O2-STORAGE-FINAL",
+        "O-CLI-PROCESS-FINAL"
+      ],
+      "evidence": [
+        "delivery/r02-oura-ingest-20261112-r01/attempts/20261112T042435758781Z-_4zzhg2_",
+        "delivery/r02-oura-ingest-20261112-r01/attempts/20261112T042654587237Z-woo1am1r"
+      ],
+      "implementation_status": "IMPLEMENTED_IN_SCOPE",
+      "runtime_status": "PASS_ENGINEERING_BOUNDED",
+      "independent_review": "NOT_RUN",
+      "independent_reaudit": "NOT_RUN",
+      "human_acceptance": "NOT_RUN",
+      "entrypoint_status": "SYNTHETIC_CLI_AND_NON_CLI_SERVICE",
+      "limitations": "Mac/synthetic/serial only; OA12 real retention/export basis pending; OAuth uses fake Wire, no live network adapter; Windows not run"
+    },
+    {
+      "id": "OA08",
+      "phase": "R02_OURA_O1_O2",
+      "principles": [
+        "P01",
+        "P04",
+        "P07",
+        "P08",
+        "P09",
+        "P10"
+      ],
+      "title": "pause/revoke race",
+      "positive": "pause/revoke race",
+      "negative": "permit invalidation before publication rejects late response; no later commit; no resumed authorization after restore",
+      "status": "PASS_ENGINEERING_BOUNDED",
+      "command": [
+        "O1-O2-STORAGE-FINAL",
+        "O-CLI-PROCESS-FINAL"
+      ],
+      "evidence": [
+        "delivery/r02-oura-ingest-20261112-r01/attempts/20261112T042435758781Z-_4zzhg2_",
+        "delivery/r02-oura-ingest-20261112-r01/attempts/20261112T042654587237Z-woo1am1r"
+      ],
+      "implementation_status": "IMPLEMENTED_IN_SCOPE",
+      "runtime_status": "PASS_ENGINEERING_BOUNDED",
+      "independent_review": "NOT_RUN",
+      "independent_reaudit": "NOT_RUN",
+      "human_acceptance": "NOT_RUN",
+      "entrypoint_status": "SYNTHETIC_CLI_AND_NON_CLI_SERVICE",
+      "limitations": "Mac/synthetic/serial only; OA12 real retention/export basis pending; OAuth uses fake Wire, no live network adapter; Windows not run"
+    },
+    {
+      "id": "OA09",
+      "phase": "R02_OURA_O1_O2",
+      "principles": [
+        "P01",
+        "P04",
+        "P07",
+        "P08",
+        "P09",
+        "P10"
+      ],
+      "title": "audit release gate",
+      "positive": "audit release gate",
+      "negative": "audit unavailable hides receipt/source/export; warning allows necessary audited status within reserve",
+      "status": "PASS_ENGINEERING_BOUNDED",
+      "command": [
+        "O1-O2-STORAGE-FINAL"
+      ],
+      "evidence": [
+        "delivery/r02-oura-ingest-20261112-r01/attempts/20261112T042435758781Z-_4zzhg2_"
+      ],
+      "implementation_status": "IMPLEMENTED_IN_SCOPE",
+      "runtime_status": "PASS_ENGINEERING_BOUNDED",
+      "independent_review": "NOT_RUN",
+      "independent_reaudit": "NOT_RUN",
+      "human_acceptance": "NOT_RUN",
+      "entrypoint_status": "SYNTHETIC_CLI_AND_NON_CLI_SERVICE",
+      "limitations": "Mac/synthetic/serial only; OA12 real retention/export basis pending; OAuth uses fake Wire, no live network adapter; Windows not run"
+    },
+    {
+      "id": "OA10",
+      "phase": "R02_OURA_O1_O2",
+      "principles": [
+        "P01",
+        "P04",
+        "P07",
+        "P08",
+        "P09",
+        "P10"
+      ],
+      "title": "encrypted persistence",
+      "positive": "encrypted persistence",
+      "negative": "synthetic canaries absent from DB/WAL/SHM/temp/backup/log bytes; wrong key and tamper reject; this is bounded evidence not all OS-memory proof",
+      "status": "PASS_ENGINEERING_BOUNDED",
+      "command": [
+        "O1-O2-STORAGE-FINAL",
+        "O-FINAL-STATIC-SECURITY-03"
+      ],
+      "evidence": [
+        "delivery/r02-oura-ingest-20261112-r01/attempts/20261112T042435758781Z-_4zzhg2_",
+        "delivery/r02-oura-ingest-20261112-r01/attempts/20261112T043034166472Z-nilyxg62"
+      ],
+      "implementation_status": "IMPLEMENTED_IN_SCOPE",
+      "runtime_status": "PASS_ENGINEERING_BOUNDED",
+      "independent_review": "NOT_RUN",
+      "independent_reaudit": "NOT_RUN",
+      "human_acceptance": "NOT_RUN",
+      "entrypoint_status": "SYNTHETIC_CLI_AND_NON_CLI_SERVICE",
+      "limitations": "Mac/synthetic/serial only; OA12 real retention/export basis pending; OAuth uses fake Wire, no live network adapter; Windows not run"
+    },
+    {
+      "id": "OA11",
+      "phase": "R02_OURA_O1_O2",
+      "principles": [
+        "P01",
+        "P04",
+        "P07",
+        "P08",
+        "P09",
+        "P10"
+      ],
+      "title": "isolated restore and key ownership",
+      "positive": "isolated restore and key ownership",
+      "negative": "manifest values vs internal authorities, broken key media, branch isolation; old OAuth/confirmations inactive",
+      "status": "PASS_ENGINEERING_BOUNDED",
+      "command": [
+        "O1-O2-STORAGE-FINAL",
+        "O-JOURNEY-FINAL",
+        "O-CLI-PROCESS-FINAL"
+      ],
+      "evidence": [
+        "delivery/r02-oura-ingest-20261112-r01/attempts/20261112T042435758781Z-_4zzhg2_",
+        "delivery/r02-oura-ingest-20261112-r01/attempts/20261112T042542577810Z-u5o0k5jr",
+        "delivery/r02-oura-ingest-20261112-r01/attempts/20261112T042654587237Z-woo1am1r"
+      ],
+      "implementation_status": "IMPLEMENTED_IN_SCOPE",
+      "runtime_status": "PASS_ENGINEERING_BOUNDED",
+      "independent_review": "NOT_RUN",
+      "independent_reaudit": "NOT_RUN",
+      "human_acceptance": "NOT_RUN",
+      "entrypoint_status": "SYNTHETIC_CLI_AND_NON_CLI_SERVICE",
+      "limitations": "Mac/synthetic/serial only; OA12 real retention/export basis pending; OAuth uses fake Wire, no live network adapter; Windows not run"
+    },
+    {
+      "id": "OA12",
+      "phase": "R02_OURA_O1_O2",
+      "principles": [
+        "P01",
+        "P04",
+        "P07",
+        "P08",
+        "P09",
+        "P10"
+      ],
+      "title": "erasure and portable data rights",
+      "positive": "erasure and portable data rights",
+      "negative": "approved artifact/key/backup inventory, no false universal erase, allowed retention/export matches confirmed vendor basis",
+      "status": "ENGINEERING_SYNTHETIC_INVENTORY_ONLY",
+      "command": [
+        "O2-OAUTH-PLATFORM-FINAL",
+        "O-FINAL-STATIC-SECURITY-03"
+      ],
+      "evidence": [
+        "delivery/r02-oura-ingest-20261112-r01/attempts/20261112T042520111723Z-jkz7gcmg",
+        "delivery/r02-oura-ingest-20261112-r01/attempts/20261112T043034166472Z-nilyxg62"
+      ],
+      "implementation_status": "IMPLEMENTED_IN_SCOPE",
+      "runtime_status": "ENGINEERING_SYNTHETIC_INVENTORY_ONLY",
+      "independent_review": "NOT_RUN",
+      "independent_reaudit": "NOT_RUN",
+      "human_acceptance": "NOT_RUN",
+      "entrypoint_status": "SYNTHETIC_CLI_AND_NON_CLI_SERVICE",
+      "limitations": "Mac/synthetic/serial only; OA12 real retention/export basis pending; OAuth uses fake Wire, no live network adapter; Windows not run"
+    },
+    {
+      "id": "OA13",
+      "phase": "R02_OURA_O1_O2",
+      "principles": [
+        "P01",
+        "P04",
+        "P07",
+        "P08",
+        "P09",
+        "P10"
+      ],
+      "title": "whole-set export",
+      "positive": "whole-set export",
+      "negative": "remove/duplicate/replace source, vendor history, grant, task, receipt or audit rejects; external trusted digest conditions explicit",
+      "status": "PASS_ENGINEERING_BOUNDED",
+      "command": [
+        "O-PACKAGE-CLOSURE-FINAL"
+      ],
+      "evidence": [
+        "delivery/r02-oura-ingest-20261112-r01/attempts/20261112T042633939787Z-zhblq0t4"
+      ],
+      "implementation_status": "IMPLEMENTED_IN_SCOPE",
+      "runtime_status": "PASS_ENGINEERING_BOUNDED",
+      "independent_review": "NOT_RUN",
+      "independent_reaudit": "NOT_RUN",
+      "human_acceptance": "NOT_RUN",
+      "entrypoint_status": "SYNTHETIC_CLI_AND_NON_CLI_SERVICE",
+      "limitations": "Mac/synthetic/serial only; OA12 real retention/export basis pending; OAuth uses fake Wire, no live network adapter; Windows not run"
+    },
+    {
+      "id": "OA14",
+      "phase": "R02_OURA_O1_O2",
+      "principles": [
+        "P01",
+        "P04",
+        "P07",
+        "P08",
+        "P09",
+        "P10"
+      ],
+      "title": "true resource exit",
+      "positive": "true resource exit",
+      "negative": "foreground process/owned receiver/HTTP cancellation terminal, no service auto-restart or late writes",
+      "status": "PASS_ENGINEERING_BOUNDED",
+      "command": [
+        "O-CLI-PROCESS-FINAL"
+      ],
+      "evidence": [
+        "delivery/r02-oura-ingest-20261112-r01/attempts/20261112T042654587237Z-woo1am1r"
+      ],
+      "implementation_status": "IMPLEMENTED_IN_SCOPE",
+      "runtime_status": "PASS_ENGINEERING_BOUNDED",
+      "independent_review": "NOT_RUN",
+      "independent_reaudit": "NOT_RUN",
+      "human_acceptance": "NOT_RUN",
+      "entrypoint_status": "SYNTHETIC_CLI_AND_NON_CLI_SERVICE",
+      "limitations": "Mac/synthetic/serial only; OA12 real retention/export basis pending; OAuth uses fake Wire, no live network adapter; Windows not run"
+    },
+    {
+      "id": "OA15",
+      "phase": "R02_OURA_O1_O2",
+      "principles": [
+        "P01",
+        "P04",
+        "P07",
+        "P08",
+        "P09",
+        "P10"
+      ],
+      "title": "bounded first journey",
+      "positive": "bounded first journey",
+      "negative": "synthetic two-field seven-day fixture, explicit save/read/source/export/restore/reopen; targeted affected shared checks only",
+      "status": "PASS_ENGINEERING_BOUNDED",
+      "command": [
+        "O-JOURNEY-FINAL",
+        "O-CLI-PROCESS-FINAL"
+      ],
+      "evidence": [
+        "delivery/r02-oura-ingest-20261112-r01/attempts/20261112T042542577810Z-u5o0k5jr",
+        "delivery/r02-oura-ingest-20261112-r01/attempts/20261112T042654587237Z-woo1am1r"
+      ],
+      "implementation_status": "IMPLEMENTED_IN_SCOPE",
+      "runtime_status": "PASS_ENGINEERING_BOUNDED",
+      "independent_review": "NOT_RUN",
+      "independent_reaudit": "NOT_RUN",
+      "human_acceptance": "NOT_RUN",
+      "entrypoint_status": "SYNTHETIC_CLI_AND_NON_CLI_SERVICE",
+      "limitations": "Mac/synthetic/serial only; OA12 real retention/export basis pending; OAuth uses fake Wire, no live network adapter; Windows not run"
+    },
+    {
+      "id": "OA16",
+      "phase": "R02_OURA_O1_O2",
+      "principles": [
+        "P01",
+        "P04",
+        "P07",
+        "P08",
+        "P09",
+        "P10"
+      ],
+      "title": "real enable gate",
+      "positive": "real enable gate",
+      "negative": "O1/O2 and independent review pass plus actual owner scope/registration/retention/callback; login by person, no secrets or health values to AI",
+      "status": "NOT_RUN",
+      "command": [],
+      "evidence": [],
+      "implementation_status": "GATED_NOT_ENABLED",
+      "runtime_status": "NOT_RUN",
+      "independent_review": "NOT_RUN",
+      "independent_reaudit": "NOT_RUN",
+      "human_acceptance": "NOT_RUN",
+      "entrypoint_status": "SYNTHETIC_CLI_AND_NON_CLI_SERVICE",
+      "limitations": "Mac/synthetic/serial only; OA12 real retention/export basis pending; OAuth uses fake Wire, no live network adapter; Windows not run"
+    },
+    {
+      "id": "OA17",
+      "phase": "R02_OURA_O1_O2",
+      "principles": [
+        "P01",
+        "P04",
+        "P07",
+        "P08",
+        "P09",
+        "P10"
+      ],
+      "title": "human usability",
+      "positive": "human usability",
+      "negative": "clear required action/confirmation value, auto receipt lookup; feedback closes C-UX-001 only within new interaction scope",
+      "status": "NOT_RUN",
+      "command": [],
+      "evidence": [],
+      "implementation_status": "GATED_NOT_ENABLED",
+      "runtime_status": "NOT_RUN",
+      "independent_review": "NOT_RUN",
+      "independent_reaudit": "NOT_RUN",
+      "human_acceptance": "NOT_RUN",
+      "entrypoint_status": "SYNTHETIC_CLI_AND_NON_CLI_SERVICE",
+      "limitations": "Mac/synthetic/serial only; OA12 real retention/export basis pending; OAuth uses fake Wire, no live network adapter; Windows not run"
+    },
+    {
+      "id": "OA18",
+      "phase": "R02_OURA_O1_O2",
+      "principles": [
+        "P01",
+        "P04",
+        "P07",
+        "P08",
+        "P09",
+        "P10"
+      ],
+      "title": "new path performance evidence",
+      "positive": "new path performance evidence",
+      "negative": "bound raw/page/event memory and cancellation latency on fixed fixtures; measured results only; not old C/Paddle/OpenWearables PASS",
+      "status": "PASS_ENGINEERING_BOUNDED",
+      "command": [
+        "O-SCALE-FINAL",
+        "O1-CONTRACT-LIMITS-FINAL"
+      ],
+      "evidence": [
+        "delivery/r02-oura-ingest-20261112-r01/attempts/20261112T042551664956Z-mu3i1igx",
+        "delivery/r02-oura-ingest-20261112-r01/attempts/20261112T042843189459Z-et23uk97"
+      ],
+      "implementation_status": "IMPLEMENTED_IN_SCOPE",
+      "runtime_status": "PASS_ENGINEERING_BOUNDED",
+      "independent_review": "NOT_RUN",
+      "independent_reaudit": "NOT_RUN",
+      "human_acceptance": "NOT_RUN",
+      "entrypoint_status": "SYNTHETIC_CLI_AND_NON_CLI_SERVICE",
+      "limitations": "Mac/synthetic/serial only; OA12 real retention/export basis pending; OAuth uses fake Wire, no live network adapter; Windows not run"
+    }
+  ]
+}

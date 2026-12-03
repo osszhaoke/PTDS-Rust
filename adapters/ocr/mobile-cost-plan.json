@@ -1,0 +1,43 @@
+{
+  "evidence": "OFFICIAL_DOCUMENT_REVIEW_ONLY",
+  "paddle": {
+    "desktop_exact": "PaddleOCR3.7.0/PaddleX3.7.0/Paddle3.3.0/PP-OCRv6_small; local CPU trial",
+    "official_ios": "PaddleOCR exact commit b03f46425e8ff4442b268ce449e3eef758146cd4 provides PP-OCRv6_small ONNX demo, iOS16+, Xcode16+. This is a separate model/runtime chain, not running Python on iOS.",
+    "runtime_constraints": {
+      "onnxruntime-objc": "~>1.24",
+      "Yams": "~>5.0",
+      "OpenCV": "~>4.3.0",
+      "Clipper": "6.4.2 BSL-1.0"
+    },
+    "exact_mobile_lock": "NOT_RESOLVED_NOT_ADMITTED; no pod install, ONNX download or conversion executed",
+    "conversion_risk": "PIR native weights vs ONNX export equivalence, preprocessing/coordinates/EP fallback and quantization require frozen same-input parity. Available demo is documentary feasibility, not acceptance.",
+    "license_boundary": "Paddle Apache2; actual ONNX model license, ORT/OpenCV/Yams full exact transitive notices must be admitted before D. Do not use broad Podfile ranges as version pins.",
+    "package_cost": "Desktop model bytes below; mobile ONNX/ORT and app increment UNKNOWN, not estimated from desktop Python.",
+    "lifecycle": "iOS same-process model native buffer/queue owner; cancellation may fence late results, foreground-only; no daemon/process design presumed portable.",
+    "legacy_lite": "Official latest API returned v2.14-rc, documented PP-OCRv4-mobile; not evidence for native v6 PIR conversion. No Lite acquired."
+  },
+  "tesseract": {
+    "target_runtime": "same C++ Tesseract5.5.4 C API + Leptonica1.87.0 + fast4.1.0 data; no Python required in future mobile wrapper",
+    "conversion": "traineddata unchanged; native arm64 device + arm64 simulator static builds need target compile and image-decoder bridge; no model conversion expected, not verified",
+    "license": "Apache2 engine/models, Leptonica BSD2, platform SDK terms. Exact notices retained. No mobile redistribution approval.",
+    "package_cost": "fast data 6582244 bytes; desktop static executable below only context, not iOS size estimate; target app increment UNKNOWN",
+    "lifecycle": "single owned TessBaseAPI, End/Delete on teardown; cancellation bounded via monitor or discard late result; iOS process kill not reusable Mac worker design"
+  },
+  "validation": {
+    "desktop_native_build": "PASS_LOCAL_TRIAL",
+    "mobile_compile": "NOT_RUN",
+    "simulator": "NOT_RUN",
+    "device": "NOT_RUN"
+  },
+  "sources": [
+    "delivery/r02-ingest-implement-20261111-r01/B0-mobile-metadata-02/FETCH_RESULTS.json",
+    "delivery/r02-ingest-implement-20261111-r01/B0-mobile-exact/FETCH_RESULTS.json",
+    "delivery/r02-ingest-implement-20261111-r01/B0-mobile-boundary/FETCH_RESULTS.json"
+  ],
+  "sizes": {
+    "paddle_weights_bytes": 30892506,
+    "tesseract_model_bytes": 6582244,
+    "desktop_static_tesseract_bytes": 4372152,
+    "installed_python_environment_bytes": 921707890
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "source_manifest": "aa4a9e409bb4f8b1ccef041f207302347a6492c035125621755448803fccf653",
+  "freeze": "fa714ee9e3666361cb9d1e7b72e8fd9cb798116baafa1d0e2a43dd57bdcb706d",
+  "source_files": 418,
+  "bytes": 4981667,
+  "old_git": "UNKNOWN",
+  "source_decisions": [
+    "D-070/2918",
+    "D-070/2920",
+    "D-070/2921 F",
+    "D-070/2922"
+  ],
+  "old_independent_R02": "0ad0e593c98d481b7281fc9059569d371fa66b0ca32f9bba84057f917dd3a491",
+  "term": {
+    "resource_set": "7c84944622d43cf4c0d8b26e13477aefe68a4c546fd45ba52ea656b11ea0e712",
+    "module": {
+      "archive": "P0-NORM-1-module-r03.tar.gz",
+      "archive_sha256": "f648b0acc9303ec92452ea4f4b089e7a1734f31f21627a41826776736e4c6b97",
+      "bytes": 54937,
+      "manifest": "MODULE_MEMBERS.json",
+      "manifest_sha256": "6ffdb5708191bc15c99d73f053bda8ee2733b187b025f8b953bab1904d34d678",
+      "members": 26
+    },
+    "historical_assessment": "DO_NOT_ACCEPT 97 cases; professional approvals 0",
+    "upstream_full_r02_reproduction": "retained local; 1159 members",
+    "r03_reproduction_extra": "5-member delta; selected inputs used; not an independent full archive"
+  },
+  "mac_artifacts": "local only; exact product acceptance and signed authority separate",
+  "cloud_acceptance": "NOT_RUN; receiver must establish truth by executing actual SQLCipher/term fixtures on Linux",
+  "licensed_originals": "complete LOINC 2.83 tables, UCUM 2.2 XML, OCR models, archived applications, signers, audit originals and all personal materials remain local",
+  "role": "TW02",
+  "read_scope": "terminology workspace; common contract read-only"
+}

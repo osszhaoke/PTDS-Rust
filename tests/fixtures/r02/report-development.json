@@ -1,0 +1,116 @@
+[
+  {
+    "spec_version": "SYN-REPORT/1",
+    "id": "DEV-R02-1",
+    "nature": "SYNTHETIC",
+    "origin": "CONSTRUCTED_FROM_ZERO_FOR_THIS_TASK",
+    "document_type": "合成工序与材料检验报告/1",
+    "title": "合成工序与材料检验报告（仅测试）",
+    "columns": [
+      "项目",
+      "测量值",
+      "单位"
+    ],
+    "rows": [
+      {
+        "项目": "工序时长",
+        "测量值": "1500",
+        "单位": "ms"
+      },
+      {
+        "项目": "材料长度",
+        "测量值": "123.45",
+        "单位": "cm"
+      }
+    ],
+    "page_count": "1",
+    "page_pixels": {
+      "width": "1200",
+      "height": "1600"
+    },
+    "observed_time": null,
+    "render": {
+      "status": "NOT_RENDERED",
+      "font_identity": "TO_BE_PINNED_BEFORE_RENDER",
+      "orientation_degrees": "0",
+      "noise_recipe": "NONE",
+      "template_version": "FIXED-TABLE/1"
+    }
+  },
+  {
+    "spec_version": "SYN-REPORT/1",
+    "id": "DEV-R02-2",
+    "nature": "SYNTHETIC",
+    "origin": "CONSTRUCTED_FROM_ZERO_FOR_THIS_TASK",
+    "document_type": "合成工序与材料检验报告/1",
+    "title": "合成工序与材料检验报告（仅测试）",
+    "columns": [
+      "项目",
+      "测量值",
+      "单位"
+    ],
+    "rows": [
+      {
+        "项目": "工序时长",
+        "测量值": "15OO",
+        "单位": "ms"
+      },
+      {
+        "项目": "材料长度",
+        "测量值": "123.45",
+        "单位": "cm"
+      }
+    ],
+    "page_count": "1",
+    "page_pixels": {
+      "width": "1200",
+      "height": "1600"
+    },
+    "observed_time": null,
+    "render": {
+      "status": "NOT_RENDERED",
+      "font_identity": "TO_BE_PINNED_BEFORE_RENDER",
+      "orientation_degrees": "0",
+      "noise_recipe": "NONE",
+      "template_version": "FIXED-TABLE/1"
+    }
+  },
+  {
+    "spec_version": "SYN-REPORT/1",
+    "id": "DEV-R02-3",
+    "nature": "SYNTHETIC",
+    "origin": "CONSTRUCTED_FROM_ZERO_FOR_THIS_TASK",
+    "document_type": "合成工序与材料检验报告/1",
+    "title": "合成工序与材料检验报告（仅测试）",
+    "columns": [
+      "项目",
+      "测量值",
+      "单位"
+    ],
+    "rows": [
+      {
+        "项目": "工序时长",
+        "测量值": "<3",
+        "单位": "ms"
+      },
+      {
+        "项目": "材料长度",
+        "测量值": "123.45",
+        "单位": "cm"
+      }
+    ],
+    "page_count": "1",
+    "page_pixels": {
+      "width": "1200",
+      "height": "1600"
+    },
+    "observed_time": null,
+    "render": {
+      "status": "NOT_RENDERED",
+      "font_identity": "TO_BE_PINNED_BEFORE_RENDER",
+      "orientation_degrees": "0",
+      "noise_recipe": "NONE",
+      "template_version": "FIXED-TABLE/1"
+    }
+  }
+]

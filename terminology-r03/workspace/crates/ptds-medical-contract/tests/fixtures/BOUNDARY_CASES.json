@@ -1,0 +1,66 @@
+[
+  {
+    "case": "FERRITIN",
+    "original": {
+      "test": "Synthetic serum ferritin",
+      "result": "<5",
+      "unit": "µg/L",
+      "range": "",
+      "flag": ""
+    },
+    "expected": {
+      "schema": "P0-VALUE/1",
+      "metric_id": "FERRITIN",
+      "value": {
+        "kind": "BOUND",
+        "operator": "LT",
+        "amount": {
+          "numerator": "5",
+          "denominator": "1"
+        }
+      }
+    }
+  },
+  {
+    "case": "PLT",
+    "original": {
+      "test": "Synthetic platelet count",
+      "result": "0",
+      "unit": "10^9/L",
+      "range": "",
+      "flag": ""
+    },
+    "expected": {
+      "schema": "P0-VALUE/1",
+      "metric_id": "PLT",
+      "value": {
+        "kind": "EXACT",
+        "amount": {
+          "numerator": "0",
+          "denominator": "1"
+        }
+      }
+    }
+  },
+  {
+    "case": "TEMP",
+    "original": {
+      "test": "Synthetic temperature",
+      "result": "33",
+      "unit": "°F",
+      "range": "",
+      "flag": ""
+    },
+    "expected": {
+      "schema": "P0-VALUE/1",
+      "metric_id": "TEMP",
+      "value": {
+        "kind": "EXACT",
+        "amount": {
+          "numerator": "5",
+          "denominator": "9"
+        }
+      }
+    }
+  }
+]

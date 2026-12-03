@@ -1,0 +1,26 @@
+{
+  "daily_activity": {
+    "data": [
+      {
+        "id": "self-authored-activity",
+        "day": "2026-11-12",
+        "steps": 1234,
+        "timestamp": "2026-11-12T12:00:00+00:00"
+      }
+    ],
+    "next_token": null
+  },
+  "sleep": {
+    "data": [
+      {
+        "id": "self-authored-sleep",
+        "day": "2026-11-12",
+        "total_sleep_duration": 3600,
+        "bedtime_start": "2026-11-12T00:00:00+00:00",
+        "bedtime_end": "2026-11-12T01:00:00+00:00",
+        "type": "long_sleep"
+      }
+    ],
+    "next_token": null
+  }
+}

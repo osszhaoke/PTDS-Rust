@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PTDS JSON-PACKAGE/7 manifest",
+  "type": "object",
+  "required": [
+    "format",
+    "schema",
+    "contract",
+    "package_id",
+    "space_id",
+    "principal_id",
+    "branch_id",
+    "data_revision",
+    "history_revision",
+    "policy_epoch",
+    "audit_cutoff",
+    "snapshot_protocol",
+    "snapshot_operation_state",
+    "entity_sets_digest",
+    "files",
+    "admission",
+    "admission_digest"
+  ],
+  "properties": {
+    "format": {
+      "const": "JSON-PACKAGE/7"
+    },
+    "schema": {
+      "const": "7"
+    },
+    "contract": {
+      "const": "0.8.0"
+    },
+    "snapshot_protocol": {
+      "const": "POST_INTENT_SNAPSHOT/1"
+    },
+    "snapshot_operation_state": {
+      "const": "PENDING"
+    },
+    "files": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "bytes",
+          "sha256"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "bytes": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "admission": {
+      "type": "object",
+      "required": [
+        "format",
+        "nature",
+        "purpose",
+        "rights_basis",
+        "default_retention_deadline",
+        "preserve_projected_response",
+        "portable_export",
+        "encrypted_backup",
+        "isolated_restore",
+        "environment"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "format": {
+          "const": "PTDS-ASSET-PROFILE/3"
+        },
+        "nature": {
+          "enum": [
+            "SYNTHETIC",
+            "REAL"
+          ]
+        },
+        "purpose": {
+          "enum": [
+            "LOCAL_SYNTHETIC_OURA_O3",
+            "SIMULATED_REAL_TYPE_COVERAGE",
+            "PERSONAL_LOCAL_PROVIDER_ASSETS"
+          ]
+        },
+        "rights_basis": {
+          "type": "string",
+          "minLength": 1
+        },
+        "default_retention_deadline": {
+          "const": null
+        },
+        "preserve_projected_response": {
+          "const": true
+        },
+        "portable_export": {
+          "const": true
+        },
+        "encrypted_backup": {
+          "const": true
+        },
+        "isolated_restore": {
+          "const": true
+        },
+        "environment": {
+          "enum": [
+            "SYNTHETIC_TEST",
+            "PRODUCTION"
+          ]
+        },
+        "connect": {
+          "$ref": "../connect/app-profile-v1.schema.json"
+        }
+      }
+    },
+    "admission_digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  },
+  "description": "Schema7 adds immutable app/policy/connection sets and their TOKEN/CHECK/SYNC relations. This structural schema does not grant runtime access or prove package closure. Rust profile checks and independent reconstruction additionally validate conditional nature/purpose/rights rules, records and external trusted identity. No token or active capability migrates."
+}

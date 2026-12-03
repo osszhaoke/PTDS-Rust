@@ -1,0 +1,56 @@
+[package]
+autotests = false
+name = "ptds-sqlite"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+[features]
+file-engineering = ["ptds-app/file-engineering"]
+
+[dependencies]
+ptds-medical-rules={path="../ptds-medical-rules"}
+ptds-medical-contract = { path = "../ptds-medical-contract" }
+serde = {version="=1.0.228", default-features=false, features=["std","derive"]}
+ptds-core = { path = "../ptds-core" }
+ptds-app = { path = "../ptds-app" }
+rusqlite = { version = "=0.42.0", default-features = false, features = ["bundled-sqlcipher", "backup"] }
+libsqlite3-sys = { version = "=0.40.0", default-features = false, features = ["bundled-sqlcipher"] }
+serde_json = { version = "=1.0.145", default-features = false, features = ["std"] }
+
+[[test]]
+name = "r02_storage_contract"
+path = "tests/r02_storage_contract.rs"
+
+[[test]]
+name = "r02_batch_contract"
+path = "tests/r02_batch_contract.rs"
+
+[dependencies.zeroize]
+version = "=1.8.2"
+default-features = false
+features = ["alloc"]
+
+[[test]]
+name = "r02_oura_security"
+path = "tests/r02_oura_security.rs"
+
+[[test]]
+name = "r02_oura_storage"
+path = "tests/r02_oura_storage.rs"
+
+[[test]]
+name = "r02_oura_real_storage"
+path = "tests/r02_oura_real_storage.rs"
+
+[[test]]
+name = "connect_storage"
+path = "tests/connect_storage.rs"
+
+[[test]]
+name = "medical_p0_adoption"
+path = "tests/medical_p0_adoption.rs"
+
+[[test]]
+name="medical_p0_run"
+path="tests/medical_p0_run.rs"

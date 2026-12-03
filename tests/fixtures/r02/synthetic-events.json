@@ -1,0 +1,23 @@
+{
+  "format": "PTDS-SYNTHETIC-EVENT-VECTORS/1",
+  "scope": "SYNTHETIC_ONLY",
+  "valid": [
+    {
+      "format": "PTDS-SYNTHETIC-EVENT/1",
+      "metric_id": "EXAMPLE.DURATION",
+      "value": "1025",
+      "unit": "ms"
+    },
+    {
+      "format": "PTDS-SYNTHETIC-EVENT/1",
+      "metric_id": "EXAMPLE.LENGTH",
+      "value": "101.25",
+      "unit": "cm"
+    }
+  ],
+  "invalid": [
+    "{\"format\":\"PTDS-SYNTHETIC-EVENT/1\",\"metric_id\":\"EXAMPLE.DURATION\",\"value\":\"<5\",\"unit\":\"ms\"}",
+    "{\"format\":\"HRS\",\"metric_id\":\"EXAMPLE.DURATION\",\"value\":\"5\",\"unit\":\"ms\"}"
+  ],
+  "device_metadata": "NONE_NOT_FABRICATED"
+}

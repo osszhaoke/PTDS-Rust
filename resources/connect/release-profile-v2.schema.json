@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PTDS signed production configuration; runtime signature and rights verification also required",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "release",
+    "signature"
+  ],
+  "properties": {
+    "release": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "format",
+        "build_id",
+        "environment",
+        "issued_unix",
+        "expires_unix",
+        "auth_origin",
+        "vendor_origin",
+        "new_access_enabled",
+        "app_policy"
+      ],
+      "properties": {
+        "format": {
+          "const": "PTDS-CONNECT-RELEASE/2"
+        },
+        "build_id": {
+          "const": "CONNECT-0.2.0-PRODUCTION"
+        },
+        "environment": {
+          "const": "PRODUCTION"
+        },
+        "issued_unix": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)$"
+        },
+        "expires_unix": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)$"
+        },
+        "auth_origin": {
+          "type": "string",
+          "pattern": "^https://[A-Za-z0-9.-]+(?::[0-9]+)?$"
+        },
+        "vendor_origin": {
+          "const": "https://api.ouraring.com"
+        },
+        "new_access_enabled": {
+          "type": "boolean"
+        },
+        "app_policy": {
+          "$ref": "app-profile-v2.schema.json"
+        }
+      }
+    },
+    "signature": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{128}$"
+    }
+  }
+}

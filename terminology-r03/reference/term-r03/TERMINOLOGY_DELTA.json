@@ -1,0 +1,40 @@
+{
+  "after_unit_source": {
+    "bytes": 5325,
+    "path": "workspace/crates/ptds-medical-normalization/resources/restricted-units-v2.json",
+    "sha256": "64b062f202df8ecca054209d578152f902f7f91f1fc6dc00f3295e56ad79cc63"
+  },
+  "approved_coding_count": 0,
+  "before_unit_source": {
+    "bytes": 4932,
+    "path": "workspace/crates/ptds-medical-normalization/resources/restricted-units-v1.json",
+    "sha256": "cd49a6f43f4303f42eec575e3bf918dc6df046ce08ea598a74ab99a366238e5e"
+  },
+  "candidate_changes": [
+    {
+      "after_disposition": "CANDIDATE_ONLY",
+      "after_rule_ids": [
+        "enzyme-catalytic",
+        "enzyme-iu-equivalent",
+        "ast-microkatal-per-liter"
+      ],
+      "before_disposition": "CANDIDATE_ONLY",
+      "before_rule_ids": [
+        "enzyme-catalytic",
+        "enzyme-iu-equivalent"
+      ],
+      "code": "1920-8",
+      "metric": "AST"
+    }
+  ],
+  "from_edition": "loinc-2.83-zhCN5-ucum-2.2-p0-r02",
+  "from_module_sha256": "4adaea77c3bd7bb52ff1ab397557115cefc8ce597b84f11641bcd17289c4fb29",
+  "from_resource_sha256": "f28347cd3b11ea45aca33769769766301da8e95947e0cc08f72de527b5446e0f",
+  "rule_expert_review": {
+    "R1": "PENDING",
+    "R2": "PENDING",
+    "R3": "PENDING"
+  },
+  "to_edition": "loinc-2.83-zhCN5-ucum-2.2-p0-r03",
+  "to_resource_sha256": "46f87701685599d4d048d8cd0c6b03ebb1bbcc53553b8c903037dd36b25c9ce3"
+}

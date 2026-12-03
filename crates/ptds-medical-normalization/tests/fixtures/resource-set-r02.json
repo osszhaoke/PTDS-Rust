@@ -1,0 +1,14 @@
+{
+  "versions": {
+    "catalog": "SYNTHETIC/1",
+    "units": "P0-UNITS/1",
+    "basis": "P0-RESOURCE-BASIS/1",
+    "terminology": "PTDS-P0-TERMINOLOGY/2"
+  },
+  "sha256": {
+    "catalog": "0330d394ecf861e3cca433964a897d3acd285f686916f9b5243ae413ba49f8d3",
+    "units": "cd49a6f43f4303f42eec575e3bf918dc6df046ce08ea598a74ab99a366238e5e",
+    "basis": "e0588f6a1059567afaa5fe8e0718e202df8bba4f85765c4f441cb335fceadd20",
+    "terminology": "f28347cd3b11ea45aca33769769766301da8e95947e0cc08f72de527b5446e0f"
+  }
+}

@@ -1,0 +1,5 @@
+# Development toolchain only; there is no product Cargo workspace yet.
+[toolchain]
+channel = "1.99.1"
+profile = "minimal"
+components = ["rustfmt", "clippy"]

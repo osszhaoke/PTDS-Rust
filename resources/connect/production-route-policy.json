@@ -1,0 +1,47 @@
+{
+  "format": "PTDS-CONNECT-DEPLOYMENT-CHECKLIST/1",
+  "executable_configuration": false,
+  "deployment_status": "NOT_RUN",
+  "topology": "single TLS edge and one loopback backend on the same host",
+  "routes": [
+    {
+      "method": "POST",
+      "path": "/v1/challenge"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/operation"
+    },
+    {
+      "method": "GET",
+      "path": "/callback/OURA"
+    }
+  ],
+  "forbidden": [
+    "health API proxy",
+    "arbitrary URL proxy",
+    "remote execution",
+    "public backend listener"
+  ],
+  "logs_forbidden": [
+    "callback query",
+    "request/response body",
+    "Authorization",
+    "Cookie",
+    "token",
+    "secret"
+  ],
+  "backend_source_limit": "aggregate actual loopback peer; no trusted forwarded headers",
+  "edge_source_limit": "actual transport source; concrete limits and resource bounds require deployment approval and tests",
+  "exit_owner": "foreground stdin owner; not a daemon",
+  "pending": [
+    "operator",
+    "region",
+    "domain",
+    "TLS implementation/version",
+    "budget",
+    "key owner",
+    "retention/exit policy",
+    "actual load and timeout validation"
+  ]
+}

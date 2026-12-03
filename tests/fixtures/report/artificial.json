@@ -1,0 +1,386 @@
+{
+  "format": "PTDS-REPORT/1",
+  "sha256": "e8280f93ee2694ed559ed79667e45bf2684cb681a69990175dbfd41cc456da8e",
+  "media": "application/pdf",
+  "pages": [
+    {
+      "number": "1",
+      "width": "595.00",
+      "height": "842.00",
+      "dates": [
+        {
+          "role": "exam",
+          "raw": "Exam date: 2026-11-18",
+          "value": "2026-11-18",
+          "box": [
+            "788",
+            "1212",
+            "2697",
+            "1308"
+          ],
+          "page": "1"
+        },
+        {
+          "role": "collection",
+          "raw": "Collection date: 2026-11-17",
+          "value": "2026-11-17",
+          "box": [
+            "782",
+            "1473",
+            "3036",
+            "1569"
+          ],
+          "page": "1"
+        },
+        {
+          "role": "report",
+          "raw": "Report date: 2026-11-19",
+          "value": "2026-11-19",
+          "box": [
+            "788",
+            "1735",
+            "2779",
+            "1855"
+          ],
+          "page": "1"
+        }
+      ],
+      "notes": [
+        {
+          "text": "Comment: Synthetic sample verified on paper.",
+          "box": [
+            "782",
+            "6140",
+            "4548",
+            "6262"
+          ],
+          "page": "1"
+        },
+        {
+          "text": "Reviewed by: Example A",
+          "box": [
+            "788",
+            "6510",
+            "2828",
+            "6631"
+          ],
+          "page": "1"
+        }
+      ],
+      "blocks": [
+        {
+          "text": "Synthetic laboratory report A",
+          "box": [
+            "785",
+            "657",
+            "4181",
+            "835"
+          ],
+          "method": "TEXT"
+        },
+        {
+          "text": "Exam date: 2026-11-18",
+          "box": [
+            "788",
+            "1212",
+            "2697",
+            "1308"
+          ],
+          "method": "TEXT"
+        },
+        {
+          "text": "Collection date: 2026-11-17",
+          "box": [
+            "782",
+            "1473",
+            "3036",
+            "1569"
+          ],
+          "method": "TEXT"
+        },
+        {
+          "text": "Report date: 2026-11-19",
+          "box": [
+            "788",
+            "1735",
+            "2779",
+            "1855"
+          ],
+          "method": "TEXT"
+        },
+        {
+          "text": "Test Result Unit Reference range Flag",
+          "box": [
+            "777",
+            "2518",
+            "9003",
+            "2640"
+          ],
+          "method": "TEXT"
+        },
+        {
+          "text": "Albumin 42.00 g/L 35-50",
+          "box": [
+            "773",
+            "3017",
+            "6632",
+            "3139"
+          ],
+          "method": "TEXT"
+        },
+        {
+          "text": "CRP <0.50 mg/L 0-5",
+          "box": [
+            "782",
+            "3527",
+            "6428",
+            "3650"
+          ],
+          "method": "TEXT"
+        },
+        {
+          "text": "Protein 0 mg/L 0-5",
+          "box": [
+            "787",
+            "4038",
+            "6428",
+            "4160"
+          ],
+          "method": "TEXT"
+        },
+        {
+          "text": "Antigen Not detected",
+          "box": [
+            "773",
+            "4550",
+            "4262",
+            "4671"
+          ],
+          "method": "TEXT"
+        },
+        {
+          "text": "Comment: Synthetic sample verified on paper.",
+          "box": [
+            "782",
+            "6140",
+            "4548",
+            "6262"
+          ],
+          "method": "TEXT"
+        },
+        {
+          "text": "Reviewed by: Example A",
+          "box": [
+            "788",
+            "6510",
+            "2828",
+            "6631"
+          ],
+          "method": "TEXT"
+        },
+        {
+          "text": "Artificial data for PTDS testing only.",
+          "box": [
+            "773",
+            "8963",
+            "3402",
+            "9075"
+          ],
+          "method": "TEXT"
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "key": "1.1",
+      "page": "1",
+      "box": [
+        "773",
+        "3017",
+        "6632",
+        "3139"
+      ],
+      "fields": {
+        "test": "Albumin",
+        "result": "42.00",
+        "unit": "g/L",
+        "range": "35-50",
+        "flag": ""
+      },
+      "cells": {
+        "test": [
+          "773",
+          "3018",
+          "1428",
+          "3113"
+        ],
+        "result": [
+          "3229",
+          "3018",
+          "3681",
+          "3113"
+        ],
+        "unit": [
+          "4661",
+          "3017",
+          "4906",
+          "3139"
+        ],
+        "range": [
+          "6176",
+          "3018",
+          "6632",
+          "3113"
+        ]
+      },
+      "value": {
+        "kind": "NUMBER",
+        "operator": "=",
+        "decimal": "42.00"
+      },
+      "review": "READ",
+      "confidence": "1.000",
+      "method": "TEXT"
+    },
+    {
+      "key": "1.2",
+      "page": "1",
+      "box": [
+        "782",
+        "3527",
+        "6428",
+        "3650"
+      ],
+      "fields": {
+        "test": "CRP",
+        "result": "<0.50",
+        "unit": "mg/L",
+        "range": "0-5",
+        "flag": ""
+      },
+      "cells": {
+        "test": [
+          "782",
+          "3527",
+          "1155",
+          "3624"
+        ],
+        "result": [
+          "3237",
+          "3528",
+          "3686",
+          "3624"
+        ],
+        "unit": [
+          "4668",
+          "3527",
+          "5060",
+          "3650"
+        ],
+        "range": [
+          "6176",
+          "3528",
+          "6428",
+          "3624"
+        ]
+      },
+      "value": {
+        "kind": "BOUND",
+        "operator": "<",
+        "decimal": "0.50"
+      },
+      "review": "READ",
+      "confidence": "1.000",
+      "method": "TEXT"
+    },
+    {
+      "key": "1.3",
+      "page": "1",
+      "box": [
+        "787",
+        "4038",
+        "6428",
+        "4160"
+      ],
+      "fields": {
+        "test": "Protein",
+        "result": "0",
+        "unit": "mg/L",
+        "range": "0-5",
+        "flag": ""
+      },
+      "cells": {
+        "test": [
+          "787",
+          "4039",
+          "1346",
+          "4134"
+        ],
+        "result": [
+          "3235",
+          "4039",
+          "3321",
+          "4134"
+        ],
+        "unit": [
+          "4668",
+          "4038",
+          "5060",
+          "4160"
+        ],
+        "range": [
+          "6176",
+          "4039",
+          "6428",
+          "4134"
+        ]
+      },
+      "value": {
+        "kind": "NUMBER",
+        "operator": "=",
+        "decimal": "0"
+      },
+      "review": "READ",
+      "confidence": "1.000",
+      "method": "TEXT"
+    },
+    {
+      "key": "1.4",
+      "page": "1",
+      "box": [
+        "773",
+        "4550",
+        "4262",
+        "4671"
+      ],
+      "fields": {
+        "test": "Antigen",
+        "result": "Not detected",
+        "unit": "",
+        "range": "",
+        "flag": ""
+      },
+      "cells": {
+        "test": [
+          "773",
+          "4550",
+          "1387",
+          "4671"
+        ],
+        "result": [
+          "3241",
+          "4550",
+          "4262",
+          "4645"
+        ]
+      },
+      "value": {
+        "kind": "TEXT"
+      },
+      "review": "READ",
+      "confidence": "1.000",
+      "method": "TEXT"
+    }
+  ]
+}
