@@ -1,0 +1,432 @@
+{
+  "task_id": "PTDS-030-EXECUTION-R01-20261204",
+  "batch": "02H-CW-RUNTIME-LOCATORS",
+  "session_id": "6b0d6150-1f70-83ee-bffb-5072106030bb",
+  "native_sender": "01a23ced-585f-7141-a2d8-870f2767ec23",
+  "native_turn": "01a23d4f-2754-7750-90a4-c48135e07604",
+  "native_receipt": "fco_01a23d4f-2755-7236-a7ff-201016bb0d71",
+  "branch": "candidate/0.3.0-preview.1",
+  "version": "0.3.0-preview.1",
+  "state": "AUTHOR_VERIFIED_READY_FOR_INDEPENDENT_REVIEW",
+  "source": "e7b23816d76087bcce17f3d9aab98b4301693f6f",
+  "tree": "a21b835739319e19651b82a55228ad2dd23e969f",
+  "initial_02h_source": "7360e859998390ec04145e007db868b94e3b1d4e",
+  "pr1": {
+    "number": 1,
+    "mac_head": "aa6d7d2ba8b5089198423584669bafc96e09ae37",
+    "merge": "70730f59a0c4a434cc355e289b96f84825a11589",
+    "tree": "b418292b6528c4a586a76f619ae28cb9eb1240f5",
+    "receipt": "https://github.com/osszhaoke/PTDS-Rust/pull/1#issuecomment-7389144087"
+  },
+  "started_bangkok": "2026-12-04T02:08:47+07:00",
+  "linux_run": {
+    "source_commit": "e7b23816d76087bcce17f3d9aab98b4301693f6f",
+    "root_tree": "a21b835739319e19651b82a55228ad2dd23e969f",
+    "export_sha256": "33e124c2834976fa8459bddf3e95044148b4b60e3411dddfede9d7be61aa97cf",
+    "verified_export_members": 452,
+    "command": [
+      "python3",
+      "-B",
+      "/input/tools/accept_linux.py",
+      "CW01",
+      "/cwout/accept-02h-final",
+      "--cargo-home",
+      "/cargo"
+    ],
+    "exit": 0,
+    "start": "2026-12-03T19:31:03+00:00",
+    "end": "2026-12-03T19:33:02+00:00"
+  },
+  "finished_bangkok": "2026-12-04T02:59:31+07:00",
+  "changed_paths": [
+    "README.md",
+    "adapters/ocr/selected-engine.json",
+    "crates/ptds-cli/src/ocr.rs",
+    "crates/ptds-cli/tests/r02_oura_transport.rs",
+    "crates/ptds-sqlite/Cargo.toml",
+    "crates/ptds-sqlite/src/scope.rs",
+    "crates/ptds-sqlite/tests/r02_oura_o3_storage.rs",
+    "crates/ptds-sqlite/tests/synthetic_scope.rs",
+    "tests/r02_ocr_journey.py"
+  ],
+  "export": {
+    "commit": "e7b23816d76087bcce17f3d9aab98b4301693f6f",
+    "tree": "a21b835739319e19651b82a55228ad2dd23e969f",
+    "members": 452,
+    "archive_sha256": "33e124c2834976fa8459bddf3e95044148b4b60e3411dddfede9d7be61aa97cf",
+    "manifest_sha256": "7c15f9e095df2d9a0957bc7d48ba79e661c54b2a3bc7b991fa70a66a3236ce25",
+    "tar_bytes": 5816320,
+    "git_commit_time": 1796326209,
+    "source": "Git archive; identical source tar and manifest reconstructed from Git objects"
+  },
+  "previous_auditor": {
+    "file": "AUDITOR_D23_CW01_01H_PORTABLE_FIXTURES_REVIEW.json",
+    "sha256": "64546c6fc8340ec84f9242fd5a0b42be92045d5887dba2f4f311e5abb250ecc6",
+    "source": "21466053ccee63bc0b780c4f2b4c663bdbbe691c",
+    "members_reconstructed": 446,
+    "historical_input_pairs": 11,
+    "archive_digest_matches": false,
+    "independent_test_rerun": false,
+    "previous_author_result": {
+      "passed": 83,
+      "failed": 3,
+      "ignored": 0,
+      "filtered": 27
+    }
+  },
+  "runtime_inputs": {
+    "ocr": {
+      "private_original": {
+        "commit": "70730f59a0c4a434cc355e289b96f84825a11589",
+        "path": "adapters/ocr/selected-engine.json",
+        "git_blob": "08e38cb773c9f0fd56da2334992cf140ee4b56bc",
+        "sha256": "fc6f3b8aa44ee38375af0e8001f76f78604b63f987e07f8485ca8f162c5b32cb"
+      },
+      "historical_selection_state": "B1_TEMPORARY_ENGINE",
+      "current_state": "ARCHIVED_B1",
+      "original_occurrences": 114,
+      "roles": {
+        "source": 32,
+        "synthetic": 82
+      },
+      "images": 40,
+      "pages": 41,
+      "immutable_files": 13,
+      "identity_verification": "Reconstructing both original roots in memory produced equality for every JSON value. No historical OCR asset or worker was opened.",
+      "consumers": "CLI storage rejects B1 before a Store or worker opens. The legacy Swift shell still pins the original manifest SHA-256. The Python journey refuses the archive before reading invocation config or creating output.",
+      "active_report_host": "Linux report-host gate executed against the merged product; native packaged report/OCR needs its own receipt."
+    },
+    "storage": {
+      "original_occurrences": 3,
+      "compile_binding": "PTDS_R02_SYNTHETIC_PARENT (absolute canonical fixture directories below an engineering-only parent)",
+      "runtime_selector": "PTDS_O3_TEST_ROOT (one named direct child)",
+      "default": "No bound historical Oura/O3 storage. A/B0/B1/C remain closed. Production and Connect retain their existing launch constructors and admission checks.",
+      "checks": "Unbound binary with a populated runtime setting and bound binary with a different runtime setting. Archived slices, Oura/O3 separation, unrelated/nested/invalid child and absence of an output space were checked."
+    },
+    "remaining_named_host_paths_in_export": 0,
+    "source_scan_scope": 452,
+    "binary_checks": [
+      {
+        "path": "isolated-output/accept-02h-final/target/debug/ptds",
+        "bytes": 88723088,
+        "sha256": "92fc8d8bf7b05de0e29ab48325b820a8b1b1e85df72b0ba292075dbcbaf1d135",
+        "original_home_occurrences": 0
+      },
+      {
+        "path": "isolated-output/accept-02h-final/target/debug/libptds_sqlite.rlib",
+        "bytes": 69756230,
+        "sha256": "6f4465cbc5c77d434f043efed7343ad99549a6c573441a80d2d24120fe6d3f7a",
+        "original_home_occurrences": 0
+      },
+      {
+        "path": "isolated-output/02h-fixture-cache/debug/ptds",
+        "bytes": 88723064,
+        "sha256": "36584477f4050fac73e82cf1f8da1177cb8a5b9c79c886b3753e26190c33d986",
+        "original_home_occurrences": 0
+      }
+    ],
+    "case_insensitive_scan": "Two source files contain lowercase provider URL components /users/me or /users/exercise-owner. These were classified from their actual HTTP/fixture use."
+  },
+  "validation": {
+    "linux_commands_as_expected": 22,
+    "w1_as_expected": 12,
+    "w1_intentional_interruption_exit": 73,
+    "sqlcipher": {
+      "cipher_version": "4.20.0 community",
+      "correct_key_reopened": true,
+      "wrong_key_rejected": true,
+      "missing_key": "ENCRYPTION_KEY_REQUIRED",
+      "latest_save_matches": true
+    },
+    "historical_denominator": 86,
+    "totals": {
+      "passed": 85,
+      "failed": 0,
+      "ignored": 1,
+      "filtered": 27
+    },
+    "suites": [
+      {
+        "suite": "pipes",
+        "started_utc": "2026-12-03T19:31:03+00:00",
+        "ended_utc": "2026-12-03T19:31:26+00:00",
+        "exit": 0,
+        "counts": {
+          "passed": 2,
+          "failed": 0,
+          "ignored": 0,
+          "filtered": 0
+        },
+        "log_sha256": "7eba1cd82ac100e6b738af2a4507fb606c5cf0d62f6fc23e6887cc7ceea1bc64"
+      },
+      {
+        "suite": "batch-refusal",
+        "started_utc": "2026-12-03T19:31:26+00:00",
+        "ended_utc": "2026-12-03T19:31:54+00:00",
+        "exit": 0,
+        "counts": {
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0,
+          "filtered": 23
+        },
+        "log_sha256": "c429055ebff1e57f16244f1e6d95647fabfa52f1d80545bb302672d769f10a1a"
+      },
+      {
+        "suite": "transport",
+        "started_utc": "2026-12-03T19:31:54+00:00",
+        "ended_utc": "2026-12-03T19:32:06+00:00",
+        "exit": 0,
+        "counts": {
+          "passed": 19,
+          "failed": 0,
+          "ignored": 1,
+          "filtered": 0
+        },
+        "log_sha256": "979fac8e1fede13a7842eb1a009060c5ddc0adf9d313aa2b9c246e675c046aab"
+      },
+      {
+        "suite": "store-security",
+        "started_utc": "2026-12-03T19:32:06+00:00",
+        "ended_utc": "2026-12-03T19:32:25+00:00",
+        "exit": 0,
+        "counts": {
+          "passed": 11,
+          "failed": 0,
+          "ignored": 0,
+          "filtered": 0
+        },
+        "log_sha256": "e45e86c6f9a83e5df1aceb535559fe550cd3be290777ea4e5a00d1a7876ae2d6"
+      },
+      {
+        "suite": "store",
+        "started_utc": "2026-12-03T19:32:25+00:00",
+        "ended_utc": "2026-12-03T19:32:57+00:00",
+        "exit": 0,
+        "counts": {
+          "passed": 19,
+          "failed": 0,
+          "ignored": 0,
+          "filtered": 4
+        },
+        "log_sha256": "652c8e9911f4a3f785dedf0a9992a5ed69e1be5c49f4934ea09c451ea14d0f2b"
+      },
+      {
+        "suite": "recovery",
+        "started_utc": "2026-12-03T19:32:57+00:00",
+        "ended_utc": "2026-12-03T19:33:32+00:00",
+        "exit": 0,
+        "counts": {
+          "passed": 22,
+          "failed": 0,
+          "ignored": 0,
+          "filtered": 0
+        },
+        "log_sha256": "e869738a3f6e0c4f5da6ee5cb55ee58612e74876289f30ef94f9ce626f0f9f24"
+      },
+      {
+        "suite": "journey",
+        "started_utc": "2026-12-03T19:33:32+00:00",
+        "ended_utc": "2026-12-03T19:59:30+00:00",
+        "exit": 0,
+        "counts": {
+          "passed": 11,
+          "failed": 0,
+          "ignored": 0,
+          "filtered": 0
+        },
+        "log_sha256": "e0c6106b241936d3fc42df65078624264feb8a996b07a5b4081339d8ad37259e"
+      }
+    ],
+    "controls": [
+      {
+        "name": "compile-unbound",
+        "exit": 0,
+        "expected": 0,
+        "passed": true,
+        "log_sha256": "c5384d7355fbedf9462fbc39f5d8a51a18f1c7f001ef59b71af653f695cac5ee"
+      },
+      {
+        "name": "scope-unbound",
+        "exit": 0,
+        "expected": 0,
+        "passed": true,
+        "log_sha256": "10ae539c5928fa00bac0a9a6e181e668387bf2870379554deb5d01ad358bd19f"
+      },
+      {
+        "name": "ocr-unbound-create",
+        "exit": 2,
+        "expected": 2,
+        "passed": true,
+        "log_sha256": "2b116c7ab2408f8d53fcc847bb395b1ebbee21d518c8248c25eff22348a2669d"
+      },
+      {
+        "name": "ocr-unbound-open-existing",
+        "exit": 2,
+        "expected": 2,
+        "passed": true,
+        "log_sha256": "2b116c7ab2408f8d53fcc847bb395b1ebbee21d518c8248c25eff22348a2669d"
+      },
+      {
+        "name": "compile-bound",
+        "exit": 0,
+        "expected": 0,
+        "passed": true,
+        "log_sha256": "37532bbba904af4bf31f15c9232f56ba6c46c6d578879a1df60a90b983df32aa"
+      },
+      {
+        "name": "scope-bound",
+        "exit": 0,
+        "expected": 0,
+        "passed": true,
+        "log_sha256": "10ae539c5928fa00bac0a9a6e181e668387bf2870379554deb5d01ad358bd19f"
+      },
+      {
+        "name": "ocr-bound-create",
+        "exit": 2,
+        "expected": 2,
+        "passed": true,
+        "log_sha256": "2b116c7ab2408f8d53fcc847bb395b1ebbee21d518c8248c25eff22348a2669d"
+      },
+      {
+        "name": "ocr-bound-open-existing",
+        "exit": 2,
+        "expected": 2,
+        "passed": true,
+        "log_sha256": "2b116c7ab2408f8d53fcc847bb395b1ebbee21d518c8248c25eff22348a2669d"
+      },
+      {
+        "name": "archived-python-journey",
+        "exit": 1,
+        "expected": 1,
+        "passed": true,
+        "log_sha256": "d397264cbc00f68eb022314363eb87ff8421c00b4c8b796e66d835bad3970f4c"
+      }
+    ],
+    "synthetic_windows": [
+      {
+        "daily_windows": "365",
+        "observations": "756",
+        "revision_windows": "26",
+        "duplicate_windows": "13",
+        "audit_events": "4581",
+        "package_bytes": "8157635",
+        "restore_ms": "12533",
+        "status": "ENGINEERING_PASS"
+      },
+      {
+        "daily_windows": "3650",
+        "observations": "7544",
+        "revision_windows": "244",
+        "duplicate_windows": "122",
+        "audit_events": "45670",
+        "package_bytes": "81488963",
+        "restore_ms": "134310",
+        "status": "ENGINEERING_PASS"
+      }
+    ],
+    "general_launcher": [
+      {
+        "name": "calendar",
+        "start": "2026-12-03T19:35:14+00:00",
+        "exit": 0,
+        "command": [
+          "cargo",
+          "test",
+          "--manifest-path",
+          "/input/Cargo.toml",
+          "--locked",
+          "--offline",
+          "-p",
+          "ptds-app",
+          "--lib",
+          "oura_calendar::tests",
+          "--",
+          "--test-threads=1"
+        ],
+        "passed": 2,
+        "failed": 0,
+        "log_sha256": "b6cb1a0eea5d8243fa6847c4e93c45d158b3c665cad43b1fc0865005be354fe2"
+      }
+    ]
+  },
+  "residual_dispositions": [
+    {
+      "target": "ptds-cli/r02_oura_transport",
+      "case": "mac_platform_vault_own_synthetic_entry_roundtrip_and_erase",
+      "requires": "macOS with an explicitly admitted isolated synthetic Keychain",
+      "prior_linux": "CREDENTIAL_MISSING",
+      "current_linux": "IGNORED_PLATFORM",
+      "native": "NOT_RUN",
+      "impact": "Cross-entry OS Keychain persistence and erasure on Apple hardware remain unverified by CW01. The Linux diagnostic covers only the local synthetic backend.",
+      "action": "Retain the complete Mac assertions and native denominator. Record the actual native result through its authorized Mac validation."
+    },
+    {
+      "target": "ptds-sqlite/r02_oura_storage",
+      "case": "o3::business_capacity_rejects_new_window_but_complete_export_remains_audited",
+      "requires": "Linux SQLCipher synthetic O3 profile, schema 8 / contract 0.9.0",
+      "prior_linux": "Stale assertion expected JSON-PACKAGE/6; the current and previous exporters both returned /8.",
+      "current_linux": "PASS",
+      "impact": "Complete export remains available after a new window is refused at capacity. Observation count, original provider receipt and audit events were checked.",
+      "action": "Bind the shared assertion to resources/schema/json-package-v8.json; keep the producer and historical packages intact."
+    },
+    {
+      "target": "ptds-sqlite/r02_oura_real_storage",
+      "case": "storage::cases::business_capacity_rejects_new_window_but_complete_export_remains_audited",
+      "requires": "Linux SQLCipher synthetic O3 profile, schema 8 / contract 0.9.0",
+      "prior_linux": "Stale assertion expected JSON-PACKAGE/6; the current and previous exporters both returned /8.",
+      "current_linux": "PASS",
+      "impact": "Complete export remains available after a new window is refused at capacity. Observation count, original provider receipt and audit events were checked.",
+      "action": "Bind the shared assertion to resources/schema/json-package-v8.json; keep the producer and historical packages intact."
+    }
+  ],
+  "additional_debt": {
+    "target": "cargo test -p ptds-sqlite --lib --no-run",
+    "prior_and_initial_compile_exit": 101,
+    "errors": {
+      "E0061": 19,
+      "E0425": 6
+    },
+    "primary_files": [
+      "crates/ptds-sqlite/src/../tests/storage_contract.rs"
+    ],
+    "comparison": "The earlier Mac merge and initial 02H source yield the same 25 compiler diagnoses in the R01 storage_contract tests. The new public integration target runs via cargo test -p ptds-sqlite --test synthetic_scope.",
+    "impact": "The broad SQLite library-test entry remains unusable for certification. The normal product build, named acceptance and targeted integration suites have separate evidence."
+  },
+  "raw_evidence": {
+    "path": "verification/preview-030/runtime-evidence-02h.tar.gz",
+    "sha256": "8bcac69ac9a7de3b9eb06e2941df6e730bfe82571fd7226262c3a1a3514a88f1",
+    "bytes": 108019,
+    "member_count": 80
+  },
+  "resume": {
+    "git_checkout": "e7b23816d76087bcce17f3d9aab98b4301693f6f",
+    "archive_only": "python3 -B reproduce/evidence/02H/rebuild-export.py REPO export/preflight.json",
+    "full_suites": "python3 -B evidence/02H/test-fixtures.py exports/e7b23816d76087bcce17f3d9aab98b4301693f6f/source NEW_RUN",
+    "core": "python3 -B evidence/verify-export.py e7b23816d76087bcce17f3d9aab98b4301693f6f NEW_RUN",
+    "requires": "Mapped Linux x86_64 Rust/Cargo 1.99.1 toolchain and approved offline Cargo cache. After restoring the sandbox mounts, use fresh run directories."
+  },
+  "mac_local_progress": {
+    "reporting_session": "01a1c617-105f-7231-b8eb-6f11eb45ce1e",
+    "reported_done": [
+      "window input of the isolated sample",
+      "explicit confirmation",
+      "quit",
+      "reopen from a new offline process",
+      "source lookup"
+    ],
+    "local_branch": "codex/preview-030-bundled-csv",
+    "in_progress": [
+      "CSV export of the one saved fixed sample",
+      "restricted report entry"
+    ],
+    "private_pr_for_this_delta": "AWAITING_NAMED_HANDOFF",
+    "exact_native_commit_and_archive_binding_in_this_message": "NOT_SUPPLIED",
+    "cw01_native_rerun": "NOT_RUN"
+  },
+  "independent_audit": "PENDING_CURRENT_SOURCE",
+  "mac_product_acceptance": "WITH_RUST_LOCAL",
+  "owner_acceptance": "PENDING",
+  "external_release": "NOT_RUN",
+  "owner_requests": []
+}
