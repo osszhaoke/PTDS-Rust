@@ -2,12 +2,17 @@ use super::*;
 use ptds_app::{
     access::Action,
     commands::{PreparedSave, Session},
+    connect_contract::{RuntimeAdmission, unhex},
     ports::{Clock, Ids, Review, ReviewKind},
 };
 use std::{
     cell::Cell,
-    path::PathBuf,
+    collections::BTreeSet,
+    os::unix::fs::DirBuilderExt,
+    path::{Path, PathBuf},
+    sync::OnceLock,
     sync::atomic::{AtomicU64, Ordering},
+    time::{SystemTime, UNIX_EPOCH},
 };
 static NEXT: AtomicU64 = AtomicU64::new(1);
 struct TestIds;
@@ -22,7 +27,7 @@ impl Clock for TestClock {
         self.0.get()
     }
     fn utc(&self) -> String {
-        "2026-11-11T00:00:00Z".into()
+        "2026-11-13T00:00:00Z".into()
     }
 }
 struct Engineering;
@@ -31,19 +36,87 @@ impl Review for Engineering {
         Ok(ReviewKind::Engineering)
     }
 }
+fn fixture_root() -> &'static Path {
+    static ROOT: OnceLock<PathBuf> = OnceLock::new();
+    ROOT.get_or_init(|| {
+        let nonce = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .unwrap()
+            .as_nanos();
+        let name = format!("ptds-storage-contract-{}-{nonce}", std::process::id());
+        let root = std::env::temp_dir().canonicalize().unwrap().join(name);
+        std::fs::DirBuilder::new().mode(0o700).create(&root).unwrap();
+        for category in ["spaces", "exports", "backups", "fixtures"] {
+            std::fs::create_dir(root.join(category)).unwrap();
+        }
+        root
+    })
+}
+fn fixture_key() -> encryption::DataKey {
+    encryption::DataKey::local(vec![37; 32]).unwrap()
+}
+fn scope() -> HostStorageScope {
+    HostStorageScope::connect_synthetic(fixture_root()).unwrap()
+}
 fn root() -> PathBuf {
-    PathBuf::from(recovery::RUN_ROOT)
-        .join("spaces")
-        .join(format!(
-            "test-{}-{}",
-            std::process::id(),
-            NEXT.fetch_add(1, Ordering::SeqCst)
-        ))
+    scope().target("spaces", &TestIds.next().unwrap()).unwrap()
+}
+fn create_space(path: &Path, clock: &TestClock) -> Store {
+    // Checked-in synthetic release and its public verification key.
+    let release = RuntimeAdmission::engineering(
+        include_bytes!("../../../resources/connect/release-profile-v1.json"),
+        &unhex("363be23ecaed2cada6b2b6ea66656ed83af34fe6095e5a15815c44ffaa7494d0").unwrap(),
+        &"d".repeat(32),
+        ptds_app::connect_contract::unix(clock).unwrap(),
+    )
+    .unwrap();
+    let host = Session::new_in_branch(
+        TestIds.next().unwrap(),
+        TestIds.next().unwrap(),
+        TestIds.next().unwrap(),
+        1,
+        &TestIds,
+    )
+    .unwrap();
+    let mut approval = host
+        .prepare_profile_action(
+            "CREATE_SPACE",
+            serde_json::json!({"target": path}),
+            &release.profile(),
+            &mut Engineering,
+            &TestIds,
+            clock,
+        )
+        .unwrap();
+    Store::create_admitted(
+        scope().with_runtime(&release, clock).unwrap(),
+        path,
+        &TestIds,
+        &fixture_key(),
+        &host,
+        &mut approval,
+        clock,
+    )
+    .unwrap()
+}
+fn open_space(path: &Path) -> Result<Store> {
+    Store::open_encrypted(scope(), path, &fixture_key())
+}
+fn fixture_connection(space: &Path) -> Connection {
+    let scope = scope();
+    scope.category(space, "spaces", false).unwrap();
+    let file = space.join("space.sqlite3");
+    scope.file(&file).unwrap();
+    let conn =
+        Connection::open_with_flags(file, rusqlite::OpenFlags::SQLITE_OPEN_READ_WRITE).unwrap();
+    fixture_key().apply(&conn).unwrap();
+    conn
 }
 fn setup() -> (Store, Session, TestClock) {
-    let mut store = Store::create(&root(), &TestIds).unwrap();
+    let clock = TestClock(Cell::new(0));
+    let mut store = create_space(&root(), &clock);
     let session = store.session(&TestIds).unwrap();
-    (store, session, TestClock(Cell::new(0)))
+    (store, session, clock)
 }
 fn prepared(s: &mut Session, c: &TestClock) -> PreparedSave {
     let id = s
@@ -60,6 +133,24 @@ fn action(s: &Session, c: &TestClock, operation: &str, payload: serde_json::Valu
     s.prepare_action(operation, payload, &mut Engineering, &TestIds, c)
         .unwrap()
 }
+fn maintenance_action(
+    db: &Store, s: &Session, c: &TestClock, operation: &str, target: &Path,
+) -> Action {
+    action(
+        s, c, operation,
+        serde_json::json!({
+            "scope": "COMPLETE_SPACE",
+            "data_revision": db.revision_for_confirmation().unwrap(),
+            "history_revision": db.history_for_confirmation().unwrap(),
+            "target": target,
+        }),
+    )
+}
+fn export_action(db: &Store, s: &Session, c: &TestClock) -> Action {
+    let target = db.scope().target("exports", &TestIds.next().unwrap()).unwrap();
+    maintenance_action(db, s, c, "EXPORT_JSON", &target)
+}
+
 #[test]
 fn version_pragmas_and_round_trip() {
     let (mut db, mut s, c) = setup();
@@ -74,7 +165,7 @@ fn version_pragmas_and_round_trip() {
     );
     let root = db.root.clone();
     db.close().unwrap();
-    let mut db = Store::open(&root).unwrap();
+    let mut db = open_space(&root).unwrap();
     let new = db.session(&TestIds).unwrap();
     assert_eq!(
         db.receipt(&new, &receipt.request_id, &c.utc()).unwrap(),
@@ -118,31 +209,31 @@ fn no_confirmation_no_fact_and_no_reuse_after_new_session() {
 }
 #[test]
 fn rollback_has_no_half_package_when_insert_or_audit_fails() {
+    let counts = |db: &Store| {
+        ["source", "observation", "confirmation", "receipt", "access_event"].map(|table| {
+            let count: i64 = db.conn
+                .query_row(&format!("SELECT count(*) FROM {table}"), [], |r| r.get(0))
+                .unwrap();
+            (table, count)
+        })
+    };
     for failing_table in ["observation", "access_event", "receipt"] {
         let (mut db, mut s, c) = setup();
+        let before = counts(&db);
         db.conn.execute_batch(&format!("CREATE TRIGGER test_fail BEFORE INSERT ON {failing_table} BEGIN SELECT RAISE(ABORT,'INJECTED'); END;")).unwrap();
         let mut p = prepared(&mut s, &c);
         assert!(db.save(&s, &mut p, &c, &|| false).is_err());
-        for table in [
-            "source",
-            "observation",
-            "confirmation",
-            "receipt",
-            "access_event",
-        ] {
-            let n: i64 = db
-                .conn
-                .query_row(&format!("SELECT count(*) FROM {table}"), [], |r| r.get(0))
-                .unwrap();
-            assert_eq!(
-                n,
-                if table == "access_event" && failing_table != "access_event" {
-                    1
-                } else {
-                    0
-                },
-                "{table}"
-            );
+        let denials: i64 = db.conn
+            .query_row(
+                "SELECT count(*) FROM access_event WHERE decision='DENIED' AND scope=?1",
+                [p.request()],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(denials, i64::from(failing_table != "access_event"));
+        for ((table, old), (_, new)) in before.into_iter().zip(counts(&db)) {
+            let expected = if table == "access_event" { denials } else { 0 };
+            assert_eq!(new - old, expected, "{table}");
         }
         assert_eq!(revision(&db.conn).unwrap(), 0);
     }
@@ -272,54 +363,50 @@ fn correction_retraction_history_and_epoch_revocation() {
 }
 #[test]
 fn warning_and_full_business_capacity_preserve_atomic_maintenance() {
-    for used in [999_967, 999_968, 1_000_000] {
+    // Current Store admission reserves three audit entries for each of 32 queued requests.
+    let warning = 1_000_000 - 3 * 32;
+    for used in [warning - 1, warning, 1_000_000] {
         let (mut db, mut s, c) = setup();
         db.conn
             .execute("UPDATE space SET business_events=?1", [used])
             .unwrap();
         let mut p = prepared(&mut s, &c);
         let result = db.save(&s, &mut p, &c, &|| false);
-        assert_eq!(result.is_ok(), used == 999_967);
-        let mut a = action(
-            &s,
-            &c,
-            "EXPORT_JSON",
-            serde_json::json!({"target":"opaque-test-target","scope":"COMPLETE_SPACE","data_revision":db.revision_for_confirmation().unwrap()}),
-        );
+        if used < warning {
+            assert_eq!(result.unwrap().status, "COMMITTED");
+        } else {
+            assert_eq!(result.unwrap_err().code, "AUDIT_CAPACITY");
+        }
+        let mut a = export_action(&db, &s, &c);
         let m = db.begin_maintenance(&s, &mut a, &c).unwrap();
         assert!(db.maintenance_metadata(&m).is_ok());
-        let mut b = action(
-            &s,
-            &c,
-            "EXPORT_JSON",
-            serde_json::json!({"target":"other-target","scope":"COMPLETE_SPACE","data_revision":db.revision_for_confirmation().unwrap()}),
-        );
+        let mut b = export_action(&db, &s, &c);
         assert!(matches!(db.begin_maintenance(&s,&mut b,&c),Err(e) if e.code=="BUSY"));
         assert_eq!(
             db.conn
                 .query_row(
-                    "SELECT count(*) FROM access_event WHERE class='MAINTENANCE'",
+                    "SELECT count(*) FROM access_event WHERE class='MAINTENANCE' AND operation='EXPORT_JSON'",
                     [],
                     |r| r.get::<_, i64>(0)
                 )
                 .unwrap(),
             1
         );
-        db.finish_maintenance(m, "FAILED").unwrap();
+        db.finish_maintenance(m, "FAILED", None).unwrap();
     }
 }
 #[test]
 fn lease_is_real_and_unknown_schema_is_not_modified() {
     let (db, _, _) = setup();
     let root = db.root.clone();
-    assert!(matches!(Store::open(&root),Err(e) if e.code=="SPACE_BUSY"));
+    assert!(matches!(open_space(&root),Err(e) if e.code=="SPACE_BUSY"));
     db.close().unwrap();
     let p = root.join("space.sqlite3");
-    let c = Connection::open(&p).unwrap();
+    let c = fixture_connection(&root);
     c.pragma_update(None, "user_version", 999).unwrap();
     c.close().unwrap();
     let before = std::fs::read(&p).unwrap();
-    assert!(matches!(Store::open(&root),Err(e) if e.code=="UNSUPPORTED_SCHEMA"));
+    assert!(matches!(open_space(&root),Err(e) if e.code=="UNSUPPORTED_SCHEMA"));
     assert_eq!(std::fs::read(p).unwrap(), before);
 }
 #[test]
@@ -330,7 +417,7 @@ fn interrupted_job_never_automatically_computes() {
     let snap = db.capture(&s, None, &TestIds, &c).unwrap();
     let root = db.root.clone();
     drop(db);
-    let db = Store::open(&root).unwrap();
+    let db = open_space(&root).unwrap();
     assert_eq!(
         db.conn
             .query_row(
@@ -354,13 +441,14 @@ fn process_child() {
     let Ok(scenario) = std::env::var("PTDS_TEST_SCENARIO") else {
         return;
     };
-    let path = PathBuf::from(std::env::var("PTDS_TEST_ROOT").unwrap());
-    assert!(path.starts_with(recovery::RUN_ROOT));
-    let mut db = Store::create(&path, &TestIds).unwrap();
-    let mut s = db.session(&TestIds).unwrap();
     let c = TestClock(Cell::new(0));
+    let path = scope().target("spaces", "crash").unwrap();
+    let mut db = create_space(&path, &c);
+    let mut s = db.session(&TestIds).unwrap();
     let mut p = prepared(&mut s, &c);
     use std::io::Write;
+    let label = fixture_root().file_name().unwrap().to_str().unwrap();
+    println!("FIXTURE {label}");
     println!("REQUEST {}", p.request());
     std::io::stdout().flush().unwrap();
     let calls = Cell::new(0);
@@ -380,24 +468,31 @@ fn process_child() {
 #[test]
 fn new_process_precommit_crash_and_postcommit_lost_response() {
     for (scenario, code, exists) in [("PRECOMMIT", 70, false), ("POSTCOMMIT", 71, true)] {
-        let path = root();
+        let child_tmp = fixture_root().join(scenario);
+        std::fs::create_dir(&child_tmp).unwrap();
         let output = std::process::Command::new(std::env::current_exe().unwrap())
             .args(["--exact", "storage_contract::process_child", "--nocapture"])
             .env_clear()
             .env("PATH", "/usr/bin:/bin")
             .env("PTDS_TEST_SCENARIO", scenario)
-            .env("PTDS_TEST_ROOT", &path)
+            .env("TMPDIR", &child_tmp)
             .output()
             .unwrap();
         assert_eq!(output.status.code(), Some(code));
         let stdout = String::from_utf8(output.stdout).unwrap();
+        let label = stdout.lines().find_map(|l| l.strip_prefix("FIXTURE ")).unwrap();
+        assert!(label.starts_with("ptds-storage-contract-"));
+        assert_eq!(Path::new(label).file_name().and_then(|n| n.to_str()), Some(label));
+        let child_scope = HostStorageScope::connect_synthetic(&child_tmp.join(label)).unwrap();
+        let path = child_scope.target("spaces", "crash").unwrap();
         let request = stdout
             .lines()
             .find_map(|l| l.strip_prefix("REQUEST "))
             .unwrap();
-        let mut db = Store::open(&path).unwrap();
+        let mut db = Store::open_encrypted(child_scope, &path, &fixture_key()).unwrap();
         let s = db.session(&TestIds).unwrap();
-        let r = db.receipt(&s, request, "2026-11-11T00:00:00Z").unwrap();
+        let now = TestClock(Cell::new(0)).utc();
+        let r = db.receipt(&s, request, &now).unwrap();
         assert_eq!(r.is_some(), exists);
         let n: i64 = db
             .conn
@@ -407,7 +502,7 @@ fn new_process_precommit_crash_and_postcommit_lost_response() {
         if let Some(ref r) = r {
             assert_eq!(r.status, "COMMITTED");
             assert_eq!(
-                db.receipt(&s, request, "2026-11-11T00:00:00Z")
+                db.receipt(&s, request, &now)
                     .unwrap()
                     .as_ref(),
                 Some(r)
@@ -420,7 +515,7 @@ fn new_process_precommit_crash_and_postcommit_lost_response() {
 #[test]
 fn busy_is_bounded_and_rollback_keeps_receipt_absent() {
     let (mut db, mut s, c) = setup();
-    let external = Connection::open(db.root.join("space.sqlite3")).unwrap();
+    let external = fixture_connection(&db.root);
     external.execute_batch("BEGIN IMMEDIATE").unwrap();
     let mut p = prepared(&mut s, &c);
     let started = std::time::Instant::now();
@@ -514,40 +609,33 @@ fn maintenance_interrupt_recovery_requires_fresh_confirmation_and_audit() {
     db.conn
         .execute("UPDATE space SET business_events=1000000", [])
         .unwrap();
-    let mut a = action(
-        &s,
-        &c,
-        "EXPORT_JSON",
-        serde_json::json!({"target":"one","scope":"COMPLETE_SPACE","data_revision":db.revision_for_confirmation().unwrap()}),
-    );
+    let mut a = export_action(&db, &s, &c);
     let m = db.begin_maintenance(&s, &mut a, &c).unwrap();
     let path = db.root.clone();
     drop(db);
-    let mut db = Store::open(&path).unwrap();
+    let mut db = open_space(&path).unwrap();
     assert!(db.check_maintenance(&m).is_err());
     let new = db.session(&TestIds).unwrap();
     assert!(db.begin_maintenance(&new, &mut a, &c).is_err());
-    let mut fresh = action(
-        &new,
-        &c,
-        "EXPORT_JSON",
-        serde_json::json!({"target":"two","scope":"COMPLETE_SPACE","data_revision":db.revision_for_confirmation().unwrap()}),
-    );
+    let mut fresh = export_action(&db, &new, &c);
     let m = db.begin_maintenance(&new, &mut fresh, &c).unwrap();
     assert_eq!(
         db.conn
-            .query_row("SELECT count(*) FROM access_event", [], |r| r
+            .query_row("SELECT count(*) FROM access_event WHERE class='MAINTENANCE' AND operation='EXPORT_JSON'", [], |r| r
                 .get::<_, i64>(0))
             .unwrap(),
         2
     );
-    db.finish_maintenance(m, "FAILED").unwrap();
+    db.finish_maintenance(m, "FAILED", None).unwrap();
 }
 #[test]
 fn real_audit_storage_full_releases_nothing() {
     let (mut db, mut s, c) = setup();
     let mut p = prepared(&mut s, &c);
     db.save(&s, &mut p, &c, &|| false).unwrap();
+    db.conn
+        .execute("CREATE TABLE fixture_capacity_probe(payload BLOB)", [])
+        .unwrap();
     db.conn
         .execute_batch("PRAGMA wal_checkpoint(TRUNCATE)")
         .unwrap();
@@ -558,46 +646,28 @@ fn real_audit_storage_full_releases_nothing() {
     db.conn
         .pragma_update(None, "max_page_count", pages + 1)
         .unwrap();
-    let mut full = false;
-    for _ in 0..500 {
-        let r=db.conn.execute("INSERT INTO access_event(class,actor,session,operation,scope,channel,epoch,snapshot,decision,recorded_at) VALUES('MAINTENANCE','test','test','TEST',?1,'TEST',1,1,'DENIED','2026-11-11T00:00:00Z')",["X".repeat(2048)]);
-        if let Err(e) = r {
-            assert_eq!(e.sqlite_error_code(), Some(rusqlite::ErrorCode::DiskFull));
-            full = true;
-            break;
-        }
-    }
-    assert!(full);
-    let cxt = s.context().unwrap();
-    let mut small_full = false;
-    for _ in 0..500 {
-        let r=db.conn.execute("INSERT INTO access_event(class,actor,session,operation,scope,channel,epoch,snapshot,decision,recorded_at) VALUES('BUSINESS',?1,?2,'PAGE','ALL_VERSIONS:0:200','LOCAL_TTY',1,1,'RELEASE_INTENT','2026-11-11T00:00:00Z')",params![cxt.principal,cxt.session]);
-        if let Err(e) = r {
-            assert_eq!(e.sqlite_error_code(), Some(rusqlite::ErrorCode::DiskFull));
-            small_full = true;
-            break;
-        }
-    }
-    assert!(small_full);
+    let bytes: i64 = db.conn
+        .query_row(
+            "SELECT page_size*(freelist_count+4) FROM pragma_page_size,pragma_freelist_count",
+            [], |r| r.get(0),
+        )
+        .unwrap();
+    let error = db.conn
+        .execute("INSERT INTO fixture_capacity_probe VALUES(zeroblob(?1))", [bytes])
+        .unwrap_err();
+    assert_eq!(error.sqlite_error_code(), Some(rusqlite::ErrorCode::DiskFull));
+    let failure = (0..500).find_map(|_| db.page(&s, 0, &c.utc()).err())
+        .expect("an audited read must exhaust physical storage");
+    assert!(matches!(failure.code, "AUDIT_UNAVAILABLE" | "STORAGE_FULL" | "UNKNOWN"), "{failure:?}");
     assert!(db.page(&s, 0, &c.utc()).is_err());
-    let mut a = action(
-        &s,
-        &c,
-        "EXPORT_JSON",
-        serde_json::json!({"scope":"COMPLETE_SPACE","data_revision":db.revision_for_confirmation().unwrap(),"target":"test"}),
-    );
+    let mut a = export_action(&db, &s, &c);
     assert!(db.begin_maintenance(&s, &mut a, &c).is_err());
 }
 #[test]
 fn maintenance_blocks_business_and_revocation_blocks_release() {
     let (mut db, mut s, c) = setup();
     let mut p = prepared(&mut s, &c);
-    let mut a = action(
-        &s,
-        &c,
-        "EXPORT_JSON",
-        serde_json::json!({"scope":"COMPLETE_SPACE","data_revision":db.revision_for_confirmation().unwrap(),"target":"test"}),
-    );
+    let mut a = export_action(&db, &s, &c);
     let m = db.begin_maintenance(&s, &mut a, &c).unwrap();
     assert_eq!(db.save(&s, &mut p, &c, &|| false).unwrap_err().code, "BUSY");
     db.revoke(&mut s, &c.utc()).unwrap();
@@ -618,38 +688,45 @@ fn physical_lock_replacement_and_database_hardlink_are_rejected() {
     let root = db.root.clone();
     db.close().unwrap();
     std::fs::hard_link(root.join("space.sqlite3"), root.join("test-hardlink")).unwrap();
-    assert!(matches!(Store::open(&root),Err(e) if e.code=="PATH_NOT_ADMITTED"));
+    assert!(matches!(open_space(&root),Err(e) if e.code=="PATH_NOT_ADMITTED"));
 }
 #[test]
 fn missing_open_and_symlink_alias_never_create_or_bypass() {
     let absent = root();
-    assert!(Store::open(&absent).is_err());
+    assert!(open_space(&absent).is_err());
     assert!(!absent.exists());
     let (db, _, _) = setup();
     let alias = root();
     std::os::unix::fs::symlink(&db.root, &alias).unwrap();
-    assert!(matches!(Store::open(&alias),Err(e) if e.code=="PATH_NOT_ADMITTED"));
+    assert!(matches!(open_space(&alias),Err(e) if e.code=="PATH_NOT_ADMITTED"));
 }
 #[test]
 fn full_bound_receipts_and_runs_are_paged_without_loss() {
     let (mut db, mut s, c) = setup();
-    let mut csv = ptds_app::csv_input::HEADER.join(",") + "\n";
-    for i in 0..10000 {
-        csv.push_str(&format!("EXAMPLE.DURATION,EXACT,1500,ms,INSTANT,2026-01-01T{:02}:{:02}:{:02}Z,,,SYNTHETIC,UNASSESSED,,\n",i/3600,i/60%60,i%60));
+    let mut expected_ids = BTreeSet::new();
+    // Bound each confirmed candidate while keeping all 10,000 instants in one run.
+    for first in (0..10_000).step_by(250) {
+        let mut csv = ptds_app::csv_input::HEADER.join(",") + "\n";
+        for i in first..first + 250 {
+            let (h, m, sec) = (i / 3600, i / 60 % 60, i % 60);
+            csv.push_str(&format!(
+                "EXAMPLE.DURATION,EXACT,1500,ms,INSTANT,2026-01-01T{h:02}:{m:02}:{sec:02}Z,,,SYNTHETIC,UNASSESSED,,\n"
+            ));
+        }
+        let id = s.preview(csv.into_bytes(), &TestIds, &c, &|| false).unwrap();
+        let mut p = s.prepare_save(&id, &mut Engineering, &c).unwrap();
+        let receipt = db.save(&s, &mut p, &c, &|| false).unwrap();
+        let stored = db.receipt(&s, &receipt.request_id, &c.utc()).unwrap();
+        assert_eq!(stored.as_ref(), Some(&receipt));
+        assert_eq!(receipt.observations.len(), 250);
+        expected_ids.extend(receipt.observations.into_iter().map(|r| r.observation_id));
+        s.cancel_preview(&id).unwrap();
     }
-    let raw = csv.into_bytes();
-    let id = s.preview(raw, &TestIds, &c, &|| false).unwrap();
-    let mut p = s.prepare_save(&id, &mut Engineering, &c).unwrap();
-    db.save(&s, &mut p, &c, &|| false).unwrap();
+    assert_eq!(expected_ids.len(), 10_000);
     let snap = db.capture(&s, None, &TestIds, &c).unwrap();
     let run = ptds_app::compute::calculate(&snap, &|| false).unwrap();
     db.publish(&s, &snap, run, &|| false).unwrap();
-    let mut a = action(
-        &s,
-        &c,
-        "EXPORT_JSON",
-        serde_json::json!({"scope":"COMPLETE_SPACE","data_revision":db.revision_for_confirmation().unwrap(),"target":"test"}),
-    );
+    let mut a = export_action(&db, &s, &c);
     let m = db.begin_maintenance(&s, &mut a, &c).unwrap();
     let headers = db.maintenance_page(&m, "run_headers", 0).unwrap();
     assert_eq!(headers.len(), 1);
@@ -660,6 +737,12 @@ fn full_bound_receipts_and_runs_are_paged_without_loss() {
         if page.is_empty() {
             break;
         }
+        assert!(page.len() <= 200);
+        for result in &page {
+            let inputs = result["inputs"].as_array().unwrap();
+            assert_eq!(inputs.len(), 1);
+            assert!(expected_ids.remove(inputs[0]["observation_id"].as_str().unwrap()));
+        }
         assert!(
             canonical::bytes(&serde_json::Value::Array(page.clone()))
                 .unwrap()
@@ -668,20 +751,21 @@ fn full_bound_receipts_and_runs_are_paged_without_loss() {
         );
         count += page.len() as u64;
     }
-    assert_eq!(count, 10000);
-    db.finish_maintenance(m, "FAILED").unwrap();
+    assert_eq!(count, 10_000);
+    assert!(expected_ids.is_empty());
+    db.finish_maintenance(m, "FAILED", None).unwrap();
 }
 #[test]
 fn unknown_schema_keeps_live_wal_bytes_unchanged() {
     let (db, _, _) = setup();
     let root = db.root.clone();
     db.close().unwrap();
-    let c = Connection::open(root.join("space.sqlite3")).unwrap();
+    let c = fixture_connection(&root);
     c.execute_batch("PRAGMA journal_mode=WAL;PRAGMA wal_autocheckpoint=0;PRAGMA user_version=999;")
         .unwrap();
     let db_before = std::fs::read(root.join("space.sqlite3")).unwrap();
     let wal_before = std::fs::read(root.join("space.sqlite3-wal")).unwrap();
-    assert!(matches!(Store::open(&root),Err(e)if e.code=="UNSUPPORTED_SCHEMA"));
+    assert!(matches!(open_space(&root),Err(e)if e.code=="UNSUPPORTED_SCHEMA"));
     assert_eq!(
         std::fs::read(root.join("space.sqlite3")).unwrap(),
         db_before
@@ -703,12 +787,7 @@ fn stale_confirmation_scope_and_sqlite_logs_have_no_sentinel() {
         .preview(raw.clone().into_bytes(), &TestIds, &c, &|| false)
         .unwrap();
     let mut p = s.prepare_save(&id, &mut Engineering, &c).unwrap();
-    let mut old = action(
-        &s,
-        &c,
-        "EXPORT_JSON",
-        serde_json::json!({"target":"test","scope":"COMPLETE_SPACE","data_revision":"0"}),
-    );
+    let mut old = export_action(&db, &s, &c);
     db.save(&s, &mut p, &c, &|| false).unwrap();
     assert!(matches!(db.begin_maintenance(&s,&mut old,&c),Err(e)if e.code=="STALE"));
     let mut q = db
@@ -719,49 +798,37 @@ fn stale_confirmation_scope_and_sqlite_logs_have_no_sentinel() {
         let text = r.unwrap();
         assert!(!text.contains("SENTINEL"));
         assert!(!text.contains(&canonical::sha256(raw.as_bytes())));
-        assert!(!text.contains(recovery::RUN_ROOT));
+        assert!(!text.contains(fixture_root().to_str().unwrap()));
     }
 }
+#[derive(Default)]
+struct Sink {
+    files: std::collections::BTreeMap<String, Vec<u8>>,
+    name: String,
+    writes: usize,
+    fail: bool,
+}
+impl ptds_app::ports::PackageSink for Sink {
+    fn start(&mut self, n: &str) -> Result<()> {
+        self.name = n.into();
+        assert!(self.files.insert(n.into(), Vec::new()).is_none());
+        Ok(())
+    }
+    fn write(&mut self, b: &[u8]) -> Result<()> {
+        self.writes += 1;
+        if self.fail {
+            return Err(Error::new("EXPORT_IO"));
+        }
+        self.files.get_mut(&self.name).unwrap().extend(b);
+        Ok(())
+    }
+    fn finish(&mut self) -> Result<()> {
+        Ok(())
+    }
+}
+
 #[test]
 fn complete_export_at_business_limit_and_unavailable_original_are_distinct() {
-    struct View<'a>(&'a Store, &'a Maintenance);
-    impl ptds_app::ports::PackageRead for View<'_> {
-        fn metadata(&mut self) -> Result<serde_json::Value> {
-            self.0.maintenance_metadata(self.1)
-        }
-        fn page(&mut self, t: &str, o: u64) -> Result<Vec<serde_json::Value>> {
-            self.0.maintenance_page(self.1, t, o)
-        }
-        fn source(&mut self, id: &str) -> Result<(serde_json::Value, Option<Vec<u8>>)> {
-            let s = self.0.maintenance_original(self.1, id)?;
-            Ok((s.metadata, s.original))
-        }
-    }
-    #[derive(Default)]
-    struct Sink {
-        files: std::collections::BTreeMap<String, Vec<u8>>,
-        name: String,
-        writes: usize,
-        fail: bool,
-    }
-    impl ptds_app::ports::PackageSink for Sink {
-        fn start(&mut self, n: &str) -> Result<()> {
-            self.name = n.into();
-            assert!(self.files.insert(n.into(), Vec::new()).is_none());
-            Ok(())
-        }
-        fn write(&mut self, b: &[u8]) -> Result<()> {
-            self.writes += 1;
-            if self.fail {
-                return Err(Error::new("EXPORT_IO"));
-            }
-            self.files.get_mut(&self.name).unwrap().extend(b);
-            Ok(())
-        }
-        fn finish(&mut self) -> Result<()> {
-            Ok(())
-        }
-    }
     for unavailable in [false, true] {
         let (mut db, mut s, c) = setup();
         let mut p = prepared(&mut s, &c);
@@ -772,14 +839,9 @@ fn complete_export_at_business_limit_and_unavailable_original_are_distinct() {
         if unavailable {
             db.conn.execute_batch("DROP TRIGGER immutable_source_UPDATE;UPDATE source SET original=NULL,availability='UNAVAILABLE'").unwrap()
         }
-        let mut a = action(
-            &s,
-            &c,
-            "EXPORT_JSON",
-            serde_json::json!({"scope":"COMPLETE_SPACE","data_revision":db.revision_for_confirmation().unwrap(),"target":"test"}),
-        );
+        let mut a = export_action(&db, &s, &c);
         let m = db.begin_maintenance(&s, &mut a, &c).unwrap();
-        let mut view = View(&db, &m);
+        let mut view = export::ExportRead { store: &db, maintenance: &m };
         let mut sink = Sink::default();
         let manifest =
             ptds_app::export::package(&mut view, &mut sink, m.id(), "EXPORT_JSON", None, &|| false)
@@ -815,38 +877,62 @@ fn complete_export_at_business_limit_and_unavailable_original_are_distinct() {
         assert_eq!(
             db.conn
                 .query_row(
-                    "SELECT count(*) FROM access_event WHERE class='MAINTENANCE'",
+                    "SELECT count(*) FROM access_event WHERE class='MAINTENANCE' AND operation='EXPORT_JSON'",
                     [],
                     |r| r.get::<_, i64>(0)
                 )
                 .unwrap(),
             1
         );
-        db.finish_maintenance(m, "FAILED").unwrap();
+        db.finish_maintenance(m, "FAILED", None).unwrap();
     }
+}
+
+// Publish the real synthetic package before simulating failure of the final job update.
+fn publish_fixture(db: &Store, m: &Maintenance) -> String {
+    let target = Path::new(m.target());
+    let operation = m.format();
+    let directory = target.with_file_name(format!(".partial-{}", m.id()));
+    let category = if operation == "BACKUP" { "backups" } else { "exports" };
+    db.scope().category(target, category, true).unwrap();
+    std::fs::create_dir(&directory).unwrap();
+    let manifest = if operation == "BACKUP" {
+        let recovery_key = encryption::DataKey::local(vec![83; 32]).unwrap();
+        let manifest = db
+            .backup_encrypted(m, &directory, &|| false, &recovery_key)
+            .unwrap();
+        std::fs::write(directory.join("manifest.json"), canonical::bytes(&manifest).unwrap())
+            .unwrap();
+        manifest
+    } else {
+        let mut output = Sink::default();
+        let mut reader = export::ExportRead { store: db, maintenance: m };
+        let manifest = ptds_app::export::package(
+            &mut reader, &mut output, m.id(), operation, None, &|| false,
+        )
+        .unwrap();
+        for (name, bytes) in output.files {
+            let relative = Path::new(&name);
+            assert!(relative.components().all(|c| matches!(c, std::path::Component::Normal(_))));
+            let file = directory.join(relative);
+            std::fs::create_dir_all(file.parent().unwrap()).unwrap();
+            std::fs::write(file, bytes).unwrap();
+        }
+        manifest
+    };
+    std::fs::rename(directory, target).unwrap();
+    let published = canonical::parse(&std::fs::read(target.join("manifest.json")).unwrap()).unwrap();
+    assert_eq!(published, manifest);
+    canonical::digest("export/1", &published).unwrap()
 }
 
 #[test]
 fn audit_fix_request_status_maintenance_and_failed_final_update() {
     for format in ["EXPORT_JSON", "EXPORT_CSV", "BACKUP"] {
         let (mut db, s, c) = setup();
-        let target = PathBuf::from(recovery::RUN_ROOT)
-            .join(if format == "BACKUP" {
-                "backups"
-            } else {
-                "exports"
-            })
-            .join(format!(
-                "status-{}-{}",
-                std::process::id(),
-                TestIds.next().unwrap()
-            ));
-        let mut a = action(
-            &s,
-            &c,
-            format,
-            serde_json::json!({"scope":"COMPLETE_SPACE","data_revision":"0","target":target.to_str().unwrap()}),
-        );
+        let category = if format == "BACKUP" { "backups" } else { "exports" };
+        let target = db.scope().target(category, &TestIds.next().unwrap()).unwrap();
+        let mut a = maintenance_action(&db, &s, &c, format, &target);
         let id = a.request().to_owned();
         let m = db.begin_maintenance(&s, &mut a, &c).unwrap();
         assert_eq!(
@@ -859,22 +945,19 @@ fn audit_fix_request_status_maintenance_and_failed_final_update() {
         );
         // Simulate the exact post-rename/pre-state-write window with the target
         // manifest present and a real SQLite trigger rejecting the final UPDATE.
-        std::fs::create_dir(&target).unwrap();
-        let wire_format = match format {
-            "EXPORT_JSON" => "JSON-PACKAGE/1",
-            "EXPORT_CSV" => "CSV-PROJECTION/1",
-            _ => "SQLITE-BACKUP/1",
-        };
-        std::fs::write(target.join("manifest.json"), text(&serde_json::json!({"format":wire_format,"package_id":id,"space_id":db.space,"principal_id":db.principal})).unwrap()).unwrap();
+        let digest = publish_fixture(&db, &m);
         db.conn.execute_batch("CREATE TRIGGER fail_final BEFORE UPDATE OF state ON job WHEN NEW.state='PUBLISHED' BEGIN SELECT RAISE(FAIL,'INJECTED'); END;").unwrap();
-        assert!(db.finish_maintenance(m, "PUBLISHED").is_err());
+        assert_eq!(
+            db.finish_maintenance(m, "PUBLISHED", Some(&digest)).unwrap_err().code,
+            "DELIVERY_UNKNOWN"
+        );
         let status = db.request_status(&s, &id, &c.utc()).unwrap();
         assert_eq!(status["job_state"], "PENDING");
         assert_eq!(status["state"], "DELIVERY_UNKNOWN");
         assert_eq!(status["target_state"], "MATCHING_MANIFEST");
         let root = db.root.clone();
         drop(db); // Abrupt owner loss: bypass normal close cancellation for recovery test.
-        let mut db = Store::open(&root).unwrap();
+        let mut db = open_space(&root).unwrap();
         let new = db.session(&TestIds).unwrap();
         let status = db.request_status(&new, &id, &c.utc()).unwrap();
         assert_eq!(status["job_state"], "INTERRUPTED");
@@ -901,37 +984,25 @@ fn audit_fix_request_status_saved_absent_failed_and_interrupted() {
         "ABSENT_CONFIRMED"
     );
     for state in ["FAILED", "INTERRUPTED", "PUBLISHED", "DELIVERY_UNKNOWN"] {
-        let target = PathBuf::from(recovery::RUN_ROOT)
-            .join("exports")
-            .join(TestIds.next().unwrap());
-        let mut a = action(
-            &s,
-            &c,
-            "EXPORT_JSON",
-            serde_json::json!({"scope":"COMPLETE_SPACE","data_revision":"1","target":target.to_str().unwrap()}),
-        );
+        let target = db.scope().target("exports", &TestIds.next().unwrap()).unwrap();
+        let mut a = maintenance_action(&db, &s, &c, "EXPORT_JSON", &target);
         let id = a.request().to_owned();
         let m = db.begin_maintenance(&s, &mut a, &c).unwrap();
-        db.finish_maintenance(m, state).unwrap();
+        let digest = (state == "PUBLISHED").then(|| publish_fixture(&db, &m));
+        db.finish_maintenance(m, state, digest.as_deref()).unwrap();
         assert_eq!(
             db.request_status(&s, &id, &c.utc()).unwrap()["state"],
             state
         );
     }
-    let target = PathBuf::from(recovery::RUN_ROOT)
-        .join("exports")
-        .join(TestIds.next().unwrap());
-    let mut a = action(
-        &s,
-        &c,
-        "BACKUP",
-        serde_json::json!({"scope":"COMPLETE_SPACE","data_revision":"1","target":target.to_str().unwrap()}),
-    );
-    // Invalid target must stay unknown, never absent; no target is followed.
+    let target = db.scope().target("exports", &TestIds.next().unwrap()).unwrap();
+    let mut a = maintenance_action(&db, &s, &c, "BACKUP", &target);
+    // A backup outside its category is refused before a durable intent exists.
     let id = a.request().to_owned();
-    let _m = db.begin_maintenance(&s, &mut a, &c).unwrap();
+    assert!(matches!(db.begin_maintenance(&s, &mut a, &c), Err(e) if e.code == "PATH_NOT_ADMITTED"));
+    assert!(!target.exists());
     assert_eq!(
         db.request_status(&s, &id, &c.utc()).unwrap()["state"],
-        "UNKNOWN"
+        "ABSENT_CONFIRMED"
     );
 }

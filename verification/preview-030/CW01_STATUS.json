@@ -4,27 +4,33 @@
   "native_receipt": "fco_01a23ced-176a-7580-8a63-5e479454beb8",
   "accepted_at": "2026-12-04T00:22:08+07:00",
   "adopted": true,
-  "state": "02H_AUTHOR_VERIFIED_AWAITING_INDEPENDENT_REVIEW",
+  "state": "03H_SQLITE_LIB_AUTHOR_VERIFIED_AWAITING_INDEPENDENT_REVIEW",
   "role": "authoritative cloud product writer",
   "version": "0.3.0-preview.1",
   "internal_candidate": "RC1",
   "source_base": "c6b0daab3d538f6722a761429e2d164445282aaf",
   "last_audited_verification": {
-    "file": "AUDITOR_D23_CW01_01H_PORTABLE_FIXTURES_REVIEW.json",
-    "sha256": "64546c6fc8340ec84f9242fd5a0b42be92045d5887dba2f4f311e5abb250ecc6",
-    "source": "21466053ccee63bc0b780c4f2b4c663bdbbe691c",
-    "members_reconstructed": 446,
-    "historical_input_pairs": 11,
-    "archive_digest_matches": false,
-    "independent_test_rerun": false,
-    "previous_author_result": {
-      "passed": 83,
-      "failed": 3,
-      "ignored": 0,
+    "file": "AUDITOR_D23_CW01_02H_RUNTIME_LOCATORS_REVIEW.json",
+    "original_sha256": "adcee44eace4b5a3f08797040e187ec2bba19b4fd803731a18a7fad0d5c4f4f8",
+    "source": "e7b23816d76087bcce17f3d9aab98b4301693f6f",
+    "receipt_head": "f5466e9c148f95d982cf5aeb073432e3f16543f1",
+    "source_tree": "a21b835739319e19651b82a55228ad2dd23e969f",
+    "author_receipt": "c16a9889d5c9b7380ab2983c9bece6cd2851ea541c1c0f4bfc8746b3f3c4da2f",
+    "archive_sha256": "33e124c2834976fa8459bddf3e95044148b4b60e3411dddfede9d7be61aa97cf",
+    "verified_paths_blob_mode_bytes_sha256": 452,
+    "suite_logs_matched": 7,
+    "control_logs_matched": 9,
+    "author_totals": {
+      "passed": 85,
+      "failed": 0,
+      "ignored": 1,
       "filtered": 27
-    }
+    },
+    "mac_keychain": "NOT_RUN",
+    "sqlite_broad_lib_test": "prior and initial author compile exit 101; no current passing evidence",
+    "independent_linux_rerun": false
   },
-  "source_checkpoint": "e7b23816d76087bcce17f3d9aab98b4301693f6f",
+  "source_checkpoint": "976ab5c774c9f8a5b881e77d62f3ceb3ad639b75",
   "candidate_branch": "candidate/0.3.0-preview.1",
   "first_action": "Verified the official private remote migration and audited receipt refs, confirmed no existing preview candidate ref, and created an isolated candidate worktree from the verified source base.",
   "worktree": "/workspace/PTDS-030-CW01/source",
@@ -34,34 +40,29 @@
     "candidate integration and receiver validation evidence"
   ],
   "rust_local_write_scope": "Local delta/coverage, OCR and Apple Silicon packaging on a separate worktree/branch; deliver exact delta for integration.",
-  "next": "Independently reconstruct the exact private export and check the 02H evidence. Rust local continues the separately registered native package work.",
+  "next": "Independently reconstruct and rerun the 03H library gate. Bind the native package to the merged source and hand off any named follow-up PR.",
   "verification": "AUTHOR_VERIFIED_READY_FOR_INDEPENDENT_REVIEW",
   "blockers": [
     {
-      "object": "Independent acceptance of 02H and external publication",
-      "owner": "Auditor and Owner",
-      "need": "Independent decision for the named source. Publication has not run."
+      "object": "03H independent rerun and decision",
+      "owner": "Independent Auditor",
+      "need": "Check one-file diff and exact commit/tree. Rebuild the private archive, verify its 452 members and rerun both exact Cargo commands on a fresh offline target. Compare the per-case results and the seven initial runtime failures."
     },
     {
-      "object": "Native macOS product and persistent Keychain cases",
-      "owner": "Rust local for the approved native work and independent Auditor",
-      "need": "Commit-bound product evidence and, only within an authorized dedicated synthetic Keychain, the platform-specific result."
-    },
-    {
-      "object": "Unfiltered legacy R01 SQLite library-test entry",
-      "owner": "Core writer if revived",
-      "need": "Resolve the inherited R01 test API mismatch before using that entry as an acceptance gate."
+      "object": "Mac merged-source archive, OCR report and native persistent Keychain",
+      "owner": "Rust local and independent Auditor",
+      "need": "Bind the native arm64 archive and results to the exact integrated candidate. The local sample receipt is indexed separately."
     }
   ],
   "owner_requests": [],
-  "evidence_path": "verification/preview-030/CW01_02H_RUNTIME_LOCATORS.json",
-  "resume": "Checkout e7b23816d76087bcce17f3d9aab98b4301693f6f and use the 02H receipt and proof in verification/preview-030.",
+  "evidence_path": "verification/preview-030/CW01_03H_SQLITE_LIB_TEST_BUILD.json",
+  "resume": "Checkout 976ab5c774c9f8a5b881e77d62f3ceb3ad639b75 from the private candidate. Verify the single changed test source and reproduce both Cargo commands using the 03H proof.",
   "private_remote_readback": true,
   "rust_local_branch": "codex/preview-030-bundled-csv",
-  "mac_entry": "README.md and examples/preview-steps.csv at f8152e2. Link the Mac bundle, actual code-signing result, successful launch and output to the exact combined candidate after handoff.",
-  "updated_at": "2026-12-04T02:59:54+07:00",
-  "source_tree": "a21b835739319e19651b82a55228ad2dd23e969f",
-  "candidate_head_at_validation": "e7b23816d76087bcce17f3d9aab98b4301693f6f",
+  "mac_entry": "README.md and the stored fixed sample. Use the Mac role receipt to identify the tested native source and scope.",
+  "updated_at": "2026-12-04T03:26:10+07:00",
+  "source_tree": "b6f89ad912e4f52e75409cbafd74bede5c3bcb15",
+  "candidate_head_at_validation": "976ab5c774c9f8a5b881e77d62f3ceb3ad639b75",
   "linux": {
     "target": "x86_64-unknown-linux-gnu",
     "rust": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
@@ -120,6 +121,30 @@
       "failed": 0,
       "ignored": 1,
       "filtered": 27
+    },
+    "sqlite_library_03h": {
+      "source": "976ab5c774c9f8a5b881e77d62f3ceb3ad639b75",
+      "tree": "b6f89ad912e4f52e75409cbafd74bede5c3bcb15",
+      "compile_exit": 0,
+      "test_exit": 0,
+      "counts": {
+        "passed": 29,
+        "failed": 0,
+        "ignored": 0,
+        "measured": 0,
+        "filtered": 0
+      },
+      "previous_errors": {
+        "E0061": 19,
+        "E0425": 6
+      },
+      "export_sha256": "72a35be9690a2b1802ec889a4600800f05e6ba80f8c32bf4c42d2d662dd6c455",
+      "run_utc": {
+        "first_compilation_started": "2026-12-03T20:14:02+00:00",
+        "final_cold_compilation_started": "2026-12-03T20:22:54+00:00",
+        "final_tests_ended": "2026-12-03T20:24:06+00:00"
+      },
+      "evidence": "verification/preview-030/CW01_03H_SQLITE_LIB_TEST_BUILD.json"
     }
   },
   "web": {
@@ -153,29 +178,29 @@
   },
   "export": {
     "scope": "PRIVATE_OWNER_REVIEW_ONLY",
-    "source_commit": "e7b23816d76087bcce17f3d9aab98b4301693f6f",
+    "source_commit": "976ab5c774c9f8a5b881e77d62f3ceb3ad639b75",
     "tracked_members": 452,
-    "verified_member_bytes": 5459494,
-    "manifest_sha256": "7c15f9e095df2d9a0957bc7d48ba79e661c54b2a3bc7b991fa70a66a3236ce25",
-    "archive_bytes": 5816320,
-    "archive_sha256": "33e124c2834976fa8459bddf3e95044148b4b60e3411dddfede9d7be61aa97cf",
-    "archive_workspace_locator": "/workspace/PTDS-030-CW01/exports/e7b23816d76087bcce17f3d9aab98b4301693f6f/private-source.tar",
+    "verified_member_bytes": 5463359,
+    "manifest_sha256": "bd1ffb5d561bb94edcbbccfb075c175ea989bc39078fa7122874e855c81fd2d0",
+    "archive_bytes": 5826560,
+    "archive_sha256": "72a35be9690a2b1802ec889a4600800f05e6ba80f8c32bf4c42d2d662dd6c455",
+    "archive_workspace_locator": "/workspace/PTDS-030-CW01/exports/976ab5c774c9f8a5b881e77d62f3ceb3ad639b75/private-source.tar",
     "matching_live_token_signatures": 0,
     "private_key_armor": 0,
     "database_filename_or_header": 0,
     "retained_upstream_or_example_email_files": 8,
     "tracked_machine_locator_files": 0,
     "machine_locator_occurrences": 0,
-    "locator_scope": "All exact private-export members checked for named host directories. The historical selector and compiled storage guard are covered by 02H.",
+    "locator_scope": "02H locator check carried forward. The single changed member is the historical library test fixture. All 452 members were verified from the 03H tar.",
     "public_distribution": "HOLD_PENDING_INDEPENDENT_REVIEW_AND_OWNER_ACCEPTANCE",
-    "automated_scan_locator": "export/preflight.json and checks/final-locators.json in runtime-evidence-02h.tar.gz",
+    "automated_scan_locator": "export/preflight.json and checks/archive-reproduction.json in sqlite-lib-evidence-03h.tar.gz",
     "archive_regenerated_from_git": true
   },
   "evidence": {
-    "path": "verification/preview-030/runtime-evidence-02h.tar.gz",
-    "sha256": "8bcac69ac9a7de3b9eb06e2941df6e730bfe82571fd7226262c3a1a3514a88f1",
-    "bytes": 108019,
-    "member_count": 80
+    "path": "verification/preview-030/sqlite-lib-evidence-03h.tar.gz",
+    "sha256": "84a34e19dad0c2aa51c83659a7e29ac10c65d63e99afabfb459dd0f61fc41355",
+    "bytes": 61404,
+    "member_count": 27
   },
   "independent_audit": "PENDING_CURRENT_SOURCE",
   "external_release": "NOT_RUN",
@@ -196,7 +221,7 @@
       "corrected_source_file_count": 57
     }
   },
-  "next_owner": "Independent Auditor; Rust local for the native Mac sample only",
+  "next_owner": "Independent Auditor for 03H and Rust local for the native Mac archive",
   "previous_030_verification": {
     "status_commit": "a73f82aedac1cb08e6b4b2f50c2c154dc9332580",
     "tested_source": "f8152e2a177ee8eeedf3922c1422e010d2cf27eb"
@@ -235,23 +260,23 @@
     "record_location": "Agreed private PTDS-030 role handoff directory"
   },
   "current_receipt": {
-    "path": "verification/preview-030/CW01_02H_RUNTIME_LOCATORS.json",
-    "source": "e7b23816d76087bcce17f3d9aab98b4301693f6f",
-    "tree": "a21b835739319e19651b82a55228ad2dd23e969f",
-    "sha256": "c16a9889d5c9b7380ab2983c9bece6cd2851ea541c1c0f4bfc8746b3f3c4da2f",
+    "path": "verification/preview-030/CW01_03H_SQLITE_LIB_TEST_BUILD.json",
+    "source": "976ab5c774c9f8a5b881e77d62f3ceb3ad639b75",
+    "tree": "b6f89ad912e4f52e75409cbafd74bede5c3bcb15",
+    "sha256": "05e409dabb3e5c990a538ab008765ef66fa48af854d557ed8c5b20c6d44f112a",
     "engineering_proof": {
-      "path": "verification/preview-030/runtime-evidence-02h.tar.gz",
-      "sha256": "8bcac69ac9a7de3b9eb06e2941df6e730bfe82571fd7226262c3a1a3514a88f1",
-      "bytes": 108019,
-      "member_count": 80
+      "path": "verification/preview-030/sqlite-lib-evidence-03h.tar.gz",
+      "sha256": "84a34e19dad0c2aa51c83659a7e29ac10c65d63e99afabfb459dd0f61fc41355",
+      "bytes": 61404,
+      "member_count": 27
     }
   },
   "legacy_test_findings_01h": [
     "One macOS persistent credential round trip received CREDENTIAL_MISSING on this Linux build. The synthetic diagnostic also failed on the prior source; the native macOS result is unknown here.",
     "Two targets include the same historical capacity assertion expecting JSON-PACKAGE/6. The current and prior source both emit JSON-PACKAGE/8 and fail that assertion."
   ],
-  "candidate_head": "e7b23816d76087bcce17f3d9aab98b4301693f6f",
-  "current_receipt_url": "https://github.com/osszhaoke/PTDS-Rust/blob/candidate/0.3.0-preview.1/verification/preview-030/CW01_02H_RUNTIME_LOCATORS.json",
+  "candidate_head": "976ab5c774c9f8a5b881e77d62f3ceb3ad639b75",
+  "current_receipt_url": "https://github.com/osszhaoke/PTDS-Rust/blob/candidate/0.3.0-preview.1/verification/preview-030/CW01_03H_SQLITE_LIB_TEST_BUILD.json",
   "named_recipients": {
     "Rust local": "01a1c617-105f-7231-b8eb-6f11eb45ce1e",
     "Independent Auditor": "01a1f494-e542-76a0-9322-8432a7a9cb0f"
@@ -279,7 +304,7 @@
       "members": 79
     }
   },
-  "previous_git_status_record_commit": "17582c07736321b0257c4045f432defbf070e8f4",
+  "previous_git_status_record_commit": "f5466e9c148f95d982cf5aeb073432e3f16543f1",
   "previous_01h_native_dispatch": {
     "batch": "01H-CW-PORTABLE-FIXTURES",
     "native_receipt": "fco_01a23d15-71d0-7690-87eb-f160b8e24c00",
@@ -289,7 +314,7 @@
   "native_request_source": "01a1c617-105f-7231-b8eb-6f11eb45ce1e",
   "mac_state_at_merged_commit": {
     "signed_package_digest_bound_to_merge": "PENDING_RUST_LOCAL",
-    "isolated_save_reopen_output": "PENDING_RUST_LOCAL",
+    "focused_sample_save_reopen_output": "REPORTED_ON_LOCAL_SOURCE_908be11d202087d3b841f3ae4b027c96bd404e16",
     "owner_acceptance": "PENDING",
     "independent_audit": "PENDING"
   },
@@ -390,27 +415,55 @@
     "remote_mac_file_hashes_verified": true
   },
   "current_native_dispatch": {
+    "batch": "03H-CW-SQLITE-LIB-TEST-BUILD",
+    "native_sender": "01a23ced-585f-7141-a2d8-870f2767ec23"
+  },
+  "mac_local_progress": {
+    "reporting_session": "01a1c617-105f-7231-b8eb-6f11eb45ce1e",
+    "local_branch": "codex/preview-030-bundled-csv",
+    "file": "RELEASE-RECORD.json",
+    "observed_original_sha256": "13817243f879b36f0ed123afc5dc6d33215b18e4ce96739ee3b6bbda664e87ec",
+    "record_updated_bangkok": "2026-12-04T02:59:35.744340+07:00",
+    "scope": "FOCUSED_NATIVE_SAMPLE",
+    "local_source": "908be11d202087d3b841f3ae4b027c96bd404e16",
+    "recorded_sample_export_sha256": "43e3b59a038139f489a4d67211899747043a1ccbcf256f6960b22019512052ff",
+    "reported_pass": [
+      "import",
+      "confirmed save",
+      "new-process reopen",
+      "source lookup",
+      "confirmed file export",
+      "exact content reread"
+    ],
+    "reported_pending": [
+      "merged-source archive verification",
+      "OCR report",
+      "Owner acceptance"
+    ],
+    "cw01_native_rerun": "NOT_RUN",
+    "followup_pr": "No open PR for codex/preview-030-bundled-csv at the one authorized check on 2026-12-04 at 03:05 Asia/Bangkok."
+  },
+  "candidate_head_tree": "b6f89ad912e4f52e75409cbafd74bede5c3bcb15",
+  "previous_02h_receipt": {
+    "path": "verification/preview-030/CW01_02H_RUNTIME_LOCATORS.json",
+    "source": "e7b23816d76087bcce17f3d9aab98b4301693f6f",
+    "tree": "a21b835739319e19651b82a55228ad2dd23e969f",
+    "sha256": "c16a9889d5c9b7380ab2983c9bece6cd2851ea541c1c0f4bfc8746b3f3c4da2f",
+    "engineering_proof": {
+      "path": "verification/preview-030/runtime-evidence-02h.tar.gz",
+      "sha256": "8bcac69ac9a7de3b9eb06e2941df6e730bfe82571fd7226262c3a1a3514a88f1",
+      "bytes": 108019,
+      "member_count": 80,
+      "url": "https://github.com/osszhaoke/PTDS-Rust/blob/f5466e9c148f95d982cf5aeb073432e3f16543f1/verification/preview-030/runtime-evidence-02h.tar.gz"
+    },
+    "url": "https://github.com/osszhaoke/PTDS-Rust/blob/f5466e9c148f95d982cf5aeb073432e3f16543f1/verification/preview-030/CW01_02H_RUNTIME_LOCATORS.json",
+    "evidence_commit": "f5466e9c148f95d982cf5aeb073432e3f16543f1",
+    "evidence_tree": "5d7e9a3e5b99f91da99a1c1735141537a951a33c"
+  },
+  "previous_02h_dispatch": {
     "batch": "02H-CW-RUNTIME-LOCATORS",
     "native_turn": "01a23d4f-2754-7750-90a4-c48135e07604",
     "native_sender": "01a23ced-585f-7141-a2d8-870f2767ec23",
     "native_receipt": "fco_01a23d4f-2755-7236-a7ff-201016bb0d71"
-  },
-  "mac_local_progress": {
-    "reporting_session": "01a1c617-105f-7231-b8eb-6f11eb45ce1e",
-    "reported_done": [
-      "window input of the isolated sample",
-      "explicit confirmation",
-      "quit",
-      "reopen from a new offline process",
-      "source lookup"
-    ],
-    "local_branch": "codex/preview-030-bundled-csv",
-    "in_progress": [
-      "CSV export of the one saved fixed sample",
-      "restricted report entry"
-    ],
-    "private_pr_for_this_delta": "AWAITING_NAMED_HANDOFF",
-    "exact_native_commit_and_archive_binding_in_this_message": "NOT_SUPPLIED",
-    "cw01_native_rerun": "NOT_RUN"
   }
 }

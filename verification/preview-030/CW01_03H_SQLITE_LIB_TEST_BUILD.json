@@ -1,0 +1,211 @@
+{
+  "task": "PTDS-030",
+  "batch": "03H-CW-SQLITE-LIB-TEST-BUILD",
+  "writer_session": "6b0d6150-1f70-83ee-bffb-5072106030bb",
+  "source_dispatch_thread": "01a23ced-585f-7141-a2d8-870f2767ec23",
+  "state": "AUTHOR_VERIFIED_READY_FOR_INDEPENDENT_REVIEW",
+  "candidate": "0.3.0-preview.1",
+  "ref": "refs/heads/candidate/0.3.0-preview.1",
+  "parent": "f5466e9c148f95d982cf5aeb073432e3f16543f1",
+  "source": "976ab5c774c9f8a5b881e77d62f3ceb3ad639b75",
+  "tree": "b6f89ad912e4f52e75409cbafd74bede5c3bcb15",
+  "source_readback": "976ab5c774c9f8a5b881e77d62f3ceb3ad639b75",
+  "only_source_change": "crates/ptds-sqlite/tests/storage_contract.rs",
+  "verification_utc": {
+    "first_compilation_started": "2026-12-03T20:14:02+00:00",
+    "final_cold_compilation_started": "2026-12-03T20:22:54+00:00",
+    "final_tests_ended": "2026-12-03T20:24:06+00:00"
+  },
+  "receipt_time_bangkok": "2026-12-04T03:26:10+07:00",
+  "export": {
+    "commit": "976ab5c774c9f8a5b881e77d62f3ceb3ad639b75",
+    "tree": "b6f89ad912e4f52e75409cbafd74bede5c3bcb15",
+    "members": 452,
+    "archive_sha256": "72a35be9690a2b1802ec889a4600800f05e6ba80f8c32bf4c42d2d662dd6c455",
+    "manifest_sha256": "bd1ffb5d561bb94edcbbccfb075c175ea989bc39078fa7122874e855c81fd2d0",
+    "tar_bytes": 5826560,
+    "git_commit_time": 1796329340,
+    "source": "Git archive; identical source tar and manifest reconstructed from Git objects"
+  },
+  "changed_export_paths": [
+    "crates/ptds-sqlite/tests/storage_contract.rs"
+  ],
+  "baseline": {
+    "verified_original_compilation_exit": 101,
+    "diagnostics": {
+      "E0061": 19,
+      "E0425": 6
+    },
+    "diagnostic_signature": "f98f8ebd5029e86d560ba38cfe4a351952143bf9c385b846ad215cc89c157d07",
+    "mapping": "checks/diagnostics.json"
+  },
+  "final_compile": {
+    "name": "compile",
+    "cmd": [
+      "cargo",
+      "test",
+      "-p",
+      "ptds-sqlite",
+      "--lib",
+      "--no-run"
+    ],
+    "started_utc": "2026-12-03T20:22:54+00:00",
+    "ended_utc": "2026-12-03T20:23:25+00:00",
+    "exit": 0,
+    "counts": {},
+    "log_sha256": "4d73d1599565606f49257762d24ad68f17044c3d515207ab88d988935946a1e8"
+  },
+  "final_run": {
+    "name": "library",
+    "cmd": [
+      "cargo",
+      "test",
+      "-p",
+      "ptds-sqlite",
+      "--lib"
+    ],
+    "started_utc": "2026-12-03T20:23:25+00:00",
+    "ended_utc": "2026-12-03T20:24:06+00:00",
+    "exit": 0,
+    "counts": {
+      "passed": 29,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered": 0
+    },
+    "log_sha256": "a0c1adb0fdd16da79d32b0a76382373cf03d43a13c19c7568a9575f217553ff3"
+  },
+  "denominator": {
+    "storage_contract_tests": 28,
+    "includes_child_harness_entry": 1,
+    "provider_viewer_unit_tests": 1
+  },
+  "runtime_progress": [
+    {
+      "name": "lib-03h-01",
+      "compile_exit": 0,
+      "test_exit": 101,
+      "counts": {
+        "passed": 22,
+        "failed": 7,
+        "ignored": 0,
+        "measured": 0,
+        "filtered": 0
+      }
+    },
+    {
+      "name": "lib-03h-02",
+      "compile_exit": 0,
+      "test_exit": 0,
+      "counts": {
+        "passed": 29,
+        "failed": 0,
+        "ignored": 0,
+        "measured": 0,
+        "filtered": 0
+      }
+    },
+    {
+      "name": "lib-03h-final",
+      "compile_exit": 0,
+      "test_exit": 0,
+      "counts": {
+        "passed": 29,
+        "failed": 0,
+        "ignored": 0,
+        "measured": 0,
+        "filtered": 0
+      }
+    }
+  ],
+  "failed_first_runtime": [
+    "provider_erasure::viewer_tests::failed_slot_initialization_allows_waiter_and_independent_space",
+    "storage_contract::rollback_has_no_half_package_when_insert_or_audit_fails",
+    "storage_contract::complete_export_at_business_limit_and_unavailable_original_are_distinct",
+    "storage_contract::maintenance_interrupt_recovery_requires_fresh_confirmation_and_audit",
+    "storage_contract::warning_and_full_business_capacity_preserve_atomic_maintenance",
+    "storage_contract::real_audit_storage_full_releases_nothing",
+    "storage_contract::full_bound_receipts_and_runs_are_paged_without_loss"
+  ],
+  "runtime_corrections": "checks/runtime-corrections.json",
+  "verification_setup": {
+    "target": "x86_64-unknown-linux-gnu",
+    "toolchain": "Rust/Cargo 1.99.1",
+    "sqlcipher": "4.20.0 community",
+    "method": "Reconstructed the exact Git archive, extracted and verified all 452 members, used a new empty Cargo target, seeded offline registry, read-only source, fresh private fixture roots, no network.",
+    "runtime_env": {
+      "CARGO_NET_OFFLINE": "true",
+      "TMPDIR": "/cwout/tmp",
+      "PTDS_CONNECT_TEST_ROOT": "/cwout/connect"
+    },
+    "suite_selection": "Default crate features, unfiltered normal library harness. All 28 original storage_contract entries retained."
+  },
+  "mac_pr_1": {
+    "url": "https://github.com/osszhaoke/PTDS-Rust/pull/1#issuecomment-7389144087",
+    "head": "aa6d7d2ba8b5089198423584669bafc96e09ae37",
+    "merge": "70730f59a0c4a434cc355e289b96f84825a11589",
+    "tree": "b418292b6528c4a586a76f619ae28cb9eb1240f5",
+    "engineering_receipt_sha256": "c374513cd803b9c2c340faa910f30a145f78c440c79c132ba2b97a9901cd4ca5"
+  },
+  "mac_focused_sample": {
+    "file": "RELEASE-RECORD.json",
+    "observed_original_sha256": "13817243f879b36f0ed123afc5dc6d33215b18e4ce96739ee3b6bbda664e87ec",
+    "record_updated_bangkok": "2026-12-04T02:59:35.744340+07:00",
+    "scope": "FOCUSED_NATIVE_SAMPLE",
+    "local_source": "908be11d202087d3b841f3ae4b027c96bd404e16",
+    "recorded_sample_export_sha256": "43e3b59a038139f489a4d67211899747043a1ccbcf256f6960b22019512052ff",
+    "reported_pass": [
+      "import",
+      "confirmed save",
+      "new-process reopen",
+      "source lookup",
+      "confirmed file export",
+      "exact content reread"
+    ],
+    "reported_pending": [
+      "merged-source archive verification",
+      "OCR report",
+      "Owner acceptance"
+    ],
+    "cw01_native_rerun": "NOT_RUN",
+    "followup_pr": "No open PR for codex/preview-030-bundled-csv at the one authorized check on 2026-12-04 at 03:05 Asia/Bangkok."
+  },
+  "prior_independent_review": {
+    "file": "AUDITOR_D23_CW01_02H_RUNTIME_LOCATORS_REVIEW.json",
+    "original_sha256": "adcee44eace4b5a3f08797040e187ec2bba19b4fd803731a18a7fad0d5c4f4f8",
+    "source": "e7b23816d76087bcce17f3d9aab98b4301693f6f",
+    "receipt_head": "f5466e9c148f95d982cf5aeb073432e3f16543f1",
+    "source_tree": "a21b835739319e19651b82a55228ad2dd23e969f",
+    "author_receipt": "c16a9889d5c9b7380ab2983c9bece6cd2851ea541c1c0f4bfc8746b3f3c4da2f",
+    "archive_sha256": "33e124c2834976fa8459bddf3e95044148b4b60e3411dddfede9d7be61aa97cf",
+    "verified_paths_blob_mode_bytes_sha256": 452,
+    "suite_logs_matched": 7,
+    "control_logs_matched": 9,
+    "author_totals": {
+      "passed": 85,
+      "failed": 0,
+      "ignored": 1,
+      "filtered": 27
+    },
+    "mac_keychain": "NOT_RUN",
+    "sqlite_broad_lib_test": "prior and initial author compile exit 101; no current passing evidence",
+    "independent_linux_rerun": false
+  },
+  "independent_03h": "PENDING",
+  "owner_acceptance": "PENDING",
+  "external_release": "NOT_RUN",
+  "not_run_this_batch": [
+    "Entire workspace including feature combinations",
+    "Native macOS app/signing and persistent Keychain",
+    "Windows/Android",
+    "Unrelated W1, Oura stress, and other previously recorded 02H targets"
+  ],
+  "engineering_proof": {
+    "path": "verification/preview-030/sqlite-lib-evidence-03h.tar.gz",
+    "sha256": "84a34e19dad0c2aa51c83659a7e29ac10c65d63e99afabfb459dd0f61fc41355",
+    "bytes": 61404,
+    "member_count": 27
+  },
+  "auditor_next": "Check one-file diff and exact commit/tree. Rebuild the private archive, verify its 452 members and rerun both exact Cargo commands on a fresh offline target. Compare the per-case results and the seven initial runtime failures."
+}
