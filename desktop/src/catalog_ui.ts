@@ -341,7 +341,7 @@ export async function start(){
       const width=dom('span',option.text,'option-width');width.setAttribute('aria-hidden','true');selectBox.append(width);
     }
     selectBox.append(filter);toolbar.append(filterLabel,selectBox,searchBox);
-    if (last?.bundled_csv === true && last.allowed_actions?.includes("EXPORT")) {
+    if (last?.bundled_csv === true && last.state?.allowed_actions?.includes("EXPORT")) {
       toolbar.append(button(t("导出样例数据", "Export sample data"), async () => {
         try {
           await action("EXPORT");
