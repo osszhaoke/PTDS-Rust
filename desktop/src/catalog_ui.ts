@@ -341,6 +341,15 @@ export async function start(){
       const width=dom('span',option.text,'option-width');width.setAttribute('aria-hidden','true');selectBox.append(width);
     }
     selectBox.append(filter);toolbar.append(filterLabel,selectBox,searchBox);
+    if (last?.bundled_csv === true && last.allowed_actions?.includes("EXPORT")) {
+      toolbar.append(button(t("导出样例数据", "Export sample data"), async () => {
+        try {
+          await action("EXPORT");
+        } catch (error) {
+          showError(error);
+        }
+      }));
+    }
     const rows=dom('div',undefined,'asset-list');content.replaceChildren(pageHeader(titles.data),saveLookup(lookupOriginal),toolbar,rows);
     if(last.environment==='PRODUCTION')content.append(comparisonControl());
     if(!s.catalog.rows.length)rows.append(dom('p',term||kindFilter?t('没有找到匹配的资料。','No matching items.'):t('还没有已保存的资料。可从「数源」开始。','No saved items yet. Start under Sources.')));
