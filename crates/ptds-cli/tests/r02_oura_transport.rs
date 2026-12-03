@@ -1,4 +1,6 @@
 #![cfg(feature = "storage")]
+#[path = "../../../tests/fixtures/r02/o3_scope.rs"]
+mod o3_fixture;
 #[path = "../src/oura.rs"]
 pub mod oura;
 #[path = "../src/oura_credentials.rs"]
@@ -14,7 +16,7 @@ use ptds_app::{
     ports::{Clock, Ids},
     provider_api::{Collection, FetchPlan, PageRequest, Transport, Window},
 };
-use ptds_sqlite::{HostStorageScope, Store, encryption::DataKey};
+use ptds_sqlite::{Store, encryption::DataKey};
 use std::{
     cell::{Cell, RefCell},
     collections::BTreeMap,
@@ -141,13 +143,7 @@ fn setup_with_path() -> (
     oura::Client,
     oura::Binding,
 ) {
-    let root = std::path::Path::new(
-        "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Oura-O3-Synthetic-Run-01/real-implement-20261113-r01",
-    );
-    for category in ["spaces", "exports", "backups", "fixtures"] {
-        std::fs::create_dir_all(root.join(category)).unwrap();
-    }
-    let scope = HostStorageScope::o3_synthetic(root).unwrap();
+    let scope = o3_fixture::test_scope();
     let path = scope.target("spaces", &object_label("oauth")).unwrap();
     let ids = I(AtomicU64::new(100));
     let creation = Session::new_in_branch(

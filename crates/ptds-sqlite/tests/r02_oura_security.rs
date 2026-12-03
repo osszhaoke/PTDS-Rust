@@ -1,3 +1,5 @@
+#[path = "../../../tests/fixtures/r02/o3_scope.rs"]
+mod o3_fixture;
 use ptds_app::{
     Result,
     ports::{Clock, Ids, Review, ReviewKind},
@@ -29,13 +31,7 @@ impl Review for R {
     }
 }
 fn setup(label: &str) -> (HostStorageScope, PathBuf, I) {
-    let root = PathBuf::from(
-        "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Oura-O3-Synthetic-Run-01/completion-20261112-r01",
-    );
-    for category in ["spaces", "exports", "backups", "fixtures"] {
-        std::fs::create_dir_all(root.join(category)).unwrap();
-    }
-    let scope = HostStorageScope::o3_synthetic(&root).unwrap();
+    let scope = o3_fixture::test_scope();
     let run = format!("{}", std::process::id());
     let p = scope
         .target("spaces", &format!("ofx25-{run}-{label}"))
@@ -126,12 +122,8 @@ fn key_material_has_no_debug_or_short_secret_fallback() {
 #[test]
 fn accepted_c_roots_not_opened_by_new_host() {
     assert!(HostStorageScope::synthetic(SyntheticSlice::C).is_err());
-    assert!(
-        HostStorageScope::launch(std::path::Path::new(
-            "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/C/spaces/human-c-20261112-01"
-        ))
-        .is_err()
-    );
+    let retired = std::env::temp_dir().join("ptds-retired/C/spaces/synthetic-test");
+    assert!(HostStorageScope::launch(&retired).is_err());
 }
 #[test]
 fn portable_backup_different_key_identity_and_restore_isolation() {

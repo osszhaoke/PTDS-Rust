@@ -1,4 +1,7 @@
 #![cfg(feature = "storage")]
+#[path = "../../../tests/fixtures/r02/o3_scope.rs"]
+mod o3_fixture;
+use o3_fixture::test_scope;
 #[path = "../src/files.rs"]
 pub mod files;
 #[path = "../src/oura.rs"]
@@ -16,10 +19,7 @@ use ptds_app::{
 };
 use ptds_sqlite::{HostStorageScope, Store, encryption::DataKey, export::ExportRead};
 use serde_json::json;
-use std::{
-    path::PathBuf,
-    sync::atomic::{AtomicU64, Ordering},
-};
+use std::sync::atomic::{AtomicU64, Ordering};
 struct I(AtomicU64);
 impl Ids for I {
     fn next(&self) -> Result<String> {
@@ -40,15 +40,6 @@ impl Review for R {
     fn confirm(&mut self, _: &str, _: &str, _: &str) -> Result<ReviewKind> {
         Ok(ReviewKind::Engineering)
     }
-}
-fn test_scope() -> HostStorageScope {
-    let root = std::path::Path::new(
-        "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Oura-O3-Synthetic-Run-01/completion-20261112-r01",
-    );
-    for category in ["spaces", "backups", "exports", "fixtures"] {
-        std::fs::create_dir_all(root.join(category)).unwrap();
-    }
-    HostStorageScope::o3_synthetic(root).unwrap()
 }
 fn create(
     scope: HostStorageScope,
@@ -204,6 +195,7 @@ fn non_cli_full_synthetic_journey_export_backup_restore_reopen() {
         .change(&mut s, &se, "GRANT_REVOKE", &mut R, &ids, &C)
         .unwrap();
     s.close().unwrap();
+    let out = scope.root().join("fixtures").join(format!("{label}-result.json"));
     let mut reopened = Store::open_encrypted(scope, &path, &key).unwrap();
     let rs = reopened.session(&ids).unwrap();
     assert_eq!(reopened.page(&rs, 0, &C.utc()).unwrap().len(), 4);
@@ -218,9 +210,6 @@ fn non_cli_full_synthetic_journey_export_backup_restore_reopen() {
         "NO_LOCAL_PERMISSION"
     );
     reopened.close().unwrap();
-    let out =
-        PathBuf::from("/Users/osszhaoke/Downloads/PTDS-Rust-R02-Oura-O3-Synthetic-Run-01/completion-20261112-r01/fixtures")
-            .join(format!("{label}-result.json"));
     std::fs::write(out,serde_json::to_vec(&json!({"status":"ENGINEERING_PASS","export":target,"backup":backup,"restore":restore,"space":path,"trusted_publication_digest":md,"receipt":receipt,"process_exit":"NOT_ASSERTED_BY_STORE_OBJECT_TEST"})).unwrap()).unwrap();
 }
 #[test]
@@ -303,10 +292,7 @@ fn bounded_n_10n_provider_latency_and_cancellation() {
         store.close().unwrap();
         samples.push(json!({"records":n.to_string(),"projected_bytes":length.to_string(),"fetch_and_commit_us":elapsed.to_string(),"cancel_us":cancel_us.to_string(),"space_file_bytes_before_close":size.to_string(),"build":"debug","scope":"synthetic_single_foreground_owner"}));
     }
-    let root = PathBuf::from(
-        "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Oura-O3-Synthetic-Run-01/completion-20261112-r01/fixtures",
-    );
-    let output = root.join(format!(
+    let output = test_scope().root().join("fixtures").join(format!(
         "scale-{}-{}.json",
         std::process::id(),
         std::time::SystemTime::now()

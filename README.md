@@ -26,6 +26,12 @@ python3 -B tools/accept_linux.py CW01 "$NEW_WORK_DIR" --cargo-home "$CARGO_HOME"
 
 The second command validates the sample without saving it. Give the acceptance runner a new output directory outside the checkout. Keep the command log and stage receipts. W1 deliberately exits with 73 during interruption, then verifies recovery in another process. The key controls check correct, missing and incorrect keys against the encrypted Store.
 
+### 合成测试目录 · Synthetic test directories
+
+O3 integration suites read `PTDS_O3_TEST_ROOT`. Give each run a fresh directory admitted by the tested runtime, with `spaces/`, `fixtures/`, `exports/` and `backups/` already present. The tests validate the root and all four directories before writing. A Linux test container can mount empty scratch storage at that admitted location. The ordinary Linux acceptance command above creates its own Connect test space.
+
+正式源码导出按此提交的 `.gitattributes` 选取文件。旧平台凭据测试、两套旧 macOS Oura 连接测试和冻结的 OCR 语料清单留在私有 Git 原址。它们的原始 blob 和导出去向可在本批核验回执中逐项比对。
+
 ## Mac 源码入口 · Build inputs for macOS
 
 In a clean checkout use Node.js and the locked TypeScript 5.9.3 compiler. The frontend command writes HTML, CSS, compiled modules and both JSON dictionaries to `desktop/dist/`. Existing developer caches can seed npm and Cargo. On the Mac use the Apple Silicon target, Xcode command-line tools and the admitted native dependencies.

@@ -1,5 +1,8 @@
 //! Schema6 consumers reuse bounded restore/retirement assertions with this task's fixtures.
+#[path = "../../../tests/fixtures/r02/o3_scope.rs"]
+mod o3_fixture;
 mod storage {
+    use crate::o3_fixture::test_scope;
     use ptds_app::{
         Error, Result, canonical,
         commands::Session,
@@ -35,19 +38,7 @@ mod storage {
             Ok(ReviewKind::Engineering)
         }
     }
-    fn test_scope() -> HostStorageScope {
-        HostStorageScope::o3_synthetic(std::path::Path::new(
-        "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Oura-O3-Synthetic-Run-01/real-implement-20261113-r01",
-    ))
-    .unwrap()
-    }
     fn setup(label: &str) -> (Store, Session, I, C, PathBuf, DataKey) {
-        let root = PathBuf::from(
-            "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Oura-O3-Synthetic-Run-01/real-implement-20261113-r01",
-        );
-        for c in ["spaces", "backups", "exports"] {
-            std::fs::create_dir_all(root.join(c)).unwrap();
-        }
         let scope = test_scope();
         let p = scope
             .target(
@@ -412,13 +403,7 @@ mod recovery {
         }
     }
     fn setup(label: &str) -> (HostStorageScope, PathBuf, I) {
-        let root = PathBuf::from(
-            "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Oura-O3-Synthetic-Run-01/real-implement-20261113-r01",
-        );
-        for category in ["spaces", "exports", "backups", "fixtures"] {
-            std::fs::create_dir_all(root.join(category)).unwrap();
-        }
-        let scope = HostStorageScope::o3_synthetic(&root).unwrap();
+        let scope = crate::o3_fixture::test_scope();
         let run = format!("{}", std::process::id());
         let p = scope
             .target("spaces", &format!("ofx25-{run}-{label}"))
