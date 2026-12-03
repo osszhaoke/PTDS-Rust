@@ -183,6 +183,8 @@ def scale(binary,out):
  return {'status':'PASS','scope':'same frozen real OCR result, independent source identities; persistence/metadata growth only','samples':samples,'time_growth':samples[1]['seconds']/samples[0]['seconds'],'size_growth':samples[1]['db_bytes']/samples[0]['db_bytes'],'worker':worker}
 
 def main():
+ if SELECTED.get('status') != 'B1_TEMPORARY_ENGINE':
+  sys.exit('ENGINE_NOT_ADMITTED: this checkout has no executable B1 OCR selection')
  cfg=json.loads(pathlib.Path(sys.argv[1]).read_text());out=pathlib.Path(cfg['output']);assert out.parent==B/'journeys';out.mkdir()
  for kind in ['spaces','exports','backups','fixtures']:(B/kind).mkdir(exist_ok=True)
  report={'evidence':'ENGINEERING','human':'NOT_RUN','independent_review':'NOT_RUN'}

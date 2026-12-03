@@ -281,7 +281,12 @@ fn business_capacity_rejects_new_window_but_complete_export_remains_audited() {
         committed["receipt"]["observations"]
     );
     assert!(!data["access_events"].as_array().unwrap().is_empty());
-    assert_eq!(manifest["format"], "JSON-PACKAGE/6");
+    let schema: serde_json::Value = serde_json::from_str(include_str!(
+        "../../../resources/schema/json-package-v8.json"
+    ))
+    .unwrap();
+    let format = schema["properties"]["format"]["const"].as_str().unwrap();
+    assert_eq!(manifest["format"].as_str(), Some(format));
     // The sink is an isolated memory consumer, not an on-disk publication.
     s.finish_maintenance(m, "INTERRUPTED", None).unwrap();
     s.close().unwrap();

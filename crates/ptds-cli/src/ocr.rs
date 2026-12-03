@@ -271,13 +271,13 @@ impl Owner {
 }
 pub fn run(mode: &str, space: &str) -> Result<()> {
     let scope = HostStorageScope::synthetic(SyntheticSlice::B1)?;
-    scope.category(Path::new(space), "spaces", true)?;
-    crate::lease::admit(&scope)?;
     let selected: Value =
         serde_json::from_str(SELECTED).map_err(|_| Error::new("ENGINE_NOT_ADMITTED"))?;
     if selected["engine"] != "PADDLEOCR" || selected["status"] != "B1_TEMPORARY_ENGINE" {
         return Err(Error::new("ENGINE_NOT_ADMITTED"));
     }
+    scope.category(Path::new(space), "spaces", true)?;
+    crate::lease::admit(&scope)?;
     let mut store = if mode == "create" {
         Store::create(scope, Path::new(space), &RandomIds)?
     } else {

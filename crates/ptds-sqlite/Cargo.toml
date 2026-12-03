@@ -27,6 +27,10 @@ path = "tests/r02_storage_contract.rs"
 name = "r02_batch_contract"
 path = "tests/r02_batch_contract.rs"
 
+[[test]]
+name = "synthetic_scope"
+path = "tests/synthetic_scope.rs"
+
 [dependencies.zeroize]
 version = "=1.8.2"
 default-features = false

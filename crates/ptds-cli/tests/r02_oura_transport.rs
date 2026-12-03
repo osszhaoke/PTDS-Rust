@@ -553,6 +553,7 @@ fn projected_get_fixed_host_limits_cancel_status_and_no_retry() {
     s.close().unwrap();
 }
 #[test]
+#[cfg_attr(not(target_os = "macos"), ignore = "requires the macOS Keychain backend")]
 fn mac_platform_vault_own_synthetic_entry_roundtrip_and_erase() {
     let id = format!(
         "synthetic-vault-{}-{}",
