@@ -77,7 +77,7 @@ class Build:
             raise BuildError("CAPACITY_HOLD")
         return available
 
-    def run(self, step, args, seconds=600, signing=False):
+    def run(self, step, args, seconds=600, signing=False, artifact_log=None):
         before = self.guard()
         start = time.monotonic()
         environment = self.environment
@@ -107,6 +107,14 @@ class Build:
                 raise
             stream.seek(0)
             raw_digest = hashlib.file_digest(stream, "sha256").hexdigest()
+            if artifact_log is not None and child.returncode == 0:
+                stream.seek(0)
+                with artifact_log.open("xb") as artifacts:
+                    for line in stream:
+                        if line.startswith(b"{"):
+                            message = json.loads(line)
+                            if message.get("reason") in ("compiler-artifact", "build-finished"):
+                                artifacts.write(line)
         self.record["steps"].append({"step": step, "exit": child.returncode,
                                      "output_sha256": raw_digest, "before_B": before,
                                      "after_B": space(self.output)})
@@ -163,13 +171,38 @@ class Build:
         self.save()
 
     def executable(self, name, package, binary, features, destination):
+        graph = self.output / ".build" / (name.lower() + "-artifacts.jsonl")
         self.run(name, [self.args.cargo, "build", "--offline", "--locked", "-j", "2",
-                        "-p", package, "--features", features, "--bin", binary], 1800)
+                        "--message-format=json", "-p", package, "--features", features, "--bin", binary],
+                 1200, artifact_log=graph)
         native = self.target / "debug" / binary
         self.run(name + "_ARM64", ["/usr/bin/lipo", "-verify_arch", "arm64", str(native)])
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(native, destination)
         destination.chmod(0o755)
+        self.install_cargo_notices(name, binary, graph)
+
+    def install_cargo_notices(self, name, binary, graph):
+        cargo_home = Path(self.environment.get("CARGO_HOME", Path.home() / ".cargo"))
+        cache = cargo_home / "registry" / "cache"
+        registries = [path for path in cache.glob("index.crates.io-*") if path.is_dir()]
+        if len(registries) != 1:
+            raise BuildError("REGISTRY_ARCHIVE_LOCATION")
+        output = self.app / "Contents/Resources/Notices/Cargo" / name.lower()
+        output.parent.mkdir(parents=True, exist_ok=True)
+        self.run(name + "_CARGO_NOTICES", [
+            sys.executable, str(self.source / "tools/collect-cargo-notices.py"),
+            str(graph), "--binary", binary, "--cache", str(registries[0]), "--output", str(output)
+        ])
+        index = output / "index.json"
+        packages = json.loads(index.read_bytes())["packages"]
+        if not packages:
+            raise BuildError("EMPTY_NOTICE_INDEX")
+        self.record.setdefault("cargo_notices", {})[name] = {
+            "packages": len(packages),
+            "manual_review": sum(bool(package["review_required"]) for package in packages),
+            "sha256": digest(index)
+        }
 
     def plist(self, bundle, identifier, title):
         info = {"CFBundleIdentifier": identifier, "CFBundleExecutable": "ptds-desktop",
@@ -191,10 +224,16 @@ class Build:
             raise BuildError("VERSION_OR_PLATFORM")
         self.record["version"] = self.version
         self.record["build_number"] = self.args.build_number
-        front = self.source / "desktop/dist"
+        front = self.output / ".build" / "frontend"
+        front.mkdir(parents=True)
         self.run("TYPESCRIPT", ["node", str(self.args.tsc), "-p", "desktop/tsconfig.json",
                                 "--outDir", str(front)])
         shutil.copyfile(self.source / "desktop/index.html", front / "index.html")
+        shutil.copyfile(self.source / "desktop/src/styles.css", front / "styles.css")
+        assets = sorted((path.relative_to(front).as_posix(), digest(path))
+                        for path in front.rglob("*") if path.is_file())
+        self.record["frontend"] = {"files": len(assets), "css_sha256": digest(front / "styles.css"),
+                                   "manifest_sha256": hashlib.sha256(json.dumps(assets).encode()).hexdigest()}
         self.environment["PTDS_FRONTEND_DIST"] = str(front)
         self.environment.pop("PTDS_DESKTOP_BUILD_VERSION", None)
         self.environment.update(CARGO_NET_OFFLINE="true", CARGO_INCREMENTAL="0", CARGO_PROFILE_DEV_DEBUG="0")
@@ -212,6 +251,9 @@ class Build:
         examples.mkdir()
         for example in ("valid-duration.csv", "valid-length.csv"):
             shutil.copyfile(self.source / "tests/fixtures/r01" / example, examples / example)
+        shutil.copyfile(self.source / "examples/preview-steps.csv", examples / "preview-steps.csv")
+        for filename in ("LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md", "README.md"):
+            shutil.copyfile(self.source / filename, self.app / "Contents/Resources" / filename)
         with tempfile.TemporaryDirectory(dir=self.output) as cert_dir:
             identity = "-"
             if self.args.use_seed_identity:
