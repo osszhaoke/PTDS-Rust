@@ -38,6 +38,18 @@ def space(path):
     return st.f_bavail * st.f_frsize
 
 
+import re
+
+
+def production_manifest_bytes(raw):
+    # Only a complete, simple Cargo integration-test declaration can be omitted.
+    # All other manifest bytes, including normal build targets, participate in the comparison.
+    if bytes([34]) * 3 in raw or bytes([39]) * 3 in raw:
+        raise BuildError("WARM_COMPLEX_MANIFEST")
+    test_target = rb'(?m)^\[\[test\]\]\r?\nname\s*=\s*"[A-Za-z0-9_-]+"\r?\npath\s*=\s*"tests/[A-Za-z0-9_./-]+\.rs"\r?\n(?=[ \t]*(?:\r?\n|\[|\Z))'
+    return b"\n".join(line for line in re.sub(test_target, b"", raw).splitlines() if line.strip())
+
+
 def copy_resource(source, destination, clone, clone_only=False):
     if clone(os.fsencode(source), os.fsencode(destination), 0) == 0:
         return
@@ -86,12 +98,19 @@ class Build:
                 or archive.stat().st_size != prior["archive_bytes"] or digest(archive) != prior["archive_sha256"]):
             raise BuildError("WARM_ARCHIVE_MISMATCH")
         manifests = ["Cargo.lock", "Cargo.toml", ":(glob)**/Cargo.toml"]
-        unchanged = subprocess.run(
-            ["git", "diff", "--quiet", prior["source_commit"], "HEAD", "--", *manifests],
-            cwd=self.source, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-        )
-        if unchanged.returncode:
-            raise BuildError("WARM_DEPENDENCY_CHANGE")
+        changed = subprocess.run(
+            ["git", "diff", "--name-only", "-z", prior["source_commit"], "HEAD", "--", *manifests],
+            cwd=self.source, capture_output=True, check=True,
+        ).stdout
+        for encoded in filter(None, changed.split(bytes([0]))):
+            name = os.fsdecode(encoded)
+            if Path(name).name != "Cargo.toml":
+                raise BuildError("WARM_DEPENDENCY_CHANGE")
+            original = subprocess.run(["git", "show", prior["source_commit"] + ":" + name],
+                                      cwd=self.source, capture_output=True, check=True).stdout
+            current = (self.source / name).read_bytes()
+            if production_manifest_bytes(original) != production_manifest_bytes(current):
+                raise BuildError("WARM_DEPENDENCY_CHANGE")
         counts = {}
         for edition in ("desktop", "sample", "cli"):
             count = 0
