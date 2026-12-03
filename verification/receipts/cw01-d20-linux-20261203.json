@@ -1,0 +1,315 @@
+{
+  "completed_utc": "2026-12-03T11:12:35+00:00",
+  "core_contract_tests": {
+    "binaries": 3,
+    "exit": 0,
+    "failed": 0,
+    "log_sha256": "6a2039563d7dd83d4709b5648febb04367982e6e6cc75d527f13345d51149173",
+    "passed": 21
+  },
+  "current": "准确源码接收与校验完成。Linux 核心库通过，完整 CLI 冷建及 W1 验收受阻。",
+  "debt_summary": "发现两个 Linux 产品边界。完整产品运行、W1 后继状态和依赖 replay 的密钥联合用例待修复后复验。",
+  "dependencies": {
+    "archive_and_official_index_checksum_match": true,
+    "cold_cargo_source_directory_initially_empty": true,
+    "exact_public_index_record_sha256_matches": 98,
+    "lock_sha256": "843dfa157b8987befd43f9ea921503f9bc68783c3dcc78d4f26a1dc1e4e154f5",
+    "locked_public_records_matched": 512,
+    "verified_archive_bytes": 23869855,
+    "verified_crate_archives": 98
+  },
+  "evidence_level": "receiver execution; independent Auditor verdict pending",
+  "impact": "加密 Store 与核心契约可在隔离 Linux 环境验证；当前提交无法交付可运行的 Linux CLI 或通过 W1 完整性验收。",
+  "intake": {
+    "aggregate_format": "ordered by UTF-8 path bytes; path + NUL + lowercase ASCII blob SHA-256 + LF",
+    "aggregate_sha256": "19c7a1a352d3564826b0946e7f780cbdfdf674647f40801290fe3e67cfc7a24f",
+    "all_objects_reachable": true,
+    "branch_head_matches": true,
+    "bytes": 6959783,
+    "commit": "c6b0daab3d538f6722a761429e2d164445282aaf",
+    "commits": 1,
+    "exact_checkout_files": 566,
+    "paths": 566,
+    "strict_fsck_exit": 0,
+    "tree": "80a62808309a1e460031cf9b2038947e5df78b7c",
+    "trees": 109,
+    "unique_blobs": 509
+  },
+  "original_acceptance": {
+    "command": [
+      "python3",
+      "tools/accept_linux.py",
+      "CW01",
+      "<fresh-output>",
+      "--cargo-home",
+      "<verified-offline-registry>"
+    ],
+    "exit": 1,
+    "runner_sha256": "aa01447ff2c61e8a72b1ba6b529ec3c8bf756cb01fec517166d6074c8785a616",
+    "steps": [
+      {
+        "exit": 0,
+        "expected_exit": 0,
+        "failed": 0,
+        "log_sha256": "55cd0529c005d3f62869ea6e2271bfa9d5196f56dc65a8be00a371af114a4a98",
+        "passed": 0,
+        "step": "rustc"
+      },
+      {
+        "exit": 0,
+        "expected_exit": 0,
+        "failed": 0,
+        "log_sha256": "c35608815f43d0b8788a9b826fad2bb17384f49fb328dc4fe64da9db5f5ef4d6",
+        "passed": 0,
+        "step": "cargo"
+      },
+      {
+        "exit": 0,
+        "expected_exit": 0,
+        "failed": 0,
+        "log_sha256": "14686243e15ec4a57551be8009b18791c4bb6b98c223f515fbb6e25bdd148036",
+        "passed": 41,
+        "step": "term-tests"
+      },
+      {
+        "exit": 101,
+        "expected_exit": 0,
+        "failed": 0,
+        "log_sha256": "5742fa90fd864a0668810e3bb9df1bdac73e97a0dc4fc27654c1c02e269bfa9e",
+        "passed": 0,
+        "step": "core-build"
+      }
+    ]
+  },
+  "owner_action": "本轮收件与验证无需重复选仓。两项产品兼容性改动由主 Writer 另立限定写集后接续。",
+  "platform": {
+    "build_network": "isolated namespace with no network route",
+    "cargo": "1.99.1",
+    "clean_target_and_synthetic_home": true,
+    "host": "Linux x86_64",
+    "old_application_skeleton_used": false,
+    "rustc": "1.99.1",
+    "source_mount": "read-only",
+    "target": "x86_64-unknown-linux-gnu"
+  },
+  "recommendation": "分别验证 Linux 独占重命名与供应方日历的等价语义，再重跑获准的原始验收配方。",
+  "record": "CW01 Linux receiver verification",
+  "report_host": {
+    "scope": "frozen report source staging and original gate assertion only; report-derived AST stays disabled",
+    "selector_sha256": "bd2600f8e88922be5fb6810eb0c432999571de62ae44cfd8e36d69ae828c12ca",
+    "steps": [
+      {
+        "exit": 0,
+        "expected_exit": 0,
+        "failed": 0,
+        "log_sha256": "55cd0529c005d3f62869ea6e2271bfa9d5196f56dc65a8be00a371af114a4a98",
+        "passed": 0,
+        "step": "rustc"
+      },
+      {
+        "exit": 0,
+        "expected_exit": 0,
+        "failed": 0,
+        "log_sha256": "c35608815f43d0b8788a9b826fad2bb17384f49fb328dc4fe64da9db5f5ef4d6",
+        "passed": 0,
+        "step": "cargo"
+      },
+      {
+        "exit": 0,
+        "expected_exit": 0,
+        "failed": 0,
+        "log_sha256": "3672ad82707b89701c37a53b45dfdf8ae26ff41e97121ec4ca7ada8251fbf8d8",
+        "passed": 0,
+        "step": "report-deps"
+      },
+      {
+        "exit": 0,
+        "expected_exit": 0,
+        "failed": 0,
+        "log_sha256": "bc259c2c5c159d3ce9c588d59fdd14dcc237fdc88702b7406f1c8cadbd440c35",
+        "passed": 0,
+        "step": "report-host-build"
+      },
+      {
+        "exit": 0,
+        "expected_exit": 0,
+        "failed": 0,
+        "log_sha256": "d4f3de308d1e6d100e7397e7dc5a4268e1b47e233852c67012f54de4176a23b7",
+        "passed": 1,
+        "step": "report-host"
+      }
+    ]
+  },
+  "result": "PARTIAL",
+  "separate_library_and_store_stages": {
+    "selector_sha256": "06664bf9efe98b749bcdf551bde8b3e6ee01fb0b0b40ed6d6b8df5006b7e34ac",
+    "staging": "isolated scratch copy only; same frozen runner and assertions, library-only build (--lib), terminology already covered by original run",
+    "steps": [
+      {
+        "exit": 0,
+        "expected_exit": 0,
+        "failed": 0,
+        "log_sha256": "55cd0529c005d3f62869ea6e2271bfa9d5196f56dc65a8be00a371af114a4a98",
+        "passed": 0,
+        "step": "rustc"
+      },
+      {
+        "exit": 0,
+        "expected_exit": 0,
+        "failed": 0,
+        "log_sha256": "c35608815f43d0b8788a9b826fad2bb17384f49fb328dc4fe64da9db5f5ef4d6",
+        "passed": 0,
+        "step": "cargo"
+      },
+      {
+        "exit": 0,
+        "expected_exit": 0,
+        "failed": 0,
+        "log_sha256": "5eb3dd82246336def804897e115b69c3904a02d2309df14b0c989085f364223e",
+        "passed": 0,
+        "step": "core-libraries"
+      },
+      {
+        "exit": 0,
+        "expected_exit": 0,
+        "failed": 0,
+        "log_sha256": "343ea9f3c6470c1f27f9ddbc16abfffb4512d363bdfb7b7fa2bbb7036cfe7264",
+        "passed": 1,
+        "step": "cipher-transaction"
+      },
+      {
+        "exit": 0,
+        "expected_exit": 0,
+        "failed": 0,
+        "log_sha256": "4640966a57cd185120d27f96eae34a6c08ef1525473ac8743723665e12587182",
+        "passed": 0,
+        "step": "observer-build"
+      },
+      {
+        "exit": 101,
+        "expected_exit": 0,
+        "failed": 1,
+        "log_sha256": "dba8774868c4196100153ecc087861def665502da49fef52c826ed957b33d23f",
+        "passed": 0,
+        "step": "w1-six"
+      }
+    ]
+  },
+  "sqlcipher": {
+    "archive_sha256": "370a64e92ce512f7a4cfde36ce8b2a4a5e38f0e18162593d652bd92778bb914e",
+    "runtime_exit": 0,
+    "source": "PRAGMA cipher_version against the SQLCipher static archive actually linked by the product Store build",
+    "system_sqlite_linked": false,
+    "version_observed": "4.20.0 community"
+  },
+  "store_security_tests": {
+    "exit": 0,
+    "failed": 0,
+    "filtered_out": 1,
+    "log_sha256": "867e4f8f529404c8327547fc06cbfa46888ea27e622d1ad4647ac3cc79435837",
+    "passed": 10,
+    "selection": "frozen SQLCipher security target, excluding host-root access case by scope"
+  },
+  "task_id": "D20 B2+",
+  "tech_debt_check": {
+    "items": [
+      {
+        "area": "CLI exclusive rename",
+        "effect": "link failure, native CLI runtime not executed",
+        "observed": "undefined symbol: renamex_np"
+      },
+      {
+        "area": "W1 vendor calendar",
+        "effect": "four independent stage entries fail; eight dependent stages not executed",
+        "observed": "EIGHT_ZONE_REQUIRED; vendor_date_at selects unavailable on non-macOS"
+      }
+    ],
+    "note": "Source remains at the incoming commit. This record is a receiver verification, not an independent audit.",
+    "scope": "pinned Linux build, Store and W1 synthetic verification",
+    "status": "CHECKED"
+  },
+  "w1": {
+    "failed": 4,
+    "not_run": 8,
+    "packaged_combined_key_reopen": "NOT_RUN: requires successful replay evidence; independent Store security checks recorded separately",
+    "planned": 12,
+    "stages": [
+      {
+        "class": "EIGHT_ZONE_REQUIRED",
+        "exit": 101,
+        "expected": 0,
+        "logSHA256": "dba8774868c4196100153ecc087861def665502da49fef52c826ed957b33d23f",
+        "stage": "six",
+        "status": "FAIL"
+      },
+      {
+        "blockedBy": "six",
+        "stage": "interrupt",
+        "status": "NOT_RUN"
+      },
+      {
+        "blockedBy": "interrupt",
+        "stage": "recover",
+        "status": "NOT_RUN"
+      },
+      {
+        "blockedBy": "recover",
+        "stage": "replay",
+        "status": "NOT_RUN"
+      },
+      {
+        "blockedBy": "replay",
+        "stage": "last-open",
+        "status": "NOT_RUN"
+      },
+      {
+        "class": "EIGHT_ZONE_REQUIRED",
+        "exit": 101,
+        "expected": 0,
+        "logSHA256": "81977f596d0c0cd2e4722d8f21dbacaf48de6cf666916e6c3e7d1d32703de5c7",
+        "published": false,
+        "stage": "bare-write",
+        "status": "FAIL"
+      },
+      {
+        "blockedBy": "bare-write",
+        "stage": "bare-later",
+        "status": "NOT_RUN"
+      },
+      {
+        "blockedBy": "bare-write",
+        "stage": "bare-read",
+        "status": "NOT_RUN"
+      },
+      {
+        "class": "EIGHT_ZONE_REQUIRED",
+        "exit": 101,
+        "expected": 0,
+        "logSHA256": "5255e143e8901da2b3c4f9e2c680c913b27c5d680e0c43b50b36cd94c3ef79c9",
+        "published": false,
+        "stage": "alias-write",
+        "status": "FAIL"
+      },
+      {
+        "blockedBy": "alias-write",
+        "stage": "alias-reopen",
+        "status": "NOT_RUN"
+      },
+      {
+        "class": "EIGHT_ZONE_REQUIRED",
+        "exit": 101,
+        "expected": 0,
+        "logSHA256": "ebe11a8f2bcff1edbb725602d4180ebe18a365cc11d63b61d801c47a78b412bc",
+        "published": false,
+        "stage": "scope-write",
+        "status": "FAIL"
+      },
+      {
+        "blockedBy": "scope-write",
+        "stage": "scope-reopen",
+        "status": "NOT_RUN"
+      }
+    ]
+  },
+  "write_scope": "one metadata receipt on a dedicated verification branch; no product source changes"
+}
