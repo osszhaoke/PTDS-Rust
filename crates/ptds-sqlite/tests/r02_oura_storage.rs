@@ -1,3 +1,6 @@
+#[path = "../../../tests/fixtures/r02/o3_scope.rs"]
+mod o3_fixture;
+use o3_fixture::test_scope;
 use ptds_app::{
     Error, Result, canonical,
     commands::Session,
@@ -33,19 +36,7 @@ impl Review for R {
         Ok(ReviewKind::Engineering)
     }
 }
-fn test_scope() -> HostStorageScope {
-    HostStorageScope::o3_synthetic(std::path::Path::new(
-        "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Oura-O3-Synthetic-Run-01/completion-20261112-r01",
-    ))
-    .unwrap()
-}
 fn setup(label: &str) -> (Store, Session, I, C, PathBuf, DataKey) {
-    let root = PathBuf::from(
-        "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Oura-O3-Synthetic-Run-01/completion-20261112-r01",
-    );
-    for c in ["spaces", "backups", "exports"] {
-        std::fs::create_dir_all(root.join(c)).unwrap();
-    }
     let scope = test_scope();
     let p = scope
         .target(

@@ -1,9 +1,13 @@
-use std::{path::Path, process::Command};
+use std::process::Command;
 #[test]
 fn pipes_cannot_create_open_or_restore() {
     let bin = env!("CARGO_BIN_EXE_ptds");
-    let root =
-        "/Users/osszhaoke/Downloads/PTDS-Rust-R01-Audit-Fix-Run-01/spaces/must-not-exist-pipe";
+    let mut nonce = [0u8; 16];
+    getrandom::fill(&mut nonce).unwrap();
+    let parent = std::env::temp_dir().join(format!("ptds-pipe-{:032x}", u128::from_ne_bytes(nonce)));
+    std::fs::create_dir(&parent).unwrap();
+    let target = parent.join("must-not-exist");
+    let root = target.to_str().unwrap();
     for args in [
         vec!["create", root],
         vec!["open-existing", root],
@@ -14,7 +18,8 @@ fn pipes_cannot_create_open_or_restore() {
         assert_eq!(String::from_utf8(o.stderr).unwrap().trim(), "TTY_REQUIRED");
         assert!(o.stdout.is_empty());
     }
-    assert!(!Path::new(root).exists());
+    assert!(!target.try_exists().unwrap());
+    std::fs::remove_dir(parent).unwrap();
 }
 #[test]
 fn no_yes_or_engineering_bypass_and_errors_do_not_echo_sentinels() {

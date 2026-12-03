@@ -206,11 +206,8 @@ fn expiry_and_second_active_scope_are_rejected() {
 fn older_synthetic_roots_not_admitted_by_c_artifact() {
     assert!(HostStorageScope::synthetic(SyntheticSlice::B1).is_err());
     assert!(HostStorageScope::synthetic(SyntheticSlice::A).is_err());
-    let err: Error = HostStorageScope::launch(std::path::Path::new(
-        "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Synthetic-Run-01/B1/spaces/human-b1-20261111-01",
-    ))
-    .err()
-    .unwrap();
+    let retired = std::env::temp_dir().join("ptds-retired/B1/spaces/synthetic-test");
+    let err: Error = HostStorageScope::launch(&retired).err().unwrap();
     assert_eq!(err.code, "PATH_NOT_ADMITTED");
 }
 
