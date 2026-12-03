@@ -370,7 +370,12 @@ class Build:
             shutil.copyfile(self.source / "tests/fixtures/r01" / example, examples / example)
         shutil.copyfile(self.source / "examples/preview-steps.csv", examples / "preview-steps.csv")
         for filename in ("LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md", "README.md"):
-            shutil.copyfile(self.source / filename, self.app / "Contents/Resources" / filename)
+            if filename == "README.md":
+                readme = (self.source / filename).read_text(encoding="utf-8")
+                readme = readme.replace("](docs/preview-quickstart.md)", "](Preview-Guide.md)")
+                (self.app / "Contents/Resources" / filename).write_text(readme, encoding="utf-8")
+            else:
+                shutil.copyfile(self.source / filename, self.app / "Contents/Resources" / filename)
         with tempfile.TemporaryDirectory(dir=self.output) as cert_dir:
             identity = "-"
             if self.args.use_seed_identity:
