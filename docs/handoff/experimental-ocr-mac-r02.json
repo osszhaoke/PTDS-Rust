@@ -1,0 +1,232 @@
+{
+  "schema": 1,
+  "candidate_source": "aab4e4d75cc4ed5fdf6c3332772120f204aab2e2",
+  "seed_manifest_sha256": "30ba060c26676302ca8757faea705b2d26537433964255f5281b76cd2c9c7ae0",
+  "sealed_resource_paths": [
+    {
+      "path": "bin/python3",
+      "bytes": 33392,
+      "sha256": "bcf904aa65ebffb3a868cfb3241d6b9dc94a950194c85e57aaa3a883dbd4f76d"
+    },
+    {
+      "path": "notices/INDEX.json",
+      "bytes": 109007,
+      "sha256": "43de6c3804adf0955810d80067b5deaee7299f11b8df5523fea2854d01928f86"
+    },
+    {
+      "path": "worker/heic_reader.py",
+      "bytes": 2407,
+      "sha256": "6a214b43f3f96596f20a256ccb510b6f159bbb52c6c0a02bdda121cb4edc7399"
+    },
+    {
+      "path": "worker/paddle_worker.py",
+      "bytes": 1443,
+      "sha256": "3940577ddc39270d1bb77fd8388945b5d312963451bf56d39c08c5641ffb95e4"
+    },
+    {
+      "path": "worker/report_fields.py",
+      "bytes": 12232,
+      "sha256": "16ba0a354e1e016af2561739b03cd5436c7a82f3f36a434b2cda9e66c25aa14d"
+    },
+    {
+      "path": "worker/report_marks.py",
+      "bytes": 2341,
+      "sha256": "dec08985211499fb673af9b45aa653f7822019c38a4bfceabe12fe5b4e723e17"
+    },
+    {
+      "path": "worker/report_optics.py",
+      "bytes": 2252,
+      "sha256": "5f0c960b0cb2b8293ce4385d65e5daad245e224af7002724f1e725e07d0b117e"
+    },
+    {
+      "path": "worker/report_units.py",
+      "bytes": 2956,
+      "sha256": "8a7494b47accfcb3e005ea84b461a00d749994cc51b22d6c8b578e8a54a4f936"
+    },
+    {
+      "path": "worker/report_worker.py",
+      "bytes": 12861,
+      "sha256": "b72eda28174236378230eed85f305e45bd4e5715e489a936bad1381b14227eb4"
+    },
+    {
+      "path": "models/det/LICENSE",
+      "bytes": 11438,
+      "sha256": "ff6311c56c1b22c9209c96cc8afc16da91c24ee55a15e14ebc46fe1960dbd856"
+    },
+    {
+      "path": "models/det/README.md",
+      "bytes": 23234,
+      "sha256": "525eef5858b48c009772cd9df422e8a440e1cc3d0cd7e0b5d4fbe8400dc2ecd1"
+    },
+    {
+      "path": "models/det/inference.json",
+      "bytes": 229307,
+      "sha256": "89240f689a4a77aad75ef55a8df0a15c8e1d4980a327d17e58f24bbadde5aeab"
+    },
+    {
+      "path": "models/det/inference.pdiparams",
+      "bytes": 9817888,
+      "sha256": "5043d4ccc8d63402ccea8feefcee4db57077431a873e78d2191836a178a492da"
+    },
+    {
+      "path": "models/det/inference.yml",
+      "bytes": 885,
+      "sha256": "193f435274bf9f0b5f71a929bbfbcf148282df7e633b34e7c373e8f44741b516"
+    },
+    {
+      "path": "models/rec/LICENSE",
+      "bytes": 11438,
+      "sha256": "ff6311c56c1b22c9209c96cc8afc16da91c24ee55a15e14ebc46fe1960dbd856"
+    },
+    {
+      "path": "models/rec/README.md",
+      "bytes": 23473,
+      "sha256": "832f68feddefeffd63ba133b961b7c44a9603d5cde20c14c87383c9440694f7a"
+    },
+    {
+      "path": "models/rec/inference.json",
+      "bytes": 208004,
+      "sha256": "f0bf53c853937a917affdd74467472167727f8ab0f0f7bded01c4a16c27e46e6"
+    },
+    {
+      "path": "models/rec/inference.pdiparams",
+      "bytes": 21074618,
+      "sha256": "406e1e689c9a7fbb04178007a3fe10cf852afe7bf8bb3bc6dbb9d532b13bd907"
+    },
+    {
+      "path": "models/rec/inference.yml",
+      "bytes": 150579,
+      "sha256": "ab078671bb49f06228eadccd34f1bb501e157f7a047095ffb943ba81512c77d1"
+    }
+  ],
+  "repo_inputs": {
+    "adapters/ocr/heic_reader.py": "6a214b43f3f96596f20a256ccb510b6f159bbb52c6c0a02bdda121cb4edc7399",
+    "adapters/ocr/paddle_worker.py": "3940577ddc39270d1bb77fd8388945b5d312963451bf56d39c08c5641ffb95e4",
+    "adapters/ocr/report_fields.py": "b43331df65284544e89ae253377c3721f139003463e77937143dc54f0f25b18b",
+    "adapters/ocr/report_marks.py": "dec08985211499fb673af9b45aa653f7822019c38a4bfceabe12fe5b4e723e17",
+    "adapters/ocr/report_optics.py": "5f0c960b0cb2b8293ce4385d65e5daad245e224af7002724f1e725e07d0b117e",
+    "adapters/ocr/report_units.py": "8a7494b47accfcb3e005ea84b461a00d749994cc51b22d6c8b578e8a54a4f936",
+    "adapters/ocr/report_worker.py": "c71e86cdef50823fee45deff9cf4e5e97be7c9a76790a6db09050b88e0605184",
+    "report-worker/heic_reader.py": "6a214b43f3f96596f20a256ccb510b6f159bbb52c6c0a02bdda121cb4edc7399",
+    "report-worker/paddle_worker.py": "3940577ddc39270d1bb77fd8388945b5d312963451bf56d39c08c5641ffb95e4",
+    "report-worker/report_fields.py": "16ba0a354e1e016af2561739b03cd5436c7a82f3f36a434b2cda9e66c25aa14d",
+    "report-worker/report_marks.py": "dec08985211499fb673af9b45aa653f7822019c38a4bfceabe12fe5b4e723e17",
+    "report-worker/report_optics.py": "5f0c960b0cb2b8293ce4385d65e5daad245e224af7002724f1e725e07d0b117e",
+    "report-worker/report_units.py": "8a7494b47accfcb3e005ea84b461a00d749994cc51b22d6c8b578e8a54a4f936",
+    "report-worker/report_worker.py": "b72eda28174236378230eed85f305e45bd4e5715e489a936bad1381b14227eb4",
+    "adapters/ocr/requirements.lock": "bc86bda246e9d5649369cf8ad905b0b5dca44c7186dcb9c11117d65f25f2e72d",
+    "adapters/ocr/dependencies.json": "ddaafad3a60162dffa2fa8058fa1e0bf20b8c50ace4ccd62692e998522af81cd",
+    "adapters/ocr/models-manifest.json": "8db6d2ec3e6077cddd306b3d17c49bac43406c550d9a3c27af111d291bc4d93c",
+    "adapters/ocr/selected-engine.json": "7e724328fe838600541da78de3f5aaf418c5891dba12fc14026bd6b5dc620b57",
+    "adapters/ocr/build-native.sh": "b355204bba3ced1962d85e5308a95805c8841f8d9508666a9177af379068b767",
+    "crates/ptds-desktop/src/commands/reports.rs": "086602341a356abe9e2fa50ae68f5fe1fa786221dc106cb76860e96cf502f804",
+    "tools/build-preview-macos.py": "4e88646bfbc66415a0246e0c47fe2e6ef7b43356e69343fb1cd6f7a971c7a0da"
+  },
+  "worker_mirrors_equal_at_base": {
+    "heic_reader": true,
+    "paddle_worker": true,
+    "report_fields": false,
+    "report_marks": true,
+    "report_optics": true,
+    "report_units": true,
+    "report_worker": false
+  },
+  "python_version": "3.13.15",
+  "runtime_inventory_sha256": "43de6c3804adf0955810d80067b5deaee7299f11b8df5523fea2854d01928f86",
+  "distribution_count": 81,
+  "native_members": [
+    "Python",
+    "liblzma.5.dylib",
+    "libcrypto.3.dylib",
+    "libmpdec.4.0.1.dylib",
+    "libssl.3.dylib",
+    "libsqlite3.3.53.4.dylib",
+    "libopenblasp-r0.3.34.dylib",
+    "libgfortran.5.dylib",
+    "libgomp.1.dylib",
+    "libquadmath.0.dylib",
+    "libomp.dylib"
+  ],
+  "optical_models": [
+    "PP-OCRv6_small_det",
+    "PP-OCRv6_small_rec"
+  ],
+  "components": {
+    "numpy": "2.3.5",
+    "opencv-contrib-python": "4.10.0.84",
+    "paddleocr": "3.7.0",
+    "paddlepaddle": "3.3.0",
+    "paddlex": "3.7.0",
+    "pillow": "13.0.0",
+    "pypdfium2": "5.15.2"
+  },
+  "task": "PTDS-030-CONVERGENCE-R02-20261204",
+  "stewards": {
+    "product": "CW01",
+    "mac_packaging": "Rust local",
+    "integration_branch": "candidate/0.3.0-preview.1",
+    "mac_branch": "codex/preview-030-mac-r01"
+  },
+  "source_choice": {
+    "packaged_first_party": "report-worker/",
+    "different_older_sources": [
+      "adapters/ocr/report_worker.py",
+      "adapters/ocr/report_fields.py"
+    ],
+    "seed": "Signed C03 resource manifest, private local source. All 19 listed resource files were read back against the signed C03 app and the 30013 working donor. All seven sealed worker scripts match report-worker/ at the named source commit.",
+    "install_provenance": "adapters/ocr/requirements.lock documents 72 trial wheels. The hermetic signed Mac runtime inventories 81 distributions and eleven relocated native libraries. The trial lock on its own has not reconstructed the final Mac distribution.",
+    "license_sources": [
+      "Contents/Resources/report-runtime/notices/INDEX.json",
+      "Contents/Resources/report-runtime/models/{det,rec}/LICENSE",
+      "Package notices and relocated-library notices listed by INDEX.json"
+    ],
+    "license_status": "Models have matching Apache-2.0 license files in the sealed donor. Preserve per-distribution and native notices; public redistribution of the next artifact remains subject to the candidate-specific scan, review and Owner acceptance."
+  },
+  "call": {
+    "relative_to": "outer app Contents/Resources/report-runtime (shared by nested Sample)",
+    "executable": "bin/python3",
+    "args": [
+      "-s",
+      "-B",
+      "worker/report_worker.py",
+      "models"
+    ],
+    "input": "original synthetic document bytes on stdin",
+    "reply": "PTDS-REPORT/1 with page metadata and rows, or a bounded refusal code; the optional 1-based page argument is omitted for full-page recognition.",
+    "sandbox": "Use the existing Rust reports worker's isolated no-network child, current run scratch only; no credentials or personal Store. Preserve output, size, page and timeout guards.",
+    "raster": "PNG/JPEG enter photo -> ocr_words -> Paddle detection and recognition using PP-OCRv6_small detector and recognizer. PDF text extraction and page rendering do not prove optical inference.",
+    "source_origin": "On this baseline report-worker/ is the production source mirror. If CW01 revises worker code, install the reviewed bytes from the merged candidate and record their provenance."
+  },
+  "evidence": {
+    "signed_build_delivered": 30017,
+    "included_ocr_members": 0,
+    "archived_mac_worker": {
+      "build": 30013,
+      "source": "b93639944fb4c84f496fce0209c50133976a3dd4",
+      "worker_result": "2976b39f22bd309c4da2038669c82aeb07960a0650c80914abcb1fe23474741d",
+      "fixture_pdf_sha256": "5877fcfb184717290ce30c9ca43f4ae75c499af8929c349151a69376ec9e4d87",
+      "input_B": 9988,
+      "pages": 10,
+      "scope": "Signed worker with exact product child profile, no Store or GUI; this PDF result does not establish image OCR."
+    },
+    "completed_diagnostic": "2e6bd1ae3270a3ce4f128ac9b87a3aed71b3b5767f419d1f5eff531df1269edb",
+    "known_limits": [
+      "Past signed GUI failure preceded confirmation. Real failure cause remains unknown. A separate nested sandbox exercise returned 71; an earlier trial recorded signal 6 and zero Store runs.",
+      "Build 30016 native audit found an unresolved libgcc_s.1.1.dylib dependency of libgfortran at two paths. Runtime necessity for PNG optical inference still needs a controlled check.",
+      "30017 signed CSV save/reopen/source/export and PDF reading have separate evidence. New OCR must label unsaved previews and keep unsafe writes disabled."
+    ]
+  },
+  "next_acceptance": {
+    "image": "Use a newly generated raster-only PNG with a synthetic label and numeric value, then vary one printed value. Confirm the visible new computation changes accordingly, verify the selected source and record recognition errors. Keep input digests, output counts and result categories.",
+    "store": "Show unsaved status. Verify cancellation and failure leave the synthetic Store unchanged. An explicit separate safe write with confirmation is required for any save claim.",
+    "regression": "With the integrated Apple Silicon artifact check the existing synthetic CSV import, confirmation, reopen, source and export. A prior signed GUI run cannot certify that new artifact.",
+    "roles": "CW01 implements the reviewed application route. Rust local supplies the Mac resource adapter, verifies this exact commit on Apple Silicon when capacity permits, and sends the candidate to Auditor."
+  },
+  "warm_input": {
+    "authority": "Ops custodied a five-file engineering input on removable TSF. Those five are the signed build 30017 ZIP, its original build receipt, and the desktop/sample/CLI cargo JSONL indexes. Local paths are recorded in the local receipt.",
+    "reference_receipt_sha256": "2726fb8900b98356e44220ba065cbea10f5064ed3d4fd0167607cb701545525e",
+    "archive_sha256": "2c280746e88e6ccbebbd313157814bb275a7debd1ed9f7b0fd185e76bcf0ccfc",
+    "size_B": 44289001,
+    "reference_check": "Passed the actual original packager budget function, 743/743/225 cached files, allowance 1610612736 B; the larger OCR package must have its own guard budget. No Mac product was launched."
+  }
+}
