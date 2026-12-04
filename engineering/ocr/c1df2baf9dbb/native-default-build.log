@@ -1,0 +1,206 @@
+   Compiling ptds-medical-contract v0.1.0 (/input/crates/ptds-medical-contract)
+   Compiling ptds-core v0.3.0-preview.1 (/input/crates/ptds-core)
+   Compiling ptds-app v0.3.0-preview.1 (/input/crates/ptds-app)
+   Compiling ptds-medical-rules v0.3.0-preview.1 (/input/crates/ptds-medical-rules)
+   Compiling ptds-desktop v0.3.0-preview.1 (/input/crates/ptds-desktop)
+   Compiling ptds-medical-normalization v0.1.0 (/input/crates/ptds-medical-normalization)
+   Compiling ptds-sqlite v0.3.0-preview.1 (/input/crates/ptds-sqlite)
+   Compiling ptds-cli v0.3.0-preview.1 (/input/crates/ptds-cli)
+warning: unused import: `std::path::PathBuf`
+ --> crates/ptds-desktop/src/joint.rs:1:5
+  |
+1 | use std::path::PathBuf;
+  |     ^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `prepare_whoop_binding`
+   --> crates/ptds-desktop/src/platform.rs:431:25
+    |
+431 | pub use health7_files::{prepare_whoop_binding,prepared_whoop_settings,deliver_whoop_binding,installed_whoop_supplement,install_whoo...
+    |                         ^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused variable: `selected`
+  --> crates/ptds-desktop/src/commands.rs:66:13
+   |
+66 |         let selected = file_selection.clone();
+   |             ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_selected`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: struct `HistoryChoice` is never constructed
+ --> crates/ptds-desktop/src/commands.rs:7:8
+  |
+7 | struct HistoryChoice;
+  |        ^^^^^^^^^^^^^
+  |
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: field `file_selection` is never read
+  --> crates/ptds-desktop/src/commands.rs:53:5
+   |
+52 | pub struct Controller {
+   |            ---------- field in this struct
+53 |     file_selection: Arc<Mutex<String>>,
+   |     ^^^^^^^^^^^^^^
+
+warning: method `action` is never used
+    --> crates/ptds-desktop/src/commands.rs:1271:12
+     |
+  63 | impl Controller {
+     | --------------- method in this implementation
+...
+1271 |     pub fn action(&self, action: &str) -> std::result::Result<(), String> {
+     |            ^^^^^^
+
+warning: function `prepare_settings` is never used
+   --> crates/ptds-desktop/src/commands/whoop_local.rs:134:15
+    |
+134 | pub(super) fn prepare_settings(s:&mut ConnectService,base:&RuntimeAdmission,vault:&mut dyn Vault,
+    |               ^^^^^^^^^^^^^^^^
+
+warning: function `settings_bytes` is never used
+   --> crates/ptds-desktop/src/commands/whoop_local.rs:156:4
+    |
+156 | fn settings_bytes(root: &Path, space: &str) -> Result<Vec<u8>> {
+    |    ^^^^^^^^^^^^^^
+
+warning: function `check_setup` is never used
+   --> crates/ptds-desktop/src/commands/whoop_local.rs:171:15
+    |
+171 | pub(super) fn check_setup(s: &mut ConnectService, base: &RuntimeAdmission, vault: &mut dyn Vault,
+    |               ^^^^^^^^^^^
+
+warning: function `admit_setup` is never used
+   --> crates/ptds-desktop/src/commands/whoop_local.rs:180:15
+    |
+180 | pub(super) fn admit_setup(s:&mut ConnectService,base:&RuntimeAdmission,vault:&mut dyn Vault,
+    |               ^^^^^^^^^^^
+
+warning: struct `Draft` is never constructed
+   --> crates/ptds-desktop/src/commands/whoop_local.rs:204:19
+    |
+204 | pub(super) struct Draft {
+    |                   ^^^^^
+
+warning: associated items `open`, `obsolete`, `requested`, `check`, `status`, and `validate_ticket` are never used
+   --> crates/ptds-desktop/src/commands/whoop_local.rs:213:19
+    |
+212 | impl Draft {
+    | ---------- associated items in this implementation
+213 |     pub(super) fn open(s: &ConnectService, base: &RuntimeAdmission, ids: &dyn Ids,
+    |                   ^^^^
+...
+226 |     pub(super) fn obsolete(&self, epoch: u64) -> bool {
+    |                   ^^^^^^^^
+...
+230 |     pub(super) fn requested(&self, request: &str) -> bool { self.request == request }
+    |                   ^^^^^^^^^
+231 |
+232 |     fn check(&self, s: &ConnectService, epoch: u64) -> Result<&str> {
+    |        ^^^^^
+...
+239 |     pub(super) fn status(&self, s: &ConnectService, request: &str, epoch: u64) -> Result<Value> {
+    |                   ^^^^^^
+...
+247 |     pub(super) fn validate_ticket(&self, s: &ConnectService, query: &Value, epoch: u64) -> Result<()> {
+    |                   ^^^^^^^^^^^^^^^
+
+warning: struct `SyncConsent` is never constructed
+   --> crates/ptds-desktop/src/commands/whoop_local.rs:256:8
+    |
+256 | struct SyncConsent<'a>{request:&'a str, installation:&'a str, digest:&'a str, used:bool}
+    |        ^^^^^^^^^^^
+
+warning: function `connect_setup` is never used
+   --> crates/ptds-desktop/src/commands/whoop_local.rs:270:15
+    |
+270 | pub(super) fn connect_setup(draft:&mut Option<Draft>,query:&Value,s:&mut ConnectService,
+    |               ^^^^^^^^^^^^^
+
+warning: function `file_change` is never used
+ --> crates/ptds-desktop/src/commands/catalog.rs:4:15
+  |
+4 | pub(super) fn file_change(action: &str) -> bool {
+  |               ^^^^^^^^^^^
+
+warning: function `reveal` is never used
+   --> crates/ptds-desktop/src/commands/catalog_files.rs:172:8
+    |
+172 | pub fn reveal(loc:&FileLocation)->Result<()> {
+    |        ^^^^^^
+
+warning: constant `LEGACY` is never used
+ --> crates/ptds-desktop/src/personal_node.rs:5:7
+  |
+5 | const LEGACY: &str = "OwnerAcceptance-0270";
+  |       ^^^^^^
+
+warning: constant `PRIMARY` is never used
+ --> crates/ptds-desktop/src/personal_node.rs:7:7
+  |
+7 | const PRIMARY: &str = "personal-primary-v1";
+  |       ^^^^^^^
+
+warning: function `populated` is never used
+ --> crates/ptds-desktop/src/personal_node.rs:9:4
+  |
+9 | fn populated(root: &Path) -> Result<bool> {
+  |    ^^^^^^^^^
+
+warning: function `resolve` is never used
+  --> crates/ptds-desktop/src/personal_node.rs:22:4
+   |
+22 | fn resolve(base: &Path, selected: Option<&str>) -> Result<PathBuf> {
+   |    ^^^^^^^
+
+warning: function `chosen` is never used
+  --> crates/ptds-desktop/src/personal_node.rs:39:4
+   |
+39 | fn chosen(base: &Path) -> Result<Option<&'static str>> {
+   |    ^^^^^^
+
+warning: function `root` is never used
+  --> crates/ptds-desktop/src/personal_node.rs:56:8
+   |
+56 | pub fn root(base: &Path) -> Result<PathBuf> {
+   |        ^^^^
+
+warning: function `unit` is never used
+  --> crates/ptds-desktop/src/regions.rs:52:8
+   |
+52 | pub fn unit(service: &str) -> Result<&'static str> {
+   |        ^^^^
+
+warning: function `lock_installed_base` is never used
+   --> crates/ptds-desktop/src/config_install.rs:117:8
+    |
+117 | pub fn lock_installed_base(root: &Path, base: &RuntimeAdmission) -> Result<File> {
+    |        ^^^^^^^^^^^^^^^^^^^
+
+warning: function `prepare_whoop_binding` is never used
+   --> crates/ptds-desktop/src/config_install.rs:146:8
+    |
+146 | pub fn prepare_whoop_binding(root:&Path, request:&str, binding:&ptds_app::connect_contract::whoop_local::LocalWhoopBinding)->Result...
+    |        ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `prepared_whoop_settings` is never used
+   --> crates/ptds-desktop/src/config_install.rs:157:8
+    |
+157 | pub fn prepared_whoop_settings(root:&Path,space:&str)->Result<Vec<u8>> {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `decode_entry` is never used
+  --> crates/ptds-desktop/src/secure_input.rs:62:4
+   |
+62 | fn decode_entry(mut reply: Secret) -> Result<Secret> {
+   |    ^^^^^^^^^^^^
+
+warning: function `whoop_setup_secret` is never used
+  --> crates/ptds-desktop/src/secure_input.rs:77:8
+   |
+77 | pub fn whoop_setup_secret(cancel: &dyn Fn() -> bool) -> Result<Secret> {
+   |        ^^^^^^^^^^^^^^^^^^
+
+warning: `ptds-desktop` (bin "ptds-desktop") generated 28 warnings (run `cargo fix --bin "ptds-desktop" -p ptds-desktop` to apply 3 suggestions)
+    Finished `dev` profile [unoptimized] target(s) in 20.66s

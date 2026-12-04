@@ -1,0 +1,214 @@
+{
+  "task": "PTDS-030 R02 14H Linux native desktop correction and candidate handoff",
+  "status": "CANDIDATE_MERGED_WRITER_VERIFIED_INDEPENDENT_REVIEW_PENDING",
+  "session": "6b0d6150-1f70-83ee-bffb-5072106030bb",
+  "timezone": "Asia/Bangkok",
+  "completed_bangkok": "2026-12-04T14:52:16+07:00",
+  "candidate": {
+    "repository": "osszhaoke/PTDS-Rust",
+    "branch": "candidate/0.3.0-preview.1",
+    "commit": "c1df2baf9dbbe8dba489c3c95b4b45f103b75474",
+    "tree": "2fba99ba1ac5741676c17ff90b16ec712809eeb6",
+    "parents": [
+      "aeb546f7052262a96066c65ddcb728e0a9063718",
+      "ff689e11cea431b3414a3738c6b98454e4cfc03a"
+    ],
+    "pull_request_url": "https://github.com/osszhaoke/PTDS-Rust/pull/8",
+    "merged_at_utc": "2026-12-04T07:45:47Z",
+    "remote_and_local_ref_verified": true,
+    "source_archive_index": "source-export/c1df2baf9dbb/index.json",
+    "archive": {
+      "commit": "c1df2baf9dbbe8dba489c3c95b4b45f103b75474",
+      "tree": "2fba99ba1ac5741676c17ff90b16ec712809eeb6",
+      "members": 457,
+      "member_bytes": 5511674,
+      "tar_bytes": 5877760,
+      "tar_sha256": "111c600c1753b67eb344c5b6748adf04277ed69236f769f7fec5db5213064038",
+      "manifest_sha256": "9eb4d869e3139af4b2a7222ad401b93eae92193bde09d443a31fd50b1572499f"
+    }
+  },
+  "change": {
+    "modified_files": [
+      "crates/ptds-desktop/src/commands.rs",
+      "crates/ptds-desktop/src/platform.rs"
+    ],
+    "added_lines": 2,
+    "removed_lines": 1,
+    "eliminated_compiler_diagnostics": {
+      "mac_only_companion_poller": 1,
+      "report_epoch_binding": 3,
+      "platform_return_value": 1
+    },
+    "review": "macOS keeps its companion and original epoch semantics. All report paths read the submitted epoch. The existing unsupported production platform rejection is retained. Permission grants, persistence and user confirmation were reviewed in the delta."
+  },
+  "source_compare": {
+    "reference_commit": "aeb546f7052262a96066c65ddcb728e0a9063718",
+    "reference_tree": "11f41803a27b882119c1e7e85a7808f71b5adb8e",
+    "old_audited_tar_sha256": "82cb1253864c3bcdb861b14abff753876fce2881f4110d99cfd56cfa15a4fb85",
+    "old_audit_index_commit": "b9e26f7cb126a5469b451ad216bddcdc35dfc43f",
+    "original_audit_message": "msg_063bc0d709fc3d69016b124c1dcde087d0b36f3ae9bf753d16",
+    "member_set": 457,
+    "delta_contents": 2,
+    "unchanged_contents": 455,
+    "old_archive_reverified": true,
+    "per_file_delta_path": "source-export/c1df2baf9dbb/delta.json"
+  },
+  "toolchain": {
+    "target": "x86_64-unknown-linux-gnu",
+    "rust_cargo": "1.99.1",
+    "prior_dependency_and_sdk_proof": {
+      "commit": "a2da1d007a6e21d50d5a7399ea8266e361bd0fd2",
+      "path": "engineering/ocr/aeb546f70522/14h-native/index.json",
+      "verified_target_public_crates": 329,
+      "workspace_verified_debian_packages": 113
+    },
+    "build_cache": "Reused the locked 14H registry and compilation cache in a network-isolated build. New tar independently extracted.",
+    "frontend": "Unchanged UI and lock. Reused the compiled 13H assets from the same verified file contents.",
+    "previous_hybrid_evidence_commit": "ee211b91a93052c9ebfe6bad124290a07ac27625"
+  },
+  "default_build": {
+    "started_bangkok": "2026-12-04T14:47:05+07:00",
+    "ended_bangkok": "2026-12-04T14:47:26+07:00",
+    "command": [
+      "/toolchain/bin/cargo",
+      "build",
+      "--locked",
+      "--offline",
+      "-p",
+      "ptds-desktop",
+      "--bin",
+      "ptds-desktop",
+      "-j",
+      "2"
+    ],
+    "exit": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "00a9635fa90f313803866ca8b7109ff170cf7f774c5a1b71685c4d1b457df82c",
+    "stdout_bytes": 0,
+    "stderr_bytes": 7779,
+    "binary_sha256": "fc2fb94af574ebea999151487c38f2064327e354ae1c2b73fc30b9701f8e5500",
+    "binary_bytes": 65159136
+  },
+  "engineering_build": {
+    "started_bangkok": "2026-12-04T14:48:07+07:00",
+    "ended_bangkok": "2026-12-04T14:48:26+07:00",
+    "exit": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "feb4754bc984c6ed1bf2ce69c568dfe9eaa6d93ca3e9b348720008353f64785c",
+    "binary_bytes": 68557848,
+    "binary_sha256": "130f033293c3878eb9f645c9e444f83862e6cb05414b70eae1b4cfc83b2394c3"
+  },
+  "fixture_helper_build": {
+    "started_bangkok": "2026-12-04T14:48:26+07:00",
+    "ended_bangkok": "2026-12-04T14:48:26+07:00",
+    "exit": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "binary_bytes": 26080424,
+    "binary_sha256": "73d97db2b89e9e8484866c6fbd1621d378c44b3339a379556862a1ee7d9cb436"
+  },
+  "native_runtime": {
+    "default": "Window opened. Sources required review and installation of production configuration. 0/3 images submitted in this edition.",
+    "engineering": "The original three PNGs were selected through the native GTK chooser. Both recognized lines and the empty-page result appeared in the Tauri/WebKitGTK UI. Three successful Tesseract executions, one per image, with separate PIDs. Source line selections, removal of prior text, preview clearing and empty SQLCipher reopen verified.",
+    "store_observations_before_after": [
+      0,
+      0
+    ],
+    "evidence": "native-windows.json",
+    "synthetic_fixtures": {
+      "commit": "a2da1d007a6e21d50d5a7399ea8266e361bd0fd2",
+      "path": "CW01_R02_OCR_REPLAY.zip",
+      "sha256": "9e7d3fad4ae821ba8b3752fb1f88336e6ceaff92a9d3d584e5a32e55d5c69db0",
+      "members": {
+        "image-0.png": "f9252114bba8025f2a53bd9ad0558fb8325d92f17efd8ebf15573aa414afabc2",
+        "image-1.png": "575e24224f86cf4ddeb160b65c4f34b498d9cb4e276c5556caf540906bd4e0e1",
+        "image-2.png": "32a7a04c0c8455d3151dd890440ef4c66b4ea63df5a600633bc0217cdcc5e4aa"
+      }
+    }
+  },
+  "unit_tests": {
+    "receipt": {
+      "started_bangkok": "2026-12-04T14:36:47+07:00",
+      "ended_bangkok": "2026-12-04T14:36:51+07:00",
+      "cmd": [
+        "/toolchain/bin/cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "ptds-desktop",
+        "--bin",
+        "ptds-desktop",
+        "-j",
+        "2",
+        "--",
+        "--test-threads=1"
+      ],
+      "exit": 101,
+      "stdout_sha256": "b63a02e0515e074e4e51caacc51b1c49a772756d90f8b45765764ec7a367e142",
+      "stderr_sha256": "a5e280a4ca9645f2f8cf43197d6bffb0aa345a0d28db9414c379fa5bb242bd9b"
+    },
+    "passed": 17,
+    "failed": 2,
+    "total": 19,
+    "medical_preview": "Frozen resource value 7c84944622d43cf4c0d8b26e13477aefe68a4c546fd45ba52ea656b11ea0e712 differs from expected c27de4257e95f5f23377c2b1f206e22749543c885813fa5db94b327ee06bfe35 at medical_preview.rs:410. The resource and test were outside the two-file delta.",
+    "production_install": "The positive clean-home case requires PTDS_INSTALL_TEST_ROOT, a prepared signed connector-release.json and its matching build-time production verifier. It stopped at the missing test root at platform.rs:296. The separate unconfigured-production fail-closed test passed.",
+    "prior_harness_setup": "First full run had 16/19 without PTDS_TEST_ROOT. The recorded run used a private disposable test root."
+  },
+  "reach": {
+    "mac_release_package_from_this_commit": "NOT_RUN",
+    "owner_product_acceptance": "PENDING",
+    "new_independent_verdict": "PENDING",
+    "mac_first_release_gates": "Continue existing local package and acceptance gates. Linux window is engineering evidence."
+  },
+  "files": {
+    "accessibility.json": {
+      "bytes": 12157,
+      "sha256": "e607ff08e1f0f5580525bf379d9779c91007abec50c81656405830d5f945de33"
+    },
+    "commands.json": {
+      "bytes": 15411,
+      "sha256": "8288cd1d489ac3bb875acc8c71988d2439e4d4c1bfb87c70215c93d33dd8e3ae"
+    },
+    "desktop-unit-tests.log": {
+      "bytes": 3051,
+      "sha256": "b63a02e0515e074e4e51caacc51b1c49a772756d90f8b45765764ec7a367e142"
+    },
+    "native-default-build.log": {
+      "bytes": 7779,
+      "sha256": "00a9635fa90f313803866ca8b7109ff170cf7f774c5a1b71685c4d1b457df82c"
+    },
+    "native-windows.json": {
+      "bytes": 6348,
+      "sha256": "165d6786340df0dcf874ffcaa1df9ba8920389711f8af402a420cbc6dcfdb28d"
+    },
+    "replay/README.md": {
+      "bytes": 2236,
+      "sha256": "f38429725ea5db7fe31b4afb7eb3a3b98b1502acbe09cd7274fde80fba69a521"
+    },
+    "replay/default-window.py": {
+      "bytes": 6417,
+      "sha256": "f4db8ab6d3af049f7f3a7d172d361c3833fc7cd833c940758499db561b02b826"
+    },
+    "replay/empty-space.rs": {
+      "bytes": 2847,
+      "sha256": "ed0bdb31ac82189d2b9fb2eca249db2f8653111f24dc78a91f1fc738aa2a4999"
+    },
+    "replay/engineering-window.py": {
+      "bytes": 10815,
+      "sha256": "39979370d8286c4d015e8912f6cee3863418f0ab4e5df710cb766307a9c7486d"
+    },
+    "screens/image-0.png": {
+      "bytes": 75224,
+      "sha256": "3a1eb98bc88ac72d71653f4d3cc2a10c75a9cfbb8b282f863a076c11fca57d52"
+    },
+    "screens/image-1.png": {
+      "bytes": 74317,
+      "sha256": "f7937bd8fe12b173ebeae2a9bb4f55f5ccdcf08c52fab78771af337819abbc50"
+    },
+    "screens/image-2.png": {
+      "bytes": 74090,
+      "sha256": "098144a54c3682b028a144ea54351b4655f16348dd4be34c8ae2276600c47974"
+    }
+  }
+}

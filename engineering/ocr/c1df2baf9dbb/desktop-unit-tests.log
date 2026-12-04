@@ -1,0 +1,44 @@
+
+running 19 tests
+test commands::medical_preview::tests::collection_and_report_keep_their_own_clock ... ok
+test commands::medical_preview::tests::incompatible_same_page_times_and_report_only_stay_unknown ... ok
+test commands::medical_preview::tests::reviewed_and_original_fields_stay_separate_and_ambiguous_rows_require_confirmation ... ok
+test commands::medical_preview::tests::verified_report_row_uses_the_frozen_resources_and_real_page_evidence ... FAILED
+test commands::tests::expired_confirmation_is_consumed_without_reviving_a_replacement ... ok
+test commands::tests::health9_ipc_binds_one_connection_or_original_request ... ok
+test commands::tests::idle_cancel_is_an_owned_command_and_busy_cancel_is_priority ... ok
+test commands::tests::query_transport_snapshot_polling_and_busy_rejection ... ok
+test commands::tests::review_challenge_binding_and_single_consumption ... ok
+test commands::tests::simultaneous_close_waiters_share_the_worker_terminal_result ... ok
+test commands::tests::snapshots_retain_queries_but_explicit_failed_read_invalidates_results ... ok
+test packaging_tests::embedded_identity_matches_build_mode ... ok
+test personal_node::tests::node_selection_preserves_both_roots_and_refuses_an_alias ... ok
+test platform::production_entry_tests::two_clean_homes_bootstrap_public_settings_without_personal_inputs ... FAILED
+test platform::production_entry_tests::unconfigured_production_rejects_before_credentials_or_storage ... ok
+test report_ocr::platform::tests::word_boxes_form_lines_on_the_displayed_raster ... ok
+test report_ocr::tests::raw_request_binds_exact_dimensions_before_recognition ... ok
+test review::input_tests::date_challenge_expiry_cancel_and_wrong_request ... ok
+test secure_input::credential_wording::names_in_native_questions_leave_provider_identity_exact ... ok
+
+failures:
+
+---- commands::medical_preview::tests::verified_report_row_uses_the_frozen_resources_and_real_page_evidence stdout ----
+
+thread 'commands::medical_preview::tests::verified_report_row_uses_the_frozen_resources_and_real_page_evidence' (42) panicked at crates/ptds-desktop/src/commands/medical_preview.rs:410:9:
+assertion `left == right` failed
+  left: String("7c84944622d43cf4c0d8b26e13477aefe68a4c546fd45ba52ea656b11ea0e712")
+ right: "c27de4257e95f5f23377c2b1f206e22749543c885813fa5db94b327ee06bfe35"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- platform::production_entry_tests::two_clean_homes_bootstrap_public_settings_without_personal_inputs stdout ----
+
+thread 'platform::production_entry_tests::two_clean_homes_bootstrap_public_settings_without_personal_inputs' (62) panicked at crates/ptds-desktop/src/platform.rs:296:75:
+called `Option::unwrap()` on a `None` value
+
+
+failures:
+    commands::medical_preview::tests::verified_report_row_uses_the_frozen_resources_and_real_page_evidence
+    platform::production_entry_tests::two_clean_homes_bootstrap_public_settings_without_personal_inputs
+
+test result: FAILED. 17 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+

@@ -1,0 +1,186 @@
+{
+  "default_window": {
+    "observation": {
+      "test_input_hashes": {
+        "image-0.png": "f9252114bba8025f2a53bd9ad0558fb8325d92f17efd8ebf15573aa414afabc2",
+        "image-1.png": "575e24224f86cf4ddeb160b65c4f34b498d9cb4e276c5556caf540906bd4e0e1",
+        "image-2.png": "32a7a04c0c8455d3151dd890440ef4c66b4ea63df5a600633bc0217cdcc5e4aa"
+      },
+      "normal_chooser_submissions": 0,
+      "observed_results": [],
+      "screen_checks": [],
+      "process_exit_when_observed": null,
+      "window_listed": true,
+      "screenshots": {
+        "startup.png": 0,
+        "sources.png": 0
+      },
+      "status": "SOURCES_OPEN_OCR_ENTRY_UNAVAILABLE",
+      "final_process_exit": 0
+    },
+    "launch": {
+      "started_bangkok": "2026-12-04T14:34:20+07:00",
+      "ended_bangkok": "2026-12-04T14:34:24+07:00",
+      "exit": 0,
+      "binary_sha256": "fc2fb94af574ebea999151487c38f2064327e354ae1c2b73fc30b9701f8e5500"
+    }
+  },
+  "engineering_native_without_trace": {
+    "observation": {
+      "test_input_hashes": {
+        "image-0.png": "f9252114bba8025f2a53bd9ad0558fb8325d92f17efd8ebf15573aa414afabc2",
+        "image-1.png": "575e24224f86cf4ddeb160b65c4f34b498d9cb4e276c5556caf540906bd4e0e1",
+        "image-2.png": "32a7a04c0c8455d3151dd890440ef4c66b4ea63df5a600633bc0217cdcc5e4aa"
+      },
+      "normal_chooser_submissions": 3,
+      "observed_results": [
+        {
+          "input": "image-0.png",
+          "text": "PAPER 719789",
+          "engine_display": [
+            "Tesseract (eng)"
+          ],
+          "previous_text_absent": true,
+          "source_line_selected": true
+        },
+        {
+          "input": "image-1.png",
+          "text": "LOCAL 271571",
+          "engine_display": [
+            "Tesseract (eng)"
+          ],
+          "previous_text_absent": true,
+          "source_line_selected": true
+        },
+        {
+          "input": "image-2.png",
+          "text": "",
+          "engine_display": [
+            "Tesseract (eng)"
+          ],
+          "previous_text_absent": true,
+          "source_line_selected": false
+        }
+      ],
+      "screen_checks": [],
+      "engineering_space_before": {
+        "observation_count": 0,
+        "store_closed": true
+      },
+      "process_exit_when_observed": null,
+      "window_listed": true,
+      "screenshots": {
+        "startup.png": 0,
+        "image-0.png": 0,
+        "image-1.png": 0,
+        "image-2.png": 0
+      },
+      "cleared": true,
+      "status": "NATIVE_WINDOW_THREE_IMAGES_RECOGNIZED",
+      "observed_ocr_children": [],
+      "final_process_exit": 0,
+      "engineering_space_after": {
+        "observation_count": 0,
+        "store_closed": true
+      }
+    },
+    "launch": {
+      "started_bangkok": "2026-12-04T14:48:55+07:00",
+      "ended_bangkok": "2026-12-04T14:49:10+07:00",
+      "exit": 0,
+      "binary_sha256": "130f033293c3878eb9f645c9e444f83862e6cb05414b70eae1b4cfc83b2394c3"
+    }
+  },
+  "engineering_native_with_execve": {
+    "observation": {
+      "test_input_hashes": {
+        "image-0.png": "f9252114bba8025f2a53bd9ad0558fb8325d92f17efd8ebf15573aa414afabc2",
+        "image-1.png": "575e24224f86cf4ddeb160b65c4f34b498d9cb4e276c5556caf540906bd4e0e1",
+        "image-2.png": "32a7a04c0c8455d3151dd890440ef4c66b4ea63df5a600633bc0217cdcc5e4aa"
+      },
+      "normal_chooser_submissions": 3,
+      "observed_results": [
+        {
+          "input": "image-0.png",
+          "text": "PAPER 719789",
+          "engine_display": [
+            "Tesseract (eng)"
+          ],
+          "previous_text_absent": true,
+          "source_line_selected": true,
+          "ocr_exec": [
+            "161   execve(\"/usr/bin/tesseract\", [\"/usr/bin/tesseract\", \"stdin\", \"stdout\", \"-l\", \"eng\", \"--psm\", \"6\", \"-c\", \"tessedit_create_tsv=1\"], 0x7f9128001420 /* 2 vars */) = 0"
+          ]
+        },
+        {
+          "input": "image-1.png",
+          "text": "LOCAL 271571",
+          "engine_display": [
+            "Tesseract (eng)"
+          ],
+          "previous_text_absent": true,
+          "source_line_selected": true,
+          "ocr_exec": [
+            "175   execve(\"/usr/bin/tesseract\", [\"/usr/bin/tesseract\", \"stdin\", \"stdout\", \"-l\", \"eng\", \"--psm\", \"6\", \"-c\", \"tessedit_create_tsv=1\"], 0x7f9128000db0 /* 2 vars */) = 0"
+          ]
+        },
+        {
+          "input": "image-2.png",
+          "text": "",
+          "engine_display": [
+            "Tesseract (eng)"
+          ],
+          "previous_text_absent": true,
+          "source_line_selected": false,
+          "ocr_exec": [
+            "193   execve(\"/usr/bin/tesseract\", [\"/usr/bin/tesseract\", \"stdin\", \"stdout\", \"-l\", \"eng\", \"--psm\", \"6\", \"-c\", \"tessedit_create_tsv=1\"], 0x7f9128001190 /* 2 vars */) = 0"
+          ]
+        }
+      ],
+      "screen_checks": [],
+      "engineering_space_before": {
+        "observation_count": 0,
+        "store_closed": true
+      },
+      "process_exit_when_observed": null,
+      "window_listed": true,
+      "screenshots": {
+        "startup.png": 0,
+        "image-0.png": 0,
+        "image-1.png": 0,
+        "image-2.png": 0
+      },
+      "cleared": true,
+      "status": "NATIVE_WINDOW_THREE_IMAGES_RECOGNIZED",
+      "final_process_exit": 0,
+      "engineering_space_after": {
+        "observation_count": 0,
+        "store_closed": true
+      }
+    },
+    "launch": {
+      "started_bangkok": "2026-12-04T14:50:17+07:00",
+      "ended_bangkok": "2026-12-04T14:50:42+07:00",
+      "exit": 0,
+      "binary_sha256": "130f033293c3878eb9f645c9e444f83862e6cb05414b70eae1b4cfc83b2394c3"
+    }
+  },
+  "intermediate_harness_outcomes": [
+    {
+      "run": "window-02",
+      "status": "File chooser remained open after typing with no focused window. Zero confirmed PNG submissions. Empty store check before and after returned zero."
+    },
+    {
+      "run": "window-03",
+      "status": "Three PNGs recognized after targeting the chooser window."
+    },
+    {
+      "run": "window-04",
+      "status": "Native untraced GUI passed on the recovered export. The optional short-process sampler did not record child execution."
+    },
+    {
+      "run": "window-05",
+      "status": "Sources showed the space still opening when the traced harness first looked. A bounded wait for the ordinary import control was used for window-06."
+    }
+  ]
+}

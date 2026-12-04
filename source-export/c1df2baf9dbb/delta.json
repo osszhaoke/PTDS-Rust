@@ -1,0 +1,58 @@
+{
+  "previous_commit": "aeb546f7052262a96066c65ddcb728e0a9063718",
+  "previous_tree": "11f41803a27b882119c1e7e85a7808f71b5adb8e",
+  "previous_archive_sha256": "82cb1253864c3bcdb861b14abff753876fce2881f4110d99cfd56cfa15a4fb85",
+  "previous_manifest_sha256": "8f6ae2d3f71be1f5cc710f75e7f16fdc21778fa78745e8f41b98250aae943e3f",
+  "current": {
+    "commit": "c1df2baf9dbbe8dba489c3c95b4b45f103b75474",
+    "tree": "2fba99ba1ac5741676c17ff90b16ec712809eeb6",
+    "members": 457,
+    "member_bytes": 5511674,
+    "tar_bytes": 5877760,
+    "tar_sha256": "111c600c1753b67eb344c5b6748adf04277ed69236f769f7fec5db5213064038",
+    "manifest_sha256": "9eb4d869e3139af4b2a7222ad401b93eae92193bde09d443a31fd50b1572499f"
+  },
+  "members": 457,
+  "changed": [
+    {
+      "path": "crates/ptds-desktop/src/commands.rs",
+      "previous": {
+        "path": "crates/ptds-desktop/src/commands.rs",
+        "mode": "100644",
+        "git_blob": "867f68a310fc7d75b592c0a0bacd36fd69d5a3ce",
+        "bytes": 113959,
+        "sha256": "cd1b7017c4352fa28baaf18e80b30e94836b47483eb16fe0022051d0f771670e"
+      },
+      "current": {
+        "path": "crates/ptds-desktop/src/commands.rs",
+        "mode": "100644",
+        "git_blob": "cf6b01ad471d6cbeb1ba71db382db112248e1432",
+        "bytes": 113928,
+        "sha256": "0222264ce65688904816b62b03b29ac703e72ce0b41cb7c8d27c20573a666458"
+      }
+    },
+    {
+      "path": "crates/ptds-desktop/src/platform.rs",
+      "previous": {
+        "path": "crates/ptds-desktop/src/platform.rs",
+        "mode": "100644",
+        "git_blob": "52c37a56f4fded42b73a3acac6af727908f83531",
+        "bytes": 21646,
+        "sha256": "46c5a1bcd19bfcaf14f7b5efb29594d2359796a566bdfc90656464b135576f9f"
+      },
+      "current": {
+        "path": "crates/ptds-desktop/src/platform.rs",
+        "mode": "100644",
+        "git_blob": "8ef3ccad40013710d43f01a9574afe302cdcaf6b",
+        "bytes": 21706,
+        "sha256": "5b931d265eb3eb6100d427b319fa6280e8bf07cd81a816704de633f2183143dd"
+      }
+    }
+  ],
+  "unchanged_members": 455,
+  "membership_changes": 0,
+  "mode_changes": 0,
+  "archive_header_changes": "New root prefix and commit mtime for every tar member.",
+  "archive_member_bytes_change": 29,
+  "preflight_findings_and_scope_identical": true
+}

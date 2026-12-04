@@ -1,0 +1,39 @@
+{
+  "status": "WRITER_VERIFIED_PRIVATE_ONLY_PENDING_NEW_INDEPENDENT_VERDICT",
+  "timestamp_bangkok": "2026-12-04T14:47:05+07:00",
+  "repository": "osszhaoke/PTDS-Rust",
+  "candidate_ref": "candidate/0.3.0-preview.1",
+  "pull_request": 8,
+  "archive": {
+    "commit": "c1df2baf9dbbe8dba489c3c95b4b45f103b75474",
+    "tree": "2fba99ba1ac5741676c17ff90b16ec712809eeb6",
+    "members": 457,
+    "member_bytes": 5511674,
+    "tar_bytes": 5877760,
+    "tar_sha256": "111c600c1753b67eb344c5b6748adf04277ed69236f769f7fec5db5213064038",
+    "manifest_sha256": "9eb4d869e3139af4b2a7222ad401b93eae92193bde09d443a31fd50b1572499f"
+  },
+  "restore_proof": {
+    "local_private_git_tree": "2fba99ba1ac5741676c17ff90b16ec712809eeb6",
+    "recovered_byte_for_byte": true,
+    "files_checked_against_git": 457,
+    "manifest_sha256": "9eb4d869e3139af4b2a7222ad401b93eae92193bde09d443a31fd50b1572499f",
+    "recover_py_sha256": "3dbef0aa1e42967474c71b835c7bfd0df64f9130ce51a80b148461eea049ba37",
+    "delta_json_sha256": "8113e5fb501bf18a7e6a6d46117e6a53f0e5dcd62b5e8de219eb86b3245112d1",
+    "recipe_source_sha256": "a38d2916802ef254ba45565bc7e5adb081b51c130ce372511c323f8cd2997c71"
+  },
+  "private_recovery": {
+    "requirements": "Authorized clone with the source commit and immutable evidence commit, Git and Python 3, existing private output directory.",
+    "from_pinned_evidence": "Read manifest.json and recover.py from this same directory at the evidence commit named in the handoff.",
+    "rebuild": "python3 -B recover.py --repo <authorized-clone> --manifest manifest.json --restore <private-dir>/private-source.tar",
+    "check_existing": "python3 -B recover.py --repo <authorized-clone> --manifest manifest.json <private-dir>/private-source.tar",
+    "existing_files": "Pre-existing archive is checked. The recovery tool refuses replacement."
+  },
+  "previous_audited_archive": {
+    "commit": "aeb546f7052262a96066c65ddcb728e0a9063718",
+    "sha256": "82cb1253864c3bcdb861b14abff753876fce2881f4110d99cfd56cfa15a4fb85",
+    "unchanged": true
+  },
+  "engineering_evidence_path": "engineering/ocr/c1df2baf9dbb/index.json",
+  "owner_acceptance": "PENDING"
+}
