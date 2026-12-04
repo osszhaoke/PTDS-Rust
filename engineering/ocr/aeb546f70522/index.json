@@ -1,0 +1,237 @@
+{
+  "task": "PTDS-030 / R02 13H / developer-facing experimental OCR from audited private source",
+  "role": {
+    "writer": "6b0d6150-1f70-83ee-bffb-5072106030bb",
+    "verification": "CW01 author execution",
+    "independent_13h_OCR_audit": "NOT_RUN"
+  },
+  "started_bangkok": "2026-12-04T13:34:57+07:00",
+  "finished_bangkok": "2026-12-04T13:37:13+07:00",
+  "status": {
+    "exported_frontend_and_real_linux_reader_with_adapted_transport": "PASS",
+    "native_linux_desktop_build": "BLOCKED",
+    "native_tauri_window_and_registered_ipc": "NOT_RUN",
+    "mac_vision_or_packaged_app": "NOT_RUN",
+    "durability_in_real_product_store": "NOT_RUN",
+    "owner_product_acceptance": "PENDING"
+  },
+  "source": {
+    "repository": "osszhaoke/PTDS-Rust",
+    "branch": "candidate/0.3.0-preview.1",
+    "commit": "aeb546f7052262a96066c65ddcb728e0a9063718",
+    "tree": "11f41803a27b882119c1e7e85a7808f71b5adb8e",
+    "tar_sha256": "82cb1253864c3bcdb861b14abff753876fce2881f4110d99cfd56cfa15a4fb85",
+    "tar_bytes": 5877760,
+    "manifest_sha256": "8f6ae2d3f71be1f5cc710f75e7f16fdc21778fa78745e8f41b98250aae943e3f",
+    "verified_clean_tar_extraction_members": 457,
+    "original_tar_audit": {
+      "commit": "b9e26f7cb126a5469b451ad216bddcdc35dfc43f",
+      "path": "source-export/aeb546f70522/index.json",
+      "auditor_message": "msg_063bc0d709fc3d69016b124c1dcde087d0b36f3ae9bf753d16"
+    },
+    "entry_file_sha256": {
+      "README.md": "911a1d2a83375485e9bdfe8e6c994598f115459d0d536da707675ff7f8185f4f",
+      "docs/preview-quickstart.md": "36f7787bfa23fd5b35a7eec0f730950cd5f0677b10545821a9ec44b4ca63b007",
+      "desktop/index.html": "51f44b4fbbc90c04d22ab89dbcbfc1ae94dbde7ad8a88061e03547ad886c1607",
+      "desktop/src/main.ts": "c76339f35500ff857813bf4e6e77c2be616aac9e370f72f5f5e8d7507490b6f2",
+      "desktop/src/catalog_ui.ts": "00687c8cfdf417ec80794b7597eae83c9a0006de2913c3889f553f887794d625",
+      "desktop/src/sources_ui.ts": "7aab305eb72fbaeed0071144b3746fdd603772c05f5f9d245137e520772c9ddf",
+      "desktop/src/experimental_report.ts": "03f406d8e2ff560c7684d1b12d4c3e3760e1acb5641b60ba07c080c18532fafd",
+      "desktop/src/report_view.ts": "716ffc153f2001d6fe7f49582650779ecd6df50a93fc7d12dc4dfeeae99318ca",
+      "crates/ptds-desktop/src/main.rs": "df404de93a4e9976bcd3a45b76cba0727cd17af3214c9e1f1ffbc9500a874a73",
+      "crates/ptds-desktop/src/commands/ocr_preview.rs": "b362f0da561e96fc4d2ada7e972bbe6ee5a1daf04bd4abe4d1270bd0c478898e",
+      "crates/ptds-desktop/src/report_ocr.rs": "7d78e4b93868d8550fa76fbff7e9c618e589cec74dac5d06f27bc7be7d0076fc",
+      "crates/ptds-desktop/src/report_ocr_linux.rs": "441b398c919c5e6107c8da6a0915aad30cde40643edb94d7e90b7c83e92b5895",
+      "Cargo.lock": "17d7b0aba44869bcae58b38c64ab20d6be9144e54e61c52397c5c559af8aa8b2",
+      "rust-toolchain.toml": "d13306be0ecda81ce779baa290ffb417380d525928477f16200884b5169cca33"
+    }
+  },
+  "existing_evidence": {
+    "prior_frontend_and_linux_ocr_commit": "ac436b4c07a129de4d40e4460b192517d3821709",
+    "prior_11h_same_tar_work": [
+      "cargo build --locked --offline -p ptds-cli --features storage --bin ptds",
+      "cargo run --locked --offline -p ptds-cli --bin ptds -- validate examples/preview-steps.csv"
+    ],
+    "clean_unpack_reused": "11H run-01 source directory previously extracted from this exact tar. All 457 member paths, byte counts, SHA-256 and executable bits were rechecked before building.",
+    "fixture_source": {
+      "commit": "b9e26f7cb126a5469b451ad216bddcdc35dfc43f",
+      "path": "CW01_R02_OCR_REPLAY.zip",
+      "sha256": "9e7d3fad4ae821ba8b3752fb1f88336e6ceaff92a9d3d584e5a32e55d5c69db0"
+    }
+  },
+  "frontend": {
+    "typescript": "Version 5.9.3",
+    "frontend_files": 58,
+    "manifest_sha256": "daaaa68b6e7ae73dad880d7672af200015ae2c130c378cca866b62407e8ab10d",
+    "browser": "156.0.8078.79",
+    "entry": "unmodified desktop/index.html -> main.js -> Sources -> Files -> Import -> Report OCR (experimental) -> file chooser",
+    "rendering": "Chromium decoded the selected PNG and product canvas code formed the grayscale pixel packet.",
+    "simulated_parts": [
+      "host preferences, joint mode, ready synthetic space and empty previous-delivery read",
+      "transport in place of native Tauri IPC, forwarding actual binary pixels to the product reader"
+    ],
+    "page_errors": 0,
+    "external_requests": 0
+  },
+  "native_reader": {
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+    "reused_11h_locked_rlibs": {
+      "libserde-93ce4afa2efbe46e.rlib": "1959d533abdc494a7e0b3c98038b911b6e96c80afbdb0cf9a8903764cb567892",
+      "libserde_json-3c7eee4fdae7b744.rlib": "b40161405f157cca3f36c073d84b48e92066d6d689b1e598863b28deac10fd6c"
+    },
+    "test_driver_sha256": "43bb6315cc57af9dc36526c98f3c318416bc5636f016ba6cf97552e353e92257",
+    "binary_sha256": "c7c1c1af7bfdec284c4086f6d05e7a5ce2228979e36f984f41ba4f9b149278c1",
+    "product_functions": [
+      "report_ocr::unpack_request",
+      "report_ocr::recognize"
+    ],
+    "system_engine": "tesseract 5.5.0",
+    "binary_tesseract_sha256": "74b76a5b994adcc18be362bf64ed5118082b2401d5d9a35242e92fc4c62e2b4b",
+    "english_traineddata_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "successful_tesseract_execve": 3,
+    "inputs_and_results": [
+      {
+        "input": "image-0.png",
+        "filename": "same-report.png",
+        "png_sha256": "f9252114bba8025f2a53bd9ad0558fb8325d92f17efd8ebf15573aa414afabc2",
+        "grayscale_sha256": "cc08a711a8122471bfe7e3ced9c6a96db0c26471666bf75e79ec7b13802d829f",
+        "width": 840,
+        "height": 160,
+        "lines": [
+          {
+            "text": "PAPER 719789",
+            "bounds": [
+              369,
+              3125,
+              5620,
+              6063
+            ]
+          }
+        ],
+        "engine": "Tesseract (eng)",
+        "successful_tesseract_execs": 1,
+        "driver_exit": 0,
+        "visible_save_buttons": 0
+      },
+      {
+        "input": "image-1.png",
+        "filename": "same-report.png",
+        "png_sha256": "575e24224f86cf4ddeb160b65c4f34b498d9cb4e276c5556caf540906bd4e0e1",
+        "grayscale_sha256": "222c3cde1dc78f012a7f1576143aef292cce9f045b01e7c00a3b97280b65d086",
+        "width": 840,
+        "height": 160,
+        "lines": [
+          {
+            "text": "LOCAL 271571",
+            "bounds": [
+              369,
+              3125,
+              5679,
+              6063
+            ]
+          }
+        ],
+        "engine": "Tesseract (eng)",
+        "successful_tesseract_execs": 1,
+        "driver_exit": 0,
+        "visible_save_buttons": 0
+      },
+      {
+        "input": "image-2.png",
+        "filename": "same-report.png",
+        "png_sha256": "32a7a04c0c8455d3151dd890440ef4c66b4ea63df5a600633bc0217cdcc5e4aa",
+        "grayscale_sha256": "835ea0624b17ca26e888d28edecc5976b5b26ef01a1bf8a0a3a4f09deb292dd8",
+        "width": 840,
+        "height": 160,
+        "lines": [],
+        "engine": "Tesseract (eng)",
+        "successful_tesseract_execs": 1,
+        "driver_exit": 0,
+        "visible_save_buttons": 0
+      }
+    ]
+  },
+  "preview_state": {
+    "per_text_image": "Recognized text and position drawn; local review checkbox toggled.",
+    "visible_save_buttons_each_image": [
+      0,
+      0,
+      0
+    ],
+    "actions": [
+      "leave and re-enter discarded the first preview",
+      "reload and re-enter discarded the second preview",
+      "clear removed blank source canvas and result"
+    ],
+    "empty_origin_storage_before_after": true,
+    "store_mutation_requests": 0,
+    "real_product_store_attached": false
+  },
+  "full_native_linux": {
+    "command": [
+      "/toolchain/bin/cargo",
+      "build",
+      "--locked",
+      "--offline",
+      "-p",
+      "ptds-desktop",
+      "--bin",
+      "ptds-desktop",
+      "-j",
+      "2"
+    ],
+    "exit": 101,
+    "first_stop": "error: failed to download `adler2 v2.0.1`\n\nCaused by:\n  attempting to make an HTTP request, but --offline was specified",
+    "locked_missing_package": {
+      "name": "adler2",
+      "version": "2.0.1",
+      "checksum": "320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa"
+    },
+    "pkg_config_unresolved": [
+      "gtk+-3.0",
+      "webkit2gtk-4.1",
+      "javascriptcoregtk-4.1",
+      "libsoup-3.0"
+    ],
+    "evidence": "commands.json",
+    "resume": "Use an engineering environment with the exact desktop crate closure, GTK 3 and WebKitGTK 4.1 development packages, then repeat the native window and IPC path."
+  },
+  "files": {
+    "commands.json": {
+      "bytes": 4473,
+      "sha256": "0be30886d630ed98a39b851e143b61b62f92ea2c5f1693627ad157a243226831"
+    },
+    "replay/README.md": {
+      "bytes": 2411,
+      "sha256": "4c161df0cf2ed76c126172b9ba794c288c1aa893de4faa14721d31d5d232597c"
+    },
+    "replay/recognize.rs": {
+      "bytes": 600,
+      "sha256": "43bb6315cc57af9dc36526c98f3c318416bc5636f016ba6cf97552e353e92257"
+    },
+    "replay/ui.py": {
+      "bytes": 9892,
+      "sha256": "43282ebed0a4ace68031b32434b2d8faff3cee64618b81c1303c39b8fdf5402f"
+    },
+    "run/exec-1.log": {
+      "bytes": 394,
+      "sha256": "ed32b6d499100568ad23783c07b0a13669b2f7cd57d386f7ac250cf87a52d050"
+    },
+    "run/exec-2.log": {
+      "bytes": 394,
+      "sha256": "3bf0fe7d23b4f7f2b6456a47e43b3d36055521971f73269a3f872e717433a38f"
+    },
+    "run/exec-3.log": {
+      "bytes": 394,
+      "sha256": "eeeb533b443010b3c1b2880baa7b56d9eb0a1518ba5aee0c1133fb0095b495b5"
+    },
+    "run/preview.png": {
+      "bytes": 75032,
+      "sha256": "d08298c9eb81af111d9e42d52a6aaa731f8416501080895cb575615f3c0af468"
+    },
+    "run/result.json": {
+      "bytes": 5966,
+      "sha256": "f210331188adf142a1b79fc712d3caa6db6a4b669621182b3dfa9ba78bd7ea94"
+    }
+  }
+}

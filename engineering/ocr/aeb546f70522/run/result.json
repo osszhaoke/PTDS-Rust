@@ -1,0 +1,273 @@
+{
+  "status": "PASS",
+  "browser": "156.0.8078.79",
+  "route_checks": [
+    "served the exported index.html and main.js; Sources -> Files -> Import -> Report OCR",
+    "leave and re-enter discarded the first preview",
+    "reload and re-enter discarded the second preview"
+  ],
+  "file_selections": [
+    {
+      "fixture": "image-0.png",
+      "png_sha256": "f9252114bba8025f2a53bd9ad0558fb8325d92f17efd8ebf15573aa414afabc2",
+      "picker_filename": "same-report.png",
+      "expected": "PAPER 719789",
+      "save_buttons": 0,
+      "rendered_text": "PAPER 719789",
+      "source_location_highlight": true,
+      "review_check_is_window_local": true
+    },
+    {
+      "fixture": "image-1.png",
+      "png_sha256": "575e24224f86cf4ddeb160b65c4f34b498d9cb4e276c5556caf540906bd4e0e1",
+      "picker_filename": "same-report.png",
+      "expected": "LOCAL 271571",
+      "save_buttons": 0,
+      "rendered_text": "LOCAL 271571",
+      "source_location_highlight": true,
+      "review_check_is_window_local": true
+    },
+    {
+      "fixture": "image-2.png",
+      "png_sha256": "32a7a04c0c8455d3151dd890440ef4c66b4ea63df5a600633bc0217cdcc5e4aa",
+      "picker_filename": "same-report.png",
+      "expected": "",
+      "save_buttons": 0,
+      "rendered_text": "",
+      "blank_no_text_notice": true,
+      "cleared": true
+    }
+  ],
+  "native": [
+    {
+      "width": 840,
+      "height": 160,
+      "grayscale_sha256": "cc08a711a8122471bfe7e3ced9c6a96db0c26471666bf75e79ec7b13802d829f",
+      "engine_execs": 1,
+      "argv": [
+        "/usr/bin/tesseract",
+        "stdin",
+        "stdout",
+        "-l",
+        "eng",
+        "--psm",
+        "6",
+        "-c",
+        "tessedit_create_tsv=1"
+      ],
+      "driver_exit": 0,
+      "result": {
+        "engine": "Tesseract (eng)",
+        "lines": [
+          {
+            "text": "PAPER 719789",
+            "bounds": [
+              369,
+              3125,
+              5620,
+              6063
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "width": 840,
+      "height": 160,
+      "grayscale_sha256": "222c3cde1dc78f012a7f1576143aef292cce9f045b01e7c00a3b97280b65d086",
+      "engine_execs": 1,
+      "argv": [
+        "/usr/bin/tesseract",
+        "stdin",
+        "stdout",
+        "-l",
+        "eng",
+        "--psm",
+        "6",
+        "-c",
+        "tessedit_create_tsv=1"
+      ],
+      "driver_exit": 0,
+      "result": {
+        "engine": "Tesseract (eng)",
+        "lines": [
+          {
+            "text": "LOCAL 271571",
+            "bounds": [
+              369,
+              3125,
+              5679,
+              6063
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "width": 840,
+      "height": 160,
+      "grayscale_sha256": "835ea0624b17ca26e888d28edecc5976b5b26ef01a1bf8a0a3a4f09deb292dd8",
+      "engine_execs": 1,
+      "argv": [
+        "/usr/bin/tesseract",
+        "stdin",
+        "stdout",
+        "-l",
+        "eng",
+        "--psm",
+        "6",
+        "-c",
+        "tessedit_create_tsv=1"
+      ],
+      "driver_exit": 0,
+      "result": {
+        "engine": "Tesseract (eng)",
+        "lines": []
+      }
+    }
+  ],
+  "host_calls": [
+    {
+      "name": "ui_language",
+      "action": null
+    },
+    {
+      "name": "joint_mode",
+      "action": null
+    },
+    {
+      "name": "ui_theme",
+      "action": null
+    },
+    {
+      "name": "ui_mode",
+      "action": null
+    },
+    {
+      "name": "connect_state",
+      "action": null
+    },
+    {
+      "name": "connect_action",
+      "action": "CATALOG_DELIVERY"
+    },
+    {
+      "name": "connect_state",
+      "action": null
+    },
+    {
+      "name": "report_ocr_pixels",
+      "action": null
+    },
+    {
+      "name": "connect_state",
+      "action": null
+    },
+    {
+      "name": "connect_state",
+      "action": null
+    },
+    {
+      "name": "report_ocr_pixels",
+      "action": null
+    },
+    {
+      "name": "ui_language",
+      "action": null
+    },
+    {
+      "name": "joint_mode",
+      "action": null
+    },
+    {
+      "name": "ui_theme",
+      "action": null
+    },
+    {
+      "name": "ui_mode",
+      "action": null
+    },
+    {
+      "name": "connect_state",
+      "action": null
+    },
+    {
+      "name": "connect_action",
+      "action": "CATALOG_DELIVERY"
+    },
+    {
+      "name": "connect_state",
+      "action": null
+    },
+    {
+      "name": "report_ocr_pixels",
+      "action": null
+    }
+  ],
+  "store_mutating_calls": 0,
+  "product_store_connected": false,
+  "origin_storage_names_before": {
+    "local": [],
+    "session": [],
+    "indexedDB": []
+  },
+  "origin_storage_names_after": {
+    "local": [],
+    "session": [],
+    "indexedDB": []
+  },
+  "external_browser_requests": [],
+  "page_errors": [],
+  "served_assets": [
+    "analysis_cards.js",
+    "catalog_common.js",
+    "catalog_delivery.js",
+    "catalog_files.js",
+    "catalog_table.js",
+    "catalog_ui.js",
+    "confirmations.js",
+    "connection_info.js",
+    "contract.js",
+    "day_receipts.js",
+    "device_fields.js",
+    "device_inventory.js",
+    "device_picker.js",
+    "device_readings.js",
+    "device_regions.js",
+    "device_saves.js",
+    "device_sections.js",
+    "device_setup.js",
+    "eight_sleep.js",
+    "eight_sleep_catalog.js",
+    "experimental_report.js",
+    "garmin_personal.js",
+    "history_start.js",
+    "i18n.js",
+    "index.html",
+    "interface_mode.js",
+    "joint_acceptance.js",
+    "main.js",
+    "manual_form.js",
+    "manual_time.js",
+    "measurement_display.js",
+    "medical_adoption.js",
+    "medical_preview.js",
+    "medical_results.js",
+    "observation_domain.js",
+    "personal_comparison.js",
+    "receipt_labels.js",
+    "receipt_view.js",
+    "report_mark.js",
+    "report_view.js",
+    "retained_field.js",
+    "source_dictionary_data.js",
+    "source_dictionary_view.js",
+    "source_readiness.js",
+    "source_status.js",
+    "sources_ui.js",
+    "styles.css",
+    "sync_feedback.js",
+    "theme.js",
+    "whoop_config.js"
+  ]
+}

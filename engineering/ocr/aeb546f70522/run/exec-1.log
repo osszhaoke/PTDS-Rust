@@ -1,0 +1,3 @@
+139   execve("/recognize", ["/recognize"], 0x7ffefc632130 /* 5 vars */) = 0
+140   execve("/usr/bin/tesseract", ["/usr/bin/tesseract", "stdin", "stdout", "-l", "eng", "--psm", "6", "-c", "tessedit_create_tsv=1"], 0x562d149f7520 /* 2 vars */) = 0
+142   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=140, si_uid=1000, si_status=0, si_utime=9 /* 0.09 s */, si_stime=6 /* 0.06 s */} ---

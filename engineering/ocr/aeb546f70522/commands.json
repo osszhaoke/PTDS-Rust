@@ -1,0 +1,118 @@
+{
+  "typescript_from_export": {
+    "argv_inside_isolation": [
+      "/node",
+      "/typescript/bin/tsc",
+      "-p",
+      "/input/desktop/tsconfig.json",
+      "--outDir",
+      "/assets"
+    ],
+    "exit": 0,
+    "start_bangkok": "2026-12-04T13:34:57+07:00",
+    "end_bangkok": "2026-12-04T13:35:00+07:00",
+    "stdout": "",
+    "stderr": ""
+  },
+  "rust_driver_first_attempt": {
+    "argv_inside_isolation": [
+      "/toolchain/bin/rustc",
+      "--edition=2024",
+      "--crate-name",
+      "cw01_13h_ocr",
+      "/driver.rs",
+      "-L",
+      "dependency=/deps",
+      "--extern",
+      "serde=/deps/libserde-93ce4afa2efbe46e.rlib",
+      "--extern",
+      "serde_json=/deps/libserde_json-3c7eee4fdae7b744.rlib",
+      "-o",
+      "/out/recognize"
+    ],
+    "exit": 1,
+    "start_bangkok": "2026-12-04T13:35:00+07:00",
+    "end_bangkok": "2026-12-04T13:35:00+07:00",
+    "stdout": "",
+    "stderr": "error: linker `cc` not found\n  |\n  = note: No such file or directory (os error 2)\n\nerror: aborting due to 1 previous error\n\n"
+  },
+  "linker_recovery": "The initial sandbox omitted /etc/alternatives, which contains the cc symlink target. Mounted the existing system directory read-only and rebuilt the same source.",
+  "rust_driver_final": {
+    "argv_inside_isolation": [
+      "/toolchain/bin/rustc",
+      "--edition=2024",
+      "--crate-name",
+      "cw01_13h_ocr",
+      "/driver.rs",
+      "-L",
+      "dependency=/deps",
+      "--extern",
+      "serde=/deps/libserde-93ce4afa2efbe46e.rlib",
+      "--extern",
+      "serde_json=/deps/libserde_json-3c7eee4fdae7b744.rlib",
+      "-o",
+      "/out/recognize"
+    ],
+    "exit": 0,
+    "start_bangkok": "2026-12-04T13:35:38+07:00",
+    "end_bangkok": "2026-12-04T13:35:39+07:00",
+    "stdout": "",
+    "stderr": ""
+  },
+  "native_desktop_attempt": {
+    "argv_inside_isolation": [
+      "/toolchain/bin/cargo",
+      "build",
+      "--locked",
+      "--offline",
+      "-p",
+      "ptds-desktop",
+      "--bin",
+      "ptds-desktop",
+      "-j",
+      "2"
+    ],
+    "exit": 101,
+    "start_bangkok": "2026-12-04T13:35:38+07:00",
+    "end_bangkok": "2026-12-04T13:35:38+07:00",
+    "stdout": "",
+    "stderr": "error: failed to download `adler2 v2.0.1`\n\nCaused by:\n  attempting to make an HTTP request, but --offline was specified\n"
+  },
+  "desktop_system_pkg_config": {
+    "gtk+-3.0": {
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Package gtk+-3.0 was not found in the pkg-config search path.\nPerhaps you should add the directory containing `gtk+-3.0.pc'\nto the PKG_CONFIG_PATH environment variable\nPackage 'gtk+-3.0', required by 'virtual:world', not found"
+    },
+    "webkit2gtk-4.1": {
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Package webkit2gtk-4.1 was not found in the pkg-config search path.\nPerhaps you should add the directory containing `webkit2gtk-4.1.pc'\nto the PKG_CONFIG_PATH environment variable\nPackage 'webkit2gtk-4.1', required by 'virtual:world', not found"
+    },
+    "javascriptcoregtk-4.1": {
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Package javascriptcoregtk-4.1 was not found in the pkg-config search path.\nPerhaps you should add the directory containing `javascriptcoregtk-4.1.pc'\nto the PKG_CONFIG_PATH environment variable\nPackage 'javascriptcoregtk-4.1', required by 'virtual:world', not found"
+    },
+    "libsoup-3.0": {
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Package libsoup-3.0 was not found in the pkg-config search path.\nPerhaps you should add the directory containing `libsoup-3.0.pc'\nto the PKG_CONFIG_PATH environment variable\nPackage 'libsoup-3.0', required by 'virtual:world', not found"
+    }
+  },
+  "ocr_ui_run": {
+    "argv_inside_isolation": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "/check.py"
+    ],
+    "exit": 0,
+    "start_bangkok": "2026-12-04T13:37:10+07:00",
+    "end_bangkok": "2026-12-04T13:37:13+07:00",
+    "stdout": "{\"selections\": 3, \"readings\": [[\"PAPER 719789\"], [\"LOCAL 271571\"], []], \"tesseract_execs\": 3, \"store_mutating_calls\": 0, \"browser\": \"156.0.8078.79\"}\n",
+    "stderr": ""
+  },
+  "build_source_mount": "/input read-only",
+  "build_network": "separate namespace, no external network; Cargo offline and locked",
+  "browser_runtime": "unshared network namespace and disposable home, Chromium profile and tmpfs; app assets, input fixtures and Rust driver read-only; only receipts persist"
+}
