@@ -2486,7 +2486,7 @@ mod health7 {
         db
     }
 
-    // This fixture models a previously upgraded file. The production upgrader remains denied.
+    // This fixture models a previously upgraded file. Its historical grant cannot authorize a new upgrade.
     // The isolated database uses fictional credentials and grants; only DDL is taken from
     // another, independently created synthetic Store. No data or account rows are copied.
     fn existing_health_schema_fixture(
@@ -2504,7 +2504,7 @@ mod health7 {
         let app_id: i64 = reference.pragma_query_value(None, "application_id", |r| r.get(0)).unwrap();
         drop(reference);
         assert!(!triggers.is_empty());
-        assert_eq!(service.health9_upgrade(&mut Yes, clock, clock).unwrap_err().code, "HEALTH7_BASE_NOT_ADMITTED");
+        assert_eq!(service.health9_upgrade(&mut Yes, clock, clock).unwrap_err().code, "HEALTH7_BASIS");
         let mut db = fixture_database(path, vault);
         let revision: i64 = db.query_row("SELECT data_revision FROM space", [], |r| r.get(0)).unwrap();
         let payload = serde_json::json!({"from_schema":"8","schema":"9","contract":"0.10.0","data_revision":revision.to_string(),
@@ -2590,7 +2590,9 @@ mod health7 {
         g.space=context.space.clone();g.principal=context.principal.clone();g.branch=context.branch.clone();g.epoch=context.epoch.clone();
         grant.signature=hex(key.sign(&canonical::bytes(&canonical::value(g).unwrap()).unwrap()).as_ref());
         let raw=serde_json::to_vec(&grant).unwrap();
-        assert_eq!(service.health7_install(&raw,false,&mut Yes,&host,&host).unwrap_err().code,"HEALTH7_BASE_NOT_ADMITTED");
+        base.check_health_profile().unwrap();
+        assert_eq!(service.health7_install(&raw,false,&mut Yes,&host,&host).unwrap_err().code,"HEALTH7_BASIS");
+        assert!(service.flow.store.health7_installed(&service.flow.session,&host.utc()).unwrap().is_none());
         // Model the control that an earlier reader already committed, just as
         // existing_health_schema_fixture below models its historical v9 migration.
         let historical=ptds_app::connect_contract::Health7Control{format:"PTDS-HEALTH7-CONTROL/1".into(),

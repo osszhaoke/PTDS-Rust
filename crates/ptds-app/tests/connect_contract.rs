@@ -31,6 +31,50 @@ fn fixture() -> (SignedRelease, Vec<u8>) {
 }
 
 #[test]
+fn health7_check_basis_and_base_profile_refusals() {
+    let data: serde_json::Value = serde_json::from_str(include_str!(
+        "../../../tests/fixtures/connect/oura-health-7d-v1.json"
+    )).unwrap();
+    let signed = &data["signed"];
+    let historical: SignedHealth7Grant = serde_json::from_str(signed["grant_file"].as_str().unwrap()).unwrap();
+    let mut grant = historical.grant;
+    let now = 1_794_528_000;
+    let key = Ed25519KeyPair::from_seed_unchecked(&[37; 32]).unwrap();
+    let moi = RuntimeAdmission::engineering(
+        signed["base_file"].as_str().unwrap().as_bytes(), key.public_key().as_ref(), &grant.installation, now,
+    ).unwrap();
+    let (release, public) = fixture();
+    let non_moi = RuntimeAdmission::engineering(
+        &serde_json::to_vec(&release).unwrap(), &public, &grant.installation, now,
+    ).unwrap();
+    let verify = |g: &Health7Grant| {
+        let bytes = canonical::bytes(&canonical::value(g).unwrap()).unwrap();
+        let signed = SignedHealth7Grant { grant: g.clone(), signature: hex(key.sign(&bytes).as_ref()) };
+        VerifiedHealth7Grant::verify(&serde_json::to_vec(&signed).unwrap(), &moi).unwrap()
+    };
+
+    let historical_rights = grant.rights.clone();
+    // Remove the SAVE bases alone. The legacy CHECK reference is still inadmissible.
+    grant.rights = Health7Rights {
+        check_basis: historical_rights.check_basis.clone(),
+        values_basis: None, raw_pages_basis: None, revisions_basis: None,
+        deletion_basis: None, date_boundary_basis: None,
+    };
+    assert_eq!(grant.check_only().unwrap_err().code, "HEALTH7_BASIS");
+
+    grant.rights.check_basis = format!("PTDS/HEALTH7-CHECK/1:{}:{}", "1".repeat(32),
+                                       canonical::sha256(b"synthetic CHECK decision"));
+    verify(&grant).current(&moi, now).unwrap();
+
+    // Reintroduce the historical SAVE bases while keeping the valid CHECK reference.
+    grant.rights = Health7Rights { check_basis: grant.rights.check_basis, ..historical_rights };
+    let mixed = verify(&grant);
+    assert_eq!(mixed.current(&moi, now).unwrap_err().code, "HEALTH7_BASIS");
+    // At revalidation the base profile is checked before the grant's scope.
+    assert_eq!(mixed.current(&non_moi, now).unwrap_err().code, "HEALTH7_BASE_NOT_ADMITTED");
+}
+
+#[test]
 fn health7_signed_domain_and_base_identities_are_separate() {
     // Disposable, explicitly public engineering seed, never a production root.
     let key=Ed25519KeyPair::from_seed_unchecked(&[37u8;32]).unwrap();
