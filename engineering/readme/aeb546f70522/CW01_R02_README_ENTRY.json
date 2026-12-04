@@ -1,0 +1,120 @@
+{
+  "task": "PTDS-030-CONVERGENCE-R02-20261204 / 11H README core build and CSV validation",
+  "role": "CW01 author execution",
+  "started_bangkok": "2026-12-04T11:06:42+07:00",
+  "status": "PASS",
+  "commit": "aeb546f7052262a96066c65ddcb728e0a9063718",
+  "tree": "11f41803a27b882119c1e7e85a7808f71b5adb8e",
+  "archive": {
+    "path": "/workspace/PTDS-030-CW01/exports/aeb546f7052262a96066c65ddcb728e0a9063718/private-source.tar",
+    "bytes": 5877760,
+    "sha256": "82cb1253864c3bcdb861b14abff753876fce2881f4110d99cfd56cfa15a4fb85",
+    "manifest_sha256": "8f6ae2d3f71be1f5cc710f75e7f16fdc21778fa78745e8f41b98250aae943e3f",
+    "members_verified_on_disk": 457
+  },
+  "source_root_host": "/workspace/PTDS-030-CW01/isolated-output/11H-export-readme/run-01/source/ptds-aeb546f70522",
+  "guest_working_directory": "/input",
+  "source_mount": "read-only",
+  "private_workspace_and_git_visible_in_guest": false,
+  "target_initial_entries": 0,
+  "registry_src_initial_entries": 0,
+  "cache": "Only the preseeded public registry index and crate archives were bound read-only. Cargo unpacked sources in the run's own directory.",
+  "cargo_lock_sha256": "17d7b0aba44869bcae58b38c64ab20d6be9144e54e61c52397c5c559af8aa8b2",
+  "readme_sha256": "911a1d2a83375485e9bdfe8e6c994598f115459d0d536da707675ff7f8185f4f",
+  "sample": {
+    "path": "examples/preview-steps.csv",
+    "bytes": 104,
+    "sha256": "c78ea8356e922be0285fe17367a7ca20d486addc21bac36d20f095c8f6b07d8e",
+    "input_rows": [
+      {
+        "metric": "Steps",
+        "value": "1200",
+        "unit": "count",
+        "date": "2026-11-01",
+        "utc_offset": "+07:00"
+      },
+      {
+        "metric": "Steps",
+        "value": "2300",
+        "unit": "count",
+        "date": "2026-11-02",
+        "utc_offset": "+07:00"
+      }
+    ]
+  },
+  "toolchain": {
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)"
+  },
+  "cargo_config": {
+    "net": {
+      "offline": true
+    },
+    "build": {
+      "jobs": 4
+    }
+  },
+  "network": "isolated by bwrap --unshare-all; Cargo offline",
+  "environment": {
+    "PATH": "/toolchain/bin:/usr/bin:/bin",
+    "RUSTC": "/toolchain/bin/rustc",
+    "RUSTDOC": "/toolchain/bin/rustdoc",
+    "HOME": "/out/home",
+    "LANG": "C.UTF-8",
+    "TMPDIR": "/tmp",
+    "CARGO_HOME": "/cargo",
+    "CARGO_NET_OFFLINE": "true",
+    "CARGO_TARGET_DIR": "/out/target",
+    "CARGO_INCREMENTAL": "0"
+  },
+  "commands": [
+    {
+      "step": "build",
+      "readme_line": 22,
+      "command": "cargo build --locked --offline -p ptds-cli --features storage --bin ptds",
+      "started_bangkok": "2026-12-04T11:06:42+07:00",
+      "ended_bangkok": "2026-12-04T11:07:16+07:00",
+      "exit": 0,
+      "stdout": "build.stdout",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "build.stderr",
+      "stderr_sha256": "9d9b0120c0ad629995683aa041d6ad3fb21df84386ac2c9381bfcc965d9d8b11",
+      "ptds_binary_bytes": 88723064,
+      "ptds_binary_sha256": "a71d49cf934218277eea6b60db6dba16871d8766754cfa5eb822e8a2c29b8bd9"
+    },
+    {
+      "step": "validate",
+      "readme_line": 23,
+      "command": "cargo run --locked --offline -p ptds-cli --bin ptds -- validate examples/preview-steps.csv",
+      "started_bangkok": "2026-12-04T11:07:16+07:00",
+      "ended_bangkok": "2026-12-04T11:07:16+07:00",
+      "exit": 0,
+      "stdout": "validate.stdout",
+      "stdout_sha256": "293028e0b8c8fd5683bb204a0b653a0812efcfe75c9e30e5aaa38d2ef2047773",
+      "stderr": "validate.stderr",
+      "stderr_sha256": "aa7758e40d7f14a525757339a300a564df267875e24c1ce73723b9531774e76b",
+      "ptds_binary_bytes": 29828552,
+      "ptds_binary_sha256": "b9bdb83a7d377ec218505b29a7f0ea41b333ca320add044a847e56e2492fe663"
+    }
+  ],
+  "independent_archive_audit": "separate scope",
+  "validation_stdout": {
+    "nature": "SYNTHETIC",
+    "records": "2",
+    "status": "VALID"
+  },
+  "ended_bangkok": "2026-12-04T11:07:16+07:00",
+  "run_result_sha256": "82f91d43a81312b5996fa7de903496a9e56d85796a936beca960fcd01e44604b",
+  "raw_run_result_and_logs_host": "/workspace/PTDS-030-CW01/evidence/11H-export-readme/run-01",
+  "verification_kind": "CW01 Linux author execution of the README in the exact 457-file tar",
+  "previous_archive_evidence": "https://github.com/osszhaoke/PTDS-Rust/blob/e2bd38fa9ef468147bcaabddb85b85e03799ba4a/source-export/aeb546f70522/index.json",
+  "after_execution": {
+    "input_members_still_byte_identical": 457,
+    "stdout_stderr_records_hash_checked": 4
+  },
+  "nonfatal_build_diagnostics": {
+    "distinct_dead_code_warnings": 4,
+    "bin_repeats_three_of_library_warnings": true
+  },
+  "evidence_boundary": "The command at line 23 validates the two synthetic CSV rows using default features. The separate line 22 build enables storage. This receipt covers the two README commands. It carries no new storage runtime test, 22-command acceptance run, Mac result, independent Auditor verdict or Owner acceptance."
+}
