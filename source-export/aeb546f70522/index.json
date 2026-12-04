@@ -1,6 +1,6 @@
 {
   "task": "PTDS-030 / R02 10H exact private candidate source archive",
-  "status": "WRITER_VERIFIED_PENDING_INDEPENDENT_REVIEW",
+  "status": "PRIVATE_SOURCE_TAR_INDEPENDENTLY_VERIFIED",
   "created_bangkok": "2026-12-04T10:29:47+07:00",
   "source": {
     "repository": "osszhaoke/PTDS-Rust",
@@ -452,8 +452,67 @@
   "boundaries": {
     "08H_configuration": "Separate e23a2d17 private review option; Owner decision pending. No overlay.",
     "08H_option_commit": "e23a2d174671fd1dcb64555b3ecfdcb338f564f3",
-    "independent_audit_of_this_tar": "PENDING",
+    "independent_audit_of_this_tar": "DONE",
     "owner_product_acceptance": "PENDING",
     "mac_product_runs_or_signing_this_scope": "NOT_RUN"
+  },
+  "independent_archive_audit": {
+    "status": "DONE",
+    "scope": "11H private candidate source tar",
+    "auditor_receipt": {
+      "session": "01a1f494-e542-76a0-9322-8432a7a9cb0f",
+      "turn": "01a23f77-cbe4-7f43-94a3-967c6f917b1e",
+      "message": "msg_063bc0d709fc3d69016b124c1dcde087d0b36f3ae9bf753d16"
+    },
+    "source_commit": "aeb546f7052262a96066c65ddcb728e0a9063718",
+    "source_tree": "11f41803a27b882119c1e7e85a7808f71b5adb8e",
+    "members_verified": 457,
+    "total_members": 457,
+    "method": "Auditor compared each member and reconstructed the complete tar in memory.",
+    "reconstructed_tar_bytes": 5877760,
+    "reconstructed_tar_sha256": "82cb1253864c3bcdb861b14abff753876fce2881f4110d99cfd56cfa15a4fb85",
+    "index_cited_by_auditor": {
+      "commit": "e2bd38fa9ef468147bcaabddb85b85e03799ba4a",
+      "path": "source-export/aeb546f70522/index.json",
+      "blob": "6b2231086acd1e7c39b0eecfab5270cfa91912fe",
+      "bytes": 17898,
+      "sha256": "581ef3f51e931334517b9d63ef259c6255a0ac30029147b50deb9be4c9069501"
+    },
+    "recorded_by": {
+      "session": "6b0d6150-1f70-83ee-bffb-5072106030bb",
+      "recorded_at_bangkok": "2026-12-04T13:06:34+07:00",
+      "requesting_session": "01a23ced-585f-7141-a2d8-870f2767ec23",
+      "request_receipt_turn": "01a23fa5-6fb5-7322-b059-1d575b255587",
+      "request_receipt_event": "fco_01a23fa5-6fb6-7011-b417-96027eceaf69"
+    }
+  },
+  "separate_verification": {
+    "batch": "12H",
+    "storage_evidence": {
+      "commit": "4f0d843b2740a731bd7c70ffbb9c3c0654cb1797",
+      "path": "engineering/storage/aeb546f70522/index.json",
+      "sha256": "546024cad7459b2476798af4e63e75f2ba5eaba169ec464bb2e8d9f7b3d72610"
+    },
+    "sqlcipher_store": {
+      "status": "PASS",
+      "scope": "separate two-process author harness over the exact 11H product libraries",
+      "verification": "CW01 author verification",
+      "confirmation": "ENGINEERING",
+      "human_confirmations": 0
+    },
+    "original_storage_cli": {
+      "status": "BLOCKED",
+      "operations": [
+        "validate",
+        "create"
+      ],
+      "reason": "PATH_NOT_ADMITTED",
+      "exit_code": 2
+    },
+    "mac_packaged_app": {
+      "status": "NOT_RUN",
+      "scope": "12H"
+    },
+    "owner_product_acceptance": "PENDING"
   }
 }
