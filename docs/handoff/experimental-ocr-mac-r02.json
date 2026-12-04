@@ -1,5 +1,19 @@
 {
   "schema": 1,
+  "current_macos_preview": {
+    "implementing_commit": "3d50099032f35622196a3f0100fd79d226e984d0",
+    "implementing_tree": "cde4c2a04b498a9e7ac74cfd70e07ae8f0edc340",
+    "source_sha256": {
+      "crates/ptds-desktop/src/report_ocr.rs": "7d78e4b93868d8550fa76fbff7e9c618e589cec74dac5d06f27bc7be7d0076fc",
+      "crates/ptds-desktop/src/commands/report_page.m": "872a34ad07375dd4afc930311544c5ec1115ccb87918a2f059617cc0d2d5fb90",
+      "crates/ptds-desktop/build.rs": "18b493a5296d5a65c839a8b4c548273163698472f1a8b3d4163bffa9cbd35118"
+    },
+    "route": "Rust passes the user's selected raster pixels through C ABI ptds_vision_lines to VNRecognizeTextRequest and VNImageRequestHandler. The Objective-C bridge is compiled into libptds_catalog_panel.a. Both Mac application editions link the OS Vision framework inside their own process.",
+    "package_requirements": "The target Mac supplies Vision, ImageIO and CoreGraphics. No separate OCR CLI, auxiliary executable, Python runtime or model weights are required for this route. Keep the signed C03 and historical 30013 worker inputs for their separate fallback and reproduction duties.",
+    "verification": "The packager checks linked system Vision and both recognition-class imports in the two signed Mach-O files. The link check is distinct from the signed interactive pixel/empty/cancel/source regression. The earlier 30017 desktop and sample both lack this framework linkage.",
+    "linux": "CW01 reported independently generated raster inputs with distinct readings and a blank control. Mac optical behavior and macOS privacy controls need a signed Apple Silicon run under the existing guard.",
+    "store": "New experimental recognition yields an unsaved optical preview for human review. Retain the separate safe persistence path and pre-existing reports."
+  },
   "candidate_source": "aab4e4d75cc4ed5fdf6c3332772120f204aab2e2",
   "seed_manifest_sha256": "30ba060c26676302ca8757faea705b2d26537433964255f5281b76cd2c9c7ae0",
   "sealed_resource_paths": [
@@ -180,7 +194,8 @@
       "Contents/Resources/report-runtime/models/{det,rec}/LICENSE",
       "Package notices and relocated-library notices listed by INDEX.json"
     ],
-    "license_status": "Models have matching Apache-2.0 license files in the sealed donor. Preserve per-distribution and native notices; public redistribution of the next artifact remains subject to the candidate-specific scan, review and Owner acceptance."
+    "license_status": "Models have matching Apache-2.0 license files in the sealed donor. Preserve per-distribution and native notices; public redistribution of the next artifact remains subject to the candidate-specific scan, review and Owner acceptance.",
+    "sealed_reference_scope": "These Python/Paddle resources belong to the signed reference worker and retained reproduction path. They are not dependencies of the in-process Vision route."
   },
   "call": {
     "relative_to": "outer app Contents/Resources/report-runtime (shared by nested Sample)",
@@ -227,6 +242,22 @@
     "reference_receipt_sha256": "2726fb8900b98356e44220ba065cbea10f5064ed3d4fd0167607cb701545525e",
     "archive_sha256": "2c280746e88e6ccbebbd313157814bb275a7debd1ed9f7b0fd185e76bcf0ccfc",
     "size_B": 44289001,
-    "reference_check": "Passed the actual original packager budget function, 743/743/225 cached files, allowance 1610612736 B; the larger OCR package must have its own guard budget. No Mac product was launched."
+    "reference_check": "Passed the actual original packager budget function, 743/743/225 cached files, allowance 1610612736 B; the larger OCR package must have its own guard budget. No Mac product was launched.",
+    "independent_input_set_sha256": "d4ea766d7a4529470a26adb7fbed8c4ceb533dc2f756e019d1e51f3d5a5960ee",
+    "mac_phase_resumption": "Two time-separated measurements above the 20 GiB work buffer and the actual stage allowance; never begin heavy work while the volume is still falling."
+  },
+  "cloud_delivery_review": {
+    "source_sha256": "f9b267633c5ae2e605b590eea698d8fbad1688f3cca803d27bac9c49be25352d",
+    "synthetic_link_controls": 5,
+    "legacy_30017_link_controls": {
+      "desktop": "SYSTEM_VISION_FRAMEWORK_MISSING",
+      "sample": "SYSTEM_VISION_FRAMEWORK_MISSING"
+    },
+    "zero_write_start_check": "CAPACITY_HOLD",
+    "reference_cache_counts": [
+      743,
+      743,
+      225
+    ]
   }
 }
