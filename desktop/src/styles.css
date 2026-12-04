@@ -281,3 +281,8 @@ aside {display:flex;flex-direction:column}
 .sr-only {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .brand-row {display:grid;grid-template-columns:minmax(6rem,1fr) auto;align-items:center}
 .brand-row small {grid-column:1/-1}
+
+.ocr-source { display: block; max-width: 100%; max-height: 70vh; width: auto; height: auto; object-fit: contain; }
+.ocr-comparison { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); align-items: start; gap: 1rem; }
+.ocr-comparison article { min-width: 0; }
+.ocr-comparison button { overflow-wrap: anywhere; }

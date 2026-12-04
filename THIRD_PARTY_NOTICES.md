@@ -9,6 +9,7 @@ The root LICENSE covers PTDS-owned code that PTDS has the right to license. The 
 | Database, encryption and connector libraries | `licenses/OURA_ADAPTER_NOTICES.md` preserves upstream attribution including rusqlite, libsqlite3-sys and SQLCipher. The locked SQLCipher source also contains nested SQLCipher and LibTomCrypt notices. |
 | Rust build inputs | `Cargo.lock` pins the registry archives. `inputs/public-dependencies.json` records original checksums and available license metadata. Binary notices follow the exact target and features built. |
 | Desktop compiler | `desktop/package-lock.json` pins Microsoft TypeScript 5.9.3 under Apache-2.0. It is a development tool. A redistributed compiler must retain its original notices. |
+| Experimental OCR | Mac uses Apple Vision, CoreGraphics and ImageIO supplied by the operating system. Linux uses the distribution's local Tesseract engine (Apache-2.0) and English traineddata. External engine and model distribution requires its own notice inventory. |
 
 For each executable, save the successful Cargo JSON build log and use the checked registry archives to collect upstream texts. Keep the resulting directory with that binary. Check separately packaged helpers, models, operating-system libraries and other external resources against the actual application inventory. The lockfile covers multiple targets.
 

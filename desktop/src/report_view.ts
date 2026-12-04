@@ -1,8 +1,8 @@
 import {medicalResults} from './medical_results.js';
 import {medicalPreview,medicalEvidence,type EvidenceSelection} from './medical_preview.js';
 import {last} from './catalog_common.js';
-import {readReport} from './report_progress.js';
-import {action,api,button,card,dom,field,group,label,pageHeader,shortReceipt,showError,stamp,t,type Asset} from './catalog_common.js';
+import {experimentalReport} from './experimental_report.js';
+import {action,button,card,dom,field,group,label,pageHeader,shortReceipt,showError,stamp,t,type Asset} from './catalog_common.js';
 import {submitCatalog} from './catalog_delivery.js';
 import {markOnPaper,type UserMark,type Box} from './report_mark.js';
 
@@ -37,20 +37,6 @@ function examDay(text:string):string{
   const iso=match[1]+'-'+match[2].padStart(2,'0')+'-'+match[3].padStart(2,'0');
   const millis=Date.parse(iso+'T00:00:00Z');
   return Number.isFinite(millis)&&new Date(millis).toISOString().slice(0,10)===iso?iso:'';
-}
-function baseReview(doc:Report):Review{
-  const texts:Record<string,string>={};
-  for(const p of doc.pages){
-    p.dates.forEach((d,i)=>{texts[p.number+'.dates.'+i]=d.raw});
-    p.notes.forEach((n,i)=>{texts[p.number+'.notes.'+i]=n.text});
-  }
-  const exams=doc.pages.flatMap(p=>p.dates.filter(d=>d.role==='exam'&&d.value).map(d=>examDay(d.value)));
-  return {texts,rows:doc.rows.map(row=>{
-    const local=doc.pages[Number(row.page)-1].dates.filter(d=>d.role==='exam'&&d.value).map(d=>examDay(d.value));
-    const choices=new Set(local.length?local:exams);
-    const day=choices.size===1?Array.from(choices)[0]:'';
-    return {key:row.key,included:true,fields:{...row.fields},exam_date:day};
-  })};
 }
 function dateGroups(container:HTMLElement){
   const entries=new Map<string,{node:HTMLDetailsElement;count:number}>();
@@ -106,63 +92,26 @@ function pageViewer(dest:HTMLElement,ref:ReadPage){
   };
 }
 export interface ReportEditor {render:()=>void;dispose:()=>void}
-// New selections wait for the signed preview's save and reopen verification.
-const PREVIEW_REPORT_IMPORT_ENABLED = false;
-
 export function createReportEditor(parent:HTMLElement,back:()=>void,open:Open,asset?:Asset):ReportEditor{
-  let reader:ReturnType<typeof readReport>|undefined;
-  let alive=true,busy=false,draft:Draft|undefined,doc=asset?.report?.document;
-  let reviewed:Review|undefined=asset?.report?.history[0]?structuredClone(asset.report.history[0].review):undefined;
+  if(!asset)return experimentalReport(parent,back);
+  return savedReportEditor(parent,back,open,asset);
+}
+function savedReportEditor(parent:HTMLElement,back:()=>void,open:Open,asset:Asset):ReportEditor{
+  let alive=true,busy=false;
+  const savedSource=asset.report?.document;
+  const savedReview=asset.report?.history[0]?structuredClone(asset.report.history[0].review):undefined;
   const checked=new Set<string>();
   const evidenceByRow=new Map<string,EvidenceSelection>();
-  async function choose(){
-    if(busy)return;
-    busy=true;
-    try{
-      const files=await api.invoke<{id:string}[]>('report_choose');
-      if(!alive||files.length!==1)return;
-      reader=readReport(files[0].id);
-      const result=await reader.done;
-      if(!alive||!result)return;
-      draft=result;doc=result.document;reviewed=baseReview(doc);checked.clear();evidenceByRow.clear();
-    }catch(error){if(alive)showError(error)}
-    finally{
-      reader=undefined;busy=false;
-      if(alive){render();parent.querySelector<HTMLElement>(doc?'[data-report-caption]':'[data-choose-report]')?.focus({preventScroll:true});}
-    }
-  }
-  async function leave(){
-    if(busy)return;
-    if(draft&&!busy)await action('REPORT_DISMISS',{draft:draft.id});
-    if(alive)back();
-  }
+  const leave=()=>{if(!busy&&alive)back()};
   function render(){
     if(!alive)return;
-    const editing=Boolean(asset);
-    const title=editing?t('更正报告','Correct report'):t('导入报告','Import report');
-    const header=pageHeader(title,leave);parent.replaceChildren(header);
-    if (!doc && !PREVIEW_REPORT_IMPORT_ENABLED) {
-      const notice = card();
-      notice.append(dom('p', t(
-        '此预览版暂不支持导入或保存新报告。已保存的报告可在数据目录查看。要试用导入与保存，请在离线样例中选择 CSV。',
-        'This preview cannot import or save new reports. Open saved reports in the catalog. To try import and save, choose CSV in the offline sample.'
-      )));
-      parent.append(notice);
-      return;
-    }
-    if(!doc||!reviewed){
-      const c=card();c.append(dom('p',busy?t('正在本机读取报告。','Reading the report on this Mac.'):t('选择 PDF、PNG、JPEG 或 HEIC 报告，对照原页核对要保存的项目。','Choose a PDF, PNG, JPEG or HEIC report and check its entries against the original.')));
-      const select=button(t('选择报告','Choose report'),choose,'primary');select.disabled=busy;select.dataset.chooseReport='';c.append(select);
-      parent.append(c);return;
-    }
-    const source=doc,review=reviewed,ref:ReadPage=asset?{original:asset.original}:{draft:draft!.id};
+    parent.replaceChildren(pageHeader(t('更正报告','Correct report'),leave));
+    if(!savedSource||!savedReview){parent.append(dom('p',t('找不到已保存的修订。','The saved revision is unavailable.')));return;}
+    const source=savedSource,review=savedReview;
+    const ref:ReadPage={original:asset.original};
     const preview=dom('section');preview.setAttribute('aria-live','polite');
     const show=pageViewer(preview,ref);
-    const caption=card(draft?.label??asset?.title);caption.tabIndex=-1;caption.dataset.reportCaption='';
-    if(draft?.existing_original){
-      const id=draft.existing_original;caption.append(dom('p',t('本机已有这份原件。','This original is already saved.')),
-        shortReceipt(id),button(t('打开已有保存','Open existing save'),async()=>{if(draft)await action('REPORT_DISMISS',{draft:draft.id});await open(id)}));
-    }
+    const caption=card(asset.title);caption.tabIndex=-1;caption.dataset.reportCaption='';
     for(const p of source.pages)caption.append(button(pageLabel(p.number),()=>show(Number(p.number))));
     const rows=dom('div'),dayInputs=new Map<string,HTMLInputElement>(),checks=new Map<string,HTMLElement>();
     const confirmations=new Map<string,HTMLInputElement>();
@@ -233,7 +182,7 @@ export function createReportEditor(parent:HTMLElement,back:()=>void,open:Open,as
         for(const f of asset?.report?.observations??[]){
           if(Number(f.revision)>Number(expected[f.id]??'0'))expected[f.id]=f.revision;
         }
-        return asset?{original:asset.original,previous:asset.latest,review,verified,evidence,expected}:{draft:draft!.id,review,verified,evidence};
+        return {original:asset.original,previous:asset.latest,review,verified,evidence,expected};
       },
       key=>{const row=source.rows.find(r=>r.key===key);if(row)void show(Number(row.page),row.box);}
     ,Array.from(new Set(source.pages.flatMap(p=>p.dates.filter(d=>d.role==="collection" && d.value).map(d=>d.value.slice(0,10)))))):undefined;
@@ -246,8 +195,8 @@ export function createReportEditor(parent:HTMLElement,back:()=>void,open:Open,as
       if(busy||save.disabled)return;
       busy=true;save.disabled=true;
       try{const selection=medical?.selection();
-        if(selection)await submitCatalog(editing?'P0_ADOPT_REPORT':'P0_IMPORT_AND_ADOPT',selection,open);
-        else await submitCatalog(editing?'AMEND_REPORT':'IMPORT_REPORT',asset?{original:asset.original,previous:asset.latest,review}:{draft:draft!.id,review},open);
+        if(selection)await submitCatalog('P0_ADOPT_REPORT',selection,open);
+        else await submitCatalog('AMEND_REPORT',{original:asset.original,previous:asset.latest,review},open);
       }catch(err){showError(err)}
       finally{busy=false;if(alive)validate()}
     },'primary');
@@ -265,7 +214,7 @@ export function createReportEditor(parent:HTMLElement,back:()=>void,open:Open,as
     if(medical)parent.append(medical.pane);
     parent.append(group(save,button(t('取消','Cancel'),leave)));
   }
-  return {render,dispose:()=>{alive=false;reader?.cancel()}};
+  return {render,dispose:()=>{alive=false}};
 }
 export function showSavedReport(parent:HTMLElement,a:Asset,edit:()=>void,turn:(offset:number)=>Promise<void>,jump:(original:string,key:string)=>Promise<void>,key?:string){
   const report=a.report!,entry=report.history[0];if(!entry)return;
