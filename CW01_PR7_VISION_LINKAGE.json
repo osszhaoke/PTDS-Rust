@@ -1,0 +1,120 @@
+{
+  "task": "PTDS-030-CONVERGENCE-R02-20261204 / 09H / PR 7",
+  "source_branch": "candidate/0.3.0-preview.1",
+  "base": "ac436b4c07a129de4d40e4460b192517d3821709",
+  "head": "6d20cbbc4675251fa70a070558e437cf3d1b04c5",
+  "head_tree": "ab58d05e6b2d9845016071170e1399fe1eaeccbd",
+  "predicted_merge_tree": "11f41803a27b882119c1e7e85a7808f71b5adb8e",
+  "reviewed_files": {
+    "docs/handoff/experimental-ocr-mac-r02.json": {
+      "git_blob": "85c918521e234bcdf00053b7fd536bc89b4e1562",
+      "bytes": 14490,
+      "sha256": "500975f5e54660fc4fc7b9f5ccc025191c42f2a7eb21d83ee0e1f895a8c10185"
+    },
+    "tools/build-preview-macos.py": {
+      "git_blob": "3a640365271dc8d12a8bea780980d634697a4daa",
+      "bytes": 26890,
+      "sha256": "f9b267633c5ae2e605b590eea698d8fbad1688f3cca803d27bac9c49be25352d"
+    }
+  },
+  "implementation_commit": "3d50099032f35622196a3f0100fd79d226e984d0",
+  "implementation_tree": "cde4c2a04b498a9e7ac74cfd70e07ae8f0edc340",
+  "three_implementation_sha256_recomputed": {
+    "crates/ptds-desktop/src/report_ocr.rs": "7d78e4b93868d8550fa76fbff7e9c618e589cec74dac5d06f27bc7be7d0076fc",
+    "crates/ptds-desktop/src/commands/report_page.m": "872a34ad07375dd4afc930311544c5ec1115ccb87918a2f059617cc0d2d5fb90",
+    "crates/ptds-desktop/build.rs": "18b493a5296d5a65c839a8b4c548273163698472f1a8b3d4163bffa9cbd35118"
+  },
+  "recipe_order": {
+    "signed_bundle_verification_line": 458,
+    "desktop_link_check_line": 462,
+    "sample_link_check_line": 463,
+    "zip_line": 471,
+    "packaged_receipt_line": 472
+  },
+  "cloud_targeted_checks": {
+    "system_unversioned": "PASS",
+    "system_versioned": "PASS",
+    "private_rpath_only": "SYSTEM_VISION_FRAMEWORK_MISSING",
+    "similar_framework_name": "SYSTEM_VISION_FRAMEWORK_MISSING",
+    "missing_request": "SYSTEM_VISION_OCR_SYMBOLS_MISSING",
+    "similar_handler_symbol": "SYSTEM_VISION_OCR_SYMBOLS_MISSING",
+    "otool_error": "SYSTEM_VISION_MACHO_INSPECTION_FAILED",
+    "nm_error": "SYSTEM_VISION_MACHO_INSPECTION_FAILED",
+    "one_byte_below_start_buffer": "CAPACITY_HOLD, exit 1, no output directory or parent created"
+  },
+  "legacy_controls": {
+    "private_draft_asset_id": 829136165,
+    "bytes": 43168878,
+    "sha256": "2c280746e88e6ccbebbd313157814bb275a7debd1ed9f7b0fd185e76bcf0ccfc",
+    "read_method": "Pinned ZIP in RAM. Independent Linux decoding of Mach-O load commands and the symbol table, passed into the submitted checker. No executable launched or Darwin signature verified.",
+    "executables": {
+      "desktop": {
+        "member": "PTDS Preview.app/Contents/MacOS/ptds-desktop",
+        "bytes": 68814032,
+        "sha256": "332f6f0f7ec6dce145b630ac9aaeafc137bb2df26a84ca88668a266bf406b0d1",
+        "cpu": "arm64",
+        "source_commit": "aab4e4d75cc4ed5fdf6c3332772120f204aab2e2",
+        "build": "30017",
+        "dylib_loads": 18,
+        "undefined_externals": 525,
+        "required_imports_present": 0,
+        "has_code_signature_load_command": true,
+        "checker_result": "SYSTEM_VISION_FRAMEWORK_MISSING"
+      },
+      "sample": {
+        "member": "PTDS Preview.app/Contents/Helpers/PTDS Sample.app/Contents/MacOS/ptds-desktop",
+        "bytes": 73437664,
+        "sha256": "1108bf9359cf92dcea4e9eb4bbea591768f17ab92a030ac38cdfc591b794869e",
+        "cpu": "arm64",
+        "source_commit": "aab4e4d75cc4ed5fdf6c3332772120f204aab2e2",
+        "build": "30017",
+        "dylib_loads": 18,
+        "undefined_externals": 516,
+        "required_imports_present": 0,
+        "has_code_signature_load_command": true,
+        "checker_result": "SYSTEM_VISION_FRAMEWORK_MISSING"
+      }
+    }
+  },
+  "new_signed_mac_package": "NOT_RUN",
+  "signed_optical_gui": "NOT_RUN",
+  "independent_auditor": "PENDING",
+  "checked_utc": "2026-12-04T02:53:55.497633+00:00",
+  "merge": {
+    "private_repo": "osszhaoke/PTDS-Rust",
+    "pr": "https://github.com/osszhaoke/PTDS-Rust/pull/7",
+    "merged_at": "2026-12-04T02:54:27Z",
+    "commit": "aeb546f7052262a96066c65ddcb728e0a9063718",
+    "tree": "11f41803a27b882119c1e7e85a7808f71b5adb8e",
+    "parents": [
+      "ac436b4c07a129de4d40e4460b192517d3821709",
+      "6d20cbbc4675251fa70a070558e437cf3d1b04c5"
+    ],
+    "two_reviewed_git_blobs_equal_on_merge": true,
+    "working_tree_clean": true,
+    "service_and_git_agree": true
+  },
+  "local_writer_receipt": {
+    "source": "docs/handoff/experimental-ocr-mac-r02.json at aeb546f7052262a96066c65ddcb728e0a9063718",
+    "reported_table_cases": 5,
+    "previous_mac_build": "30017",
+    "real_mac_preflight_reported": "CAPACITY_HOLD",
+    "report_runtime_test_layer": "Darwin signed interactive OCR on this new source is pending"
+  },
+  "product_code_difference_from_ac436b4": {
+    "rust": 0,
+    "typescript": 0,
+    "cargo_lock": 0
+  },
+  "review_owner": "CW01 6b0d6150-1f70-83ee-bffb-5072106030bb, source maintainer",
+  "mac_executor": "Local Writer 01a1c617-105f-7231-b8eb-6f11eb45ce1e",
+  "next_mac": "Two time-separated capacity measurements with at least the agreed 20 GiB buffer and applicable higher stage reserve. Build the pinned arm64 source, record embedded commit and ZIP digest, then run in-process Vision on two fresh pixel inputs, blank and cancel, read existing report and CSV save/reopen/export. Owner and independent Auditor reviews remain pending.",
+  "replay": {
+    "script": "CW01_PR7_VERIFY.py",
+    "script_bytes": 12178,
+    "script_sha256": "e1a36bb96b1d6149a8af2043131e35dffc8e57428f530555f67cfff7e66650c6",
+    "command": "python3 -B CW01_PR7_VERIFY.py /path/to/approved/private/checkout /path/to/new-result.json",
+    "author_process_exit": 0
+  },
+  "verified_merge_utc": "2026-12-04T02:55:43.314267+00:00"
+}
