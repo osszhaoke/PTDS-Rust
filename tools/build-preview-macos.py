@@ -19,6 +19,7 @@ import time
 GIB = 1024**3
 FLOOR = 10 * GIB
 SWAP_RESERVE = 3 * GIB
+START_BUFFER = 20 * GIB
 APP = "PTDS Preview.app"
 SAMPLE = Path("Contents/Helpers/PTDS Sample.app")
 SAMPLE_PDF = SAMPLE / "Contents/Resources/Synthetic clinical panel.pdf"
@@ -62,6 +63,11 @@ def copy_resource(source, destination, clone, clone_only=False):
         shutil.copyfileobj(original, copied, 1024**2)
 
 
+def warm_inputs_digest(members):
+    encoded = json.dumps(sorted(members.items()), separators=(",", ":")).encode("utf-8")
+    return hashlib.sha256(encoded).hexdigest()
+
+
 class Build:
     def __init__(self, args):
         self.args = args
@@ -87,7 +93,9 @@ class Build:
 
     def budget_for_warm_build(self, receipt_path):
         receipt_path = receipt_path.resolve()
-        prior = json.loads(receipt_path.read_bytes())
+        receipt_bytes = receipt_path.read_bytes()
+        receipt_sha256 = hashlib.sha256(receipt_bytes).hexdigest()
+        prior = json.loads(receipt_bytes)
         if (prior.get("state") != "PACKAGED" or prior.get("seed_members_sha256") != self.args.seed_members_sha256
                 or prior.get("version") != "0.3.0-preview.1" or receipt_path.parent == self.output):
             raise BuildError("WARM_REFERENCE_MISMATCH")
@@ -111,11 +119,15 @@ class Build:
             current = (self.source / name).read_bytes()
             if production_manifest_bytes(original) != production_manifest_bytes(current):
                 raise BuildError("WARM_DEPENDENCY_CHANGE")
+        checksums = {receipt_path.name: receipt_sha256, archive.name: prior["archive_sha256"]}
         counts = {}
         for edition in ("desktop", "sample", "cli"):
             count = 0
-            with (receipt_path.parent / ".build" / (edition + "-artifacts.jsonl")).open("rb") as index:
+            relative_index = ".build/" + edition + "-artifacts.jsonl"
+            index_digest = hashlib.sha256()
+            with (receipt_path.parent / relative_index).open("rb") as index:
                 for line in index:
+                    index_digest.update(line)
                     row = json.loads(line)
                     if row.get("reason") != "compiler-artifact":
                         continue
@@ -127,12 +139,17 @@ class Build:
             if not count:
                 raise BuildError("WARM_ARTIFACT_MISSING")
             counts[edition] = count
+            checksums[relative_index] = index_digest.hexdigest()
+        input_digest = warm_inputs_digest(checksums)
+        expected = getattr(self.args, "warm_inputs_sha256", None)
+        if expected is not None and input_digest != expected:
+            raise BuildError("WARM_INPUT_SET_MISMATCH")
         observed = prior["free_start_B"] - prior["minimum_available_B"]
         if observed < 0:
             raise BuildError("WARM_REFERENCE_MISMATCH")
         budget = max(3 * GIB // 2, 2 * observed, 3 * prior["archive_bytes"])
         self.record["warm_build"] = {
-            "reference_sha256": digest(receipt_path), "prior_window_drop_B": observed,
+            "reference_sha256": receipt_sha256, "input_set_sha256": input_digest, "prior_window_drop_B": observed,
             "projected_allowance_B": budget, "cache_files": counts,
             "resource_policy": "APFS_CLONE_OR_STOP", "volume_floor_with_swap_B": FLOOR + SWAP_RESERVE,
         }
@@ -321,9 +338,15 @@ class Build:
             plistlib.dump(info, out)
 
     def finish(self):
+        if self.free_at_start < START_BUFFER:
+            raise BuildError("CAPACITY_HOLD")
+        if self.args.warm_inputs_sha256 and not self.args.warm_reference:
+            raise BuildError("WARM_REFERENCE_REQUIRED")
         if self.args.warm_reference is not None:
             self.warm_budget = self.budget_for_warm_build(self.args.warm_reference)
-        self.guard(self.warm_budget if self.warm_budget is not None else 4 * GIB)
+        reserve = self.warm_budget if self.warm_budget is not None else 4 * GIB
+        if self.guard(reserve) < START_BUFFER:
+            raise BuildError("CAPACITY_HOLD")
         self.run("CLEAN_TRACKED_SOURCE", ["git", "diff", "--quiet", "HEAD", "--"])
         self.record["source_commit"] = subprocess.check_output(
             ["git", "rev-parse", "HEAD"], cwd=self.source, text=True).strip()
@@ -421,6 +444,8 @@ def main():
     parser.add_argument("--build-number", type=int, required=True)
     parser.add_argument("--use-seed-identity", action="store_true")
     parser.add_argument("--warm-reference", type=Path, help="Verified sibling build receipt for clone-only packaging with a monitored disk allowance")
+    parser.add_argument("--warm-inputs-sha256",
+                        help="SHA-256 of the sorted five (relative path, SHA-256) pairs in the managed reference")
     args = parser.parse_args()
     job = Build(args)
     try:
