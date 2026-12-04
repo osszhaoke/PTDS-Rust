@@ -1,0 +1,352 @@
+{
+  "task": "PTDS-030 / R02 14H / bounded native Linux OCR environment recovery",
+  "writer_session": "6b0d6150-1f70-83ee-bffb-5072106030bb",
+  "role": "CW01 author verification",
+  "timing_bangkok": {
+    "start": "2026-12-04T14:04:16+07:00",
+    "build_start": "2026-12-04T14:11:27+07:00",
+    "build_stop": "2026-12-04T14:13:41+07:00"
+  },
+  "status": {
+    "environment_recovery": "DONE",
+    "linux_native_desktop_build": "BLOCKED_PRODUCT_SOURCE_COMPILE",
+    "native_window": "NOT_RUN",
+    "registered_tauri_ipc": "NOT_RUN",
+    "native_ui_read_only_ocr_on_approved_images": "NOT_RUN",
+    "chromium_bridge_reruns": 0,
+    "mac_execution_this_batch": "NOT_RUN",
+    "independent_14h_review": "NOT_RUN"
+  },
+  "source": {
+    "source_commit": "aeb546f7052262a96066c65ddcb728e0a9063718",
+    "source_tree": "11f41803a27b882119c1e7e85a7808f71b5adb8e",
+    "manifest_sha256": "8f6ae2d3f71be1f5cc710f75e7f16fdc21778fa78745e8f41b98250aae943e3f",
+    "tar_sha256": "82cb1253864c3bcdb861b14abff753876fce2881f4110d99cfd56cfa15a4fb85",
+    "tar_bytes": 5877760,
+    "verified_files": 457,
+    "cargo_lock_sha256": "17d7b0aba44869bcae58b38c64ab20d6be9144e54e61c52397c5c559af8aa8b2",
+    "fixture_sha256": {
+      "image-0.png": "f9252114bba8025f2a53bd9ad0558fb8325d92f17efd8ebf15573aa414afabc2",
+      "image-1.png": "575e24224f86cf4ddeb160b65c4f34b498d9cb4e276c5556caf540906bd4e0e1",
+      "image-2.png": "32a7a04c0c8455d3151dd890440ef4c66b4ea63df5a600633bc0217cdcc5e4aa"
+    }
+  },
+  "previous_13h": {
+    "fixed_commit": "ee211b91a93052c9ebfe6bad124290a07ac27625",
+    "path": "engineering/ocr/aeb546f70522/index.json",
+    "sha256": "2c503a4df75bbf258d15057e7c6895d8c5c98496502aa0b8370e6cee873e0eb7",
+    "files_in_13h_receipt": 10,
+    "independent_handoff": "Coordinator reports the ten fixed 13H files were delivered to the independent Auditor."
+  },
+  "public_crates": {
+    "configured_public_download": "https://static.crates.io/crates",
+    "all_target_registry_entries_in_Cargo_lock": 512,
+    "seed_verified": 98,
+    "restored_new_including_adler2": 253,
+    "verified_in_workspace_cache": 351,
+    "linux_target_public": 329,
+    "linux_target_workspace": 8,
+    "exact_target_features": "cargo-target.json",
+    "target_resolver": [
+      "cargo",
+      "tree",
+      "--locked",
+      "--target",
+      "x86_64-unknown-linux-gnu",
+      "-p",
+      "ptds-desktop",
+      "--edges",
+      "normal,build",
+      "--prefix",
+      "none",
+      "--format",
+      "{p}"
+    ],
+    "adler2": {
+      "version": "2.0.1",
+      "url": "https://static.crates.io/crates/adler2/2.0.1/download",
+      "http_status": "200",
+      "curl_exit": 0,
+      "bytes": 13366,
+      "verified_sha256": "320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa"
+    }
+  },
+  "workspace_sdk": {
+    "distribution": "Debian trixie amd64",
+    "snapshot": "existing configured Debian and Debian Security snapshots at 20261117T190000Z",
+    "signed_indices": [
+      {
+        "suite": "trixie",
+        "origin": "https://snapshot.debian.org/archive/debian/20261117T190000Z/",
+        "signing_keyring": "/usr/share/keyrings/debian-archive-keyring.pgp",
+        "release_sha256": "8604eb6fba4e103b48f029f4d945e8c96d07a418b663de8386617d0b78bd3bcf",
+        "packages_sha256": "7778d3e3f303b7ddb8ce0fe7c8d57473a076c6bf2e8f241f75421d2396352498",
+        "packages_bytes": 9678380,
+        "verified_from": "configured Debian snapshot"
+      },
+      {
+        "suite": "trixie-updates",
+        "origin": "https://snapshot.debian.org/archive/debian/20261117T190000Z/",
+        "signing_keyring": "/usr/share/keyrings/debian-archive-keyring.pgp",
+        "release_sha256": "a235711ef30702de6e0a05e469f18c51da490e955edc9b92e4213b93546e28af",
+        "packages_sha256": "eea860c5dea11680e64299adb2736c2367c4235763a66f2b70ca61ce1b51978a",
+        "packages_bytes": 1108,
+        "verified_from": "configured Debian snapshot"
+      },
+      {
+        "suite": "trixie-security",
+        "origin": "https://snapshot.debian.org/archive/debian-security/20261117T190000Z/",
+        "signing_keyring": "/usr/share/keyrings/debian-archive-keyring.pgp",
+        "release_sha256": "b47134c3be5fa30b96806bb2c3c222c14a47e3b4da2f80cf69dbcec5b3141bea",
+        "packages_sha256": "4de6f1f75d31d0f544a601b08265fe98426b1f382add4513c7d21b31af84780c",
+        "packages_bytes": 305660,
+        "verified_from": "configured Debian snapshot"
+      }
+    ],
+    "apt_simulation": [
+      "/usr/bin/apt-get",
+      "--simulate",
+      "--no-install-recommends",
+      "install",
+      "libgtk-3-dev",
+      "libwebkit2gtk-4.1-dev",
+      "xvfb",
+      "xdotool"
+    ],
+    "archive_bytes": 65207156,
+    "verified_deb_size_hash_and_identity": 113,
+    "dpkg_deb_workspace_extracts": 113,
+    "global_package_installations": 0,
+    "global_configuration_changes": 0,
+    "packages": "debian-packages.json",
+    "pkg_config_in_read_only_overlay": {
+      "gtk+-3.0": "3.24.49",
+      "webkit2gtk-4.1": "2.54.0",
+      "javascriptcoregtk-4.1": "2.54.0",
+      "libsoup-3.0": "3.6.5"
+    },
+    "host_pkg_config_exists_exit_after": {
+      "gtk+-3.0": 1,
+      "webkit2gtk-4.1": 1
+    }
+  },
+  "native_build": {
+    "exit": 101,
+    "binary_produced": false,
+    "compiler_diagnostics": [
+      {
+        "code": "E0433",
+        "message": "cannot find `sync` in the crate root",
+        "path": "crates/ptds-desktop/src/commands.rs",
+        "line": 227,
+        "column": 41
+      },
+      {
+        "code": "E0425",
+        "message": "cannot find value `epoch_at_submit` in this scope",
+        "path": "crates/ptds-desktop/src/commands.rs",
+        "line": 616,
+        "column": 28
+      },
+      {
+        "code": "E0425",
+        "message": "cannot find value `epoch_at_submit` in this scope",
+        "path": "crates/ptds-desktop/src/commands.rs",
+        "line": 617,
+        "column": 51
+      },
+      {
+        "code": "E0425",
+        "message": "cannot find value `epoch_at_submit` in this scope",
+        "path": "crates/ptds-desktop/src/commands.rs",
+        "line": 619,
+        "column": 179
+      },
+      {
+        "code": "E0425",
+        "message": "cannot find value `root` in this scope",
+        "path": "crates/ptds-desktop/src/platform.rs",
+        "line": 350,
+        "column": 8
+      }
+    ],
+    "first_source": "https://github.com/osszhaoke/PTDS-Rust/blob/aeb546f7052262a96066c65ddcb728e0a9063718/crates/ptds-desktop/src/commands.rs#L227",
+    "compiler_stderr": "build.stderr.log",
+    "stderr_sha256": "dabc456310ee114feba4d37bc0faaf606d5b77176db6d501ea2138e0493e5838",
+    "stdout_bytes": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source_checks": {
+      "commands.rs:227": "main.rs:7-8 declares mod sync only on macOS. The companion Poller reference is unconditional.",
+      "commands.rs:616,617,619": "commands.rs:417-418 declares epoch_at_submit only with the engineering feature or on macOS.",
+      "platform.rs:350": "The default build declares root on macOS or Windows. The Linux PLATFORM_NOT_VALIDATED return is followed by an unresolved root reference."
+    },
+    "relevant_file_sha256": {
+      "main.rs": "df404de93a4e9976bcd3a45b76cba0727cd17af3214c9e1f1ffbc9500a874a73",
+      "commands.rs": "cd1b7017c4352fa28baaf18e80b30e94836b47483eb16fe0022051d0f771670e",
+      "platform.rs": "46c5a1bcd19bfcaf14f7b5efb29594d2359796a566bdfc90656464b135576f9f"
+    }
+  },
+  "reproduction": {
+    "cargo_command": [
+      "/toolchain/bin/cargo",
+      "build",
+      "--locked",
+      "--offline",
+      "-p",
+      "ptds-desktop",
+      "--bin",
+      "ptds-desktop",
+      "-j",
+      "2"
+    ],
+    "platform": "x86_64-unknown-linux-gnu",
+    "toolchain": "Rust/Cargo 1.99.1",
+    "features": "default",
+    "sandbox_command_with_mount_placeholders": [
+      "/usr/bin/bwrap",
+      "--die-with-parent",
+      "--new-session",
+      "--unshare-all",
+      "--cap-drop",
+      "ALL",
+      "--clearenv",
+      "--overlay-src",
+      "/usr",
+      "--overlay-src",
+      "@SDK_ROOT@/usr",
+      "--ro-overlay",
+      "/usr",
+      "--symlink",
+      "usr/bin",
+      "/bin",
+      "--symlink",
+      "usr/sbin",
+      "/sbin",
+      "--symlink",
+      "usr/lib",
+      "/lib",
+      "--symlink",
+      "usr/lib64",
+      "/lib64",
+      "--dir",
+      "/etc",
+      "--ro-bind",
+      "/etc/alternatives",
+      "/etc/alternatives",
+      "--ro-bind",
+      "/etc/ld.so.cache",
+      "/etc/ld.so.cache",
+      "--ro-bind",
+      "/etc/os-release",
+      "/etc/os-release",
+      "--proc",
+      "/proc",
+      "--dev",
+      "/dev",
+      "--tmpfs",
+      "/tmp",
+      "--ro-bind",
+      "@RUST_PREFIX@",
+      "/toolchain",
+      "--ro-bind",
+      "@EXTRACTED_TAR_ROOT@",
+      "/input",
+      "--bind",
+      "@BUILD_OUTPUT@",
+      "/out",
+      "--bind",
+      "@WORKSPACE_CARGO_HOME@",
+      "/cargo",
+      "--setenv",
+      "PATH",
+      "/toolchain/bin:/usr/bin:/bin",
+      "--setenv",
+      "RUSTC",
+      "/toolchain/bin/rustc",
+      "--setenv",
+      "RUSTDOC",
+      "/toolchain/bin/rustdoc",
+      "--setenv",
+      "HOME",
+      "/out/home",
+      "--setenv",
+      "LANG",
+      "C.UTF-8",
+      "--setenv",
+      "TMPDIR",
+      "/tmp",
+      "--setenv",
+      "CARGO_HOME",
+      "/cargo",
+      "--setenv",
+      "CARGO_NET_OFFLINE",
+      "true",
+      "--setenv",
+      "CARGO_TARGET_DIR",
+      "/out/target",
+      "--setenv",
+      "CARGO_INCREMENTAL",
+      "0",
+      "--chdir",
+      "/input",
+      "--ro-bind",
+      "@FRONTEND_ASSETS@",
+      "/assets",
+      "--setenv",
+      "PTDS_FRONTEND_DIST",
+      "/assets",
+      "--setenv",
+      "CARGO_PROFILE_DEV_DEBUG",
+      "0",
+      "--",
+      "/toolchain/bin/cargo",
+      "build",
+      "--locked",
+      "--offline",
+      "-p",
+      "ptds-desktop",
+      "--bin",
+      "ptds-desktop",
+      "-j",
+      "2"
+    ],
+    "frontend_manifest_sha256": "daaaa68b6e7ae73dad880d7672af200015ae2c130c378cca866b62407e8ab10d",
+    "mount_inputs": {
+      "EXTRACTED_TAR_ROOT": "verified 457-member export, read-only",
+      "WORKSPACE_CARGO_HOME": "verified registry and Cargo cache with the public package set in cargo-target.json",
+      "BUILD_OUTPUT": "isolated writable directory with home/ child",
+      "SDK_ROOT": "root of the extracted Debian archives in debian-packages.json; its usr/ is combined with the host /usr read-only",
+      "RUST_PREFIX": "installed pinned Linux toolchain",
+      "FRONTEND_ASSETS": "13H output of TypeScript 5.9.3 with source index.html and styles.css"
+    },
+    "network": "unshared during actual build; Cargo --locked --offline"
+  },
+  "handoff": {
+    "first_stop": "No native desktop binary was produced. Native IPC and PNG handling from the registered window could not start.",
+    "roles": [
+      {
+        "role": "Primary Rust Writer / candidate maintainer",
+        "recovery_input": "For a future Linux desktop check, provide an authorized candidate resolving the Linux compile-time boundaries and preserving platform admission. Bind the new reviewed commit, tree and private tar SHA-256."
+      },
+      {
+        "role": "CW01",
+        "resumption": "Upon receipt, reuse the workspace Cargo cache and SDK. Rebuild offline and exercise the normal window and registered OCR command with the same two synthetic text PNGs and the blank PNG."
+      }
+    ],
+    "mac_release": "Mac first-release gates remain on their own track."
+  },
+  "files": {
+    "build.stderr.log": {
+      "bytes": 14061,
+      "sha256": "dabc456310ee114feba4d37bc0faaf606d5b77176db6d501ea2138e0493e5838"
+    },
+    "cargo-target.json": {
+      "bytes": 65715,
+      "sha256": "d55c5bd93a8d7170ccb553f18c14e6282267658bd57ce3438b82c32e6ec8f6cd"
+    },
+    "debian-packages.json": {
+      "bytes": 42866,
+      "sha256": "747d0f1b21b8159155fe74510b9459c3662f6e9d3d1648f2ab27a5da8c306f52"
+    }
+  }
+}

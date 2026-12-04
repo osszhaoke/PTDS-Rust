@@ -1,0 +1,1132 @@
+[
+  {
+    "name": "gir1.2-atspi-2.0",
+    "version": "2.56.2-1+deb13u2",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/a/at-spi2-core/gir1.2-atspi-2.0_2.56.2-1+deb13u2_amd64.deb",
+    "sha256": "c220e788bfe852180b8e804bbc7f2e017bb589d6700612b6e7dcf6ca5bcb3280",
+    "bytes": 23892,
+    "installed_kib": 86,
+    "suite": "trixie"
+  },
+  {
+    "name": "gir1.2-cloudproviders-0.3.0",
+    "version": "0.3.6-2",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/libc/libcloudproviders/gir1.2-cloudproviders-0.3.0_0.3.6-2_amd64.deb",
+    "sha256": "1e1942023feb59f548b9e8eb11443bbb563c89ca4234ada94297eafc73324141",
+    "bytes": 7104,
+    "installed_kib": 28,
+    "suite": "trixie"
+  },
+  {
+    "name": "gir1.2-glib-2.0-dev",
+    "version": "2.84.4-3~deb13u5",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/g/glib2.0/gir1.2-glib-2.0-dev_2.84.4-3~deb13u5_amd64.deb",
+    "sha256": "3b49adb163111011070d713324c595d854d7b8b367b310ea92d80a5ab71cd663",
+    "bytes": 918204,
+    "installed_kib": 11761,
+    "suite": "trixie"
+  },
+  {
+    "name": "gir1.2-freedesktop-dev",
+    "version": "1.84.0-1",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/g/gobject-introspection/gir1.2-freedesktop-dev_1.84.0-1_amd64.deb",
+    "sha256": "268a900e9ac36b0967024e29148c500f276446660696445466fe7176206f2bd8",
+    "bytes": 51592,
+    "installed_kib": 262,
+    "suite": "trixie"
+  },
+  {
+    "name": "libjavascriptcoregtk-4.1-0",
+    "version": "2.54.0-1~deb13u3",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian-security/20261117T190000Z/pool/updates/main/w/webkit2gtk/libjavascriptcoregtk-4.1-0_2.54.0-1~deb13u3_amd64.deb",
+    "sha256": "3624f2b3507f0f44f62a70bc85e530501ff127361303363579116f091c6c6700",
+    "bytes": 7917384,
+    "installed_kib": 33299,
+    "suite": "trixie-security"
+  },
+  {
+    "name": "gir1.2-javascriptcoregtk-4.1",
+    "version": "2.54.0-1~deb13u3",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian-security/20261117T190000Z/pool/updates/main/w/webkit2gtk/gir1.2-javascriptcoregtk-4.1_2.54.0-1~deb13u3_amd64.deb",
+    "sha256": "a41dd6248c2fba28b09ccd6fc71c8a111415f67d13d76edd31ca896b2999fb7d",
+    "bytes": 54252,
+    "installed_kib": 317,
+    "suite": "trixie-security"
+  },
+  {
+    "name": "gir1.2-soup-3.0",
+    "version": "3.6.5-3",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/libs/libsoup3/gir1.2-soup-3.0_3.6.5-3_amd64.deb",
+    "sha256": "d52c5be8f54c526178a18b28611d2c64ddefbc930d0eaa99b19ec2a7b2326f07",
+    "bytes": 29684,
+    "installed_kib": 93,
+    "suite": "trixie"
+  },
+  {
+    "name": "libgles2",
+    "version": "1.7.0-1+b2",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/libg/libglvnd/libgles2_1.7.0-1+b2_amd64.deb",
+    "sha256": "e12c18aa77939d122ee1dea520ba0440b97dc19200b7396e03dff03a3ece74c1",
+    "bytes": 17256,
+    "installed_kib": 106,
+    "suite": "trixie"
+  },
+  {
+    "name": "xdg-dbus-proxy",
+    "version": "0.1.6-1+deb13u3",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian-security/20261117T190000Z/pool/updates/main/x/xdg-dbus-proxy/xdg-dbus-proxy_0.1.6-1+deb13u3_amd64.deb",
+    "sha256": "29bd2f3e1172640ce40289fadfcb632bc3fed33a6bf342c3976b25ad9026da0f",
+    "bytes": 26060,
+    "installed_kib": 72,
+    "suite": "trixie-security"
+  },
+  {
+    "name": "libharfbuzz-icu0",
+    "version": "10.2.0-1+deb13u1",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/h/harfbuzz/libharfbuzz-icu0_10.2.0-1+deb13u1_amd64.deb",
+    "sha256": "0b45d951629e98673c0da73b2bcd0886a467d833bb3b7499892a168f247165d2",
+    "bytes": 15452,
+    "installed_kib": 61,
+    "suite": "trixie"
+  },
+  {
+    "name": "libhyphen0",
+    "version": "2.8.8-7+b2",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/h/hyphen/libhyphen0_2.8.8-7+b2_amd64.deb",
+    "sha256": "fa9dca7b8cf1381fd52800c44a385c5725a78a88bd705f7c39b1046a5293435e",
+    "bytes": 30664,
+    "installed_kib": 81,
+    "suite": "trixie"
+  },
+  {
+    "name": "libhidapi-hidraw0",
+    "version": "0.14.0-1+b2",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/h/hidapi/libhidapi-hidraw0_0.14.0-1+b2_amd64.deb",
+    "sha256": "89c546cb55be403ce63fe668baff2515979100a30fa07e2b97de186b9c07f01e",
+    "bytes": 12664,
+    "installed_kib": 49,
+    "suite": "trixie"
+  },
+  {
+    "name": "libmanette-0.2-0",
+    "version": "0.2.12-1",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/libm/libmanette/libmanette-0.2-0_0.2.12-1_amd64.deb",
+    "sha256": "98841a467692c46fd1870275113235691ebbfe71a3524f6b2a0fa7e9c33c6e56",
+    "bytes": 43752,
+    "installed_kib": 325,
+    "suite": "trixie"
+  },
+  {
+    "name": "libwebkit2gtk-4.1-0",
+    "version": "2.54.0-1~deb13u3",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian-security/20261117T190000Z/pool/updates/main/w/webkit2gtk/libwebkit2gtk-4.1-0_2.54.0-1~deb13u3_amd64.deb",
+    "sha256": "192dcddf2f07c7bc53a8ee89268a3a7237f745ac669c24fd1cd92317046cadd2",
+    "bytes": 25210160,
+    "installed_kib": 100560,
+    "suite": "trixie-security"
+  },
+  {
+    "name": "gir1.2-webkit2-4.1",
+    "version": "2.54.0-1~deb13u3",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian-security/20261117T190000Z/pool/updates/main/w/webkit2gtk/gir1.2-webkit2-4.1_2.54.0-1~deb13u3_amd64.deb",
+    "sha256": "266ad75ac08ce625e6737f5e49af01af7a9c49860ba852528c48f99ccddcfbcd",
+    "bytes": 110988,
+    "installed_kib": 615,
+    "suite": "trixie-security"
+  },
+  {
+    "name": "native-architecture",
+    "version": "0.2.6",
+    "arch": "all",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/a/architecture-properties/native-architecture_0.2.6_all.deb",
+    "sha256": "cb065efb2dd0ad8de45ace298bdb959e4d66478ca8599312bde4fa543d8b7532",
+    "bytes": 2264,
+    "installed_kib": 8,
+    "suite": "trixie"
+  },
+  {
+    "name": "libgirepository-2.0-0",
+    "version": "2.84.4-3~deb13u5",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/g/glib2.0/libgirepository-2.0-0_2.84.4-3~deb13u5_amd64.deb",
+    "sha256": "c87a2d4dac81be719fb3dc2e3a1d78376151d8c5c34071e08c10304b8d1fd3c3",
+    "bytes": 144928,
+    "installed_kib": 364,
+    "suite": "trixie"
+  },
+  {
+    "name": "girepository-tools",
+    "version": "2.84.4-3~deb13u5",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/g/glib2.0/girepository-tools_2.84.4-3~deb13u5_amd64.deb",
+    "sha256": "2498e412b01d5d77049829d525b7ff559fd4be269a59cc4a50479337a50d8619",
+    "bytes": 152356,
+    "installed_kib": 382,
+    "suite": "trixie"
+  },
+  {
+    "name": "icu-devtools",
+    "version": "76.1-4",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/i/icu/icu-devtools_76.1-4_amd64.deb",
+    "sha256": "e3ab7c37d90f9defed366f2c6a87d61941b34c7a740ede0553bca02117a98a18",
+    "bytes": 215436,
+    "installed_kib": 756,
+    "suite": "trixie"
+  },
+  {
+    "name": "libffi-dev",
+    "version": "3.4.8-2",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/libf/libffi/libffi-dev_3.4.8-2_amd64.deb",
+    "sha256": "76b2b80193a656733e1408ebec5371334be5fd48eb5f50ab99d6baf6081d0f1b",
+    "bytes": 61136,
+    "installed_kib": 324,
+    "suite": "trixie"
+  },
+  {
+    "name": "uuid-dev",
+    "version": "2.41.5-0+deb13u1",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian-security/20261117T190000Z/pool/updates/main/u/util-linux/uuid-dev_2.41.5-0+deb13u1_amd64.deb",
+    "sha256": "cb7d7db20e5d91193c2c6629a3f4aa917e3bc558c72b7f2db7203bcfa9a3ba1b",
+    "bytes": 49068,
+    "installed_kib": 134,
+    "suite": "trixie-security"
+  },
+  {
+    "name": "libblkid-dev",
+    "version": "2.41.5-0+deb13u1",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian-security/20261117T190000Z/pool/updates/main/u/util-linux/libblkid-dev_2.41.5-0+deb13u1_amd64.deb",
+    "sha256": "775bc91f7a265d21cdfc6b710813017b2366e5c5bb665cd2e6979af5dd8a03a8",
+    "bytes": 208756,
+    "installed_kib": 978,
+    "suite": "trixie-security"
+  },
+  {
+    "name": "libsepol-dev",
+    "version": "3.8.1-1",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/libs/libsepol/libsepol-dev_3.8.1-1_amd64.deb",
+    "sha256": "c085881d0546f6d539909f5710d7a3243aeb24338f6dc455b0ef6199f45bd753",
+    "bytes": 372908,
+    "installed_kib": 1780,
+    "suite": "trixie"
+  },
+  {
+    "name": "libselinux1-dev",
+    "version": "3.8.1-1",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/libs/libselinux/libselinux1-dev_3.8.1-1_amd64.deb",
+    "sha256": "0107595c65dd5cfe7ce3643d400e7b2be2c2528bcd110ad5af8605711a858921",
+    "bytes": 169104,
+    "installed_kib": 763,
+    "suite": "trixie"
+  },
+  {
+    "name": "libmount-dev",
+    "version": "2.41.5-0+deb13u1",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian-security/20261117T190000Z/pool/updates/main/u/util-linux/libmount-dev_2.41.5-0+deb13u1_amd64.deb",
+    "sha256": "2bef03b918e927648c6552143e17e82aa7ed2a4ce180fabd07a7d1cac7ff8686",
+    "bytes": 30740,
+    "installed_kib": 98,
+    "suite": "trixie-security"
+  },
+  {
+    "name": "libsysprof-capture-4-dev",
+    "version": "48.0-2",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/s/sysprof/libsysprof-capture-4-dev_48.0-2_amd64.deb",
+    "sha256": "3cb76e124187700f5977a0acb914b3f82b2bd28105fce6f1cf2a34497b234af2",
+    "bytes": 49864,
+    "installed_kib": 299,
+    "suite": "trixie"
+  },
+  {
+    "name": "libgio-2.0-dev",
+    "version": "2.84.4-3~deb13u5",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/g/glib2.0/libgio-2.0-dev_2.84.4-3~deb13u5_amd64.deb",
+    "sha256": "a9bbd748ddd40a08b336e8d6b1755e698957ac640d081ddc4c330b716c6b89c3",
+    "bytes": 1691796,
+    "installed_kib": 10742,
+    "suite": "trixie"
+  },
+  {
+    "name": "libgio-2.0-dev-bin",
+    "version": "2.84.4-3~deb13u5",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/g/glib2.0/libgio-2.0-dev-bin_2.84.4-3~deb13u5_amd64.deb",
+    "sha256": "d43dddb9b306cb8427bd383e100b8510da8cfa03b5968624f3787bc66a5a95b8",
+    "bytes": 168564,
+    "installed_kib": 706,
+    "suite": "trixie"
+  },
+  {
+    "name": "libglib2.0-dev-bin",
+    "version": "2.84.4-3~deb13u5",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/g/glib2.0/libglib2.0-dev-bin_2.84.4-3~deb13u5_amd64.deb",
+    "sha256": "d35ef75a4b04ea10081d484e025b0a4fecd0232ffc0e76403bcd249b3b47e643",
+    "bytes": 56944,
+    "installed_kib": 102,
+    "suite": "trixie"
+  },
+  {
+    "name": "libglib2.0-dev",
+    "version": "2.84.4-3~deb13u5",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/g/glib2.0/libglib2.0-dev_2.84.4-3~deb13u5_amd64.deb",
+    "sha256": "ad98b1a769da55a8007ea9953306b0deb6092205d4fac8d915e2bd83d4ecc8a5",
+    "bytes": 57744,
+    "installed_kib": 106,
+    "suite": "trixie"
+  },
+  {
+    "name": "libatk1.0-dev",
+    "version": "2.56.2-1+deb13u2",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/a/at-spi2-core/libatk1.0-dev_2.56.2-1+deb13u2_amd64.deb",
+    "sha256": "334bde919cdacf6bd36554d889f9fc95ac7560f71bf3bbfa5f51e62ebac8cb88",
+    "bytes": 106260,
+    "installed_kib": 1357,
+    "suite": "trixie"
+  },
+  {
+    "name": "libcap-dev",
+    "version": "1:2.75-10+deb13u1+b3",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/libc/libcap2/libcap-dev_2.75-10+deb13u1+b3_amd64.deb",
+    "sha256": "795983cf2cbc2e12e9440383d701229966c35bc40712ccbfd03e5c93d9af619d",
+    "bytes": 545636,
+    "installed_kib": 2837,
+    "suite": "trixie"
+  },
+  {
+    "name": "libsystemd-dev",
+    "version": "257.13-1~deb13u1",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/s/systemd/libsystemd-dev_257.13-1~deb13u1_amd64.deb",
+    "sha256": "4db2d02ce32dfd9f2994a565a51c640b8e7a96a2e2b277484f9a2de7c0cd63e4",
+    "bytes": 1358540,
+    "installed_kib": 6782,
+    "suite": "trixie"
+  },
+  {
+    "name": "sgml-base",
+    "version": "1.31+nmu1",
+    "arch": "all",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/s/sgml-base/sgml-base_1.31+nmu1_all.deb",
+    "sha256": "a355b832d9f0f4dc9eca1a661080db5dc118e6c435f107a5c4dd201d7af59ba8",
+    "bytes": 10868,
+    "installed_kib": 65,
+    "suite": "trixie"
+  },
+  {
+    "name": "xml-core",
+    "version": "0.19",
+    "arch": "all",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/x/xml-core/xml-core_0.19_all.deb",
+    "sha256": "079ec5e10b1c49aa23a6c53ae8e55e33aec121d1c87a131d2172bdabc3f4030e",
+    "bytes": 20088,
+    "installed_kib": 114,
+    "suite": "trixie"
+  },
+  {
+    "name": "libdbus-1-dev",
+    "version": "1.16.2-2",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/d/dbus/libdbus-1-dev_1.16.2-2_amd64.deb",
+    "sha256": "83767cf52f88de6d6f370cee30e717828c6fd22cb55d1fb84b38a3e911742887",
+    "bytes": 214548,
+    "installed_kib": 950,
+    "suite": "trixie"
+  },
+  {
+    "name": "xorg-sgml-doctools",
+    "version": "1:1.11-1.1",
+    "arch": "all",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/x/xorg-sgml-doctools/xorg-sgml-doctools_1.11-1.1_all.deb",
+    "sha256": "168345058319094e475a87ace66f5fb6ae802109650ea8434d672117982b5d0a",
+    "bytes": 22064,
+    "installed_kib": 89,
+    "suite": "trixie"
+  },
+  {
+    "name": "x11proto-dev",
+    "version": "2024.1-1",
+    "arch": "all",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/x/xorgproto/x11proto-dev_2024.1-1_all.deb",
+    "sha256": "6a6764500eb8171d3cd6d793c09902974f8ea87bd20c68d9eac5f1eeaf3fc407",
+    "bytes": 602628,
+    "installed_kib": 1704,
+    "suite": "trixie"
+  },
+  {
+    "name": "libxau-dev",
+    "version": "1:1.0.11-1",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/libx/libxau/libxau-dev_1.0.11-1_amd64.deb",
+    "sha256": "1e29410af794a3d3790aab9fa0c1b0ec9324697502e982fce4dcdd4610ce3e8a",
+    "bytes": 23580,
+    "installed_kib": 65,
+    "suite": "trixie"
+  },
+  {
+    "name": "libxdmcp-dev",
+    "version": "1:1.1.5-1",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/libx/libxdmcp/libxdmcp-dev_1.1.5-1_amd64.deb",
+    "sha256": "bc845297d20cf63388c6b248d9ee169a3890347cb1c29bcd9f771684bf17b528",
+    "bytes": 44336,
+    "installed_kib": 85,
+    "suite": "trixie"
+  },
+  {
+    "name": "xtrans-dev",
+    "version": "1.4.0-1",
+    "arch": "all",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/x/xtrans/xtrans-dev_1.4.0-1_all.deb",
+    "sha256": "9ce1af9464faee0c679348dd11cdf63934c12e734a64e0903692b0cb5af38e06",
+    "bytes": 98740,
+    "installed_kib": 330,
+    "suite": "trixie"
+  },
+  {
+    "name": "libxcb1-dev",
+    "version": "1.17.0-2+b1",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/libx/libxcb/libxcb1-dev_1.17.0-2+b1_amd64.deb",
+    "sha256": "669949f8d5dff76616630d839b9047b76af553c62c376458094bd759f8fdb903",
+    "bytes": 181152,
+    "installed_kib": 779,
+    "suite": "trixie"
+  },
+  {
+    "name": "libx11-dev",
+    "version": "2:1.8.12-1",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/libx/libx11/libx11-dev_1.8.12-1_amd64.deb",
+    "sha256": "530de60c9c6dadd997ae7d74eca2a41b25e849373a5ad5dcdb619aa05713d6e0",
+    "bytes": 894476,
+    "installed_kib": 2730,
+    "suite": "trixie"
+  },
+  {
+    "name": "libxext-dev",
+    "version": "2:1.3.4-1+b3",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/libx/libxext/libxext-dev_1.3.4-1+b3_amd64.deb",
+    "sha256": "e6bd898976d762a6955ec465870e7f12a3b149f4c5b231b0687e293ed5726532",
+    "bytes": 104436,
+    "installed_kib": 329,
+    "suite": "trixie"
+  },
+  {
+    "name": "libxfixes-dev",
+    "version": "1:6.0.0-2+b4",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/libx/libxfixes/libxfixes-dev_6.0.0-2+b4_amd64.deb",
+    "sha256": "1070e0721765992c5355a9585f6eae9e0d11437a7d2b4a2c28123e6e5b0c0b2f",
+    "bytes": 22356,
+    "installed_kib": 70,
+    "suite": "trixie"
+  },
+  {
+    "name": "libxi-dev",
+    "version": "2:1.8.2-1",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/libx/libxi/libxi-dev_1.8.2-1_amd64.deb",
+    "sha256": "be3ca6202327858845aa0a8d70374b08dae5c89250ad8997256e02b2833501d3",
+    "bytes": 240828,
+    "installed_kib": 741,
+    "suite": "trixie"
+  },
+  {
+    "name": "libxtst-dev",
+    "version": "2:1.2.5-1",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/libx/libxtst/libxtst-dev_1.2.5-1_amd64.deb",
+    "sha256": "a2e96a14e0d5eebf186bd374e9a828799055fe6a07d14d32268f4a9795d01002",
+    "bytes": 30024,
+    "installed_kib": 86,
+    "suite": "trixie"
+  },
+  {
+    "name": "libatspi2.0-dev",
+    "version": "2.56.2-1+deb13u2",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/a/at-spi2-core/libatspi2.0-dev_2.56.2-1+deb13u2_amd64.deb",
+    "sha256": "0c6c746a3eae2301a86743425adf81d46cfb11b82e6aa8f82b9131d0f7fd886b",
+    "bytes": 83768,
+    "installed_kib": 868,
+    "suite": "trixie"
+  },
+  {
+    "name": "libatk-bridge2.0-dev",
+    "version": "2.56.2-1+deb13u2",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/a/at-spi2-core/libatk-bridge2.0-dev_2.56.2-1+deb13u2_amd64.deb",
+    "sha256": "df855cab74b86545b36ac58b0c8cc3580f1b51cbf9727e6ba5854f039eb0e3f1",
+    "bytes": 10292,
+    "installed_kib": 34,
+    "suite": "trixie"
+  },
+  {
+    "name": "libbz2-dev",
+    "version": "1.0.8-6",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/b/bzip2/libbz2-dev_1.0.8-6_amd64.deb",
+    "sha256": "b395471bf69087a18a6baa04d68a9d50497b20f8a2602d9729c7069f820bbe6b",
+    "bytes": 31368,
+    "installed_kib": 99,
+    "suite": "trixie"
+  },
+  {
+    "name": "liblzo2-2",
+    "version": "2.10-3+b1",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/l/lzo2/liblzo2-2_2.10-3+b1_amd64.deb",
+    "sha256": "f3032201fe2928a87e13f05ce256ff3ac2a7860c7e594dc51ae6d7348a4466ce",
+    "bytes": 55100,
+    "installed_kib": 173,
+    "suite": "trixie"
+  },
+  {
+    "name": "libcairo-script-interpreter2",
+    "version": "1.18.4-1+b1",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/c/cairo/libcairo-script-interpreter2_1.18.4-1+b1_amd64.deb",
+    "sha256": "52b45eb6e49c53c0a35ef45555a9457b094482eafef27d27cd777b916a2f06de",
+    "bytes": 59256,
+    "installed_kib": 201,
+    "suite": "trixie"
+  },
+  {
+    "name": "libpng-dev",
+    "version": "1.6.48-1+deb13u6",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian-security/20261117T190000Z/pool/updates/main/libp/libpng1.6/libpng-dev_1.6.48-1+deb13u6_amd64.deb",
+    "sha256": "c340b3a68d3e494290db3952293cbb64f01a8ea1ac75ae0ac6980a3418782415",
+    "bytes": 367276,
+    "installed_kib": 1054,
+    "suite": "trixie-security"
+  },
+  {
+    "name": "libfreetype-dev",
+    "version": "2.13.3+dfsg-1+deb13u1",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian-security/20261117T190000Z/pool/updates/main/f/freetype/libfreetype-dev_2.13.3+dfsg-1+deb13u1_amd64.deb",
+    "sha256": "f58107859d9fa44206e64cf35bdbd4febdec66a33e456ce2e5e3712f01b6c895",
+    "bytes": 622868,
+    "installed_kib": 2156,
+    "suite": "trixie-security"
+  },
+  {
+    "name": "libfontconfig-dev",
+    "version": "2.15.0-2.3",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/f/fontconfig/libfontconfig-dev_2.15.0-2.3_amd64.deb",
+    "sha256": "e7c533d87da316da3b127d136c0d1f0238a936c4b0797cb5ab67ebac3cf7151e",
+    "bytes": 414252,
+    "installed_kib": 859,
+    "suite": "trixie"
+  },
+  {
+    "name": "libpixman-1-dev",
+    "version": "0.44.0-3",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/p/pixman/libpixman-1-dev_0.44.0-3_amd64.deb",
+    "sha256": "091478a78864d25257788473a36b9545ae2e0bc3f621bad3c229090b54b67e1e",
+    "bytes": 11380,
+    "installed_kib": 67,
+    "suite": "trixie"
+  },
+  {
+    "name": "libice-dev",
+    "version": "2:1.1.1-1",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/libi/libice/libice-dev_1.1.1-1_amd64.deb",
+    "sha256": "cd4dceeb1afbb75c00df04be44ff117da8861a4c8e6ab45126baf3a78ebf1a24",
+    "bytes": 73772,
+    "installed_kib": 246,
+    "suite": "trixie"
+  },
+  {
+    "name": "libsm-dev",
+    "version": "2:1.2.6-1",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/libs/libsm/libsm-dev_1.2.6-1_amd64.deb",
+    "sha256": "22c83f0579dac10ff4583c31d0997097cfb4bc3ea8682eb75dafe35ae8251aea",
+    "bytes": 39704,
+    "installed_kib": 107,
+    "suite": "trixie"
+  },
+  {
+    "name": "libxcb-render0-dev",
+    "version": "1.17.0-2+b1",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/libx/libxcb/libxcb-render0-dev_1.17.0-2+b1_amd64.deb",
+    "sha256": "cf76ecebf0dc0adc5f24bcd024e6eda69afe0c89fd38953c5ad363416fe03add",
+    "bytes": 118472,
+    "installed_kib": 282,
+    "suite": "trixie"
+  },
+  {
+    "name": "libxcb-shm0-dev",
+    "version": "1.17.0-2+b1",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/libx/libxcb/libxcb-shm0-dev_1.17.0-2+b1_amd64.deb",
+    "sha256": "f8f9d2817695fdc74e3a2582c0c2d7d571e44f379ac30926438fae6b9760736d",
+    "bytes": 107808,
+    "installed_kib": 151,
+    "suite": "trixie"
+  },
+  {
+    "name": "libxrender-dev",
+    "version": "1:0.9.12-1",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/libx/libxrender/libxrender-dev_0.9.12-1_amd64.deb",
+    "sha256": "55121741c44e03cbeb03dabb5721ded1341c987f055d7cae991de7431c9edfa6",
+    "bytes": 38956,
+    "installed_kib": 129,
+    "suite": "trixie"
+  },
+  {
+    "name": "libcairo2-dev",
+    "version": "1.18.4-1+b1",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/c/cairo/libcairo2-dev_1.18.4-1+b1_amd64.deb",
+    "sha256": "50bb7f5dbe565caf754dc65c5b9de3d63b2458b4388544ea30b328eae5290d8d",
+    "bytes": 43404,
+    "installed_kib": 235,
+    "suite": "trixie"
+  },
+  {
+    "name": "libcloudproviders-dev",
+    "version": "0.3.6-2",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/libc/libcloudproviders/libcloudproviders-dev_0.3.6-2_amd64.deb",
+    "sha256": "1090a7e9e14f70537b220ed7786865e6dbbcf791453f310076b72ae128d60fd4",
+    "bytes": 17328,
+    "installed_kib": 238,
+    "suite": "trixie"
+  },
+  {
+    "name": "libdatrie-dev",
+    "version": "0.2.13-3+b1",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/libd/libdatrie/libdatrie-dev_0.2.13-3+b1_amd64.deb",
+    "sha256": "ddab87e29612672cfb7d44425529e331388224ced3700bffb83e7772cd1a804f",
+    "bytes": 18420,
+    "installed_kib": 81,
+    "suite": "trixie"
+  },
+  {
+    "name": "libdeflate-dev",
+    "version": "1.23-2",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/libd/libdeflate/libdeflate-dev_1.23-2_amd64.deb",
+    "sha256": "839ad493dd3b100022bd85970db72de93a1e363182c99cd21c95dbbe5825159b",
+    "bytes": 55880,
+    "installed_kib": 150,
+    "suite": "trixie"
+  },
+  {
+    "name": "libglx-dev",
+    "version": "1.7.0-1+b2",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/libg/libglvnd/libglx-dev_1.7.0-1+b2_amd64.deb",
+    "sha256": "93d456321c07009491b942783db8c57065b616db713ef5f6a0c629ca078c4ea0",
+    "bytes": 15804,
+    "installed_kib": 88,
+    "suite": "trixie"
+  },
+  {
+    "name": "libgl-dev",
+    "version": "1.7.0-1+b2",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/libg/libglvnd/libgl-dev_1.7.0-1+b2_amd64.deb",
+    "sha256": "2c5044a44bc7cd7a196d554ca6ff78ae0358fbb98b7d2cce49176bdc6a816fe4",
+    "bytes": 100680,
+    "installed_kib": 1365,
+    "suite": "trixie"
+  },
+  {
+    "name": "libegl-dev",
+    "version": "1.7.0-1+b2",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/libg/libglvnd/libegl-dev_1.7.0-1+b2_amd64.deb",
+    "sha256": "97fcfff08a5de0a510066d55260a30fbd3ccbd87da6c2f317e6efe17566b9f5a",
+    "bytes": 19520,
+    "installed_kib": 119,
+    "suite": "trixie"
+  },
+  {
+    "name": "libglvnd-core-dev",
+    "version": "1.7.0-1+b2",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/libg/libglvnd/libglvnd-core-dev_1.7.0-1+b2_amd64.deb",
+    "sha256": "260d9dad9d9f17b0ca355dc18699893c8d9ea8600e31d048e86f7323dcb57939",
+    "bytes": 13372,
+    "installed_kib": 64,
+    "suite": "trixie"
+  },
+  {
+    "name": "libgles1",
+    "version": "1.7.0-1+b2",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/libg/libglvnd/libgles1_1.7.0-1+b2_amd64.deb",
+    "sha256": "ef909f784ed99a849bfdf69abaa0747cf842abbb6d3f4f119481a2f9e3431284",
+    "bytes": 12148,
+    "installed_kib": 74,
+    "suite": "trixie"
+  },
+  {
+    "name": "libgles-dev",
+    "version": "1.7.0-1+b2",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/libg/libglvnd/libgles-dev_1.7.0-1+b2_amd64.deb",
+    "sha256": "87af52464cb40d54e78ecf2046db019bf1ab19a8bed7511ab282be623d1216de",
+    "bytes": 50776,
+    "installed_kib": 702,
+    "suite": "trixie"
+  },
+  {
+    "name": "libopengl-dev",
+    "version": "1.7.0-1+b2",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/libg/libglvnd/libopengl-dev_1.7.0-1+b2_amd64.deb",
+    "sha256": "fe63853277e05a3b02f9339fff85ab68af1c7ef63c4663b716930b8c88b29d52",
+    "bytes": 5388,
+    "installed_kib": 22,
+    "suite": "trixie"
+  },
+  {
+    "name": "libglvnd-dev",
+    "version": "1.7.0-1+b2",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/libg/libglvnd/libglvnd-dev_1.7.0-1+b2_amd64.deb",
+    "sha256": "3076d220a658adc9f4a505bac97d1ca7a896957c2ea641e058a85a2b384a4367",
+    "bytes": 5148,
+    "installed_kib": 20,
+    "suite": "trixie"
+  },
+  {
+    "name": "libegl1-mesa-dev",
+    "version": "25.0.7-2+deb13u1",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/m/mesa/libegl1-mesa-dev_25.0.7-2+deb13u1_amd64.deb",
+    "sha256": "72ced3905011abdcd77cf10b76b8763bdc8b70c5167747f903a3bc121df49fcd",
+    "bytes": 23944,
+    "installed_kib": 64,
+    "suite": "trixie"
+  },
+  {
+    "name": "libepoxy-dev",
+    "version": "1.5.10-2",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/libe/libepoxy/libepoxy-dev_1.5.10-2_amd64.deb",
+    "sha256": "c53e04d0ef7348542b4e94ddc373a3791304e56b4a78cd72c72ec0cc86e40a44",
+    "bytes": 126680,
+    "installed_kib": 1648,
+    "suite": "trixie"
+  },
+  {
+    "name": "libfribidi-dev",
+    "version": "1.0.16-1",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/f/fribidi/libfribidi-dev_1.0.16-1_amd64.deb",
+    "sha256": "a5056c7e5e88afbd63b5350990fb450086df0f3af9c2616c52d8b6bf4cf234a7",
+    "bytes": 65948,
+    "installed_kib": 290,
+    "suite": "trixie"
+  },
+  {
+    "name": "libgdk-pixbuf2.0-bin",
+    "version": "2.42.12+dfsg-4+deb13u1",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian-security/20261117T190000Z/pool/updates/main/g/gdk-pixbuf/libgdk-pixbuf2.0-bin_2.42.12+dfsg-4+deb13u1_amd64.deb",
+    "sha256": "0665075544696bbc311734d999cc991ee9157b4437297536edee4d311f072ebd",
+    "bytes": 18868,
+    "installed_kib": 76,
+    "suite": "trixie-security"
+  },
+  {
+    "name": "libjpeg62-turbo-dev",
+    "version": "1:2.1.5-4",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/libj/libjpeg-turbo/libjpeg62-turbo-dev_2.1.5-4_amd64.deb",
+    "sha256": "e687e3c8b24a3aa74974928b8e0b07f6df2442187492d85cbcea7dacd91e3aba",
+    "bytes": 291604,
+    "installed_kib": 1119,
+    "suite": "trixie"
+  },
+  {
+    "name": "libjpeg-dev",
+    "version": "1:2.1.5-4",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/libj/libjpeg-turbo/libjpeg-dev_2.1.5-4_amd64.deb",
+    "sha256": "405e38b18e38a3904337c643b87e908ea743cb7348f13ba827dba55489f2cb38",
+    "bytes": 72204,
+    "installed_kib": 108,
+    "suite": "trixie"
+  },
+  {
+    "name": "libjbig-dev",
+    "version": "2.1-6.1+b2",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/j/jbigkit/libjbig-dev_2.1-6.1+b2_amd64.deb",
+    "sha256": "058620479f5c2d6cab7f052264c42a6f6bd3f6806fc0bad37aa757738955861a",
+    "bytes": 31380,
+    "installed_kib": 94,
+    "suite": "trixie"
+  },
+  {
+    "name": "liblzma-dev",
+    "version": "5.8.1-1+deb13u2",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian-security/20261117T190000Z/pool/updates/main/x/xz-utils/liblzma-dev_5.8.1-1+deb13u2_amd64.deb",
+    "sha256": "7b5104b0418b2e958447f74c135841aefda555293ac7f7494cfc7a16b7180816",
+    "bytes": 348376,
+    "installed_kib": 844,
+    "suite": "trixie-security"
+  },
+  {
+    "name": "libwebpdecoder3",
+    "version": "1.5.0-0.1",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/libw/libwebp/libwebpdecoder3_1.5.0-0.1_amd64.deb",
+    "sha256": "0f2fa9009be0856dc32297637b404b2733d209a13bf743c54a11c8b942f9fa0b",
+    "bytes": 207560,
+    "installed_kib": 391,
+    "suite": "trixie"
+  },
+  {
+    "name": "libsharpyuv-dev",
+    "version": "1.5.0-0.1",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/libw/libwebp/libsharpyuv-dev_1.5.0-0.1_amd64.deb",
+    "sha256": "4462f1e4e746e6117296d077c121d18977e719443e169f0547bb4bed203fe0d3",
+    "bytes": 119744,
+    "installed_kib": 170,
+    "suite": "trixie"
+  },
+  {
+    "name": "libwebp-dev",
+    "version": "1.5.0-0.1",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/libw/libwebp/libwebp-dev_1.5.0-0.1_amd64.deb",
+    "sha256": "cac680fe731eb850575dbb29ecfc8a5d30faaec5979df939fee5f314dbaa5130",
+    "bytes": 449772,
+    "installed_kib": 1800,
+    "suite": "trixie"
+  },
+  {
+    "name": "libtiffxx6",
+    "version": "4.7.0-3+deb13u3",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian-security/20261117T190000Z/pool/updates/main/t/tiff/libtiffxx6_4.7.0-3+deb13u3_amd64.deb",
+    "sha256": "64d1fa23128a6658b60150c4894e6a12406e4eb8e1209f6530d10c4ae811c338",
+    "bytes": 164076,
+    "installed_kib": 182,
+    "suite": "trixie-security"
+  },
+  {
+    "name": "liblerc-dev",
+    "version": "4.0.0+ds-5",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/l/lerc/liblerc-dev_4.0.0+ds-5_amd64.deb",
+    "sha256": "101ee2049de8e3931242bc4230da28053acc9c82d6f397b8fda11bcb957929ab",
+    "bytes": 183412,
+    "installed_kib": 1031,
+    "suite": "trixie"
+  },
+  {
+    "name": "libtiff-dev",
+    "version": "4.7.0-3+deb13u3",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian-security/20261117T190000Z/pool/updates/main/t/tiff/libtiff-dev_4.7.0-3+deb13u3_amd64.deb",
+    "sha256": "06b5847f751423fa8dfe1a05dca9bdf1e6deb51fee254c5d2407ed4e32bb0a17",
+    "bytes": 488456,
+    "installed_kib": 1368,
+    "suite": "trixie-security"
+  },
+  {
+    "name": "libgdk-pixbuf-2.0-dev",
+    "version": "2.42.12+dfsg-4+deb13u1",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian-security/20261117T190000Z/pool/updates/main/g/gdk-pixbuf/libgdk-pixbuf-2.0-dev_2.42.12+dfsg-4+deb13u1_amd64.deb",
+    "sha256": "04d228b071691b9c7b0746dab23fa5ccdb3de791b23ced582dbe68d7cf36e16e",
+    "bytes": 52944,
+    "installed_kib": 474,
+    "suite": "trixie-security"
+  },
+  {
+    "name": "libgraphite2-dev",
+    "version": "1.3.14-2+deb13u1",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/g/graphite2/libgraphite2-dev_1.3.14-2+deb13u1_amd64.deb",
+    "sha256": "95285830ac3b4d672cdf05651de1c47884ca135a7601a365b9e5060ed18dee26",
+    "bytes": 20140,
+    "installed_kib": 75,
+    "suite": "trixie"
+  },
+  {
+    "name": "libharfbuzz-cairo0",
+    "version": "10.2.0-1+deb13u1",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/h/harfbuzz/libharfbuzz-cairo0_10.2.0-1+deb13u1_amd64.deb",
+    "sha256": "66d557fdbf6adc51d24604cbf06faf1e5e6ec0db8ac17b0411e9a554e49a37cb",
+    "bytes": 45604,
+    "installed_kib": 129,
+    "suite": "trixie"
+  },
+  {
+    "name": "libicu-dev",
+    "version": "76.1-4",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/i/icu/libicu-dev_76.1-4_amd64.deb",
+    "sha256": "856ea1b86a008d71d3ffaf6a4a465ff38edf3a257ebab3f0222ce05fe94a5c1a",
+    "bytes": 10780064,
+    "installed_kib": 50061,
+    "suite": "trixie"
+  },
+  {
+    "name": "libharfbuzz-dev",
+    "version": "10.2.0-1+deb13u1",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/h/harfbuzz/libharfbuzz-dev_10.2.0-1+deb13u1_amd64.deb",
+    "sha256": "2588a9535b4b08193418d076605ca0878545e5b06a1a86a1f952f88f33ce79f9",
+    "bytes": 145172,
+    "installed_kib": 1775,
+    "suite": "trixie"
+  },
+  {
+    "name": "libthai-dev",
+    "version": "0.1.29-2+b1",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/libt/libthai/libthai-dev_0.1.29-2+b1_amd64.deb",
+    "sha256": "84cae81afcfef851854f9fdaae8c2e0b85fedb2e560be33f0ae63b1187b44c2b",
+    "bytes": 24468,
+    "installed_kib": 136,
+    "suite": "trixie"
+  },
+  {
+    "name": "libxft-dev",
+    "version": "2.3.6-1+b4",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/x/xft/libxft-dev_2.3.6-1+b4_amd64.deb",
+    "sha256": "98bdb10d271fa005b4f4b75721b1c57800353811157af036aed3e4501494ba66",
+    "bytes": 73168,
+    "installed_kib": 287,
+    "suite": "trixie"
+  },
+  {
+    "name": "pango1.0-tools",
+    "version": "1.56.3-1",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/p/pango1.0/pango1.0-tools_1.56.3-1_amd64.deb",
+    "sha256": "e98d70a45462063bbcffa5e65a856913d9998a612ec15acd53408e58ebac86ca",
+    "bytes": 44284,
+    "installed_kib": 150,
+    "suite": "trixie"
+  },
+  {
+    "name": "libpango1.0-dev",
+    "version": "1.56.3-1",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/p/pango1.0/libpango1.0-dev_1.56.3-1_amd64.deb",
+    "sha256": "adc7b3e1629c2393ee8066bab52dad32aa99156790aa5fc984b5e364f4244ecc",
+    "bytes": 155520,
+    "installed_kib": 1614,
+    "suite": "trixie"
+  },
+  {
+    "name": "libwayland-bin",
+    "version": "1.23.1-3",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/w/wayland/libwayland-bin_1.23.1-3_amd64.deb",
+    "sha256": "9360776a0e973ae3cfb601aa6baa72b855f69109532ec06d5acb727ccc4e003b",
+    "bytes": 21748,
+    "installed_kib": 68,
+    "suite": "trixie"
+  },
+  {
+    "name": "libwayland-dev",
+    "version": "1.23.1-3",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/w/wayland/libwayland-dev_1.23.1-3_amd64.deb",
+    "sha256": "66055b7df9a6c4b15fe0b52a42a76680bb4d0f4d1083800e7cd7ba26e59e68ed",
+    "bytes": 73892,
+    "installed_kib": 620,
+    "suite": "trixie"
+  },
+  {
+    "name": "libxcomposite-dev",
+    "version": "1:0.4.6-1",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/libx/libxcomposite/libxcomposite-dev_0.4.6-1_amd64.deb",
+    "sha256": "2bc810b18f2465d515032db70fbac77c2bb604ced67962960e7ff2f935cc9112",
+    "bytes": 20064,
+    "installed_kib": 57,
+    "suite": "trixie"
+  },
+  {
+    "name": "libxcursor-dev",
+    "version": "1:1.2.3-1",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/libx/libxcursor/libxcursor-dev_1.2.3-1_amd64.deb",
+    "sha256": "57f2fc575496edc9f3dd286423494499d231a8b1cdb417bb8401f6b66b584a26",
+    "bytes": 51164,
+    "installed_kib": 179,
+    "suite": "trixie"
+  },
+  {
+    "name": "libxdamage-dev",
+    "version": "1:1.1.6-1+b2",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/libx/libxdamage/libxdamage-dev_1.1.6-1+b2_amd64.deb",
+    "sha256": "f3db43ea4b375f03fda800f8eac8aef670e873fba091e4364ad1bc682a0fc2bc",
+    "bytes": 15324,
+    "installed_kib": 37,
+    "suite": "trixie"
+  },
+  {
+    "name": "libxinerama-dev",
+    "version": "2:1.1.4-3+b4",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/libx/libxinerama/libxinerama-dev_1.1.4-3+b4_amd64.deb",
+    "sha256": "711206b2a759461fe27b86099c4b593cb80c1f558fa64dd92239706f8c2a43b3",
+    "bytes": 18364,
+    "installed_kib": 51,
+    "suite": "trixie"
+  },
+  {
+    "name": "libxkbcommon-dev",
+    "version": "1.7.0-2",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/libx/libxkbcommon/libxkbcommon-dev_1.7.0-2_amd64.deb",
+    "sha256": "b62327152ae59bec442c0d7ae893520a3a3a2381100c83332e4a3497157ce5ec",
+    "bytes": 53644,
+    "installed_kib": 357,
+    "suite": "trixie"
+  },
+  {
+    "name": "libxrandr-dev",
+    "version": "2:1.5.4-1+b3",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/libx/libxrandr/libxrandr-dev_1.5.4-1+b3_amd64.deb",
+    "sha256": "e408e4f8c77135725e9055d445635587225839a929d348c04b85adfa84bdefb1",
+    "bytes": 44396,
+    "installed_kib": 146,
+    "suite": "trixie"
+  },
+  {
+    "name": "wayland-protocols",
+    "version": "1.44-1",
+    "arch": "all",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/w/wayland-protocols/wayland-protocols_1.44-1_all.deb",
+    "sha256": "3bbe8044f92fbf6822039064764d1d4b3a1dbb931083ab40ea189c9fd1d7a04f",
+    "bytes": 125132,
+    "installed_kib": 1062,
+    "suite": "trixie"
+  },
+  {
+    "name": "libgtk-3-dev",
+    "version": "3.24.49-3",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/g/gtk+3.0/libgtk-3-dev_3.24.49-3_amd64.deb",
+    "sha256": "ef1bfe031d104529017da683ea0a6f1c3e487315c932764eb1ba84c297a25548",
+    "bytes": 1129372,
+    "installed_kib": 14088,
+    "suite": "trixie"
+  },
+  {
+    "name": "libjavascriptcoregtk-4.1-dev",
+    "version": "2.54.0-1~deb13u3",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian-security/20261117T190000Z/pool/updates/main/w/webkit2gtk/libjavascriptcoregtk-4.1-dev_2.54.0-1~deb13u3_amd64.deb",
+    "sha256": "84200c40180de69e5818c0c44f650a37dfdbfb49c39eeb0255f4af5b06abffa0",
+    "bytes": 85972,
+    "installed_kib": 752,
+    "suite": "trixie-security"
+  },
+  {
+    "name": "libsqlite3-dev",
+    "version": "3.46.1-7+deb13u2",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/s/sqlite3/libsqlite3-dev_3.46.1-7+deb13u2_amd64.deb",
+    "sha256": "56e1945d52292b506c1f0bcb77543fea289ccee857c478dcddded40226e1594d",
+    "bytes": 1109400,
+    "installed_kib": 3398,
+    "suite": "trixie"
+  },
+  {
+    "name": "libsoup-3.0-dev",
+    "version": "3.6.5-3",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/libs/libsoup3/libsoup-3.0-dev_3.6.5-3_amd64.deb",
+    "sha256": "e2d2cdbf850786e7c0ad943ba3c19e6c3da5d35ad6aaae40d7f9cd1f2f66d5df",
+    "bytes": 115140,
+    "installed_kib": 1099,
+    "suite": "trixie"
+  },
+  {
+    "name": "libwebkit2gtk-4.1-dev",
+    "version": "2.54.0-1~deb13u3",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian-security/20261117T190000Z/pool/updates/main/w/webkit2gtk/libwebkit2gtk-4.1-dev_2.54.0-1~deb13u3_amd64.deb",
+    "sha256": "b7c2a59927ed21db090ddb61912675955a789b7c1f0190d9d3cd6cc43f3d0bf0",
+    "bytes": 315596,
+    "installed_kib": 5660,
+    "suite": "trixie-security"
+  },
+  {
+    "name": "libxdo3",
+    "version": "1:3.20160805.1-5.1",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/x/xdotool/libxdo3_3.20160805.1-5.1_amd64.deb",
+    "sha256": "d634e25d2b50af140ee9f44bab507fcfb665f3556fd483faefdb56e85598cc12",
+    "bytes": 30996,
+    "installed_kib": 78,
+    "suite": "trixie"
+  },
+  {
+    "name": "xdotool",
+    "version": "1:3.20160805.1-5.1",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main/x/xdotool/xdotool_3.20160805.1-5.1_amd64.deb",
+    "sha256": "98ac8681533b01020c7288fb2e9de403d586747dab48cfd58e04cb00d0c44fb1",
+    "bytes": 51488,
+    "installed_kib": 122,
+    "suite": "trixie"
+  },
+  {
+    "name": "xvfb",
+    "version": "2:21.1.16-1.3+deb13u4",
+    "arch": "amd64",
+    "url": "https://snapshot.debian.org/archive/debian-security/20261117T190000Z/pool/updates/main/x/xorg-server/xvfb_21.1.16-1.3+deb13u4_amd64.deb",
+    "sha256": "893d87bf159b6de077a929fc796a73c39f837d45310b2076e3eeebebb80552b6",
+    "bytes": 3198660,
+    "installed_kib": 4525,
+    "suite": "trixie-security"
+  }
+]

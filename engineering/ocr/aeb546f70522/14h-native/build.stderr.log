@@ -1,0 +1,412 @@
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling libc v0.2.191
+   Compiling serde_core v1.0.228
+   Compiling syn v2.0.119
+   Compiling syn v3.0.10
+   Compiling serde_derive v1.0.228
+   Compiling serde v1.0.228
+   Compiling smallvec v1.16.5
+   Compiling equivalent v1.0.3
+   Compiling pkg-config v0.3.34
+   Compiling hashbrown v0.17.1
+   Compiling toml_datetime v0.6.3
+   Compiling winnow v0.5.40
+   Compiling indexmap v2.14.2
+   Compiling heck v0.5.0
+   Compiling serde_spanned v0.6.9
+   Compiling toml_edit v0.20.2
+   Compiling target-lexicon v0.12.16
+   Compiling toml v0.8.2
+   Compiling cfg-expr v0.15.8
+   Compiling version-compare v0.2.1
+   Compiling system-deps v6.2.2
+   Compiling cfg-if v1.0.5
+   Compiling memchr v2.8.3
+   Compiling synstructure v0.14.0
+   Compiling itoa v1.0.19
+   Compiling zerovec-derive v0.11.7
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerofrom v0.1.8
+   Compiling version_check v0.9.5
+   Compiling displaydoc v0.2.7
+   Compiling litemap v0.8.3
+   Compiling writeable v0.6.4
+   Compiling utf_types v1.0.0
+   Compiling autocfg v1.5.1
+   Compiling utf8_iter v1.1.0
+   Compiling portable-atomic v1.15.0
+   Compiling pin-project-lite v0.2.17
+   Compiling icu_properties_data v2.4.0
+   Compiling icu_normalizer_data v2.4.0
+   Compiling glib-sys v0.18.1
+   Compiling futures-core v0.3.34
+   Compiling siphasher v1.0.4
+   Compiling critical-section v1.2.0
+   Compiling once_cell v1.21.4
+   Compiling phf_shared v0.13.1
+   Compiling gobject-sys v0.18.0
+   Compiling jobserver v0.1.35
+   Compiling ryu v1.0.23
+   Compiling shlex v2.0.1
+   Compiling find-msvc-tools v0.1.15
+   Compiling fastrand v2.5.0
+   Compiling cc v1.11.1
+   Compiling dunce v1.0.5
+   Compiling bytes v1.12.1
+   Compiling phf_generator v0.13.1
+   Compiling futures-macro v0.3.34
+   Compiling slab v0.4.12
+   Compiling stable_deref_trait v1.2.1
+   Compiling futures-task v0.3.34
+   Compiling futures-util v0.3.34
+   Compiling yoke v0.8.4
+   Compiling gio-sys v0.18.1
+   Compiling parking_lot_core v0.9.12
+   Compiling semver v1.0.28
+   Compiling thiserror v2.0.21
+   Compiling zerovec v0.11.9
+   Compiling futures-channel v0.3.34
+   Compiling bitflags v2.13.2
+   Compiling thiserror-impl v2.0.21
+   Compiling scopeguard v1.2.0
+   Compiling lock_api v0.4.14
+   Compiling http v1.5.0
+   Compiling proc-macro-error-attr v1.0.4
+   Compiling syn v1.0.109
+   Compiling powerfmt v0.2.1
+   Compiling num-conv v0.2.2
+   Compiling time-core v0.1.8
+   Compiling deranged v0.5.9
+   Compiling proc-macro-error v1.0.4
+   Compiling thiserror v1.0.69
+   Compiling log v0.4.35
+   Compiling tinystr v0.8.5
+   Compiling phf_macros v0.13.1
+   Compiling thiserror-impl v1.0.69
+   Compiling icu_locale_core v2.4.0
+   Compiling potential_utf v0.1.6
+   Compiling zerotrie v0.2.5
+   Compiling icu_provider v2.4.0
+   Compiling icu_collections v2.4.0
+   Compiling rustc_version v0.4.1
+   Compiling phf_codegen v0.13.1
+   Compiling gdk-sys v0.18.2
+   Compiling proc-macro-crate v2.0.2
+   Compiling ident_case v1.0.1
+   Compiling base64 v0.23.1
+   Compiling winnow v1.0.5
+   Compiling strsim v0.11.1
+   Compiling typeid v1.0.3
+   Compiling percent-encoding v2.3.2
+   Compiling heck v0.4.1
+   Compiling toml_parser v1.1.5+spec-1.1.0
+   Compiling glib-macros v0.18.5
+   Compiling darling_core v0.23.0
+   Compiling futures-executor v0.3.34
+   Compiling atk-sys v0.18.2
+   Compiling erased-serde v0.4.11
+   Compiling futures-io v0.3.34
+   Compiling toml_writer v1.2.0+spec-1.1.0
+   Compiling glib v0.18.5
+   Compiling darling_macro v0.23.0
+   Compiling icu_normalizer v2.4.0
+   Compiling icu_properties v2.4.0
+   Compiling generic-array v0.14.7
+   Compiling cairo-sys-rs v0.18.2
+   Compiling gdk-pixbuf-sys v0.18.0
+   Compiling pango-sys v0.18.0
+   Compiling aho-corasick v1.1.5
+   Compiling rand_core v0.10.1
+   Compiling fnv v1.0.7
+   Compiling getrandom v0.4.3
+   Compiling web-time v1.1.0
+   Compiling serde_json v1.0.145
+   Compiling regex-syntax v0.8.11
+   Compiling new_debug_unreachable v1.0.6
+   Compiling regex-automata v0.4.18
+   Compiling idna_adapter v1.2.2
+   Compiling darling v0.23.0
+   Compiling phf v0.13.1
+   Compiling cmake v0.1.58
+   Compiling string_cache_codegen v0.6.1
+   Compiling typenum v1.20.1
+   Compiling precomputed-hash v0.1.1
+   Compiling fs_extra v1.3.0
+   Compiling aws-lc-sys v0.47.0
+   Compiling regex v1.13.1
+   Compiling web_atoms v0.2.6
+   Compiling parking_lot v0.12.5
+   Compiling serde_with_macros v3.22.0
+   Compiling idna v1.1.0
+   Compiling form_urlencoded v1.2.2
+   Compiling gtk-sys v0.18.2
+   Compiling quick-xml v0.42.0
+   Compiling gio v0.18.4
+   Compiling anyhow v1.0.104
+   Compiling url v2.5.8
+   Compiling string_cache v0.9.0
+   Compiling serde_spanned v1.1.3
+   Compiling toml_datetime v1.1.3+spec-1.1.0
+   Compiling same-file v1.0.6
+   Compiling dtoa v1.0.11
+   Compiling dtoa-short v0.3.5
+   Compiling walkdir v2.5.0
+   Compiling toml v1.2.1+spec-1.1.0
+   Compiling uuid v1.29.2
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling tendril v0.5.1
+   Compiling selectors v0.38.0
+   Compiling indexmap v1.9.3
+   Compiling tokio-macros v2.7.2
+   Compiling cssparser-macros v0.7.1
+   Compiling derive_more-impl v2.1.1
+   Compiling mio v1.2.4
+   Compiling socket2 v0.6.5
+   Compiling aws-lc-rs v1.19.0
+   Compiling camino v1.2.6
+   Compiling glob v0.3.4
+   Compiling crossbeam-utils v0.8.23
+   Compiling ctor v1.0.13
+   Compiling zeroize v1.8.2
+   Compiling tokio v1.54.1
+   Compiling derive_more v2.1.1
+   Compiling cssparser v0.37.0
+   Compiling markup5ever v0.39.0
+   Compiling digest v0.10.7
+   Compiling time-macros v0.2.27
+   Compiling servo_arc v0.4.3
+   Compiling memoffset v0.9.1
+   Compiling serde_derive_internals v0.29.1
+   Compiling hashbrown v0.12.3
+   Compiling rustc-hash v2.1.3
+   Compiling schemars v0.8.22
+   Compiling cpufeatures v0.2.17
+   Compiling bit-vec v0.8.0
+   Compiling bit-set v0.8.0
+   Compiling sha2 v0.10.9
+   Compiling schemars_derive v0.8.22
+   Compiling time v0.3.47
+   Compiling html5ever v0.39.0
+   Compiling cfb v0.14.0
+   Compiling jsonptr v0.7.1
+   Compiling field-offset v0.3.6
+   Compiling num-traits v0.2.19
+   Compiling toml_edit v0.19.15
+   Compiling cargo-platform v0.1.9
+   Compiling option-ext v0.2.0
+   Compiling dyn-clone v1.0.20
+   Compiling foldhash v0.2.0
+   Compiling tauri-utils v2.10.2
+   Compiling proc-macro-crate v1.3.1
+   Compiling dom_query v0.28.0
+   Compiling dirs-sys v0.5.0
+   Compiling cargo_metadata v0.19.2
+   Compiling plist v1.10.3
+   Compiling serde-untagged v0.1.9
+   Compiling json-patch v4.2.0
+   Compiling infer v0.22.0
+   Compiling urlpattern v0.6.0
+   Compiling gdk-pixbuf v0.18.5
+   Compiling pango v0.18.3
+   Compiling cairo-rs v0.18.5
+   Compiling serde_with v3.22.0
+   Compiling soup3-sys v0.5.0
+   Compiling javascriptcore-rs-sys v1.1.1
+   Compiling gtk v0.18.2
+   Compiling simd-adler32 v0.3.10
+   Compiling gdk v0.18.2
+   Compiling dirs v7.0.0
+   Compiling gtk3-macros v0.18.2
+   Compiling crossbeam-channel v0.5.17
+   Compiling atk v0.18.2
+   Compiling rustls-pki-types v1.16.0
+   Compiling tracing-core v0.1.36
+   Compiling ipnet v2.12.2
+   Compiling webkit2gtk-sys v2.0.2
+   Compiling adler2 v2.0.1
+   Compiling crc32fast v1.5.5
+   Compiling tracing v0.1.44
+   Compiling embed-resource v3.0.12
+   Compiling http-body v1.1.0
+   Compiling bitflags v1.3.2
+   Compiling cpufeatures v0.3.1
+   Compiling rustls v0.23.46
+   Compiling httparse v1.10.1
+   Compiling zerocopy v0.8.63
+   Compiling untrusted v0.9.0
+   Compiling rustls-webpki v0.103.16
+   Compiling chacha20 v0.10.2
+   Compiling tauri-winres v0.3.7
+   Compiling miniz_oxide v0.9.1
+   Compiling cargo_toml v1.0.1
+   Compiling dpi v0.1.2
+   Compiling cookie v0.18.2
+   Compiling subtle v2.6.1
+   Compiling try-lock v0.2.5
+   Compiling tower-service v0.3.3
+   Compiling sqlcipher-src v420.0.0+sqlcipher-4.20.0-sqlite-3.54.1-libtomcrypt-1.18.2
+   Compiling either v1.19.0
+   Compiling static_vcruntime v3.0.0
+   Compiling vcpkg v0.2.15
+   Compiling crossbeam-epoch v0.9.21
+   Compiling libsqlite3-sys v0.40.0
+   Compiling tauri-build v2.7.4
+   Compiling prefix-trie v0.8.4
+   Compiling want v0.3.2
+   Compiling flate2 v1.1.11
+   Compiling rand v0.10.3
+   Compiling javascriptcore-rs v1.1.2
+   Compiling soup3 v0.5.0
+   Compiling miniz_oxide v0.8.9
+   Compiling fdeflate v0.3.7
+   Compiling getrandom v0.2.17
+   Compiling raw-window-handle v0.6.2
+   Compiling data-encoding v2.11.1
+   Compiling atomic-waker v1.1.2
+   Compiling tinyvec v1.13.3
+   Compiling hickory-proto v0.26.3
+   Compiling hyper v1.12.0
+   Compiling rand_core v0.6.4
+   Compiling webkit2gtk v2.0.2
+   Compiling png v0.18.1
+   Compiling ppv-lite86 v0.2.21
+   Compiling ptds-medical-contract v0.1.0 (/input/crates/ptds-medical-contract)
+   Compiling sync_wrapper v1.0.2
+   Compiling csv-core v0.1.13
+   Compiling async-trait v0.1.92
+   Compiling dlopen2_derive v0.4.3
+   Compiling getrandom v0.3.4
+   Compiling tower-layer v0.3.3
+   Compiling wry v0.57.2
+   Compiling tauri-runtime v2.12.2
+   Compiling openssl-probe v0.2.2
+   Compiling tagptr v0.2.0
+   Compiling byteorder v1.5.0
+   Compiling ico v0.6.0
+   Compiling moka v0.12.16
+   Compiling rustls-native-certs v0.8.5
+   Compiling tower v0.5.3
+   Compiling hickory-net v0.26.3
+   Compiling dlopen2 v0.8.2
+   Compiling csv v1.4.0
+   Compiling rand_chacha v0.3.1
+   Compiling hyper-util v0.1.21
+   Compiling tokio-rustls v0.26.6
+   Compiling tauri v2.12.5
+   Compiling gdkwayland-sys v0.18.2
+   Compiling resolv-conf v0.7.6
+   Compiling ptds-core v0.3.0-preview.1 (/input/crates/ptds-core)
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling fallible-iterator v0.3.0
+   Compiling tauri-runtime-wry v2.12.3
+   Compiling iana-time-zone v0.1.65
+   Compiling muda v0.20.0
+   Compiling chrono v0.4.45
+   Compiling rusqlite v0.42.0
+   Compiling ptds-app v0.3.0-preview.1 (/input/crates/ptds-app)
+   Compiling hickory-resolver v0.26.3
+   Compiling tao v0.37.2
+   Compiling hyper-rustls v0.27.10
+   Compiling rand v0.8.8
+   Compiling tower-http v0.6.11
+   Compiling rustls-platform-verifier v0.7.1
+   Compiling tauri-codegen v2.7.4
+   Compiling ptds-medical-rules v0.3.0-preview.1 (/input/crates/ptds-medical-rules)
+   Compiling http-body-util v0.1.5
+   Compiling keyboard-types v0.8.3
+   Compiling serde_path_to_error v0.1.20
+   Compiling serialize-to-javascript-impl v0.1.2
+   Compiling rtoolbox v0.0.6
+   Compiling base64 v0.22.1
+   Compiling oauth2 v5.0.0
+   Compiling rpassword v7.5.4
+   Compiling serialize-to-javascript v0.1.2
+   Compiling reqwest v0.13.5
+   Compiling ptds-sqlite v0.3.0-preview.1 (/input/crates/ptds-sqlite)
+   Compiling tauri-macros v2.7.4
+   Compiling ptds-desktop v0.3.0-preview.1 (/input/crates/ptds-desktop)
+   Compiling keyring v3.6.3
+   Compiling serde_repr v0.1.21
+   Compiling mime v0.3.18
+   Compiling httpdate v1.0.3
+   Compiling ptds-cli v0.3.0-preview.1 (/input/crates/ptds-cli)
+   Compiling ptds-medical-normalization v0.1.0 (/input/crates/ptds-medical-normalization)
+error[E0433]: cannot find `sync` in the crate root
+   --> crates/ptds-desktop/src/commands.rs:227:41
+    |
+227 |             let mut local_poller=crate::sync::Poller::companion();
+    |                                         ^^^^ unresolved import
+    |
+note: found an item that was configured out
+   --> crates/ptds-desktop/src/main.rs:8:5
+    |
+  7 | #[cfg(target_os="macos")]
+    |       ----------------- the item is gated behind the `macos` feature
+  8 | mod sync;
+    |     ^^^^
+help: a similar path exists
+    |
+227 |             let mut local_poller=crate::core::sync::Poller::companion();
+    |                                         ++++++
+
+error[E0425]: cannot find value `epoch_at_submit` in this scope
+   --> crates/ptds-desktop/src/commands.rs:616:28
+    |
+616 |                         if epoch_at_submit!=window_epoch.load(Ordering::SeqCst) {return Err(Error::new("CANCELLED"));}
+    |                            ^^^^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find value `epoch_at_submit` in this scope
+   --> crates/ptds-desktop/src/commands.rs:617:51
+    |
+617 |                         report_reader.enter_epoch(epoch_at_submit);
+    |                                                   ^^^^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find value `epoch_at_submit` in this scope
+   --> crates/ptds-desktop/src/commands.rs:619:179
+    |
+619 | ...qCst)||window_epoch.load(Ordering::SeqCst)!=epoch_at_submit,ticket.as_deref());
+    |                                                ^^^^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find value `root` in this scope
+   --> crates/ptds-desktop/src/platform.rs:350:8
+    |
+350 |     Ok(root)
+    |        ^^^^ not found in this scope
+    |
+help: consider importing this function
+    |
+  1 + use crate::personal_node::root;
+    |
+
+warning: unused import: `std::path::PathBuf`
+ --> crates/ptds-desktop/src/joint.rs:1:5
+  |
+1 | use std::path::PathBuf;
+  |     ^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `prepare_whoop_binding`
+   --> crates/ptds-desktop/src/platform.rs:430:25
+    |
+430 | pub use health7_files::{prepare_whoop_binding,prepared_whoop_settings,deliver_whoop_binding,installed_whoop_supplement,install_whoo...
+    |                         ^^^^^^^^^^^^^^^^^^^^^
+
+warning: unreachable expression
+   --> crates/ptds-desktop/src/platform.rs:350:5
+    |
+349 |     return Err(Error::new("PLATFORM_NOT_VALIDATED"));
+    |     ------------------------------------------------ any code following this expression is unreachable
+350 |     Ok(root)
+    |     ^^^^^^^^ unreachable expression
+    |
+    = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default
+
+Some errors have detailed explanations: E0425, E0433.
+For more information about an error, try `rustc --explain E0425`.
+warning: `ptds-desktop` (bin "ptds-desktop") generated 3 warnings
+error: could not compile `ptds-desktop` (bin "ptds-desktop") due to 5 previous errors; 3 warnings emitted
