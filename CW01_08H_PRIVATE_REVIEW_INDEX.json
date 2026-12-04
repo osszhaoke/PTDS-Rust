@@ -1,0 +1,102 @@
+{
+  "task": "PTDS-030-EXECUTION-R01-20261204 / 08H-CW-PRIVATE-REVIEW-AND-SOURCE",
+  "recipient": {
+    "role": "PTDS Rust Auditor",
+    "session": "01a1f494-e542-76a0-9322-8432a7a9cb0f"
+  },
+  "source": {
+    "private_repository": "osszhaoke/PTDS-Rust",
+    "ref": "refs/heads/codex/cw01-08h-source-prep",
+    "commit": "e23a2d174671fd1dcb64555b3ecfdcb338f564f3",
+    "tree": "e9e62ef75ceecd38e050a6acb2871e69fe044d30",
+    "parent_07H": "53c112b82d57a0fc99771dcbd57a6a4debc55a5c",
+    "delta": [
+      {
+        "path": "crates/ptds-app/src/connect_contract/whoop_local.rs",
+        "blob": "e0a24433a2f69b059c698676d0a1b18cadbf3b7b",
+        "sha256": "39ebddd08300d9be593ac8dca3921ea5b65aac3976002083ba6e5f3dc1c2fc51"
+      },
+      {
+        "path": "crates/ptds-cli/src/bin/connect-release.rs",
+        "blob": "7cc9b9240be2b8ac18786af1e63c227fb3f7f37b",
+        "sha256": "b021c9099302b3cc48cdb3337c323386663d525aa8be2f732f457bf49c76ee6c"
+      },
+      {
+        "path": "crates/ptds-cli/tests/connect_flow.rs",
+        "blob": "f550c9d5b4d13ddccbf1627119efae1758aac781",
+        "sha256": "6af08053ecc169dbc9bd45f1f2b353863943b38b5fe71620665e7a9c83e90c1b"
+      },
+      {
+        "path": "crates/ptds-cli/tests/connect_release.rs",
+        "blob": "fded4376a91383799d0841a449e18ffb258271b5",
+        "sha256": "1a90e07613070c38c65143f8a222fed14b38a71061e5498fc694d5e239d4bee1"
+      },
+      {
+        "path": "docs/operations/CONNECT_PRODUCTION.md",
+        "blob": "42bd0cd8af7ceba24266c320c09ca9b5c76c78b6",
+        "sha256": "3969921fdc60075dcd50105f78592a975d314c72b355024347d19481575ba715"
+      }
+    ]
+  },
+  "author_verification": {
+    "scope": "Offline Linux, synthetic fixtures. Four named tests in three selections.",
+    "cargo_locked_offline": true,
+    "runs": [
+      {
+        "selector": "health7::base_replacement_preserves_preexisting_health9_and_original_requests",
+        "passed": 1,
+        "failed": 0,
+        "exit": 0,
+        "receipt_sha256": "8d14669d625d864a415a919f7dedfd38e2005b1a188106374ed2fe3fa4c08124"
+      },
+      {
+        "selector": "whoop_local_commands_use_signed_application_settings",
+        "passed": 1,
+        "failed": 0,
+        "exit": 0,
+        "receipt_sha256": "e99e98f6090b67bd216f2e5a78ec5a1d26f51ac84d9ab5e65ca44629a57d862c"
+      },
+      {
+        "selector": "connect_contract::whoop_local::tests::",
+        "passed": 2,
+        "failed": 0,
+        "exit": 0,
+        "receipt_sha256": "3006a6f6e22c6884a8cdbb60677474bf4a4d17458e6c3e8f900c244e95b1f3f3"
+      }
+    ],
+    "paired_oura_fixture_sha256": "6af08053ecc169dbc9bd45f1f2b353863943b38b5fe71620665e7a9c83e90c1b",
+    "cli_comparison": {
+      "command_invocations": 22,
+      "expected_results": 22,
+      "receipt_sha256": "eda38595138702dd6936ad2be232ff95f1f741299aefcca9e5dcd48cc336c6c5",
+      "scope": "30017 and 08H, signed settings present or absent, historical node envelopes verified in both directions."
+    },
+    "source_scan": {
+      "tracked_paths": 588,
+      "previous_export_paths": 453,
+      "original_identifiers_matched": 0,
+      "receipt_sha256": "f1b4d7bda3b411a31d476cd8cd80ff4cbac1f2becd3ed503b2e83f0ef6461a84"
+    },
+    "private_project_receipt": {
+      "index": "preview-030-20261204-r01",
+      "filename": "CW01_08H_SOURCE_PREP.json",
+      "sha256": "55139cfa2f98e9b7539bcf3a93b633fad829e2ef44828df179361c3dbd3cab88"
+    }
+  },
+  "prior_independent_review": {
+    "filename": "AUDITOR_D23_HEALTH7_PRIVATE_EXECUTION_REVIEW.json",
+    "sha256": "b78f4eca93184a507eb5491205d97ec9ca8082e6e5950b53c958c50996c7c2ba",
+    "source": "08H coordinator handoff",
+    "scope": "07H private index read, two Git blobs and paired fixture digest checked. The three passing executions are Writer runs."
+  },
+  "frozen_30017": {
+    "ref": "refs/heads/candidate/0.3.0-preview.1",
+    "commit": "aab4e4d75cc4ed5fdf6c3332772120f204aab2e2",
+    "tree": "00c4deefc52598a75d2bc536f1815132d83fbcd2",
+    "06H_frozen_original_and_paired_exit": [
+      101,
+      101
+    ]
+  },
+  "08H_status": "Writer verified; submitted for independent review. No production signing, package or public release."
+}
