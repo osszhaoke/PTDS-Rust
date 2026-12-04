@@ -1,0 +1,196 @@
+{
+  "task": "PTDS-030-EXECUTION-R01-20261204 / 08H private prerelease source export",
+  "status": "INTERNAL_SOURCE_EXPORT_VERIFIED",
+  "private_repository": "osszhaoke/PTDS-Rust",
+  "source": {
+    "commit": "e23a2d174671fd1dcb64555b3ecfdcb338f564f3",
+    "tree": "e9e62ef75ceecd38e050a6acb2871e69fe044d30",
+    "source_ref": "refs/heads/codex/cw01-08h-source-prep",
+    "parent": "53c112b82d57a0fc99771dcbd57a6a4debc55a5c"
+  },
+  "frozen_source_basis": {
+    "build": 30017,
+    "commit": "aab4e4d75cc4ed5fdf6c3332772120f204aab2e2",
+    "tree": "00c4deefc52598a75d2bc536f1815132d83fbcd2",
+    "members": 453,
+    "manifest_sha256": "1ca9b0472600409552767b885c06b9de5e9e0ce1fddb405855f425e3a3d8b55d",
+    "tar_sha256": "52efe53ca0656957fecce5216d2e2bce7f65ca56777506ba6e5ef8d94a8215e9"
+  },
+  "archive": {
+    "filename": "PTDS-08H-e23a2d174671-source.tar.gz",
+    "format": "gzip over POSIX tar",
+    "bytes": 1306509,
+    "sha256": "63da79bc2e0e7693f6b4ae0db895186c3a85969ac96f1e38fbdbe7975b6170dc",
+    "tar_bytes": 5847040,
+    "tar_sha256": "cf2ecae83438bb22175534feb5953aedb9c8ef7c99f53aa016f17b8427c9dac2",
+    "members": 454,
+    "unpacked_file_bytes": 5489249,
+    "prefix": "ptds-e23a2d174671/",
+    "file_types": [
+      "regular"
+    ],
+    "history_objects_or_links": 0,
+    "source_epoch": 1796347333
+  },
+  "member_manifest": {
+    "filename": "CW01_08H_EXPORT_MANIFEST.json",
+    "bytes": 95287,
+    "sha256": "36ae8fc960be9ac7b00fe90b6a00999466fb7a82a6f43a18b27230bfbd509715"
+  },
+  "delta": {
+    "source_commits": [
+      {
+        "commit": "53c112b82d57a0fc99771dcbd57a6a4debc55a5c",
+        "recorded_author": "PTDS Rust Writer Cloud"
+      },
+      {
+        "commit": "e23a2d174671fd1dcb64555b3ecfdcb338f564f3",
+        "recorded_author": "PTDS Rust Writer Cloud"
+      }
+    ],
+    "same_member_bytes_and_modes": 448,
+    "updated_tracked_members": 5,
+    "additional_document_excerpt": 1,
+    "removed_baseline_members": 0,
+    "net_repository_changes": {
+      "crates/ptds-app/src/connect_contract/whoop_local.rs": {
+        "old_blob": "9da7a124945029ce8172de4e03936fe3c7c7f7dd",
+        "new_blob": "e0a24433a2f69b059c698676d0a1b18cadbf3b7b",
+        "in_export": "crates/ptds-app/src/connect_contract/whoop_local.rs"
+      },
+      "crates/ptds-app/tests/connect_contract.rs": {
+        "old_blob": "99b4d177fd111c593167d65200b9c77b442769f5",
+        "new_blob": "90be1ef4cb2bce07cebad61b7dba4af0028c409e",
+        "in_export": "crates/ptds-app/tests/connect_contract.rs"
+      },
+      "crates/ptds-cli/src/bin/connect-release.rs": {
+        "old_blob": "fa242af141634649b62965d9cfdbc7c48863bdac",
+        "new_blob": "7cc9b9240be2b8ac18786af1e63c227fb3f7f37b",
+        "in_export": "crates/ptds-cli/src/bin/connect-release.rs"
+      },
+      "crates/ptds-cli/tests/connect_flow.rs": {
+        "old_blob": "bce15ce289f77a1af87c9e9d2209c1c1335e7952",
+        "new_blob": "f550c9d5b4d13ddccbf1627119efae1758aac781",
+        "in_export": "crates/ptds-cli/tests/connect_flow.rs"
+      },
+      "crates/ptds-cli/tests/connect_release.rs": {
+        "old_blob": "ccf84696fd12a3713221424eda7ab797fd362b7d",
+        "new_blob": "fded4376a91383799d0841a449e18ffb258271b5",
+        "in_export": "crates/ptds-cli/tests/connect_release.rs"
+      },
+      "docs/operations/CONNECT_PRODUCTION.md": {
+        "old_blob": "d641262f1e0e6d81477e83f36aa4241644d7c62b",
+        "new_blob": "42bd0cd8af7ceba24266c320c09ca9b5c76c78b6",
+        "in_export": "docs/operations/WHOOP_LOCAL_SETTINGS.md"
+      }
+    },
+    "document_provenance": {
+      "path": "docs/operations/WHOOP_LOCAL_SETTINGS.md",
+      "mode": "100644",
+      "git_blob": null,
+      "export_blob_sha1": "3cc332ce7ccb66332e7ca1df5a7244086956f0cc",
+      "bytes": 874,
+      "sha256": "ed0dcc77664d4b180274c5f07e423f928fd86ab8edec378a6f246c7ad868cf20",
+      "origin": {
+        "kind": "verbatim entire added section, export-only file",
+        "source_path": "docs/operations/CONNECT_PRODUCTION.md",
+        "source_blob": "42bd0cd8af7ceba24266c320c09ca9b5c76c78b6",
+        "source_file_sha256": "3969921fdc60075dcd50105f78592a975d314c72b355024347d19481575ba715",
+        "byte_range_half_open": [
+          1573,
+          2447
+        ],
+        "source_lines_inclusive": [
+          14,
+          19
+        ]
+      }
+    },
+    "excluded_historical_paths": [
+      "crates/ptds-cli/tests/connect_platform.rs",
+      "crates/ptds-cli/tests/r02_oura_o3_flow.rs",
+      "crates/ptds-cli/tests/r02_oura_real_flow.rs",
+      "tests/fixtures/r02/report-corpus.json"
+    ],
+    "note": "The five retained implementation and test files are complete 08H blobs. Only the operation document's six newly added lines are exported under a distinct filename. No dependency declaration or data asset changed."
+  },
+  "old_identifier_checks": {
+    "method": "Re-read delivered member names and contents and the decompressed tar including headers. Match the two known baseline identifiers case-insensitively with or without UUID hyphens in ASCII and in the tar as UTF-16LE/BE. Positive controls come from the hash-bound 30017 archive.",
+    "results": {
+      "Oura paired fixture": {
+        "baseline_positive_control_occurrences": 2,
+        "export_name_matches": 0,
+        "export_content_matches": 0,
+        "uncompressed_tar_including_headers_matches": 0
+      },
+      "WHOOP historical default": {
+        "baseline_positive_control_occurrences": 1,
+        "export_name_matches": 0,
+        "export_content_matches": 0,
+        "uncompressed_tar_including_headers_matches": 0
+      }
+    },
+    "paired_oura_member_sha256": "6af08053ecc169dbc9bd45f1f2b353863943b38b5fe71620665e7a9c83e90c1b"
+  },
+  "attribution_and_licenses": {
+    "basis": "The root Apache-2.0 declaration applies to PTDS-owned work. Included third-party materials retain their stated terms.",
+    "unchanged_notice_and_provenance_files": {
+      "PTDS project terms": {
+        "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "NOTICE": "17c55ff5db0d69702263994278d43b8fef3d846322c56748e07eb906e473ef85",
+        "THIRD_PARTY_NOTICES.md": "bb32a0bb393f7398d9a4940e41e74fd53e5daff3f8f6f3141ed6363da6758570"
+      },
+      "LOINC and UCUM": {
+        "crates/ptds-medical-normalization/resources/licenses/LOINC_short_license.txt": "11d7f9b6086a9e649118177bf41666ecda13fee08c53ffad094a09cec6a7df68",
+        "crates/ptds-medical-normalization/resources/licenses/license.txt": "05eb5069f8352b0513fe8c911d8a432e8ddc2d09f999b6f153617f2afd16ad85",
+        "crates/ptds-medical-normalization/resources/licenses/UCUM-2.2-LICENSE.md": "b7989c84c68b7a80d42aad28cfdd824d756c2f70f26eaf1347d2e49f7838bbdf"
+      },
+      "CPython codec mappings": {
+        "reference/licenses/Python-PSF-LICENSE.txt": "b0e25a78cffb43f4d92de8b61ccfa1f1f98ecbc22330b54b5251e7b6ba010231"
+      },
+      "connector, SQLite and SQLCipher": {
+        "licenses/OURA_ADAPTER_NOTICES.md": "5cf6d50bc88fc99b072e02328b82eb8a458d39e5bb507c192fe3c774450be878"
+      },
+      "Mac dependency sources and texts": {
+        "licenses/preview-mac/sources.json": "e7a6cef87b3ea438792377e0de21e6c8fdaf9cb3da6c6c7f31a2d9ed4709bdeb",
+        "licenses/preview-mac/MIT.txt": "b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5",
+        "licenses/preview-mac/MPL-2.0.txt": "66a3107d5ad6a058aab753eaac2047ccb2ed0e39465dd0fe5844da3e300d5172",
+        "licenses/preview-mac/objc2-upstream-LICENSE.md": "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54"
+      }
+    },
+    "notice_and_provenance_file_count": 12,
+    "terminology": "LOINC 2.83 and UCUM 2.2 restricted resources; original attribution, LOINC short/full texts and UCUM terms retained.",
+    "codecs": "Both CPython-derived GB18030 tables, their generator and PSF text are byte-identical to the reviewed baseline.",
+    "connector_notices": "Original rusqlite, libsqlite3-sys, SQLCipher/LibTomCrypt, OAuth2, keyring, zeroize and SQLite notices retained.",
+    "locked_registry_checksums_matched": 512,
+    "catalogue_rows_with_spdx": 359,
+    "catalogue_rows_without_spdx": 153,
+    "dependency_boundary": "The source export contains dependency declarations and notices; it does not include the registry archives, npm distribution or a linked executable.",
+    "mac_packages_bound_to_lock_and_selected_license_files": 10,
+    "typescript_dev_tool": {
+      "version": "5.9.3",
+      "declared_license": "Apache-2.0"
+    },
+    "fixture_provenance": {
+      "unchanged_05H_evidence_members": 34,
+      "review_sha256": "d7ae6d5a2d5a71ec7a699eca1e9e700dfdc41c3c2459dc4786bfa31fd6793b09",
+      "note": "Prior provenance links apply to identical inputs. The 08H Oura paired test file is separately bound below."
+    },
+    "retained_assets": "Prior artificial PDF, project-used icon and OCR descriptors match baseline bytes. OCR model payloads and vendor software are outside this export.",
+    "scope": "This checks the actual files, their declared terms, attribution records and delta provenance. It does not issue vendor registration, legal clearance or public redistribution approval."
+  },
+  "verification": {
+    "all_member_paths_sizes_modes_bytes_sha256_recomputed": true,
+    "all_453_tracked_git_blobs_rebound": true,
+    "canonical_headers_paths_ownership_and_zero_padding": true,
+    "duplicate_paths_or_case_collisions": 0,
+    "independent_system_tar_listing_and_note_read": true,
+    "gzip_test_exit": 0,
+    "deterministic_repack_byte_identical": true
+  },
+  "review_scope": {
+    "prior_08H_auditor_turn": "01a23eb3-12f4-75a3-8ee0-a626d8110f88",
+    "prior_08H_scope": "Coordinator reports independent static review of five files relative to 07H, the two six-argument commands and paired inputs. Four tests and 22 command cases are Writer runs, not independently replayed.",
+    "this_export": "Writer archive verification. No product build or test rerun, Mac operation, signing, default-configuration decision or public release."
+  }
+}
