@@ -68,17 +68,35 @@ def warm_inputs_digest(members):
     return hashlib.sha256(encoded).hexdigest()
 
 
+def mac_vision_linkage(libraries, undefined_symbols):
+    system_vision = "/System/Library/Frameworks/Vision.framework/"
+    allowed = {system_vision + "Vision", system_vision + "Versions/A/Vision"}
+    linked = {line.strip().split(" (compatibility version", 1)[0] for line in libraries.splitlines()[1:]}
+    if not linked.intersection(allowed):
+        raise BuildError("SYSTEM_VISION_FRAMEWORK_MISSING")
+    required = {"_OBJC_CLASS_$_VNRecognizeTextRequest", "_OBJC_CLASS_$_VNImageRequestHandler"}
+    imported = {line.split()[-1] for line in undefined_symbols.splitlines() if line.split()}
+    if not required <= imported:
+        raise BuildError("SYSTEM_VISION_OCR_SYMBOLS_MISSING")
+    return {"framework": sorted(linked.intersection(allowed)), "objc_imports": sorted(required)}
+
+
 class Build:
     def __init__(self, args):
         self.args = args
         self.source = Path(__file__).resolve().parent.parent
         self.output = args.output.resolve()
+        volume_path = self.output
+        while not volume_path.exists():
+            volume_path = volume_path.parent
+        self.free_at_start = space(volume_path)
+        if self.free_at_start < START_BUFFER:
+            raise BuildError("CAPACITY_HOLD")
         self.output.mkdir(parents=True, exist_ok=False)
         self.app = self.output / APP
         self.target = Path(os.environ.get("CARGO_TARGET_DIR", self.source / "target")).resolve()
         self.environment = dict(os.environ)
         self.environment["CARGO_TARGET_DIR"] = str(self.target)
-        self.free_at_start = space(self.output)
         self.record = {"state": "BUILDING", "free_start_B": self.free_at_start,
                        "minimum_available_B": self.free_at_start, "steps": []}
         self.receipt = self.output / "build-receipt.json"
@@ -251,7 +269,11 @@ class Build:
         self.record["seed_members_sha256"] = digest(manifest)
         self.record["seed_resources_copied"] = len(selected)
         self.record["runtime_members"] = 0
-        self.record["report_runtime"] = "OMITTED_WHILE_NEW_REPORT_IMPORT_IS_PAUSED"
+        # Experimental pixel recognition is linked in-process against macOS Vision.
+        # Historical Python/Paddle resources are retained by their original custodian.
+        if (self.app / "Contents/Resources/report-runtime").exists():
+            raise BuildError("UNEXPECTED_BUNDLED_REPORT_RUNTIME")
+        self.record["report_runtime"] = "MACOS_SYSTEM_VISION"
         self.record["workers_from_candidate"] = 0
         self.save()
 
@@ -327,6 +349,17 @@ class Build:
         (output / "upstream-notices.json").write_text(
             json.dumps({"packages": resolved, "files": files}, ensure_ascii=False, indent=2) + "\n"
         )
+
+    def verify_vision_executable(self, executable):
+        outputs = []
+        for tool, flag in (("/usr/bin/otool", "-L"), ("/usr/bin/nm", "-u")):
+            self.guard()
+            result = subprocess.run([tool, flag, str(executable)], cwd=self.source,
+                                    stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
+            if result.returncode:
+                raise BuildError("SYSTEM_VISION_MACHO_INSPECTION_FAILED")
+            outputs.append(result.stdout.decode("utf-8", "replace"))
+        return mac_vision_linkage(*outputs)
 
     def plist(self, bundle, identifier, title):
         info = {"CFBundleIdentifier": identifier, "CFBundleExecutable": "ptds-desktop",
@@ -423,6 +456,14 @@ class Build:
                 self.run(step, ["/usr/bin/codesign", "--force", "--timestamp=none", "--sign", identity, str(item)],
                          signing=True)
         self.run("VERIFY_PACKAGE", ["/usr/bin/codesign", "--verify", "--deep", "--strict", str(self.app)])
+        self.record["experimental_ocr"] = {
+            "backend": "macOS Vision in the signed process",
+            "compiled_linkage": {
+                "desktop": self.verify_vision_executable(owner),
+                "sample": self.verify_vision_executable(helper / "Contents/MacOS/ptds-desktop"),
+            },
+            "pixel_recognition_gui": "REQUIRES_SEPARATE_SIGNED_SAMPLE_RUN",
+        }
         self.record["main_sha256"] = digest(owner)
         self.record["sample_sha256"] = digest(helper / "Contents/MacOS/ptds-desktop")
         self.record["cli_sha256"] = digest(cli)
@@ -447,13 +488,18 @@ def main():
     parser.add_argument("--warm-inputs-sha256",
                         help="SHA-256 of the sorted five (relative path, SHA-256) pairs in the managed reference")
     args = parser.parse_args()
-    job = Build(args)
+    job = None
     try:
+        job = Build(args)
         job.finish()
     except (BuildError, OSError, ValueError, KeyError, subprocess.SubprocessError) as exc:
         code = str(exc) if isinstance(exc, BuildError) else type(exc).__name__
-        job.record.update(state="HOLD", failure=code, guard_samples=job.sample_count)
-        job.save()
+        if job is not None:
+            job.record.update(state="HOLD", failure=code, guard_samples=job.sample_count)
+            try:
+                job.save()
+            except OSError:
+                print("BUILD_RECEIPT_WRITE_FAILED", file=sys.stderr)
         print(code, file=sys.stderr)
         return 1
     return 0
