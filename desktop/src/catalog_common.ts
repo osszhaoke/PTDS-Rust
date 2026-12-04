@@ -54,7 +54,7 @@ export interface State {
   original_chunk?:{length:number;offset:number;kind:string;bytes?:number[];base64?:string};}
 export interface Gate {device_save?:{unit:string;request:string;at:string};challenge:string;request:string;operation:string;summary:{form?:Form;rows?:number;timezone?:string;device?:string;saved?:GarminReading;incoming?:GarminReading};provider?:string}
 export interface View {device_exercise?:boolean;soma_exercise?:boolean;busy:boolean;error?:string;review?:Gate;state:State;environment?:string;file_imports?:boolean; bundled_csv?: boolean;png_imports?:boolean;background_capable?:boolean}
-type Api={invoke<T>(op:string,args?:Record<string,unknown>):Promise<T>};
+type Api={invoke<T>(op:string,args?:Record<string,unknown>|Uint8Array):Promise<T>};
 export const api=(window as unknown as {__TAURI__:{core:Api}}).__TAURI__.core;
 export const dom=<K extends keyof HTMLElementTagNameMap>(tag:K,txt?:string,cls?:string)=>{const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e};
 export function button(label:string,f:()=>void|Promise<void>,cls?:string){const b=dom('button',label,cls);b.type='button';b.onclick=()=>void Promise.resolve().then(f).catch(showError);return b}
@@ -90,7 +90,8 @@ const errors:Record<string,[string,string]>={
   CATALOG_RECOVERY_REQUIRED:['请先回查上次操作的原保存号。','Check the previous save receipt before continuing.'],
   MANUAL_INPUT_INVALID:['请检查日期、数值和单位。可只写文字。','Check the date, numbers and units. A note by itself is also valid.'],
   FILE_SIZE_LIMIT:['文件须大于零且不超过 10 MiB，请重新选择。','Choose a non-empty file of up to 10 MiB.'],
-  REPORT_IMPORT_PAUSED: ['此预览版暂不支持导入或保存新报告。','New report import and saving are paused in this preview.'],
+  OCR_NATIVE_PAGE_UNAVAILABLE:['此系统支持 PNG 和 JPEG。PDF 与 HEIC 原页渲染需要 Mac。','Choose PNG or JPEG on this system. PDF and HEIC page rendering requires a Mac.'],
+  REPORT_IMPORT_PAUSED: ['实验识别结果仅供逐行核对，保存未启用。','Experimental OCR results are for review. Saving is unavailable.'],
   REPORT_READER_FAILED:['读取中断，请重新选择报告。','Reading stopped. Select the report again.'],
   REPORT_INVALID:['请核对报告字段以及日期格式。','Check the report fields and the date format.'],
   REPORT_FORMAT_UNSUPPORTED:['请选择 PDF、PNG、JPEG 或 HEIC 报告。','Choose a PDF, PNG, JPEG or HEIC report.'],
@@ -132,7 +133,8 @@ const errors:Record<string,[string,string]>={
   INVALID_DATE:['原行日期无效。请核对原件后更正并重新选择。','The source row has an invalid date. Correct the file and select it again.'],
   REPORT_REVIEW_REQUIRED:['请先对照原件更正待核数值。','Check uncertain values against the original before saving.']
 };
-export function showError(e:unknown){const k=String(e instanceof Error?e.message:e);notify(errors[k]?text(...errors[k]):errorMessage(k))}
+export function describeError(e:unknown){const k=String(e instanceof Error?e.message:e);return errors[k]?text(...errors[k]):errorMessage(k)}
+export function showError(e:unknown){notify(describeError(e))}
 export let last:View={busy:false,state:{}};
 export let onSnapshot:(v:View)=>void=()=>{};
 export function subscribe(f:typeof onSnapshot){onSnapshot=f}

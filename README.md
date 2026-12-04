@@ -59,9 +59,18 @@ The command produces the executable. The Mac packager records the exact commit, 
 | Rules, terminology, encoding | `resources/`, `crates/ptds-medical-{rules,normalization}/resources/`, `reference/licenses/` | Preserve exact resources and their upstream notices. |
 | Local connection features | `resources/connect/`, `tests/fixtures/connect/` | Engineering fixtures are scoped to tests. A production-enabled route requires its admitted public verification key and signed configuration. |
 | Linux acceptance | `verification/{w1_test,cipher_keys,report_host_gate}.rs`, `tests/fixtures/`, `tools/accept_linux.py` | The observer is staged in a disposable build copy. |
-| Optional Apple bundle components | `Contents/Helpers/PTDS Sample.app`, `Contents/Resources/connector-release.json`, `Contents/Resources/report-runtime` where enabled | Inventory actual files per feature. OCR workers and models require their own provenance, terms and Mac runtime results. |
+| Optional Apple bundle components | `Contents/Helpers/PTDS Sample.app`, `Contents/Resources/connector-release.json`, the system Vision and ImageIO frameworks for experimental OCR | The experimental Mac reader uses the installed system frameworks. Keep the native read-only preview separate from the historical Python/Paddle reader and its model inventory. |
 | Licenses | `LICENSE`, `NOTICE`, `THIRD_PARTY_NOTICES.md`, `tools/collect-cargo-notices.py` | Collect the original license texts for the exact Cargo binary and any separately bundled components. |
 
 OCR 保存和桌面实机验收以当前 Mac 候选的发布记录为准。术语候选保留原裁决，专业采纳数为零。源码内的开发验证不能替代独立审计或 Owner 整体验收。
 
 See the build-specific release record for OCR saving and Mac hardware results. Terminology suggestions retain their historical review status. Source-side checks, independent review and Owner acceptance have separate receipts.
+
+
+### 实验 OCR 研发入口 · Experimental OCR development
+
+The browser file chooser grants access to the selected file. The view decodes bounded still images to grayscale. For PDF or HEIC on Mac it first requests one page using ImageIO/CoreGraphics. The native OCR command accepts pixels and returns text with rectangles. The Mac implementation uses system Vision. Linux development uses the distribution's `/usr/bin/tesseract` and English traineddata. A missing engine is shown in the UI. The feature runs offline and the result stays in the current window.
+
+[Experimental preview](desktop/src/experimental_report.ts) · [Native command boundary](crates/ptds-desktop/src/commands/ocr_preview.rs) · [Recognition backends](crates/ptds-desktop/src/report_ocr.rs) · [User guide](docs/preview-quickstart.md)
+
+The historical structured reader and its image and field handling are under `report-worker/`. Its seven source files, compatible Python environment, det/rec models and associated license inventory are inputs for reproducing that reader. The similarly named `adapters/ocr/report_worker.py` and `adapters/ocr/report_fields.py` differ. The historical ten-page worker run, Linux PDF text extraction, Mac Vision and Linux Tesseract each have separate evidence. Recognition accuracy, saved-report migration and Owner acceptance are tied to the exact tested package.

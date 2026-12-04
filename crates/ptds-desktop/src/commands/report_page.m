@@ -4,6 +4,8 @@
 #import <ImageIO/ImageIO.h>
 #import <UniformTypeIdentifiers/UniformTypeIdentifiers.h>
 #import <math.h>
+#import <Vision/Vision.h>
+#import <dispatch/dispatch.h>
 
 static const size_t edge = 1600;
 
@@ -92,3 +94,82 @@ size_t ptds_report_page(const unsigned char *bytes, size_t count, unsigned page,
     }
 }
 
+
+
+// The caller supplies bytes selected for this preview. No path or Store handle crosses this interface.
+int ptds_preview_pdf_pages(const unsigned char *bytes, size_t count) {
+    @autoreleasepool {
+        if (!bytes || count<5 || count>10*1024*1024 || memcmp(bytes,"%PDF-",5)) return 0;
+        CGDataProviderRef provider=CGDataProviderCreateWithData(NULL,bytes,count,NULL);
+        if (!provider) return 0;
+        CGPDFDocumentRef pdf=CGPDFDocumentCreateWithProvider(provider);
+        CGDataProviderRelease(provider);
+        if (!pdf) return 0;
+        size_t pages=CGPDFDocumentGetNumberOfPages(pdf);
+        int result=!CGPDFDocumentIsUnlocked(pdf) ? -1 : pages>32 ? -2 : (int)pages;
+        CGPDFDocumentRelease(pdf);
+        return result;
+    }
+}
+
+NSInteger ptds_vision_lines(const unsigned char *pixels, size_t width, size_t height,
+                            unsigned char *output, size_t capacity,
+                            bool (*stopped)(const void *), const void *context) {
+    @autoreleasepool {
+        if (!pixels || !output || !stopped || !width || !height || width>2048 || height>2048) return -1;
+        CGColorSpaceRef gray=CGColorSpaceCreateDeviceGray();
+        CGDataProviderRef provider=CGDataProviderCreateWithData(NULL,pixels,width*height,NULL);
+        CGImageRef image=(gray && provider) ? CGImageCreate(width,height,8,8,width,gray,kCGImageAlphaNone,
+            provider,NULL,false,kCGRenderingIntentDefault) : NULL;
+        if (provider) CGDataProviderRelease(provider);
+        if (gray) CGColorSpaceRelease(gray);
+        if (!image) return -1;
+
+        VNRecognizeTextRequest *request=[[VNRecognizeTextRequest alloc] init];
+        request.recognitionLevel=VNRequestTextRecognitionLevelAccurate;
+        request.usesLanguageCorrection=NO;
+        NSArray<NSString *> *supported=[VNRecognizeTextRequest supportedRecognitionLanguagesForTextRecognitionLevel:
+            request.recognitionLevel revision:request.revision error:NULL];
+        NSMutableArray<NSString *> *languages=[NSMutableArray array];
+        for (NSString *language in @[@"en-US", @"zh-Hans", @"zh-Hant"]) {
+            if ([supported containsObject:language]) [languages addObject:language];
+        }
+        if (languages.count) request.recognitionLanguages=languages;
+        VNImageRequestHandler *handler=[[VNImageRequestHandler alloc] initWithCGImage:image options:@{}];
+        CGImageRelease(image);
+
+        dispatch_queue_t queue=dispatch_queue_create("org.ptds.ocr.cancel",DISPATCH_QUEUE_SERIAL);
+        dispatch_source_t timer=dispatch_source_create(DISPATCH_SOURCE_TYPE_TIMER,0,0,queue);
+        dispatch_source_set_timer(timer,dispatch_time(DISPATCH_TIME_NOW,100*NSEC_PER_MSEC),
+                                  100*NSEC_PER_MSEC,20*NSEC_PER_MSEC);
+        dispatch_source_set_event_handler(timer,^{ if (stopped(context)) [request cancel]; });
+        dispatch_semaphore_t stoppedTimer=dispatch_semaphore_create(0);
+        dispatch_source_set_cancel_handler(timer,^{ dispatch_semaphore_signal(stoppedTimer); });
+        dispatch_resume(timer);
+        NSError *error=nil;
+        BOOL ok=[handler performRequests:@[request] error:&error];
+        dispatch_source_cancel(timer);
+        dispatch_semaphore_wait(stoppedTimer,DISPATCH_TIME_FOREVER);
+        if (!ok || error || stopped(context)) return -1;
+
+        NSMutableArray *lines=[NSMutableArray array];
+        for (VNRecognizedTextObservation *observation in request.results) {
+            NSString *text=[observation topCandidates:1].firstObject.string;
+            if (!text.length) continue;
+            text=[[text componentsSeparatedByCharactersInSet:NSCharacterSet.controlCharacterSet] componentsJoinedByString:@" "];
+            if (lines.count>=512 || [text lengthOfBytesUsingEncoding:NSUTF8StringEncoding]>4096) return -2;
+            CGRect b=observation.boundingBox;
+            if (CGRectIsEmpty(b) || !isfinite(b.origin.x+b.origin.y+b.size.width+b.size.height)) continue;
+            int x1=(int)floor(10000*fmax(0,fmin(1,CGRectGetMinX(b))));
+            int y1=(int)floor(10000*fmax(0,fmin(1,1-CGRectGetMaxY(b))));
+            int x2=(int)ceil(10000*fmax(0,fmin(1,CGRectGetMaxX(b))));
+            int y2=(int)ceil(10000*fmax(0,fmin(1,1-CGRectGetMinY(b))));
+            if (x1<x2 && y1<y2) [lines addObject:@{@"text":text,@"bounds":@[@(x1),@(y1),@(x2),@(y2)]}];
+        }
+        NSData *json=[NSJSONSerialization dataWithJSONObject:lines options:0 error:&error];
+        if (!json || error) return -1;
+        if (json.length>capacity) return -2;
+        memcpy(output,json.bytes,json.length);
+        return (NSInteger)json.length;
+    }
+}

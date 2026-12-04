@@ -87,18 +87,18 @@ export function sources(parent:HTMLElement,files:()=>void,manual:()=>void,search
   const grid=dom('div',undefined,'sources-grid');
   parent.replaceChildren(header,grid);
   const file=card(t('文件','Files'));
-  file.append(dom('p',t('导入表格或检测报告，保存前可对照原件核对。','Compare a spreadsheet or report with its original before saving.')));
+  file.append(dom('p',t('导入表格，或在本机识别报告并对照原页核对。','Import a spreadsheet or recognize report text and check it against the source.')));
   const hand=card(t('手工','Manual entry'));
   hand.append(dom('p',t('记录一次观测，可包含多个数值、单位或文字。','Record measurements, units or a note in one entry.')));
   if (last.bundled_csv === true) {
     file.append(button(t("加载内置步数样例", "Load sample steps"), files));
   }
-  if(report && last.file_imports!==true)file.append(button(t('导入','Import'),report,'primary'));
+  if(report && last.file_imports!==true)file.append(button(t('识别报告（实验）','Report OCR (experimental)'),report,'primary'));
   if(last.file_imports===true){
     if(report){
       const menu=dom('div');menu.hidden=true;
       const choose=button(t('导入','Import'),()=>{menu.hidden=!menu.hidden;choose.setAttribute('aria-expanded',String(!menu.hidden));},'primary');
-      choose.setAttribute('aria-expanded','false');menu.append(button(t('表格','Spreadsheet'),files),button(t('报告','Report'),report));file.append(choose,menu);
+      choose.setAttribute('aria-expanded','false');menu.append(button(t('表格','Spreadsheet'),files),button(t('识别报告（实验）','Report OCR (experimental)'),report));file.append(choose,menu);
     }else file.append(button(t('导入','Import'),files,'primary'));
 
   }else{

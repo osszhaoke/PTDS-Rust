@@ -26,12 +26,12 @@ SHA-256
 
 可用 macOS 自带的 `shasum -a 256` 核对该文件。The same checksum applies to `examples/preview-steps.csv` in the source tree.
 
-## 新报告导入 / New report import
+## 实验报告识别 · Experimental report OCR
 
-此预览版关闭了新报告的选择、识别与保存入口。已有报告仍可从数据目录查看。试用保存、退出重开和原件导出时，请使用上面的离线 CSV 样例。
+在「数源 → 文件」选择「识别报告（实验）」。有表格导入菜单的版本先选择「导入」。选择本机 PNG 或 JPEG。Mac 还可选择 PDF 或 HEIC，每次只识别当前页。结果下方显示识别引擎。点击一行文字定位原图，逐行勾选已核对的内容。「清除预览」或离开此页会丢弃本次结果。
 
-New report import, recognition, and saving are paused in this preview. Previously saved reports remain accessible from the catalog. Use the offline CSV sample above to try saving, reopening, and exporting the original file.
+From **Sources → Files**, choose **Report OCR (experimental)**, under **Import** if that menu is shown. Select a local PNG or JPEG. On Mac you can also select a PDF or HEIC. Open a page to recognize its pixels. Select a recognized line to locate it on the source and mark it as checked. **Clear preview** or leave this screen to discard the result.
 
-新报告识别使用的 Python 运行时仍由工程保管。此 Mac 预览包只包含已开放流程所需的资源。已有报告的原页使用 macOS 原生渲染。
+识别结果可能有误，尤其是数值、单位和跨列文字。此入口仅在窗口中预览，保存、重开和医学采纳未开放。单个文件上限 10 MiB，最多 32 页 PDF，静态图片上限 4,800 万像素。已有报告仍从数据目录打开。保存与重开可用前述 CSV 样例验证。
 
-The Mac preview omits the Python recognition runtime while new report import is paused. Saved report pages use the native macOS renderer.
+Recognition can misread numbers, units and columns. Results stay in the current window. Saving, reopening and medical adoption are unavailable for new OCR results. The limit is 10 MiB per file, 32 pages per PDF and 48 megapixels per still image. Existing reports open from **Data**. The CSV sample above exercises saving and reopening.

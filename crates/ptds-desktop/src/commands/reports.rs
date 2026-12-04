@@ -210,7 +210,7 @@ fn key<'a>(q: &'a Value, k: &str) -> Result<&'a str> {
 }
 
 #[cfg(target_os = "macos")]
-fn render_original(raw: &[u8], page: u32) -> Result<Vec<u8>> {
+pub(super) fn render_original(raw: &[u8], page: u32) -> Result<Vec<u8>> {
     unsafe extern "C" {
         fn ptds_report_page(
             bytes: *const u8,
@@ -238,7 +238,7 @@ fn render_original(raw: &[u8], page: u32) -> Result<Vec<u8>> {
     Ok(pixels)
 }
 #[cfg(not(target_os = "macos"))]
-fn render_original(_raw: &[u8], _page: u32) -> Result<Vec<u8>> {
+pub(super) fn render_original(_raw: &[u8], _page: u32) -> Result<Vec<u8>> {
     Err(Error::new("REPORT_MODEL_UNAVAILABLE"))
 }
 
@@ -253,6 +253,10 @@ pub fn execute(
     cancel: &dyn Fn() -> bool,
     ticket: Option<&str>,
 ) -> Result<Value> {
+    // The experimental reader never issues a durable draft or a medical adoption.
+    if matches!(op, report::IMPORT | medical::IMPORT) {
+        return Err(Error::new("REPORT_IMPORT_PAUSED"));
+    }
     let mut state = service.state();
     let session = &service.flow.session;
     let store = &mut service.flow.store;

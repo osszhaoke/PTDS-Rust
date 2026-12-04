@@ -1,4 +1,5 @@
 mod commands;
+mod report_ocr;
 mod joint;
 #[cfg(any(not(feature="engineering"), test))]
 mod personal_node;
@@ -77,6 +78,9 @@ fn main() {
             joint::joint_sample,
             commands::catalog_choose,
             commands::report_choose,
+            commands::ocr_preview::report_ocr_pixels,
+            commands::ocr_preview::report_ocr_cancel,
+            commands::ocr_preview::report_ocr_page,
             commands::catalog_quit,
             commands::open_bluetooth_settings,
             commands::normal_exit

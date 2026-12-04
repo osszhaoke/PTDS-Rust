@@ -12,6 +12,7 @@ impl ptds_app::ports::Review for HistoryChoice {
     }
 }
 mod reports;
+pub(crate) mod ocr_preview;
 mod medical_preview;
 mod medical_adoption;
 #[cfg(feature="engineering")]
@@ -565,6 +566,9 @@ impl Controller {
                     }
                     if matches!(action.as_str(),"WHOOP_LOCAL_BIND"|"WHOOP_LOCAL_INSTALL"|"WHOOP_LOCAL_UPGRADE"|"WHOOP_LOCAL_STATUS") {
                         return whoop_local::execute(&action,scope.root(),&target,&admission,s,&mut vault,&mut bridge,&clock,&ids,&|| c.load(Ordering::SeqCst));
+                    }
+                    if matches!(action.as_str(), ptds_app::report::IMPORT | ptds_app::medical_adoption::IMPORT) {
+                        return Err(Error::new("REPORT_IMPORT_PAUSED"));
                     }
                     let writes_catalog=ptds_app::report::is_action(&action)||ptds_app::medical_adoption::is_action(&action)||ptds_app::manual::is_action(&action)||matches!(action.as_str(),"FILE_SAVE"|"REPORT_CORRECT"|"REPORT_RETRACT"|"GARMIN_ACCEPT"|"GARMIN_KEEP");
                     let ticket=if writes_catalog {

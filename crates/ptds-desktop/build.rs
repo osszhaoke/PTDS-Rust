@@ -23,6 +23,7 @@ fn build_mac_file_panel(manifest: &std::path::Path) {
     println!("cargo:rustc-link-lib=framework=UniformTypeIdentifiers");
     println!("cargo:rustc-link-lib=framework=CoreGraphics");
     println!("cargo:rustc-link-lib=framework=ImageIO");
+    println!("cargo:rustc-link-lib=framework=Vision");
 }
 
 fn main() {
