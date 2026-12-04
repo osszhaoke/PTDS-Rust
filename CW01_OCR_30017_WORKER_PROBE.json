@@ -1,0 +1,225 @@
+{
+  "archived_trial_status": "ARCHIVED_B1",
+  "commands": [
+    "python -I -B report_worker.py EMPTY_MODEL_DIR 1 < artificial.pdf",
+    "python -I -B report_worker.py EMPTY_MODEL_DIR < artificial.pdf",
+    "python -I -B report_worker.py EMPTY_MODEL_DIR < returned-page.jpg"
+  ],
+  "historic_dependency_scope": "ADMITTED_FOR_B0_LOCAL_SYNTHETIC_TRIAL",
+  "historic_runtime": "Paddle3.3.0+PaddleX3.7.0+CPython3.13.15",
+  "input": {
+    "bytes": 1876,
+    "path": "tests/fixtures/report/artificial.pdf",
+    "sha256": "e8280f93ee2694ed559ed79667e45bf2684cb681a69990175dbfd41cc456da8e"
+  },
+  "model_assets_manifest": [
+    {
+      "actual_bytes": 23234,
+      "actual_git_blob": "4d51992af1c6574d4a6d7920fdb32b06929c41b6",
+      "actual_sha256": "525eef5858b48c009772cd9df422e8a440e1cc3d0cd7e0b5d4fbe8400dc2ecd1",
+      "bytes": 23234,
+      "git_blob": "4d51992af1c6574d4a6d7920fdb32b06929c41b6",
+      "path": ".tooling/r02-ocr/models/det/README.md",
+      "seconds": 0.9322491659986554,
+      "status": "VERIFIED",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv6_small_det/resolve/106c97591b235f607453300d9fc8c1cad1b25488/README.md"
+    },
+    {
+      "actual_bytes": 229307,
+      "actual_git_blob": "c3805787b0f6dc65189991f52c0a2ca757918113",
+      "actual_sha256": "89240f689a4a77aad75ef55a8df0a15c8e1d4980a327d17e58f24bbadde5aeab",
+      "bytes": 229307,
+      "git_blob": "c3805787b0f6dc65189991f52c0a2ca757918113",
+      "path": ".tooling/r02-ocr/models/det/inference.json",
+      "seconds": 0.9976825830090092,
+      "status": "VERIFIED",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv6_small_det/resolve/106c97591b235f607453300d9fc8c1cad1b25488/inference.json"
+    },
+    {
+      "actual_bytes": 9817888,
+      "actual_git_blob": "e2bc1fb21c2e4b9650f56cfe6c50405d13c78583",
+      "actual_sha256": "5043d4ccc8d63402ccea8feefcee4db57077431a873e78d2191836a178a492da",
+      "bytes": 9817888,
+      "path": ".tooling/r02-ocr/models/det/inference.pdiparams",
+      "seconds": 5.625398791991756,
+      "sha256": "5043d4ccc8d63402ccea8feefcee4db57077431a873e78d2191836a178a492da",
+      "status": "VERIFIED",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv6_small_det/resolve/106c97591b235f607453300d9fc8c1cad1b25488/inference.pdiparams"
+    },
+    {
+      "actual_bytes": 885,
+      "actual_git_blob": "9ce7e05c2621f968d47d4011c04c30cbd91be173",
+      "actual_sha256": "193f435274bf9f0b5f71a929bbfbcf148282df7e633b34e7c373e8f44741b516",
+      "bytes": 885,
+      "git_blob": "9ce7e05c2621f968d47d4011c04c30cbd91be173",
+      "path": ".tooling/r02-ocr/models/det/inference.yml",
+      "seconds": 0.9404781659977743,
+      "status": "VERIFIED",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv6_small_det/resolve/106c97591b235f607453300d9fc8c1cad1b25488/inference.yml"
+    },
+    {
+      "actual_bytes": 23473,
+      "actual_git_blob": "57cf82de840da9c778b2d0caab308552d6fa6dcb",
+      "actual_sha256": "832f68feddefeffd63ba133b961b7c44a9603d5cde20c14c87383c9440694f7a",
+      "bytes": 23473,
+      "git_blob": "57cf82de840da9c778b2d0caab308552d6fa6dcb",
+      "path": ".tooling/r02-ocr/models/rec/README.md",
+      "seconds": 1.0405204580019927,
+      "status": "VERIFIED",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv6_small_rec/resolve/bd619643acac4b9650c040234da8d944476ee3f1/README.md"
+    },
+    {
+      "actual_bytes": 208004,
+      "actual_git_blob": "89267025ba75ceca5c06787979079406a9d92591",
+      "actual_sha256": "f0bf53c853937a917affdd74467472167727f8ab0f0f7bded01c4a16c27e46e6",
+      "bytes": 208004,
+      "git_blob": "89267025ba75ceca5c06787979079406a9d92591",
+      "path": ".tooling/r02-ocr/models/rec/inference.json",
+      "seconds": 1.03015404198959,
+      "status": "VERIFIED",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv6_small_rec/resolve/bd619643acac4b9650c040234da8d944476ee3f1/inference.json"
+    },
+    {
+      "actual_bytes": 21074618,
+      "actual_git_blob": "77a78ba55ca057f69acf6087708f67ed63cfe3e9",
+      "actual_sha256": "406e1e689c9a7fbb04178007a3fe10cf852afe7bf8bb3bc6dbb9d532b13bd907",
+      "bytes": 21074618,
+      "path": ".tooling/r02-ocr/models/rec/inference.pdiparams",
+      "seconds": 14.544144416009658,
+      "sha256": "406e1e689c9a7fbb04178007a3fe10cf852afe7bf8bb3bc6dbb9d532b13bd907",
+      "status": "VERIFIED",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv6_small_rec/resolve/bd619643acac4b9650c040234da8d944476ee3f1/inference.pdiparams"
+    },
+    {
+      "actual_bytes": 150579,
+      "actual_git_blob": "f1887595d177511e6af56fabd0baa25756d33bd8",
+      "actual_sha256": "ab078671bb49f06228eadccd34f1bb501e157f7a047095ffb943ba81512c77d1",
+      "bytes": 150579,
+      "git_blob": "f1887595d177511e6af56fabd0baa25756d33bd8",
+      "path": ".tooling/r02-ocr/models/rec/inference.yml",
+      "seconds": 1.1294084169931011,
+      "status": "VERIFIED",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv6_small_rec/resolve/bd619643acac4b9650c040234da8d944476ee3f1/inference.yml"
+    }
+  ],
+  "python_used": "3.12.14",
+  "reference": {
+    "path": "tests/fixtures/report/artificial.json",
+    "sha256": "2d6327c48290f60beb43e021223d17b321b6c5b6dce50ec82fc60b4fe8f51624"
+  },
+  "repository": "osszhaoke/PTDS-Rust",
+  "runtime": {
+    "numpy": {
+      "cloud_interpreter_package_version": "2.3.5",
+      "historical_package_sha256": "ccc933afd4d20aad3c00bcef049cb40049f7f196e0397f1109dba6fed63267b0",
+      "historical_version": "2.3.5",
+      "present": true
+    },
+    "opencv-contrib-python": {
+      "historical_package_sha256": "ee4b0919026d8c533aeb69b16c6ec4a891a2f6844efaa14121bf68838753209c",
+      "historical_version": "4.10.0.84",
+      "present": false
+    },
+    "paddleocr": {
+      "historical_package_sha256": "c0f0a81ad4112727f30c6fcf986ac0ef6a120d31ee0991a01fae0357ee32d338",
+      "historical_version": "3.7.0",
+      "present": false
+    },
+    "paddlepaddle": {
+      "historical_package_sha256": "b56781354b18063f43a87f3d562ada5a4f8a437fe2312ab1032fa89ad5a54ec0",
+      "historical_version": "3.3.0",
+      "present": false
+    },
+    "paddlex": {
+      "historical_package_sha256": "70c5762d6bae7efe3a7db0e3264eb88e9ce1c3bf88d8e30cd32759924357acdc",
+      "historical_version": "3.7.0",
+      "present": false
+    },
+    "pillow": {
+      "cloud_interpreter_package_version": "13.0.0",
+      "historical_package_sha256": "f11a3c1358bb3c68012a7b1f41b223c3db9f7bfde90b481df028cfe1c3363313",
+      "historical_version": "13.0.0",
+      "present": true
+    },
+    "pypdfium2": {
+      "cloud_interpreter_package_version": "5.13.0",
+      "historical_package_sha256": "e71fe832e94421ac3c28d6a6ed4a9e61f22417089652d339f391c4ffc2a44c35",
+      "historical_version": "5.15.2",
+      "present": true
+    }
+  },
+  "scope": "Direct Linux worker and pure parser calls. No UI, Store, adoption, signed application, real inputs or Mac access.",
+  "selectable_text_and_row_parser": {
+    "all_five_fields_in_order_equal": true,
+    "embedded_images": 0,
+    "reference_rows": 4,
+    "row_methods": [
+      "TEXT"
+    ],
+    "rows": 4,
+    "words": 50
+  },
+  "source_commit": "aab4e4d75cc4ed5fdf6c3332772120f204aab2e2",
+  "source_tree": "00c4deefc52598a75d2bc536f1815132d83fbcd2",
+  "task": "PTDS-030-CONVERGENCE-R02-20261204 / 00-CAPACITY-FIRST",
+  "test_data": "Only the pinned artificial PDF, its paired JSON and a raster page produced by the same exact worker.",
+  "verified_by": "CW01, cloud author probe",
+  "worker_digital_pdf_to_draft": {
+    "direct_diagnostic_missing_module": "cv2",
+    "error": "REPORT_UNREADABLE",
+    "exit": 2,
+    "output_bytes": 30,
+    "output_sha256": "f402b1706898c1468127a46f2f648dcb22fbece00d177f917ddd6611840c88b0",
+    "stderr_bytes": 0
+  },
+  "worker_files": {
+    "report-worker/heic_reader.py": {
+      "bytes": 2407,
+      "sha256": "6a214b43f3f96596f20a256ccb510b6f159bbb52c6c0a02bdda121cb4edc7399"
+    },
+    "report-worker/paddle_worker.py": {
+      "bytes": 1443,
+      "sha256": "3940577ddc39270d1bb77fd8388945b5d312963451bf56d39c08c5641ffb95e4"
+    },
+    "report-worker/report_fields.py": {
+      "bytes": 12232,
+      "sha256": "16ba0a354e1e016af2561739b03cd5436c7a82f3f36a434b2cda9e66c25aa14d"
+    },
+    "report-worker/report_marks.py": {
+      "bytes": 2341,
+      "sha256": "dec08985211499fb673af9b45aa653f7822019c38a4bfceabe12fe5b4e723e17"
+    },
+    "report-worker/report_optics.py": {
+      "bytes": 2252,
+      "sha256": "5f0c960b0cb2b8293ce4385d65e5daad245e224af7002724f1e725e07d0b117e"
+    },
+    "report-worker/report_units.py": {
+      "bytes": 2956,
+      "sha256": "8a7494b47accfcb3e005ea84b461a00d749994cc51b22d6c8b578e8a54a4f936"
+    },
+    "report-worker/report_worker.py": {
+      "bytes": 12861,
+      "sha256": "b72eda28174236378230eed85f305e45bd4e5715e489a936bad1381b14227eb4"
+    }
+  },
+  "worker_git_tree": "b83883ec9564006b6250254d8bdb7f3f432962e2",
+  "worker_pdf_page_render": {
+    "exit": 0,
+    "format": "JPEG",
+    "output_bytes": 68642,
+    "output_sha256": "3540ecc5ade7b7c3580c8bbbc5c1e16bbb0ae8b4a7141b8294deac9bcdd77d00",
+    "size": [
+      1131,
+      1600
+    ],
+    "stderr_bytes": 0
+  },
+  "worker_scanned_page_to_draft": {
+    "error": "REPORT_MODEL_UNAVAILABLE",
+    "exit": 2,
+    "input_sha256": "3540ecc5ade7b7c3580c8bbbc5c1e16bbb0ae8b4a7141b8294deac9bcdd77d00",
+    "output_bytes": 37,
+    "output_sha256": "a8aee6fe27604bbb8608aca33bccc4a3af1379495e09881b8543196524386d09",
+    "stderr_bytes": 0
+  }
+}
