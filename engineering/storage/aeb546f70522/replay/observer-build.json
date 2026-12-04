@@ -1,0 +1,56 @@
+{
+  "binary_fingerprint": "ptds-cli-ac3807f1646a8b1f",
+  "features": [
+    "default",
+    "storage"
+  ],
+  "product_archive_files_changed": 0,
+  "rlibs_from_exact_cli_fingerprint": {
+    "ptds_app": {
+      "artifact": "libptds_app-c4be46b4b47fa346.rlib",
+      "fingerprint": "c618af5918476150",
+      "sha256": "8ffd624f3610178f8d62b475b2c72fae1ed0402646d8bdf2f92bf0de63d12487"
+    },
+    "ptds_sqlite": {
+      "artifact": "libptds_sqlite-182136cd34d7fcd7.rlib",
+      "fingerprint": "c2991955ef28a97e",
+      "sha256": "122708b3f2b6ed03b5521ee3e197d830b7cd8c6bf4a503deff704e11fb8c6693"
+    },
+    "ptds_cli": {
+      "artifact": "libptds_cli-c3d10ada61a10588.rlib",
+      "fingerprint": "1e6f1544b3c2643f",
+      "sha256": "f64859d2431bb3095b185bd095808cd33ad86f57b4b7af9c4449792ed75a20c5"
+    },
+    "serde_json": {
+      "artifact": "libserde_json-3c7eee4fdae7b744.rlib",
+      "fingerprint": "4787590b836b7e23",
+      "sha256": "b40161405f157cca3f36c073d84b48e92066d6d689b1e598863b28deac10fd6c"
+    }
+  },
+  "driver_sha256": "308bf784ffce42500e68f2eae09b1e5d3bb2f64a86095922032f4d60a289954c",
+  "rustc_argv": [
+    "/toolchain/bin/rustc",
+    "--edition=2024",
+    "--crate-name",
+    "ptds_12h_store_author",
+    "/driver.rs",
+    "-L",
+    "dependency=/out/target/debug/deps",
+    "-o",
+    "/result/roundtrip",
+    "--extern",
+    "ptds_app=/out/target/debug/deps/libptds_app-c4be46b4b47fa346.rlib",
+    "--extern",
+    "ptds_sqlite=/out/target/debug/deps/libptds_sqlite-182136cd34d7fcd7.rlib",
+    "--extern",
+    "ptds_cli=/out/target/debug/deps/libptds_cli-c3d10ada61a10588.rlib",
+    "--extern",
+    "serde_json=/out/target/debug/deps/libserde_json-3c7eee4fdae7b744.rlib",
+    "-L",
+    "native=/out/target/debug/build/aws-lc-sys-1477d2d2b53f4e8e/out",
+    "-L",
+    "native=/out/target/debug/build/libsqlite3-sys-57d1b926e969a9ac/out"
+  ],
+  "exit": 0,
+  "observer_sha256": "d4321916c82a96f205a6a9b42b25a0687037c4ddf87a910074cec7859f4e7c5a"
+}

@@ -1,0 +1,48 @@
+{
+  "task": "PTDS-030-CONVERGENCE-R02-20261204 / 12H",
+  "start_bangkok": "2026-12-04T12:15:54+07:00",
+  "end_bangkok": "2026-12-04T12:15:54+07:00",
+  "repository": "osszhaoke/PTDS-Rust",
+  "branch": "candidate/0.3.0-preview.1",
+  "service_head": "aeb546f7052262a96066c65ddcb728e0a9063718",
+  "service_tree": "11f41803a27b882119c1e7e85a7808f71b5adb8e",
+  "tar_sha256": "82cb1253864c3bcdb861b14abff753876fce2881f4110d99cfd56cfa15a4fb85",
+  "tar_members": 457,
+  "storage_cli_bytes": 88723064,
+  "storage_cli_sha256": "a71d49cf934218277eea6b60db6dba16871d8766754cfa5eb822e8a2c29b8bd9",
+  "binary_host_path": "/workspace/PTDS-030-CW01/isolated-output/11H-export-readme/run-01/output/target/debug/deps/ptds-ac3807f1646a8b1f",
+  "sample_sha256": "c78ea8356e922be0285fe17367a7ca20d486addc21bac36d20f095c8f6b07d8e",
+  "cli_validation": {
+    "args": [
+      "validate",
+      "/trial/PTDS-Rust-R02-Oura-Synthetic-Run-01/fixtures/preview-steps.csv"
+    ],
+    "exit": 2,
+    "stdout": "",
+    "stderr": "PATH_NOT_ADMITTED"
+  },
+  "cli_create": {
+    "args": [
+      "create",
+      "/trial/PTDS-Rust-R02-Oura-Synthetic-Run-01/spaces/steps12"
+    ],
+    "tty_stdin": true,
+    "tty_stdout": true,
+    "exit": 2,
+    "output": [
+      "PATH_NOT_ADMITTED"
+    ],
+    "space_created": false,
+    "synthetic_space_parent_empty": true,
+    "confirmation_sent": false,
+    "commands_after_rejection": 0
+  },
+  "runtime": "unprivileged isolated Linux; only scoped synthetic material mounted, no egress or Vault",
+  "compile_time_root_in_11h_environment": "not set in the cleared 11H environment",
+  "secondary_macos_arm64_local_apfs_check": "source inspected, not reached in this executable run",
+  "previous_default_feature_validation": {
+    "nature": "SYNTHETIC",
+    "records": "2",
+    "status": "VALID"
+  }
+}

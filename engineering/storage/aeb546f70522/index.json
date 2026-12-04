@@ -1,0 +1,257 @@
+{
+  "task": "PTDS-030-CONVERGENCE-R02-20261204 / 12H synthetic save, reopen, source and export",
+  "session": "6b0d6150-1f70-83ee-bffb-5072106030bb",
+  "writer_scope": "CW01 author verification",
+  "status": {
+    "exact_11H_storage_cli_persistent_workflow": "BLOCKED",
+    "linked_11H_product_store_two_process_harness": "PASS",
+    "Mac_packaged_app": "NOT_RUN",
+    "human_confirmation": "NOT_RUN",
+    "independent_verdict": "NOT_ISSUED_BY_WRITER"
+  },
+  "source": {
+    "repository": "osszhaoke/PTDS-Rust",
+    "branch": "candidate/0.3.0-preview.1",
+    "service_head": "aeb546f7052262a96066c65ddcb728e0a9063718",
+    "service_tree": "11f41803a27b882119c1e7e85a7808f71b5adb8e",
+    "tar_sha256": "82cb1253864c3bcdb861b14abff753876fce2881f4110d99cfd56cfa15a4fb85",
+    "tar_members": 457,
+    "storage_cli_bytes": 88723064,
+    "storage_cli_sha256": "a71d49cf934218277eea6b60db6dba16871d8766754cfa5eb822e8a2c29b8bd9",
+    "sample_sha256": "c78ea8356e922be0285fe17367a7ca20d486addc21bac36d20f095c8f6b07d8e"
+  },
+  "previous_verified_build": "https://github.com/osszhaoke/PTDS-Rust/blob/db949699e67f12eb5e28f70fe5733fcc18bb30b4/engineering/readme/aeb546f70522/CW01_R02_README_ENTRY.json",
+  "actual_cli": {
+    "tested_at_bangkok": "2026-12-04T12:15:54+07:00",
+    "storage_feature_validate": {
+      "args": [
+        "validate",
+        "/trial/PTDS-Rust-R02-Oura-Synthetic-Run-01/fixtures/preview-steps.csv"
+      ],
+      "exit": 2,
+      "stdout": "",
+      "stderr": "PATH_NOT_ADMITTED"
+    },
+    "create_in_real_pty": {
+      "args": [
+        "create",
+        "/trial/PTDS-Rust-R02-Oura-Synthetic-Run-01/spaces/steps12"
+      ],
+      "tty_stdin": true,
+      "tty_stdout": true,
+      "exit": 2,
+      "output": [
+        "PATH_NOT_ADMITTED"
+      ],
+      "space_created": false,
+      "synthetic_space_parent_empty": true,
+      "confirmation_sent": false,
+      "commands_after_rejection": 0
+    },
+    "compile_time_root": {
+      "name": "PTDS_R02_SYNTHETIC_PARENT",
+      "value": "UNSET",
+      "compiler_dep_info": "ptds_sqlite-182136cd34d7fcd7.d",
+      "dep_info_sha256": "2bdbf4ea9bc46c3d275e837b1bd5a193b5b08fb5f960ef5647775fe964ba5546",
+      "compiler_record": "# env-dep:PTDS_R02_SYNTHETIC_PARENT"
+    },
+    "source_order": [
+      "crates/ptds-cli/src/files.rs:23",
+      "crates/ptds-sqlite/src/scope.rs:13",
+      "crates/ptds-sqlite/src/scope.rs:57",
+      "crates/ptds-cli/src/host.rs:646",
+      "crates/ptds-cli/src/lease.rs:5"
+    ],
+    "secondary_gate": "The source subsequently checks macOS arm64/local APFS. This invocation stopped earlier at path admission.",
+    "unreached_steps": [
+      "interactive import",
+      "foreground SAVE challenge",
+      "open-existing",
+      "source lookup",
+      "CLI export-csv"
+    ]
+  },
+  "store_author_run": {
+    "status": "PASS",
+    "test_scope": "separate two-process author harness over the exact 11H product libraries",
+    "processes": [
+      {
+        "stage": "save",
+        "host_launcher_pid": 109433,
+        "started_bangkok": "2026-12-04T12:22:06.309+07:00",
+        "finished_bangkok": "2026-12-04T12:22:06.576+07:00",
+        "exit": 0,
+        "stdout_sha256": "79e09143eaa14a033b8b07238ac9cbf05ff33f47d965e03d1b582bbe49ea91ba",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "stage": "reopen",
+        "host_launcher_pid": 109436,
+        "started_bangkok": "2026-12-04T12:22:06.576+07:00",
+        "finished_bangkok": "2026-12-04T12:22:06.919+07:00",
+        "exit": 0,
+        "stdout_sha256": "4839b24cfcdfc28e9e3a6d8afc60d267fda2ebc3dec11ba7a5ce511a0dba4d94",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "new_exec_after_clean_close": true,
+    "guest_pid_namespaces": [
+      "pid:[4026532913]",
+      "pid:[4026533017]"
+    ],
+    "distinct_product_sessions": true,
+    "sample_visible_to_reopening_process": false,
+    "scope": "SYNTHETIC_TEST",
+    "key_handling": "Random 32-byte synthetic key held only in the runner and handed through private stdin to both observer processes.",
+    "confirmation": "The one-use ENGINEERING Review accepted CREATE_SPACE, SAVE and EXPORT_CSV, each for its own request.",
+    "human_confirmations": 0,
+    "sqlite_version": "3.54.1",
+    "initial_records": 0,
+    "before_save_request_state": "PENDING",
+    "before_save": {
+      "durability": "VOLATILE",
+      "receipt": null,
+      "records": 0,
+      "request_state": "PENDING",
+      "stage": "PREVIEW_UNCOMMITTED"
+    },
+    "receipt": {
+      "audit_seq": "5",
+      "branch_id": "a835495f139b3fdbe5799dfc6022a5b1",
+      "command_digest": "a3ed3c39c6bcfc1c0327653efee858da92e10f36692fe304e0868f5c17b2dea2",
+      "data_revision": "1",
+      "history_revision": "2",
+      "observations": [
+        {
+          "observation_id": "bb45e3e5b48b175bf0975da5ea3dc907",
+          "revision": "1"
+        },
+        {
+          "observation_id": "9319bde0fbbb91f143f3520273b1d5d7",
+          "revision": "1"
+        }
+      ],
+      "principal": "acd9fedca148be4fb9bcc49a54b9a307",
+      "request_id": "0b4f535203fa9d3a858b30d1db501736",
+      "source_id": "5ccec1b04389a02358e04bfc72446c34",
+      "space": "18098f9776754280c2cedf54430cd350",
+      "status": "COMMITTED"
+    },
+    "reopened_request_state": "COMMITTED",
+    "reopened_receipt_matches_exactly": true,
+    "source_kind": "CSV",
+    "source_bytes": 104,
+    "source_sha256": "c78ea8356e922be0285fe17367a7ca20d486addc21bac36d20f095c8f6b07d8e",
+    "row_checks": [
+      {
+        "input_line": 2,
+        "input_byte_span": [
+          34,
+          69
+        ],
+        "date": "2026-11-01",
+        "value": "1200",
+        "unit": "count",
+        "observation_id": "bb45e3e5b48b175bf0975da5ea3dc907",
+        "source_id": "5ccec1b04389a02358e04bfc72446c34"
+      },
+      {
+        "input_line": 3,
+        "input_byte_span": [
+          69,
+          104
+        ],
+        "date": "2026-11-02",
+        "value": "2300",
+        "unit": "count",
+        "observation_id": "9319bde0fbbb91f143f3520273b1d5d7",
+        "source_id": "5ccec1b04389a02358e04bfc72446c34"
+      }
+    ],
+    "export": {
+      "state": "PUBLISHED",
+      "request": "30bc6a2aa7c5836e73c387f7ca7ddefa",
+      "format": "CSV-PROJECTION/8",
+      "entries": 2,
+      "file": "/workspace/PTDS-030-CW01/isolated-output/12H-storage-cli/run-01/store-02/exports/steps12/observations.csv",
+      "bytes": 984,
+      "sha256": "551a55915f47f5acf1dcf6fee29e4e9222fd95702669ecc67e858b9ca40b4b82",
+      "manifest_bytes_sha256": "706cc3e1280773156ea96644f3ae41ae1227c4c7db4280ca06743d9aab634f4f",
+      "manifest_product_digest": "389bb3b26332ad4a9eaee635bd605ae47b08ad8bdd455c33846ad53e0afa037d",
+      "integrity": "LIMITED_PROJECTION_NOT_BACKUP"
+    },
+    "synthetic_space_path": "/workspace/PTDS-030-CW01/isolated-output/12H-storage-cli/run-01/store-02/spaces/steps12",
+    "database_header_plain_sqlite": false
+  },
+  "confirmation_detail": {
+    "kind": "ENGINEERING",
+    "create_request": "e01d3ee2f35cd3e700e2e57a8054c576",
+    "save_request": "0b4f535203fa9d3a858b30d1db501736",
+    "export_request": "30bc6a2aa7c5836e73c387f7ca7ddefa",
+    "confirmed_input_sha256": "c78ea8356e922be0285fe17367a7ca20d486addc21bac36d20f095c8f6b07d8e",
+    "existing_profile": "resources/connect/release-profile-v1.json",
+    "profile_sha256": "49f9a9411799fcc419675d285e75292658b8d1c94c74eae5477115a55ec6905f",
+    "profile": "SYNTHETIC_TEST",
+    "clock": "actual run UTC clock",
+    "human_confirmations": 0,
+    "cli_confirmation_challenges_seen": 0,
+    "standing_authority_created": false,
+    "persisted_product_ledger": "one synthetic SAVE request in successful test case only"
+  },
+  "before_final_run": {
+    "observer_exit": 101,
+    "case": "store-01",
+    "entry_point": "test observer before SAVE was called",
+    "observed": "The live preview request was PENDING; the observer incorrectly expected ABSENT_CONFIRMED.",
+    "source_contract": "crates/ptds-sqlite/src/query.rs:472",
+    "correction": "Only the observer changed. It checks PENDING, VOLATILE, PREVIEW_UNCOMMITTED, absent durable receipt, and zero rows. Final run used a fresh isolated space.",
+    "stderr_sha256": "5c35f0ab96d7acc061c5b896bccf50e589094d8faf14af212df3d483c6f76341",
+    "initial_driver_sha256": "601e39ead8bbc3c5db04c3e6e896c800593ae1c576794604893493f284b9af39",
+    "formal_saves": 0
+  },
+  "replay": {
+    "input": "Use the fixed 11H exported source and matching storage-feature Cargo target. Four .rlib fingerprints agree with the exact ptds executable dependency record.",
+    "link": "Use replay/observer-build.json rustc_argv with Rust 1.99.1, mounted 11H target at /out/target, store_roundtrip.rs as /driver.rs and a private writable helper directory at /result.",
+    "run": "Under the CW01 workspace layout place replay files under evidence/12H-storage-cli and the built helper under isolated-output/12H-storage-cli/run-01/helper/roundtrip. Run python3 -B evidence/12H-storage-cli/run-store.py store-03 with a fresh label.",
+    "independent_readback": "Compare both process receipts and observation IDs. Verify each exported row and locator against the 104-byte archive sample and the CSV file hash recorded in the product export manifest.",
+    "source_exposure": "The reopening process had no /input mount. Both phases used only the synthetic space and independent process sessions. The private evidence ref contains receipts, engineering test code and synthetic export files."
+  },
+  "files": {
+    "exact-cli.json": {
+      "bytes": 1799,
+      "sha256": "a610664f8269ffb4911147f3d7595077f05c70f5d038c7784574274633da3ad7"
+    },
+    "cli-tty.log": {
+      "bytes": 47,
+      "sha256": "115b26c1985ca52f1ea9a429a12875a28a7fd6b87dbfd4bd93a5e85988f6d4ed"
+    },
+    "replay/observer-build.json": {
+      "bytes": 1958,
+      "sha256": "2e3c7df9b4ec22f154131cd6522d76ff0654dc0155ea3d3875cef45e6ab9fed5"
+    },
+    "replay/store_roundtrip.rs": {
+      "bytes": 10308,
+      "sha256": "308bf784ffce42500e68f2eae09b1e5d3bb2f64a86095922032f4d60a289954c"
+    },
+    "replay/run-store.py": {
+      "bytes": 8472,
+      "sha256": "b3cb9c8980ce33505e9a9a6df0f22edcdb183ec36a7add8c6798b20992cc560c"
+    },
+    "process/save.json": {
+      "bytes": 1201,
+      "sha256": "79e09143eaa14a033b8b07238ac9cbf05ff33f47d965e03d1b582bbe49ea91ba"
+    },
+    "process/reopen.json": {
+      "bytes": 1982,
+      "sha256": "4839b24cfcdfc28e9e3a6d8afc60d267fda2ebc3dec11ba7a5ce511a0dba4d94"
+    },
+    "export/observations.csv": {
+      "bytes": 984,
+      "sha256": "551a55915f47f5acf1dcf6fee29e4e9222fd95702669ecc67e858b9ca40b4b82"
+    },
+    "export/manifest.json": {
+      "bytes": 2156,
+      "sha256": "706cc3e1280773156ea96644f3ae41ae1227c4c7db4280ca06743d9aab634f4f"
+    }
+  }
+}
