@@ -1,0 +1,459 @@
+{
+  "task": "PTDS-030 / R02 10H exact private candidate source archive",
+  "status": "WRITER_VERIFIED_PENDING_INDEPENDENT_REVIEW",
+  "created_bangkok": "2026-12-04T10:29:47+07:00",
+  "source": {
+    "repository": "osszhaoke/PTDS-Rust",
+    "branch": "candidate/0.3.0-preview.1",
+    "commit": "aeb546f7052262a96066c65ddcb728e0a9063718",
+    "tree": "11f41803a27b882119c1e7e85a7808f71b5adb8e",
+    "commit_epoch": 1796352866,
+    "tree_entry_count": 593
+  },
+  "archive": {
+    "commit": "aeb546f7052262a96066c65ddcb728e0a9063718",
+    "tree": "11f41803a27b882119c1e7e85a7808f71b5adb8e",
+    "members": 457,
+    "member_bytes": 5511645,
+    "tar_bytes": 5877760,
+    "tar_sha256": "82cb1253864c3bcdb861b14abff753876fce2881f4110d99cfd56cfa15a4fb85",
+    "manifest_sha256": "8f6ae2d3f71be1f5cc710f75e7f16fdc21778fa78745e8f41b98250aae943e3f",
+    "format": "uncompressed POSIX pax tar",
+    "prefix": "ptds-aeb546f70522/",
+    "private_workspace_path": "/workspace/PTDS-030-CW01/exports/aeb546f7052262a96066c65ddcb728e0a9063718/private-source.tar",
+    "manifest_local": "/workspace/PTDS-030-CW01/exports/aeb546f7052262a96066c65ddcb728e0a9063718/manifest.json"
+  },
+  "existing_private_evidence": {
+    "branch": "codex/cw01-convergence-r02-ocr-evidence",
+    "directory": "source-export/aeb546f70522",
+    "files": [
+      "index.json",
+      "manifest.json",
+      "prepare-source.py",
+      "recover.py"
+    ],
+    "transfer": "Index, manifest and recovery recipes only. The sole durable tar remains in the private CW01 workspace."
+  },
+  "recovery": {
+    "requires": "An authorized local clone/object store holding the exact commit and tree, Git and Python 3. Use an existing private output directory.",
+    "basis": "Use the immutable evidence commit in the handoff. Export its manifest.json and recover.py to the same private directory. The restore tool consults only the local object store and verifies a pre-existing tar without replacing it.",
+    "shell_from_authorized_clone": [
+      "git fetch --no-tags origin refs/heads/codex/cw01-convergence-r02-ocr-evidence",
+      "# Set proof to the immutable evidence commit in the private handoff and dest to an existing private directory.",
+      "umask 077",
+      "git show \"${proof}:source-export/aeb546f70522/manifest.json\" > \"$dest/manifest.json\"",
+      "git show \"${proof}:source-export/aeb546f70522/recover.py\" > \"$dest/recover.py\"",
+      "python3 \"$dest/recover.py\" --restore --repo . \"$dest/private-source.tar\"",
+      "python3 \"$dest/recover.py\" --repo . \"$dest/private-source.tar\""
+    ],
+    "initial_export_recipe_sha256": "a38d2916802ef254ba45565bc7e5adb081b51c130ce372511c323f8cd2997c71",
+    "recovery_tool_sha256": "736056d9c279040190f4ead3a4fa6dd5197e419be985ae2e6a4d41ad3dbd4394"
+  },
+  "selection": {
+    "allowlist": [
+      ".gitattributes",
+      "Cargo.toml",
+      "Cargo.lock",
+      "rust-toolchain.toml",
+      "rustfmt.toml",
+      "LICENSE",
+      "NOTICE",
+      "THIRD_PARTY_NOTICES.md",
+      "README.md",
+      "examples",
+      "crates",
+      "desktop",
+      "resources",
+      "adapters",
+      "report-worker",
+      "hosts",
+      "licenses",
+      "reference/licenses",
+      "inputs/public-dependencies.json",
+      "tools/accept_linux.py",
+      "tools/collect-cargo-notices.py",
+      "tools/generate_codec.py",
+      "tools/package-connect-mac.py",
+      "tests/fixtures",
+      "verification/w1_test.rs",
+      "verification/cipher_keys.rs",
+      "verification/report_host_gate.rs",
+      "tools/build-preview-macos.py",
+      "docs/preview-quickstart.md"
+    ],
+    "export_ignore_within_allowlist": [
+      "crates/ptds-cli/tests/connect_platform.rs",
+      "crates/ptds-cli/tests/r02_oura_o3_flow.rs",
+      "crates/ptds-cli/tests/r02_oura_real_flow.rs",
+      "tests/fixtures/r02/report-corpus.json"
+    ],
+    "outside_roots": 132,
+    "total_outside_archive": 136
+  },
+  "changes_since_30017": {
+    "reference_commit": "aab4e4d75cc4ed5fdf6c3332772120f204aab2e2",
+    "reference_tree": "00c4deefc52598a75d2bc536f1815132d83fbcd2",
+    "reference_tar_sha256": "52efe53ca0656957fecce5216d2e2bce7f65ca56777506ba6e5ef8d94a8215e9",
+    "reference_manifest_sha256": "1ca9b0472600409552767b885c06b9de5e9e0ce1fddb405855f425e3a3d8b55d",
+    "reference_members": 453,
+    "unchanged_members": 440,
+    "modified_members": 13,
+    "new_members": 4,
+    "removed_members": 0,
+    "unique_changed_paths_in_tree": 18,
+    "changed_members_in_archive": 17,
+    "pull_request_merge_commits": {
+      "5": "373c546456a3cad22138e8320d02d4cfdd2383ec",
+      "6": "ac436b4c07a129de4d40e4460b192517d3821709",
+      "7": "aeb546f7052262a96066c65ddcb728e0a9063718"
+    },
+    "paths": [
+      {
+        "path": "README.md",
+        "mode": "100644",
+        "git_blob": "30bea119d3ec2b523d7cff25c0aa46a23c0160f2",
+        "bytes": 9234,
+        "sha256": "911a1d2a83375485e9bdfe8e6c994598f115459d0d536da707675ff7f8185f4f",
+        "prs": [
+          5
+        ],
+        "change": "modified",
+        "location": "tar"
+      },
+      {
+        "path": "THIRD_PARTY_NOTICES.md",
+        "mode": "100644",
+        "git_blob": "e482b192651df369035982767a02e0f44acb1595",
+        "bytes": 2544,
+        "sha256": "0cca6a93f2935874c5a5c73a1a9b27ca6eda50438ac0d13497b2b752d994a4bc",
+        "prs": [
+          5
+        ],
+        "change": "modified",
+        "location": "tar"
+      },
+      {
+        "path": "crates/ptds-desktop/build.rs",
+        "mode": "100644",
+        "git_blob": "0cfbcf9abda594857ca27ddff6d6a4eb2cb828a5",
+        "bytes": 7315,
+        "sha256": "18b493a5296d5a65c839a8b4c548273163698472f1a8b3d4163bffa9cbd35118",
+        "prs": [
+          5
+        ],
+        "change": "modified",
+        "location": "tar"
+      },
+      {
+        "path": "crates/ptds-desktop/src/commands.rs",
+        "mode": "100644",
+        "git_blob": "867f68a310fc7d75b592c0a0bacd36fd69d5a3ce",
+        "bytes": 113959,
+        "sha256": "cd1b7017c4352fa28baaf18e80b30e94836b47483eb16fe0022051d0f771670e",
+        "prs": [
+          5
+        ],
+        "change": "modified",
+        "location": "tar"
+      },
+      {
+        "path": "crates/ptds-desktop/src/commands/ocr_preview.rs",
+        "mode": "100644",
+        "git_blob": "2aa9ed899769809293928e26260247e86bbc5a20",
+        "bytes": 4234,
+        "sha256": "b362f0da561e96fc4d2ada7e972bbe6ee5a1daf04bd4abe4d1270bd0c478898e",
+        "prs": [
+          5
+        ],
+        "change": "added",
+        "location": "tar"
+      },
+      {
+        "path": "crates/ptds-desktop/src/commands/report_page.m",
+        "mode": "100644",
+        "git_blob": "a7c52af93d2ddf928586049f51d891ea5d9ad0ab",
+        "bytes": 9674,
+        "sha256": "872a34ad07375dd4afc930311544c5ec1115ccb87918a2f059617cc0d2d5fb90",
+        "prs": [
+          5
+        ],
+        "change": "modified",
+        "location": "tar"
+      },
+      {
+        "path": "crates/ptds-desktop/src/commands/reports.rs",
+        "mode": "100644",
+        "git_blob": "14727bc7e6a04f774bad23302288f85351cc1756",
+        "bytes": 18433,
+        "sha256": "ce041b6fdb4f902d2e5563263cbb63e9f5177f83e51de3c65463247ef7fe7fe8",
+        "prs": [
+          5
+        ],
+        "change": "modified",
+        "location": "tar"
+      },
+      {
+        "path": "crates/ptds-desktop/src/main.rs",
+        "mode": "100644",
+        "git_blob": "decac6f99ef3382b633536faf8aab39f4fb191b2",
+        "bytes": 10460,
+        "sha256": "df404de93a4e9976bcd3a45b76cba0727cd17af3214c9e1f1ffbc9500a874a73",
+        "prs": [
+          5
+        ],
+        "change": "modified",
+        "location": "tar"
+      },
+      {
+        "path": "crates/ptds-desktop/src/report_ocr.rs",
+        "mode": "100644",
+        "git_blob": "a18671305ac103bcbfdfb50f5424500705db13b6",
+        "bytes": 4736,
+        "sha256": "7d78e4b93868d8550fa76fbff7e9c618e589cec74dac5d06f27bc7be7d0076fc",
+        "prs": [
+          5
+        ],
+        "change": "added",
+        "location": "tar"
+      },
+      {
+        "path": "crates/ptds-desktop/src/report_ocr_linux.rs",
+        "mode": "100644",
+        "git_blob": "1e1f3edd9248a38336854b767ce32aa7f72a6390",
+        "bytes": 4807,
+        "sha256": "441b398c919c5e6107c8da6a0915aad30cde40643edb94d7e90b7c83e92b5895",
+        "prs": [
+          5
+        ],
+        "change": "added",
+        "location": "tar"
+      },
+      {
+        "path": "desktop/src/catalog_common.ts",
+        "mode": "100644",
+        "git_blob": "f30e3f624810c8e13e7081a434ffc36807c78680",
+        "bytes": 23416,
+        "sha256": "73ddc02dc829b02de85eecf3e598dc85bbf4bd07372d633a6012420d9276276c",
+        "prs": [
+          5
+        ],
+        "change": "modified",
+        "location": "tar"
+      },
+      {
+        "path": "desktop/src/experimental_report.ts",
+        "mode": "100644",
+        "git_blob": "17739c1b4ff4c0f072daf80f231784c5926f08f0",
+        "bytes": 9684,
+        "sha256": "03f406d8e2ff560c7684d1b12d4c3e3760e1acb5641b60ba07c080c18532fafd",
+        "prs": [
+          5
+        ],
+        "change": "added",
+        "location": "tar"
+      },
+      {
+        "path": "desktop/src/report_view.ts",
+        "mode": "100644",
+        "git_blob": "2229225d835e7f2562debb672dfb052800047d22",
+        "bytes": 19739,
+        "sha256": "716ffc153f2001d6fe7f49582650779ecd6df50a93fc7d12dc4dfeeae99318ca",
+        "prs": [
+          5
+        ],
+        "change": "modified",
+        "location": "tar"
+      },
+      {
+        "path": "desktop/src/sources_ui.ts",
+        "mode": "100644",
+        "git_blob": "d3c0104fcd51b555079d14d35bac4b73407db2f5",
+        "bytes": 27184,
+        "sha256": "7aab305eb72fbaeed0071144b3746fdd603772c05f5f9d245137e520772c9ddf",
+        "prs": [
+          5
+        ],
+        "change": "modified",
+        "location": "tar"
+      },
+      {
+        "path": "desktop/src/styles.css",
+        "mode": "100644",
+        "git_blob": "86b999912eb0f0861c75f861e5fa1e1615e99db2",
+        "bytes": 22742,
+        "sha256": "186d129702290baa63e85f7e9d9b93d17e5cabdcf779b6f8a306264fac4e5a9c",
+        "prs": [
+          5
+        ],
+        "change": "modified",
+        "location": "tar"
+      },
+      {
+        "path": "docs/handoff/experimental-ocr-mac-r02.json",
+        "git_blob": "85c918521e234bcdf00053b7fd536bc89b4e1562",
+        "bytes": 14490,
+        "sha256": "500975f5e54660fc4fc7b9f5ccc025191c42f2a7eb21d83ee0e1f895a8c10185",
+        "prs": [
+          6,
+          7
+        ],
+        "change": "added",
+        "location": "private repository only"
+      },
+      {
+        "path": "docs/preview-quickstart.md",
+        "mode": "100644",
+        "git_blob": "21d043423c5cc9753ea30cdb668d45b389d87b27",
+        "bytes": 3760,
+        "sha256": "36f7787bfa23fd5b35a7eec0f730950cd5f0677b10545821a9ec44b4ca63b007",
+        "prs": [
+          5
+        ],
+        "change": "modified",
+        "location": "tar"
+      },
+      {
+        "path": "tools/build-preview-macos.py",
+        "mode": "100644",
+        "git_blob": "3a640365271dc8d12a8bea780980d634697a4daa",
+        "bytes": 26890,
+        "sha256": "f9b267633c5ae2e605b590eea698d8fbad1688f3cca803d27bac9c49be25352d",
+        "prs": [
+          6,
+          7
+        ],
+        "change": "modified",
+        "location": "tar"
+      }
+    ],
+    "private_mac_handoff": "https://github.com/osszhaoke/PTDS-Rust/blob/aeb546f7052262a96066c65ddcb728e0a9063718/docs/handoff/experimental-ocr-mac-r02.json"
+  },
+  "reopened_archive_checks": {
+    "effective_git_archive_selection": true,
+    "mode_size_owner_time_type_order_and_sha256": 457,
+    "member_bytes_match_source_git_blobs": 457,
+    "system_tar_list_exit": 0,
+    "unique_paths_and_casefold_names": 457,
+    "nonzero_trailer_bytes": 0
+  },
+  "licenses_and_attribution": {
+    "basis": "The root Apache-2.0 declaration applies to PTDS-owned work. Included third-party materials retain their stated terms.",
+    "notice_and_provenance_file_count": 12,
+    "terminology": "LOINC 2.83 and UCUM 2.2 restricted resources; original attribution, LOINC short/full texts and UCUM terms retained.",
+    "codecs": "Both CPython-derived GB18030 tables, their generator and PSF text are byte-identical to the reviewed baseline.",
+    "connector_notices": "Original rusqlite, libsqlite3-sys, SQLCipher/LibTomCrypt, OAuth2, keyring, zeroize and SQLite notices retained.",
+    "locked_registry_checksums_matched": 512,
+    "catalogue_rows_with_spdx": 359,
+    "catalogue_rows_without_spdx": 153,
+    "dependency_boundary": "The source export contains dependency declarations and notices; it does not include the registry archives, npm distribution or a linked executable.",
+    "mac_packages_bound_to_lock_and_selected_license_files": 10,
+    "typescript_dev_tool": {
+      "version": "5.9.3",
+      "declared_license": "Apache-2.0"
+    },
+    "fixture_provenance": {
+      "unchanged_members": 34,
+      "review_sha256": "d7ae6d5a2d5a71ec7a699eca1e9e700dfdc41c3c2459dc4786bfa31fd6793b09"
+    },
+    "retained_assets": "Prior artificial PDF, project-used icon and OCR descriptors match baseline bytes. OCR model payloads and vendor software are outside this export.",
+    "scope": "This checks the actual files, their declared terms, attribution records and delta provenance. It does not issue vendor registration, legal clearance or public redistribution approval.",
+    "current_notice_and_provenance_files": {
+      "PTDS project terms": {
+        "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "NOTICE": "17c55ff5db0d69702263994278d43b8fef3d846322c56748e07eb906e473ef85",
+        "THIRD_PARTY_NOTICES.md": "0cca6a93f2935874c5a5c73a1a9b27ca6eda50438ac0d13497b2b752d994a4bc"
+      },
+      "LOINC and UCUM": {
+        "crates/ptds-medical-normalization/resources/licenses/LOINC_short_license.txt": "11d7f9b6086a9e649118177bf41666ecda13fee08c53ffad094a09cec6a7df68",
+        "crates/ptds-medical-normalization/resources/licenses/license.txt": "05eb5069f8352b0513fe8c911d8a432e8ddc2d09f999b6f153617f2afd16ad85",
+        "crates/ptds-medical-normalization/resources/licenses/UCUM-2.2-LICENSE.md": "b7989c84c68b7a80d42aad28cfdd824d756c2f70f26eaf1347d2e49f7838bbdf"
+      },
+      "CPython codec mappings": {
+        "reference/licenses/Python-PSF-LICENSE.txt": "b0e25a78cffb43f4d92de8b61ccfa1f1f98ecbc22330b54b5251e7b6ba010231"
+      },
+      "connector, SQLite and SQLCipher": {
+        "licenses/OURA_ADAPTER_NOTICES.md": "5cf6d50bc88fc99b072e02328b82eb8a458d39e5bb507c192fe3c774450be878"
+      },
+      "Mac dependency sources and texts": {
+        "licenses/preview-mac/sources.json": "e7a6cef87b3ea438792377e0de21e6c8fdaf9cb3da6c6c7f31a2d9ed4709bdeb",
+        "licenses/preview-mac/MIT.txt": "b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5",
+        "licenses/preview-mac/MPL-2.0.txt": "66a3107d5ad6a058aab753eaac2047ccb2ed0e39465dd0fe5844da3e300d5172",
+        "licenses/preview-mac/objc2-upstream-LICENSE.md": "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54"
+      }
+    },
+    "notice_files_identical_to_30017": 11,
+    "experimental_ocr_notice": {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "git_blob": "e482b192651df369035982767a02e0f44acb1595",
+      "change": "| Experimental OCR | Mac uses Apple Vision, CoreGraphics and ImageIO supplied by the operating system. Linux uses the distribution's local Tesseract engine (Apache-2.0) and English traineddata. External engine and model distribution requires its own notice inventory. |"
+    }
+  },
+  "disclosure": {
+    "scope": "Existing private cloud workspace and existing private engineering index only.",
+    "existing_rules": [
+      "absolute_user_path",
+      "private_key_armor",
+      "provider_token_format",
+      "credential_url",
+      "jwt_shape",
+      "literal_secret_field",
+      "email_literal",
+      "restricted_filename",
+      "database_signature",
+      "media_provenance"
+    ],
+    "reopened_file_hits": {
+      "absolute_user_path": 2,
+      "private_key_armor": 0,
+      "provider_token_format": 0,
+      "credential_url": 0,
+      "jwt_shape": 0,
+      "literal_secret_field": 12,
+      "email_literal": 8,
+      "restricted_filename": 0,
+      "database_signature": 0,
+      "media_provenance": 2
+    },
+    "flagged_distinct_members": 19,
+    "all_flagged_bytes_identical_to_30017": true,
+    "prior_05H_member_review_sha256": "2bb99200472f062cfabe58565b64337eb1e29d4f1604ab7c423cc99918840971",
+    "unchanged_members_bound_to_prior_review": 440,
+    "delta_members_supplementally_scanned": 17,
+    "delta_supplemental_hits": 0,
+    "permitted_nontext_or_pdf": [
+      "crates/ptds-desktop/icons/connect.png",
+      "resources/gb18030-ranges-v1.bin",
+      "resources/gb18030-two-byte-v1.bin",
+      "tests/fixtures/report/artificial.pdf"
+    ],
+    "retained_application_identifiers": {
+      "Oura paired fixture": {
+        "path": "crates/ptds-cli/tests/connect_flow.rs",
+        "content_occurrences": 2,
+        "path_matches": 0,
+        "whole_tar_ascii_occurrences": 2,
+        "whole_tar_utf16_matches": 0
+      },
+      "WHOOP historical application default": {
+        "path": "crates/ptds-app/src/connect_contract/whoop_local.rs",
+        "content_occurrences": 1,
+        "path_matches": 0,
+        "whole_tar_ascii_occurrences": 1,
+        "whole_tar_utf16_matches": 0
+      }
+    },
+    "public_distribution": "HOLD_NOT_AUTHORIZED"
+  },
+  "roles": {
+    "Rust_Local": "01a1c617-105f-7231-b8eb-6f11eb45ce1e",
+    "Auditor": "01a1f494-e542-76a0-9322-8432a7a9cb0f",
+    "CW01": "6b0d6150-1f70-83ee-bffb-5072106030bb"
+  },
+  "boundaries": {
+    "08H_configuration": "Separate e23a2d17 private review option; Owner decision pending. No overlay.",
+    "08H_option_commit": "e23a2d174671fd1dcb64555b3ecfdcb338f564f3",
+    "independent_audit_of_this_tar": "PENDING",
+    "owner_product_acceptance": "PENDING",
+    "mac_product_runs_or_signing_this_scope": "NOT_RUN"
+  }
+}
