@@ -11,6 +11,12 @@ Mac codesign证明应用身份；release/2 Ed25519私钥用于管理员签发非
 
 新密钥测试用 `generate-test-key PRIVATE_PATH PUBLIC_PATH`，仅生成任务自有测试密钥，不能用于正式发行。Unix私钥当前有效用户持有、无链接、仅owner访问；Windows安全输入尚待对应平台验证。不接受命令行秘密值。
 
+## WHOOP 离线节点配置
+
+`connect-release prepare-whoop-local` 和 `sign-whoop-local` 沿用原参数。将受信签发者签名的 `PTDS-WHOOP-APPLICATION/1` 文件命名为 `whoop-application.json`，放在命令指定的基础配置文件旁。工具核对签名、基础配置原件摘要、环境、范围及有效期，从中取出应用标识和回调。生成的节点补充件绑定指定安装与空间，起止时间须落在软件配置有效期内。
+
+生产基础配置缺少该文件时，两条命令返回 `WHOOP_APP_NOT_CONFIGURED`，不生成输出。合成环境在缺件时沿用工程夹具。已有签名的节点补充件可以用 `verify-whoop-local` 单独复验。桌面端按空间已安装补充件、本机已预备配置、产品随附的签名软件配置依次查找。应用实际注册及回调的可分发范围由登记方确认。
+
 ## 安装与更新
 用户在接入页选择已签配置，核对应用、服务、范围和管理员提供的运营/厂商说明后明确确认。Rust使用编入公钥复用RuntimeAdmission验证。错误签名、工程钥、过期、越界路径拒绝；预览/取消不建库。成功后正常退出重开；不迁移账号或重放CHECK。已有app/policy/service关系变化拒绝为迁移，不暗中重绑历史。新访问关闭仅禁止新访问，既有历史由原policy保留。
 

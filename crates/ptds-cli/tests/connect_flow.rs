@@ -2551,7 +2551,7 @@ mod health7 {
         data["issued_unix"]=(now-60).to_string().into();data["expires_unix"]=(now+86400).to_string().into();data["new_access_enabled"]=true.into();
         let policy=&mut data["app_policy"];
         policy["app"]["app_id"]="ptds.fictional.config-test".into();
-        policy["app"]["providers"][0]["client_id"]="8fe7708f-a7f2-429f-8085-fe524facaef5".into();
+        policy["app"]["providers"][0]["client_id"]="aa7ee2e1-580e-494c-af89-1475dca6116d".into();
         policy["app"]["providers"][1]["client_id"]="".into();policy["app"]["providers"][1]["status"]="UNCONFIGURED".into();
         policy["policy"]["connection_scope"]["service_origin"]="http://localhost:8780".into();
         policy["policy"]["connection_scope"]["basis_sha256"]="a".repeat(64).into();
@@ -2584,7 +2584,7 @@ mod health7 {
         let fx:serde_json::Value=serde_json::from_str(include_str!("../../../tests/fixtures/connect/oura-health-7d-v1.json")).unwrap();
         let mut grant:SignedHealth7Grant=serde_json::from_str(fx["signed"]["grant_file"].as_str().unwrap()).unwrap();
         let g=&mut grant.grant;
-        g.environment="PRODUCTION".into();g.client_id="8fe7708f-a7f2-429f-8085-fe524facaef5".into();g.installation=base.installation().into();
+        g.environment="PRODUCTION".into();g.client_id="aa7ee2e1-580e-494c-af89-1475dca6116d".into();g.installation=base.installation().into();
         g.base_file_sha256=base.file_digest().into();g.base_release_digest=base.digest().into();
         g.asset_profile_digest=base.profile().digest().unwrap();g.issuer_key_sha256=canonical::sha256(public);
         g.space=context.space.clone();g.principal=context.principal.clone();g.branch=context.branch.clone();g.epoch=context.epoch.clone();

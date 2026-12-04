@@ -164,9 +164,18 @@ fn run() -> Result<()> {
                 Some(k) => k.public_key().as_ref().to_vec(),
                 None => unhex(std::str::from_utf8(&supplied).map_err(|_| Error::new("PUBLIC_KEY"))?.trim())?,
             };
-            let raw = read(Path::new(base), false)?;
+            let base_path = Path::new(base);
+            let raw = read(base_path, false)?;
             let base = RuntimeAdmission::historical_configuration(&raw, &public, &binding.installation)?;
-            let grant = LocalWhoopGrant::prepare(&base, &binding, start, end, now)?;
+            let settings = base_path.with_file_name("whoop-application.json");
+            let grant = match fs::symlink_metadata(&settings) {
+                Ok(_) => LocalWhoopGrant::prepare_from_application(
+                    &read(&settings, false)?, &base, &binding, start, end, now,
+                )?,
+                Err(e) if e.kind() == std::io::ErrorKind::NotFound =>
+                    LocalWhoopGrant::prepare(&base, &binding, start, end, now)?,
+                Err(_) => return Err(Error::new("INPUT_UNAVAILABLE")),
+            };
             let canonical = canonical::bytes(&canonical::value(&grant)?)?;
             let output_bytes = if let Some(key) = key {
                 let signed = SignedLocalWhoop { signature: hex(key.sign(&canonical).as_ref()), grant };

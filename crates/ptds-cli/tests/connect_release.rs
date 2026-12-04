@@ -1,6 +1,109 @@
 //! Fictional keys/configuration only, no account or network.
 use ptds_app::connect_contract::{RuntimeAdmission, unhex};
 use std::{fs, path::PathBuf, process::Command};
+
+#[cfg(unix)]
+#[test]
+fn whoop_local_commands_use_signed_application_settings() {
+    use aws_lc_rs::signature::{Ed25519KeyPair, KeyPair};
+    use ptds_app::{canonical, connect_contract::{OURA_MOI_PROFILE, WHOOP_STANDING_SCOPE, hex}};
+    use serde_json::{Value, json};
+    use std::path::Path;
+    use std::time::{SystemTime, UNIX_EPOCH};
+
+    let root = PathBuf::from(std::env::var_os("PTDS_TEST_ROOT").unwrap()).join("whoop-release");
+    fs::create_dir(&root).unwrap();
+    let exe = env!("CARGO_BIN_EXE_connect-release");
+    let private = root.join("fictional.pk8");
+    let public = root.join("public.hex");
+    assert!(Command::new(exe).arg("generate-test-key").arg(&private).arg(&public).status().unwrap().success());
+    let key = Ed25519KeyPair::from_pkcs8(&fs::read(&private).unwrap()).unwrap();
+    let signed = |field: &str, value: &Value| {
+        let signature = hex(key.sign(&canonical::bytes(value).unwrap()).as_ref());
+        json!({(field): value, "signature": signature})
+    };
+    let now = SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_secs();
+    let template: Value = serde_json::from_str(include_str!(
+        "../../../resources/connect/production-profile-template-v4.json"
+    )).unwrap();
+    let mut release = template["release"].clone();
+    release["format"] = json!(OURA_MOI_PROFILE);
+    release["auth_origin"] = json!("http://localhost:8780");
+    release["vendor_origin"] = json!("https://moi.ouraring.com");
+    release["issued_unix"] = json!((now - 600).to_string());
+    release["expires_unix"] = json!((now + 7200).to_string());
+    release["new_access_enabled"] = json!(true);
+    let policy = &mut release["app_policy"];
+    policy["app"]["app_id"] = json!("ptds.fictional.settings-test");
+    policy["app"]["providers"][0]["client_id"] = json!("fictional-oura-settings-test");
+    policy["app"]["providers"][1]["client_id"] = json!("");
+    policy["app"]["providers"][1]["status"] = json!("UNCONFIGURED");
+    policy["policy"]["connection_scope"]["service_origin"] = json!("http://localhost:8780");
+    policy["policy"]["connection_scope"]["basis_sha256"] = json!(canonical::sha256(b"fictional basis"));
+    let base = root.join("base.json");
+    let bytes = serde_json::to_vec(&signed("release", &release)).unwrap();
+    let digest = canonical::sha256(&bytes);
+    fs::write(&base, bytes).unwrap();
+    let binding = root.join("binding.json");
+    fs::write(&binding, serde_json::to_vec(&json!({
+        "installation": "d".repeat(32), "base_file_sha256": digest, "space": "1".repeat(32),
+        "principal": "2".repeat(32), "branch": "3".repeat(32), "epoch": "1",
+        "installation_public_key": hex(key.public_key().as_ref()),
+    })).unwrap()).unwrap();
+
+    let start = (now - 10).to_string();
+    let end = (now + 600).to_string();
+    let invoke = |mode: &str, until: &str, out: &Path| {
+        let key_path = if mode == "sign-whoop-local" { &private } else { &public };
+        Command::new(exe).arg(mode).arg(key_path).arg(&base).arg(&binding)
+            .args([start.as_str(), until]).arg(out).output().unwrap()
+    };
+    let refused = |mode: &str, until: &str, code: &str| {
+        let out = root.join("refused.json");
+        let result = invoke(mode, until, &out);
+        assert_eq!(result.status.code(), Some(2));
+        assert_eq!(String::from_utf8(result.stderr).unwrap().trim(), code);
+        assert!(!out.exists());
+    };
+    for mode in ["prepare-whoop-local", "sign-whoop-local"] {
+        refused(mode, &end, "WHOOP_APP_NOT_CONFIGURED");
+    }
+    let app = json!({
+        "format":"PTDS-WHOOP-APPLICATION/1", "environment":"PRODUCTION", "base_file_sha256":digest,
+        "client_id":"cw08-offline-application", "redirect_uri":"http://127.0.0.1:18147/oauth/whoop/callback",
+        "scope":WHOOP_STANDING_SCOPE, "issued_unix":(now - 60).to_string(), "expires_unix":(now + 3600).to_string(),
+    });
+    let settings = root.join("whoop-application.json");
+    let envelope = signed("grant", &app);
+    fs::write(&settings, serde_json::to_vec(&envelope).unwrap()).unwrap();
+    let prepared = root.join("prepared.json");
+    let node = root.join("node.json");
+    for (mode, out) in [("prepare-whoop-local", &prepared), ("sign-whoop-local", &node)] {
+        let result = invoke(mode, &end, out);
+        assert!(result.status.success(), "{}", String::from_utf8_lossy(&result.stderr));
+    }
+    let grant: Value = serde_json::from_slice(&fs::read(&prepared).unwrap()).unwrap();
+    let node_grant: Value = serde_json::from_slice(&fs::read(&node).unwrap()).unwrap();
+    assert_eq!(grant, node_grant["grant"]);
+    assert_eq!(grant["client_id"], app["client_id"]);
+    assert_eq!(grant["redirect_uri"], app["redirect_uri"]);
+    assert_eq!(grant["format"], "PTDS-WHOOP-LOCAL-SUPPLEMENT/1");
+    assert_eq!(grant["expires_unix"], end);
+    refused("sign-whoop-local", &(now + 3601).to_string(), "WHOOP_SUPPLEMENT_BINDING");
+
+    let mut altered = envelope;
+    altered["grant"]["client_id"] = json!("different-offline-application");
+    fs::write(&settings, serde_json::to_vec(&altered).unwrap()).unwrap();
+    for mode in ["prepare-whoop-local", "sign-whoop-local"] {
+        refused(mode, &end, "WHOOP_SUPPLEMENT_SIGNATURE");
+    }
+    fs::write(&settings, fs::read(&node).unwrap()).unwrap();
+    refused("prepare-whoop-local", &end, "WHOOP_SUPPLEMENT_FORMAT");
+    fs::remove_file(&settings).unwrap();
+    assert!(Command::new(exe).arg("verify-whoop-local").arg(&public).arg(&base)
+        .arg(&binding).arg(&node).status().unwrap().success());
+}
+
 #[test]
 fn release_tool_matches_existing_verifier_and_rejects_tampering() {
     let root = PathBuf::from(std::env::var_os("PTDS_TEST_ROOT").expect("isolated root required"));

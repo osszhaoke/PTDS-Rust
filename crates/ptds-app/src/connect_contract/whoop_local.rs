@@ -13,7 +13,8 @@ pub fn callback(production: bool) -> (&'static str, u16) {
 pub const LOCAL_APP: &str = "ptds.connect.whoop.local";
 pub const LOCAL_POLICY: &str = "ptds.whoop.local.cycles-sleep";
 pub const LOCAL_VERSION: &str = "1";
-const LEGACY_CLIENT_ID: &str = "baeb10ef-c9aa-4669-ad58-e01cbdec4d0e";
+const LOCAL_FORMAT: &str = "PTDS-WHOOP-LOCAL-SUPPLEMENT/1";
+const APPLICATION_FORMAT: &str = "PTDS-WHOOP-APPLICATION/1";
 
 impl RuntimeAdmission {
     /// The base signature establishes the software publisher. Each settings envelope
@@ -106,10 +107,39 @@ fn validate_app(id: &str, redirect: &str) -> Result<()> {
 }
 
 impl LocalWhoopGrant {
-    /// The same deterministic constructor is used to prepare and check the
-    /// signed payload. Trust root and space identity come from the native host.
+    /// Engineering fixtures have a built-in application. Production needs signed settings.
     pub fn prepare(base: &RuntimeAdmission, context: &LocalWhoopBinding,
                    start: &str, end: &str, now: u64) -> Result<Self> {
+        Self::bound(base, context, start, end, now, None)
+    }
+
+    /// Derive a node supplement within the signed software application's validity window.
+    pub fn prepare_from_application(raw: &[u8], base: &RuntimeAdmission, context: &LocalWhoopBinding,
+                                    start: &str, end: &str, now: u64) -> Result<Self> {
+        let mut grant = Self::verify(raw, base, context, now)?;
+        if grant.format != APPLICATION_FORMAT {
+            return Err(Error::new("WHOOP_SUPPLEMENT_FORMAT"));
+        }
+        let issued = crate::grants::uint(start)?;
+        let expires = crate::grants::uint(end)?;
+        if issued < crate::grants::uint(&grant.issued_unix)? || expires > crate::grants::uint(&grant.expires_unix)?
+            || !(issued..expires).contains(&now) {
+            return Err(Error::new("WHOOP_SUPPLEMENT_BINDING"));
+        }
+        grant.format = LOCAL_FORMAT.into();
+        grant.issued_unix = start.into();
+        grant.expires_unix = end.into();
+        Ok(grant)
+    }
+
+    fn bound(base: &RuntimeAdmission, context: &LocalWhoopBinding, start: &str, end: &str,
+             now: u64, application: Option<(&str, &str)>) -> Result<Self> {
+        if let Some((id, redirect)) = application {
+            validate_app(id, redirect)?;
+            if base.is_production() && (id.starts_with("SYNTHETIC-") || id.starts_with("REQUIRES_")) {
+                return Err(Error::new("WHOOP_CLIENT_ID"));
+            }
+        }
         base.check_health_profile()?;
         base.current(now)?;
         for id in [&context.space, &context.principal, &context.branch] {
@@ -126,16 +156,20 @@ impl LocalWhoopGrant {
             || !(issued..expires).contains(&now) {
             return Err(Error::new("WHOOP_SUPPLEMENT_BINDING"));
         }
+        let (client_id, redirect_uri) = match application {
+            Some(settings) => settings,
+            None if base.is_production() => return Err(Error::new("WHOOP_APP_NOT_CONFIGURED")),
+            None => ("SYNTHETIC-WHOOP", callback(false).0),
+        };
         let (authorize, token) = oauth_endpoints("WHOOP")?;
         Ok(Self {
-            format: "PTDS-WHOOP-LOCAL-SUPPLEMENT/1".into(),
+            format: LOCAL_FORMAT.into(),
             environment: base.release.environment.clone(),
             base_file_sha256: base.file_digest.clone(), installation: base.installation.clone(),
             space: context.space.clone(), principal: context.principal.clone(),
             branch: context.branch.clone(), epoch: context.epoch.clone(),
             installation_public_key: public_key.into(),
-            client_id: if base.is_production() { LEGACY_CLIENT_ID } else { "SYNTHETIC-WHOOP" }.into(),
-            redirect_uri: callback(base.is_production()).0.into(), authorize_endpoint: authorize.into(),
+            client_id: client_id.into(), redirect_uri: redirect_uri.into(), authorize_endpoint: authorize.into(),
             token_endpoint: token.into(), scope: WHOOP_STANDING_SCOPE.into(),
             issued_unix: start.into(), expires_unix: end.into(),
         })
@@ -160,7 +194,7 @@ impl LocalWhoopGrant {
         let mut policy = serde_json::json!({"policy_id":LOCAL_POLICY,"version":LOCAL_VERSION,
             "supplement_format":self.format,"scope":self.scope,"collections":["cycle","sleep"],
             "base_file_sha256":self.base_file_sha256,"installation_public_key":self.installation_public_key});
-        if self.format == "PTDS-WHOOP-APPLICATION/1" {
+        if self.format == APPLICATION_FORMAT {
             policy["node"] = serde_json::json!({"installation":self.installation,"space":self.space,
                 "principal":self.principal,"branch":self.branch,"epoch":self.epoch});
         }
@@ -171,7 +205,7 @@ impl LocalWhoopGrant {
         if raw.len() > 16384 { return Err(Error::new("WHOOP_SUPPLEMENT_SIZE")); }
         let envelope: serde_json::Value = serde_json::from_slice(raw)
             .map_err(|_| Error::new("WHOOP_SUPPLEMENT_FORMAT"))?;
-        if envelope["grant"]["format"] == "PTDS-WHOOP-APPLICATION/1" {
+        if envelope["grant"]["format"] == APPLICATION_FORMAT {
             let signed: SignedWhoopApplication = serde_json::from_slice(raw)
                 .map_err(|_| Error::new("WHOOP_SUPPLEMENT_FORMAT"))?;
             let app = signed.grant;
@@ -183,14 +217,9 @@ impl LocalWhoopGrant {
                 || app.scope != WHOOP_STANDING_SCOPE {
                 return Err(Error::new("WHOOP_SUPPLEMENT_BINDING"));
             }
-            validate_app(&app.client_id, &app.redirect_uri)?;
-            if base.is_production() && (app.client_id.starts_with("SYNTHETIC-") || app.client_id.starts_with("REQUIRES_")) {
-                return Err(Error::new("WHOOP_CLIENT_ID"));
-            }
-            let mut bound = Self::prepare(base, context, &app.issued_unix, &app.expires_unix, now)?;
+            let mut bound = Self::bound(base, context, &app.issued_unix, &app.expires_unix, now,
+                                        Some((&app.client_id, &app.redirect_uri)))?;
             bound.format = app.format;
-            bound.client_id = app.client_id;
-            bound.redirect_uri = app.redirect_uri;
             return Ok(bound);
         }
         let signed: SignedLocalWhoop = serde_json::from_slice(raw)
@@ -201,13 +230,8 @@ impl LocalWhoopGrant {
             .map_err(|_| Error::new("WHOOP_SUPPLEMENT_SIGNATURE"))?;
         let g = signed.grant;
         g.valid_at(now)?;
-        validate_app(&g.client_id, &g.redirect_uri)?;
-        if base.is_production() && (g.client_id.starts_with("SYNTHETIC-") || g.client_id.starts_with("REQUIRES_")) {
-            return Err(Error::new("WHOOP_CLIENT_ID"));
-        }
-        let mut expected = Self::prepare(base, context, &g.issued_unix, &g.expires_unix, now)?;
-        expected.client_id.clone_from(&g.client_id);
-        expected.redirect_uri.clone_from(&g.redirect_uri);
+        let expected = Self::bound(base, context, &g.issued_unix, &g.expires_unix, now,
+                                   Some((&g.client_id, &g.redirect_uri)))?;
         if g != expected { return Err(Error::new("WHOOP_SUPPLEMENT_BINDING")); }
         Ok(g)
     }
