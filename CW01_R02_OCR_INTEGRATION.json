@@ -1,0 +1,174 @@
+{
+  "task": "PTDS-030-CONVERGENCE-R02-20261204 / 01-FULL-DECISION / 09H",
+  "issued_by": {
+    "role": "CW01, product source maintainer",
+    "session": "6b0d6150-1f70-83ee-bffb-5072106030bb",
+    "mac_executor": "01a1c617-105f-7231-b8eb-6f11eb45ce1e"
+  },
+  "recorded_bangkok": "2026-12-04T09:45:00+07:00",
+  "decision": {
+    "private_repo": "osszhaoke/PTDS-Rust",
+    "git_blob": "80e35e47ebb39c59bb12b994d26d4d884c0ac8da",
+    "bytes": 21514,
+    "sha256": "8ed13d3d98d3b1ff5caa47ffec39d89e2262a18ba2a000398c4ff6716674012a"
+  },
+  "adopted_private_candidate": {
+    "version": "0.3.0-preview.1",
+    "ref": "refs/heads/candidate/0.3.0-preview.1",
+    "commit": "ac436b4c07a129de4d40e4460b192517d3821709",
+    "tree": "32b00ee460d50b809420fbc49ebf551e64650754",
+    "parents": [
+      "373c546456a3cad22138e8320d02d4cfdd2383ec",
+      "06e0807049f42c02659266eb74af4f75b0f1aa8b"
+    ],
+    "status": "SOURCE_INTEGRATED",
+    "pr5": {
+      "head": "3d50099032f35622196a3f0100fd79d226e984d0",
+      "merge": "373c546456a3cad22138e8320d02d4cfdd2383ec",
+      "merged_at": "2026-12-04T02:36:30Z",
+      "url": "https://github.com/osszhaoke/PTDS-Rust/pull/5"
+    },
+    "pr6": {
+      "head": "06e0807049f42c02659266eb74af4f75b0f1aa8b",
+      "merge": "ac436b4c07a129de4d40e4460b192517d3821709",
+      "merged_at": "2026-12-04T02:38:51Z",
+      "url": "https://github.com/osszhaoke/PTDS-Rust/pull/6"
+    },
+    "verified_source_files_since_30017": {
+      "ocr": 16,
+      "mac": 2
+    },
+    "all_tested_and_submitted_changed_blobs_identical_to_merge": true,
+    "public_preparation_08H": {
+      "ref": "codex/cw01-08h-source-prep",
+      "commit": "e23a2d174671fd1dcb64555b3ecfdcb338f564f3",
+      "merged_in_this_delta": false
+    }
+  },
+  "earlier_mac_pr1": {
+    "source_head": "aa6d7d2ba8b5089198423584669bafc96e09ae37",
+    "base": "17582c07736321b0257c4045f432defbf070e8f4",
+    "merge": "70730f59a0c4a434cc355e289b96f84825a11589",
+    "tree": "b418292b6528c4a586a76f619ae28cb9eb1240f5",
+    "merged_at": "2026-12-03T18:58:51Z",
+    "recovery_receipt": "https://github.com/osszhaoke/PTDS-Rust/pull/1#issuecomment-7389144087",
+    "engineering_receipt_sha256": "c374513cd803b9c2c340faa910f30a145f78c440c79c132ba2b97a9901cd4ca5",
+    "scope": "Previously verified 451/451 exported files; 22/22 expected Linux cold-build and engineering commands; W1 12/12; SQLCipher 4.20.0 correct/wrong/missing-key controls. Historical commit only."
+  },
+  "cloud_author_checks": {
+    "typescript": "5.9.3",
+    "compiled_assets_in_packager": 58,
+    "frontend_manifest_sha256": "daaaa68b6e7ae73dad880d7672af200015ae2c130c378cca866b62407e8ab10d",
+    "ui_test_assets_bit_matched_on_merged_source": 57,
+    "rustc": "1.99.1",
+    "native_linux_unit_tests_passed": 2,
+    "linux_engine": "Tesseract (eng), local system",
+    "two_new_same_name_images": [
+      "PAPER 719789",
+      "LOCAL 271571"
+    ],
+    "negative_or_empty_native_controls": [
+      "blank returns no lines",
+      "truncated -> REPORT_IMAGE_LIMIT",
+      "oversize -> REPORT_IMAGE_LIMIT",
+      "malformed -> OCR_SCHEMA",
+      "cancelled -> CANCELLED"
+    ],
+    "ui_checks": 9,
+    "actual_rust_and_tesseract_invocations": 4,
+    "external_browser_requests": 0,
+    "store_write_invocations": 0,
+    "scope": "Actual product Sources and report components ran in isolated Chromium with an adapted IPC transport to the candidate Rust pixel reader; Linux Tauri/GTK window and Darwin IPC, packaging and Vision execution were not exercised by CW01.",
+    "retained_failures": "Early harness failures from missing embedded dictionaries and a test wait conflicting with the product CSP were fixed. A stale global error was given a local component error path. The final isolated run had no uncaught browser errors."
+  },
+  "mac_handoff": {
+    "canonical_record": "https://github.com/osszhaoke/PTDS-Rust/blob/ac436b4c07a129de4d40e4460b192517d3821709/docs/handoff/experimental-ocr-mac-r02.json",
+    "named_handoff_blob": "8e625f2afac1e168b54a4dfb80a66606c79f4eae",
+    "named_handoff_bytes": 11771,
+    "named_handoff_sha256": "c2bcca37e66a3172b96a8b282bc8359ac50b7728f06a7cf58f2bbf0aeae4ce92",
+    "source_base": "aab4e4d75cc4ed5fdf6c3332772120f204aab2e2",
+    "local_writer_head": "06e0807049f42c02659266eb74af4f75b0f1aa8b",
+    "resource_descriptors_received": 19,
+    "frozen_source_blobs_rehashed": 21,
+    "sealed_worker_sources_byte_and_sha_matches": 7,
+    "differing_historical_worker_copies": [
+      "report_fields.py",
+      "report_worker.py"
+    ],
+    "model_facts_matched_to_pinned_manifest": 8,
+    "raw_mac_runtime_or_model_payload_read_by_cloud": false,
+    "custody_level": "Received 19 signed-resource descriptors; recomputed the 21 repository blobs, including seven worker sources. Eight model records matched the earlier pinned manifest. Local Writer checked the 19 original asset bytes at the signed C03 app and 30013 donor. Cloud received no raw Mac runtime/model payload.",
+    "historical_runtime": "Python 3.13.15, 81 distributions, 11 relocated native libraries. Trial wheel lock alone has not reconstructed this Mac runtime. Seven formal scripts originate in report-worker/.",
+    "historical_pdf": "Prior signed worker PDF output and earlier Linux text-layer evidence do not qualify as this raster OCR result. Local 30016 diagnostic reported unresolved libgcc_s.1.1.dylib for the old Paddle route."
+  },
+  "warm_reference": {
+    "source_of_actual_device_result": "https://github.com/osszhaoke/PTDS-Rust/pull/6",
+    "input_set_sha256": "d4ea766d7a4529470a26adb7fbed8c4ceb533dc2f756e019d1e51f3d5a5960ee",
+    "reference_receipt_sha256": "2726fb8900b98356e44220ba065cbea10f5064ed3d4fd0167607cb701545525e",
+    "reference_zip_sha256": "2c280746e88e6ccbebbd313157814bb275a7debd1ed9f7b0fd185e76bcf0ccfc",
+    "actual_five_files_total_bytes_per_mac": 44289001,
+    "members": [
+      "30017 signed ZIP",
+      "original build-receipt.json",
+      ".build/desktop-artifacts.jsonl",
+      ".build/sample-artifacts.jsonl",
+      ".build/cli-artifacts.jsonl"
+    ],
+    "mac_counts_reported": {
+      "desktop": 743,
+      "sample": 743,
+      "cli": 225
+    },
+    "mac_measured_warm_allowance_bytes": 1610612736,
+    "cloud_packager_checks": {
+      "relocated_five_member_set": "PASS",
+      "wrong_set_pin": "WARM_INPUT_SET_MISMATCH",
+      "independently_altered_valid_jsonl": "WARM_INPUT_SET_MISMATCH",
+      "same_size_archive_replacement": "WARM_ARCHIVE_MISMATCH",
+      "initial_capacity_one_byte_below_20_GiB": "CAPACITY_HOLD",
+      "set_pin_without_reference": "WARM_REFERENCE_REQUIRED",
+      "refreshed_capacity_one_byte_below_20_GiB": "CAPACITY_HOLD",
+      "higher_existing_reserve": "CAPACITY_HOLD"
+    },
+    "required_command_options": [
+      "--warm-reference <managed-dir>/build-receipt.json",
+      "--warm-inputs-sha256 d4ea766d7a4529470a26adb7fbed8c4ceb533dc2f756e019d1e51f3d5a5960ee"
+    ],
+    "remaining_physical_inputs": "Warm mode still needs the actual Cargo target files named by its three indexes. Verify the signed C03 sample PDF and connector-release resource via the pinned seed manifest. Reopening a five-file reference is not an independent cold recovery of the old Paddle runtime.",
+    "ops_release_scope": "The named 30017 warm input replaces the 30013 directory as warm reference. New Vision/Tesseract preview does not execute 0263/0264 Python. The retained signed historical donor, per-component notices, legacy reproducer, live consumers and TSF recovery remain with Local, Operations and Auditor. This is not a deletion ticket."
+  },
+  "product_boundaries": {
+    "preview": "New local PNG/JPEG pixel recognition, source rectangle, per-line in-memory review, clear and cancel. Mac path also renders PDF/HEIC pages and calls Apple Vision. OCR accuracy is unmeasured; a preview can be wrong.",
+    "ocr_persistence": "New report import and new medical adoption are refused by the backend. The read-only preview is discarded on close. Existing saved report reader and existing CSV business flow are separate.",
+    "mac_candidate_package": "PENDING_RELEASE_EXECUTOR; no fresh build number, ZIP, Apple Vision GUI, or Mac save/reopen/export for ac436b4 was received in CW01 at issuance.",
+    "last_signed_mac": {
+      "build": 30017,
+      "commit": "aab4e4d75cc4ed5fdf6c3332772120f204aab2e2",
+      "tree": "00c4deefc52598a75d2bc536f1815132d83fbcd2",
+      "zip_bytes": 43168878,
+      "zip_sha256": "2c280746e88e6ccbebbd313157814bb275a7debd1ed9f7b0fd185e76bcf0ccfc",
+      "w1": 12,
+      "scope": "EVIDENCE_REUSED for 30017 only."
+    },
+    "local_next": "Wait for two time-separated station capacity measurements and the greater of the 20 GiB start buffer and actual build reserve. Then package this source, verify embedded source and architecture, return ZIP/build SHA plus real raster Vision UI, cancel/clear and CSV save/reopen/source/export with synthetic data.",
+    "independent_audit": "PENDING for this merged candidate; Auditor owns independent checks against the actual package.",
+    "owner_acceptance": "PENDING",
+    "public_release": "NOT_RUN",
+    "mac_disk_freed_by_cloud_bytes": 0
+  },
+  "recovery_material": {
+    "CW01_R02_OCR_REPLAY.zip": {
+      "bytes": 24499,
+      "members": 17,
+      "sha256": "9e7d3fad4ae821ba8b3752fb1f88336e6ceaff92a9d3d584e5a32e55d5c69db0"
+    },
+    "CW01_R02_OCR_UI_EVIDENCE.json": {
+      "bytes": 2720,
+      "sha256": "93b709dea54c4c69f6cb3f8146ef183a50156ecc46b0224378eadef0df4ff43c"
+    },
+    "CW01_R02_OCR_LINUX.png": {
+      "bytes": 54483,
+      "sha256": "4a6a52a519f967c3111588ab8e145a2bd8faf755976f306f9a8aa48e9fe38919"
+    }
+  }
+}

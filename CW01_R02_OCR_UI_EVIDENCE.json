@@ -1,0 +1,100 @@
+{
+  "checks": [
+    "ordinary Sources -> experimental report",
+    "fresh raster 1 recognized, source rectangle moves, manual review only",
+    "fresh raster 2 recognized, source rectangle moves, manual review only",
+    "blank image returns no lines",
+    "clear removes recognized and source contents",
+    "invalid media refused without native inference",
+    "cancel discards a real late recognition response",
+    "sample Sources preserves CSV route and exposes Chinese OCR",
+    "existing saved report retains its own receipt view"
+  ],
+  "browser": "156.0.8078.79",
+  "native_pixel_processes": [
+    {
+      "width": 840,
+      "height": 160,
+      "pixel_sha256": "cc08a711a8122471bfe7e3ced9c6a96db0c26471666bf75e79ec7b13802d829f",
+      "exit": 0,
+      "reading": {
+        "engine": "Tesseract (eng)",
+        "lines": [
+          {
+            "text": "PAPER 719789",
+            "bounds": [
+              369,
+              3125,
+              5620,
+              6063
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "width": 840,
+      "height": 160,
+      "pixel_sha256": "222c3cde1dc78f012a7f1576143aef292cce9f045b01e7c00a3b97280b65d086",
+      "exit": 0,
+      "reading": {
+        "engine": "Tesseract (eng)",
+        "lines": [
+          {
+            "text": "LOCAL 271571",
+            "bounds": [
+              369,
+              3125,
+              5679,
+              6063
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "width": 840,
+      "height": 160,
+      "pixel_sha256": "835ea0624b17ca26e888d28edecc5976b5b26ef01a1bf8a0a3a4f09deb292dd8",
+      "exit": 0,
+      "reading": {
+        "engine": "Tesseract (eng)",
+        "lines": []
+      }
+    },
+    {
+      "width": 840,
+      "height": 160,
+      "pixel_sha256": "cc08a711a8122471bfe7e3ced9c6a96db0c26471666bf75e79ec7b13802d829f",
+      "exit": 0,
+      "reading": {
+        "engine": "Tesseract (eng)",
+        "lines": [
+          {
+            "text": "PAPER 719789",
+            "bounds": [
+              369,
+              3125,
+              5620,
+              6063
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "transport": "Product TS compiled with TypeScript 5.9.3; isolated Chromium file chooser, source and review controls. The test transport forwards the exact framed pixels into compiled product Rust and a real system Tesseract process. Native Tauri window and Apple Vision were not run here.",
+  "bridge_calls": [
+    "connect_state",
+    "report_ocr_pixels",
+    "report_ocr_pixels",
+    "report_ocr_pixels",
+    "report_ocr_pixels",
+    "report_ocr_cancel",
+    "connect_state",
+    "connect_state"
+  ],
+  "external_requests": [],
+  "browser_errors": [],
+  "store_writes": 0
+}
