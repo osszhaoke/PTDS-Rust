@@ -347,6 +347,7 @@ pub(crate) fn production_root() -> Result<PathBuf> {
     .join("PTDS/Connect");
     #[cfg(not(any(target_os = "macos", target_os = "windows")))]
     return Err(Error::new("PLATFORM_NOT_VALIDATED"));
+    #[cfg(any(target_os = "macos", target_os = "windows"))]
     Ok(root)
 }
 

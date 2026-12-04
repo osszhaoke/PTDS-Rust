@@ -224,6 +224,7 @@ impl Controller {
             let mut poller=crate::sync::Poller::new();
             #[cfg(target_os="macos")]
             let mut whoop_setup_draft: Option<whoop_local::Draft> = None;
+            #[cfg(target_os="macos")]
             let mut local_poller=crate::sync::Poller::companion();
             #[cfg(target_os="macos")]
             let mut local_renewal:Option<crate::sync::renewal::Renewal>=None;
@@ -414,7 +415,6 @@ impl Controller {
                 } else { let Ok(action) = rx.recv() else { break }; action };
                 if action.name == "QUIT" || closing_worker.load(Ordering::SeqCst) { break; }
                 let mut query = action.query;
-                #[cfg(any(feature="engineering",target_os="macos"))]
                 let epoch_at_submit = action.epoch;
                 #[cfg(target_os="macos")]
                 let stopped_resume = action.resume.as_ref().is_some_and(|gate| gate.stopped());
