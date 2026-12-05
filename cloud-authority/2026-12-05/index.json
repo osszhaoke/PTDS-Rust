@@ -99,5 +99,131 @@
       "bytes": 3912,
       "sha256": "8f03d343073e94af48c326ebb62219b26418147a4d09bce225500e38d1a07f39"
     }
-  ]
+  ],
+  "historical_ocr_source_archive": {
+    "purpose": "Historical OCR source recovery for editions 0263 and 0264.",
+    "branch": "archive/ocr-source-history-20261205",
+    "commit": "cc15171b35d8132e4eb7b55e8057cb825081e158",
+    "tree": "d314da952396624d1993c8113ee7411a639a5cbd",
+    "parent": "6c9c3a3a2c1308838f227267553da109beca9653",
+    "directory": "archive/ocr-source-history",
+    "url": "https://github.com/osszhaoke/PTDS-Rust/tree/cc15171b35d8132e4eb7b55e8057cb825081e158/archive/ocr-source-history",
+    "files": 12,
+    "bytes": 144794,
+    "editions": {
+      "0263": {
+        "files": 9,
+        "bytes": 92248
+      },
+      "0264": {
+        "files": 3,
+        "bytes": 52546
+      }
+    },
+    "members": [
+      {
+        "path": "archive/ocr-source-history/0263/adapters/ocr/report_fields.py",
+        "git_blob": "f913307ab9890ca30966446fe38583c4fcad7586",
+        "bytes": 7378,
+        "sha256": "a05cb1ee1f16cc7789649f13adcb879efda71c888d7f4642ab7ee8493d139953"
+      },
+      {
+        "path": "archive/ocr-source-history/0263/adapters/ocr/report_worker.py",
+        "git_blob": "022c6f3e947e5e3cb41eb282674644d12599633f",
+        "bytes": 7549,
+        "sha256": "b89ea56583923b969a4b4404e7f74fbe2330d81a94b743d31d261f0e0b6d076f"
+      },
+      {
+        "path": "archive/ocr-source-history/0263/crates/ptds-app/src/report.rs",
+        "git_blob": "8f15cce171d2a705b4dd267d8099400adc759ca4",
+        "bytes": 7402,
+        "sha256": "418618477136019aa52ae718281b982554a363f0ada17071911f803fd9ca7251"
+      },
+      {
+        "path": "archive/ocr-source-history/0263/crates/ptds-desktop/src/commands/catalog_files.rs",
+        "git_blob": "726bf83387b0afe405eeef0c150a9a3f918d3c5e",
+        "bytes": 10905,
+        "sha256": "d7eaeb55bf3823a4b55d4860ed78fa457e9030228afdbc61875959851d15ecbb"
+      },
+      {
+        "path": "archive/ocr-source-history/0263/crates/ptds-desktop/src/commands/catalog_panel.m",
+        "git_blob": "bf06c577aee30eee4bfadf5b53320111dae0333e",
+        "bytes": 2090,
+        "sha256": "daf81dfc7c141d30e1ccc2f9d63851944f8e249ca58ae18e84e3d4bf64aea889"
+      },
+      {
+        "path": "archive/ocr-source-history/0263/crates/ptds-desktop/src/commands/report_page.m",
+        "git_blob": "c66ffc1e348ff958d35e7f9bc0f6ad773c24c199",
+        "bytes": 4573,
+        "sha256": "8bfe0b8e1be30ae60054f0945229cf5d1ef05d19029cbb6c21af258a70d760da"
+      },
+      {
+        "path": "archive/ocr-source-history/0263/crates/ptds-desktop/src/imports.rs",
+        "git_blob": "8e91a7b8b320509ae0585e6a10ec136ac99094c5",
+        "bytes": 17274,
+        "sha256": "fce853515dc6593729187482a972081feae862b48427c3a2c940a912dd90458e"
+      },
+      {
+        "path": "archive/ocr-source-history/0263/desktop/src/catalog_common.ts",
+        "git_blob": "231fce22bdc81949a68925b0577f96309a2622bf",
+        "bytes": 19623,
+        "sha256": "aa534098745be45d14c9eb18528b57f258260b29d020b10a455f37a4471b80d5"
+      },
+      {
+        "path": "archive/ocr-source-history/0263/desktop/src/report_view.ts",
+        "git_blob": "5b7a53f261a11c2f05636699cb1ffece44b1de9f",
+        "bytes": 15454,
+        "sha256": "bd74676a5500fe7c156ffc2b07950fdced4fad5083f56efd7dcee7909cdced9c"
+      },
+      {
+        "path": "archive/ocr-source-history/0264/crates/ptds-desktop/src/imports.rs",
+        "git_blob": "1e8e6d1e547b265c40aff67895d5de77e1073953",
+        "bytes": 17432,
+        "sha256": "b0afed759abef947431972db370a5c2d4de32debe59e016a20be53044cb6f4bf"
+      },
+      {
+        "path": "archive/ocr-source-history/0264/desktop/src/catalog_common.ts",
+        "git_blob": "9aa17ef57a693002214c60d92b887be519326aef",
+        "bytes": 19626,
+        "sha256": "6e63fef4728ba5f6693e25bfbe2e97baf266a09f8d70e281eb587b536b8a16a7"
+      },
+      {
+        "path": "archive/ocr-source-history/0264/desktop/src/report_view.ts",
+        "git_blob": "91211ed6e3a0bd2a04c7a9c05069cdde3e07b05f",
+        "bytes": 15488,
+        "sha256": "f45c212ad47d831c5d642283567dc4302d4a44888bc73a25f986b96bd3770daa"
+      }
+    ],
+    "reused_member": {
+      "edition": "0264",
+      "path": "crates/ptds-desktop/src/commands/report_page.m",
+      "commit": "070ce9f3b227dff39ff20fe0b117534ab885519d",
+      "git_blob": "84e7c5e528bc9a2538eb4237dbd89b6b30df40ff",
+      "bytes": 4978,
+      "sha256": "0458ab49498ff900c5aa5cc2f9a34493dc85fd94408a8380fa7deb1d1084dcf5",
+      "url": "https://github.com/osszhaoke/PTDS-Rust/blob/070ce9f3b227dff39ff20fe0b117534ab885519d/crates/ptds-desktop/src/commands/report_page.m"
+    },
+    "receipts": {
+      "ledger": "PTDS-030-EXISTING-ASSETS-CONVERGENCE-R04-20261204",
+      "source_manifest_sha256": "08fafe06128bf2ba5ad0500a4d8355dd6f63a627c072c76c6dd4a03983bf4741",
+      "transfer_disposition": {
+        "file": "AUDITOR_CLOUD_AUTHORITY_SOURCE12_AND_30016_DISPOSITION.json",
+        "sha256": "62ff0c63217d51cd3248fdfe01d512c88843168a27f6267889387988a3634f9d"
+      },
+      "local_remote_postcheck": {
+        "file": "RUST_CLOUD_AUTHORITY_SOURCE12_REMOTE_POSTCHECK.json",
+        "sha256": "cbabd1faba889637b7c8d1aefd16748310dd97952f37d7f51dcb8d5cad362de3"
+      },
+      "independent_remote_reopen": {
+        "file": "AUDITOR_CLOUD_AUTHORITY_SOURCE12_REMOTE_REOPEN.json",
+        "sha256": "2d7744a6477bacf41ce6a2ae1285d6f7f8fc87e318677dab9a4ecad377000b93",
+        "verdict": "PASS_PRIVATE_ARCHIVE_12_OF_12"
+      }
+    },
+    "cw01_git_readback_at_bangkok": "2026-12-05T16:53:19+07:00",
+    "build_30016_zip": {
+      "status": "HOLD",
+      "transferred_bytes": 0
+    }
+  }
 }
