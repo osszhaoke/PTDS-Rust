@@ -1,0 +1,3480 @@
+{
+  "task": "R04/CLOUD-ASSETS-REPRO-DELTA/2026-12-05T18:00+07:00",
+  "view_status": "FIRST_VIEW",
+  "recorded_bangkok": "2026-12-05T18:19:26+07:00",
+  "adopted": {
+    "key": "R04/CLOUD-ASSETS-REPRO-DELTA/2026-12-05T18:00+07:00",
+    "session": "6b0d6150-1f70-83ee-bffb-5072106030bb",
+    "adopted_bangkok": "2026-12-05T18:11:59+07:00",
+    "comment_id": 7437005539,
+    "server_created": "2026-12-05T11:12:01Z",
+    "url": "https://github.com/osszhaoke/PTDS-Rust/pull/11#issuecomment-7437005539",
+    "service_readback": true
+  },
+  "decision_sha256": "3f69677e7490617b3a62365bbfc60a59da6dcd7aa687b4f85deead51a7d47185",
+  "role": "6b0d6150-1f70-83ee-bffb-5072106030bb",
+  "main_ledgers": {
+    "VERSION-COVERAGE": "854158c65266b5816aebe4a8137de057cfde1d2fb35604a88127731d075c1b9b",
+    "RELEASE-RECORD": "cd3427b11d901c29f7bf2a09f652d74757508d6acd5a2ee520641926f265ad04"
+  },
+  "registered_sources": {
+    "Inspector": "https://github.com/osszhaoke/PTDS-Rust/pull/11#issuecomment-7436900805",
+    "Directory": "https://github.com/osszhaoke/PTDS-Rust/pull/11#issuecomment-7436917883",
+    "Local": "https://github.com/osszhaoke/PTDS-Rust/pull/11#issuecomment-7436934277"
+  },
+  "git_scope": {
+    "time": "2026-12-05T18:14:34+07:00",
+    "reachable_commits": 83,
+    "branches": 19,
+    "tags": 0,
+    "pr_count": 11,
+    "fsck_exit": 0,
+    "shallow": "false",
+    "reachable_blobs": 759,
+    "checked_existing_archive_members": 717,
+    "archive_containers": 6,
+    "local_export_commit_basis": 82
+  },
+  "online_denominators": {
+    "unique_historical_engineering_assets": null,
+    "migration_rate": null,
+    "source_rows": 26,
+    "frozen_manifest_rows": 23,
+    "not_run_original_scenarios": 15,
+    "overlapping_per_edition_entries_not_additive": true,
+    "app_roots": 234,
+    "work_directions": 27,
+    "net_paths": 27,
+    "feature_occurrences": 52,
+    "unique_current_feature_bodies": 31,
+    "current_feature_exact_occurrences": 52,
+    "feature_occurrences_changed_vs_ledger": 9,
+    "historical_feature_occurrences_by_status": {
+      "NOT_LOCATED_IN_EXAMINED_OBJECTS": 23,
+      "NO_HISTORICAL_DIGEST_IN_EXPORT": 13,
+      "EXACT_REMOTE": 16
+    },
+    "per_edition_manifest_classes": {
+      "PARTIAL_HISTORICAL_BODIES": 22,
+      "NO_BOUND_FREEZE_MANIFEST": 3,
+      "ALL_LISTED_BODIES_LOCATED": 1
+    },
+    "selected_asset_groups_by_coverage": {
+      "远端同体": 6,
+      "精简替代": 2,
+      "可再生": 2,
+      "仅定位": 3,
+      "未覆盖": 1,
+      "明确例外": 1
+    }
+  },
+  "version_sources": [
+    {
+      "row": 1,
+      "edition_or_build": "0.2.59 WHOOP 回流",
+      "source_anchor": "whoop-callback-scope-0259-r01",
+      "current_disposition": "差量并入",
+      "current_anchor": "6c9c3a3a2c1308838f227267553da109beca9653",
+      "features": [
+        {
+          "path": "crates/ptds-desktop/src/commands/whoop_local.rs",
+          "current_git_blob": "d5001e66cafcf64256acc59569663028b288f552",
+          "current_sha256": "c95707715d1f7625c642221253cb857a828f6345d6d7606cb0013e0160c79871",
+          "ledger_sha256": "c95707715d1f7625c642221253cb857a828f6345d6d7606cb0013e0160c79871",
+          "same_as_recorded_feature_body": true,
+          "ledger_feature_remote_locator": {
+            "type": "git_blob",
+            "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+            "path": "crates/ptds-desktop/src/commands/whoop_local.rs",
+            "git_blob": "d5001e66cafcf64256acc59569663028b288f552"
+          },
+          "historical_sha256": "8b5fa6ff43b4f64b83292cbf1c1d0e1f948082199a4210642a3129f34eddf6da",
+          "historical_body_status": "NOT_LOCATED_IN_EXAMINED_OBJECTS",
+          "historical_locator": null,
+          "delta_vs_this_historical_body": "DIFFERENT_BODY"
+        }
+      ],
+      "manifest": {
+        "path": "whoop-callback-scope-0259-r01/handoff/SOURCE_MEMBERS.json",
+        "sha256": "2a5c16546878e77bc79f752cfa5a1cf87a9b26deb3f82a9e564e4fdc3615d2ba"
+      },
+      "manifest_remote_locator": null,
+      "manifest_member_scope_local82": {
+        "state": "PARTIAL_HISTORICAL_BODIES",
+        "listed": 278,
+        "same_at_current_path": 176,
+        "exact_in_named_paths": 199,
+        "unlocated_in_named_paths": 79
+      },
+      "original_scenario": "合成回流和拒绝、首存后离线按号查回。",
+      "verification_as_recorded": "WHOOP v2 4 项解析及分页合成用例通过；授权与真实回流待验。",
+      "indexed_local_facts": [
+        {
+          "path": "whoop-callback-scope-0259-r01/report.json",
+          "sha256": "e6f04c69c0e45577d068a365bbb9653cf57ce9b96c8bff1d5a7a4ab9500e5412"
+        }
+      ],
+      "specific_evidence": [
+        {
+          "file": "AUDITOR_D23_30017_MAC_DEVICE_TERMINOLOGY_REVIEW.json",
+          "sha256": "a5255608a0d16b586be3b145098789a56572fc285719f5d0d6d08a7007174817"
+        },
+        {
+          "file": "RUST_D23_30017_MAC_DEVICE_TERMINOLOGY_REGRESSION.json",
+          "sha256": "9cf265f7b66f88740193be4f5dabe839396d8dfacfa581cf8f9e09b00915c95b"
+        }
+      ],
+      "consumers": "CW01 current source; Local Mac for signed/platform verification; historical replay uses named source and receipts",
+      "release_condition": "Ops must map actual remaining readers and recovery source; Auditor determines the exact asset scope",
+      "owner": "Local Rust (version/release), CW01 (cloud readers), Operations (physical owner), original Auditor (independent verdict)",
+      "required_recovery_inputs": {
+        "historical": [
+          "whoop-callback-scope-0259-r01/handoff/SOURCE_MEMBERS.json",
+          "whoop-callback-scope-0259-r01/report.json"
+        ],
+        "reference_version_export": "https://github.com/osszhaoke/PTDS-Rust/blob/c26b2ba54b2c8deb2eb841dfaccf5ac0c8d6699f/cloud-authority/2026-12-05/local-version-release-view.json",
+        "current_source": "6c9c3a3a2c1308838f227267553da109beca9653",
+        "scenario": "合成回流和拒绝、首存后离线按号查回。"
+      }
+    },
+    {
+      "row": 2,
+      "edition_or_build": "0.2.60 设备显示",
+      "source_anchor": "device-analysis-display-0260-r01",
+      "current_disposition": "差量并入",
+      "current_anchor": "6c9c3a3a2c1308838f227267553da109beca9653",
+      "features": [
+        {
+          "path": "desktop/src/device_readings.ts",
+          "current_git_blob": "38c1e24515577005368cffe631685445d53d3607",
+          "current_sha256": "20d21b3171015dab0b457940d09ed19145ad7ca0fe5187144c5b856927da86f3",
+          "ledger_sha256": "20d21b3171015dab0b457940d09ed19145ad7ca0fe5187144c5b856927da86f3",
+          "same_as_recorded_feature_body": true,
+          "ledger_feature_remote_locator": {
+            "type": "git_blob",
+            "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+            "path": "desktop/src/device_readings.ts",
+            "git_blob": "38c1e24515577005368cffe631685445d53d3607"
+          },
+          "historical_sha256": null,
+          "historical_body_status": "NO_HISTORICAL_DIGEST_IN_EXPORT",
+          "historical_locator": null,
+          "delta_vs_this_historical_body": "NO_HISTORICAL_DIGEST"
+        },
+        {
+          "path": "desktop/src/device_fields.ts",
+          "current_git_blob": "6b701194d536dd14c19ba4d61918f54f5170031c",
+          "current_sha256": "cc514c78aa356a5e32f59f41ba5a323e39db7dbaceb2718d11914381831bc04f",
+          "ledger_sha256": "cc514c78aa356a5e32f59f41ba5a323e39db7dbaceb2718d11914381831bc04f",
+          "same_as_recorded_feature_body": true,
+          "ledger_feature_remote_locator": {
+            "type": "git_blob",
+            "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+            "path": "desktop/src/device_fields.ts",
+            "git_blob": "6b701194d536dd14c19ba4d61918f54f5170031c"
+          },
+          "historical_sha256": null,
+          "historical_body_status": "NO_HISTORICAL_DIGEST_IN_EXPORT",
+          "historical_locator": null,
+          "delta_vs_this_historical_body": "NO_HISTORICAL_DIGEST"
+        }
+      ],
+      "manifest": {
+        "path": "device-analysis-display-0260-r01/handoff/SOURCE_MEMBERS.json",
+        "sha256": "0178e2219ff30c7343b23f6fd11e71b4023b85717d8c2aa7f2ef4b53a36ff423"
+      },
+      "manifest_remote_locator": null,
+      "manifest_member_scope_local82": {
+        "state": "PARTIAL_HISTORICAL_BODIES",
+        "listed": 280,
+        "same_at_current_path": 183,
+        "exact_in_named_paths": 206,
+        "unlocated_in_named_paths": 74
+      },
+      "original_scenario": "由指标点回本机保存来源，核两种语言。",
+      "verification_as_recorded": "NOT_RUN",
+      "indexed_local_facts": [
+        {
+          "path": "device-analysis-display-0260-r01/report.json",
+          "sha256": "68eb17374493afc283a731396f2819ef05b78d24971df7dac8ad0c01a1c2cd32"
+        }
+      ],
+      "specific_evidence": [],
+      "consumers": "CW01 current source; Local Mac for signed/platform verification; historical replay uses named source and receipts",
+      "release_condition": "Ops must map actual remaining readers and recovery source; Auditor determines the exact asset scope",
+      "owner": "Local Rust (version/release), CW01 (cloud readers), Operations (physical owner), original Auditor (independent verdict)",
+      "required_recovery_inputs": {
+        "historical": [
+          "device-analysis-display-0260-r01/handoff/SOURCE_MEMBERS.json",
+          "device-analysis-display-0260-r01/report.json"
+        ],
+        "reference_version_export": "https://github.com/osszhaoke/PTDS-Rust/blob/c26b2ba54b2c8deb2eb841dfaccf5ac0c8d6699f/cloud-authority/2026-12-05/local-version-release-view.json",
+        "current_source": "6c9c3a3a2c1308838f227267553da109beca9653",
+        "scenario": "由指标点回本机保存来源，核两种语言。"
+      }
+    },
+    {
+      "row": 3,
+      "edition_or_build": "0.2.61 设备清单与 Garmin",
+      "source_anchor": "device-inventory-garmin-0261-r01",
+      "current_disposition": "差量并入",
+      "current_anchor": "6c9c3a3a2c1308838f227267553da109beca9653",
+      "features": [
+        {
+          "path": "desktop/src/device_inventory.ts",
+          "current_git_blob": "e2d80ebe0b54115fd6c85f2794e4c76889b544cb",
+          "current_sha256": "730c2120e205f5ff0bded3ef20dc89b4c0d8ebeb0eeb526884cd7b4d621e75b0",
+          "ledger_sha256": "730c2120e205f5ff0bded3ef20dc89b4c0d8ebeb0eeb526884cd7b4d621e75b0",
+          "same_as_recorded_feature_body": true,
+          "ledger_feature_remote_locator": {
+            "type": "git_blob",
+            "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+            "path": "desktop/src/device_inventory.ts",
+            "git_blob": "e2d80ebe0b54115fd6c85f2794e4c76889b544cb"
+          },
+          "historical_sha256": "7ea18c4a9326149a7d7b48cde1196909926274b29f9b9824a0a74b3098cfb80f",
+          "historical_body_status": "NOT_LOCATED_IN_EXAMINED_OBJECTS",
+          "historical_locator": null,
+          "delta_vs_this_historical_body": "DIFFERENT_BODY"
+        },
+        {
+          "path": "desktop/src/garmin_personal.ts",
+          "current_git_blob": "4a019e83a86b5ca926916ac7cfb8184c9bf3f989",
+          "current_sha256": "98b27b67c5b51240099e3b952d1b11d509decc2767d61c695a5daf3a0e5b1023",
+          "ledger_sha256": "98b27b67c5b51240099e3b952d1b11d509decc2767d61c695a5daf3a0e5b1023",
+          "same_as_recorded_feature_body": true,
+          "ledger_feature_remote_locator": {
+            "type": "git_blob",
+            "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+            "path": "desktop/src/garmin_personal.ts",
+            "git_blob": "4a019e83a86b5ca926916ac7cfb8184c9bf3f989"
+          },
+          "historical_sha256": null,
+          "historical_body_status": "NO_HISTORICAL_DIGEST_IN_EXPORT",
+          "historical_locator": null,
+          "delta_vs_this_historical_body": "NO_HISTORICAL_DIGEST"
+        }
+      ],
+      "manifest": {
+        "path": "device-inventory-garmin-0261-r01/handoff/SOURCE_MEMBERS.json",
+        "sha256": "9db4b19c5406493690d98797074b919e1126431c879c66b55798b62cdaae525b"
+      },
+      "manifest_remote_locator": null,
+      "manifest_member_scope_local82": {
+        "state": "PARTIAL_HISTORICAL_BODIES",
+        "listed": 284,
+        "same_at_current_path": 186,
+        "exact_in_named_paths": 209,
+        "unlocated_in_named_paths": 75
+      },
+      "original_scenario": "跨页清单筛选及 7/14/30 日联动。",
+      "verification_as_recorded": "NOT_RUN",
+      "indexed_local_facts": [
+        {
+          "path": "device-inventory-garmin-0261-r01/report.json",
+          "sha256": "44777c28b833c23f79bd597c378320e9e6028e7ce733a560834cc91e2fbcf9dc"
+        }
+      ],
+      "specific_evidence": [],
+      "consumers": "CW01 current source; Local Mac for signed/platform verification; historical replay uses named source and receipts",
+      "release_condition": "Ops must map actual remaining readers and recovery source; Auditor determines the exact asset scope",
+      "owner": "Local Rust (version/release), CW01 (cloud readers), Operations (physical owner), original Auditor (independent verdict)",
+      "required_recovery_inputs": {
+        "historical": [
+          "device-inventory-garmin-0261-r01/handoff/SOURCE_MEMBERS.json",
+          "device-inventory-garmin-0261-r01/report.json"
+        ],
+        "reference_version_export": "https://github.com/osszhaoke/PTDS-Rust/blob/c26b2ba54b2c8deb2eb841dfaccf5ac0c8d6699f/cloud-authority/2026-12-05/local-version-release-view.json",
+        "current_source": "6c9c3a3a2c1308838f227267553da109beca9653",
+        "scenario": "跨页清单筛选及 7/14/30 日联动。"
+      }
+    },
+    {
+      "row": 4,
+      "edition_or_build": "0.2.62 设备维护",
+      "source_anchor": "maintenance-renewal-0262-r01",
+      "current_disposition": "已继承",
+      "current_anchor": "6c9c3a3a2c1308838f227267553da109beca9653",
+      "features": [
+        {
+          "path": "crates/ptds-sqlite/src/maintenance.rs",
+          "current_git_blob": "ff1d5bf8bd93375d0d79ceb451b6c807b27b8489",
+          "current_sha256": "d6654c51157509fa9449596b2d57ef30423945883f476840c348c639af8281b4",
+          "ledger_sha256": "d6654c51157509fa9449596b2d57ef30423945883f476840c348c639af8281b4",
+          "same_as_recorded_feature_body": true,
+          "ledger_feature_remote_locator": {
+            "type": "git_blob",
+            "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+            "path": "crates/ptds-sqlite/src/maintenance.rs",
+            "git_blob": "ff1d5bf8bd93375d0d79ceb451b6c807b27b8489"
+          },
+          "historical_sha256": "d6654c51157509fa9449596b2d57ef30423945883f476840c348c639af8281b4",
+          "historical_body_status": "EXACT_REMOTE",
+          "historical_locator": {
+            "type": "git_blob",
+            "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+            "path": "crates/ptds-sqlite/src/maintenance.rs",
+            "git_blob": "ff1d5bf8bd93375d0d79ceb451b6c807b27b8489"
+          },
+          "delta_vs_this_historical_body": "BYTE_IDENTICAL"
+        },
+        {
+          "path": "desktop/src/device_inventory.ts",
+          "current_git_blob": "e2d80ebe0b54115fd6c85f2794e4c76889b544cb",
+          "current_sha256": "730c2120e205f5ff0bded3ef20dc89b4c0d8ebeb0eeb526884cd7b4d621e75b0",
+          "ledger_sha256": "730c2120e205f5ff0bded3ef20dc89b4c0d8ebeb0eeb526884cd7b4d621e75b0",
+          "same_as_recorded_feature_body": true,
+          "ledger_feature_remote_locator": {
+            "type": "git_blob",
+            "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+            "path": "desktop/src/device_inventory.ts",
+            "git_blob": "e2d80ebe0b54115fd6c85f2794e4c76889b544cb"
+          },
+          "historical_sha256": "1e8e02bbe39f9d2c7f44b48934f5e24547f70ad07c0e536013da8bb01c81cbf6",
+          "historical_body_status": "NOT_LOCATED_IN_EXAMINED_OBJECTS",
+          "historical_locator": null,
+          "delta_vs_this_historical_body": "DIFFERENT_BODY"
+        }
+      ],
+      "manifest": {
+        "path": "maintenance-renewal-0262-r01/handoff/SOURCE_MEMBERS.json",
+        "sha256": "acb084751d8dd5235898d13b010ea94c5d04973f2a8872cbedb31bdf50a29a19"
+      },
+      "manifest_remote_locator": null,
+      "manifest_member_scope_local82": {
+        "state": "PARTIAL_HISTORICAL_BODIES",
+        "listed": 285,
+        "same_at_current_path": 189,
+        "exact_in_named_paths": 212,
+        "unlocated_in_named_paths": 73
+      },
+      "original_scenario": "离线维护后重开与展示反馈。",
+      "verification_as_recorded": "NOT_RUN",
+      "indexed_local_facts": [
+        {
+          "path": "maintenance-renewal-0262-r01/report.json",
+          "sha256": "93e79a0c46ab4dfd08751373d0cff64726d5b693ef63025106351d8e08877ee2"
+        }
+      ],
+      "specific_evidence": [],
+      "consumers": "CW01 current source; Local Mac for signed/platform verification; historical replay uses named source and receipts",
+      "release_condition": "Ops must map actual remaining readers and recovery source; Auditor determines the exact asset scope",
+      "owner": "Local Rust (version/release), CW01 (cloud readers), Operations (physical owner), original Auditor (independent verdict)",
+      "required_recovery_inputs": {
+        "historical": [
+          "maintenance-renewal-0262-r01/handoff/SOURCE_MEMBERS.json",
+          "maintenance-renewal-0262-r01/report.json"
+        ],
+        "reference_version_export": "https://github.com/osszhaoke/PTDS-Rust/blob/c26b2ba54b2c8deb2eb841dfaccf5ac0c8d6699f/cloud-authority/2026-12-05/local-version-release-view.json",
+        "current_source": "6c9c3a3a2c1308838f227267553da109beca9653",
+        "scenario": "离线维护后重开与展示反馈。"
+      }
+    },
+    {
+      "row": 5,
+      "edition_or_build": "0.2.63 build263.2 地区与路由",
+      "source_anchor": "device-region-routing-0263-r01",
+      "current_disposition": "差量并入",
+      "current_anchor": "6c9c3a3a2c1308838f227267553da109beca9653",
+      "features": [
+        {
+          "path": "crates/ptds-desktop/src/regions.rs",
+          "current_git_blob": "c063c9674af87922ad5a4ffffb18cceeb9593f78",
+          "current_sha256": "df59377e294718bc587197e92125831f7347e6477bf16bc629068ace56d79113",
+          "ledger_sha256": "df59377e294718bc587197e92125831f7347e6477bf16bc629068ace56d79113",
+          "same_as_recorded_feature_body": true,
+          "ledger_feature_remote_locator": {
+            "type": "git_blob",
+            "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+            "path": "crates/ptds-desktop/src/regions.rs",
+            "git_blob": "c063c9674af87922ad5a4ffffb18cceeb9593f78"
+          },
+          "historical_sha256": "7f164f273f3b03d23a07cf0fe4022b9f4d988e04c949c8f5fa4b620a7b2632b3",
+          "historical_body_status": "NOT_LOCATED_IN_EXAMINED_OBJECTS",
+          "historical_locator": null,
+          "delta_vs_this_historical_body": "DIFFERENT_BODY"
+        },
+        {
+          "path": "desktop/src/device_regions.ts",
+          "current_git_blob": "60ac642fbf67a85858556f936a35e1cce24b9905",
+          "current_sha256": "0c5a360e777a3864258c0cc946ac1ce482f8c4da8cac6ad6a1d00b97d5ba922b",
+          "ledger_sha256": "0c5a360e777a3864258c0cc946ac1ce482f8c4da8cac6ad6a1d00b97d5ba922b",
+          "same_as_recorded_feature_body": true,
+          "ledger_feature_remote_locator": {
+            "type": "git_blob",
+            "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+            "path": "desktop/src/device_regions.ts",
+            "git_blob": "60ac642fbf67a85858556f936a35e1cce24b9905"
+          },
+          "historical_sha256": "c8dcb4327b96b9e67f76330154bf6ac87b3892c77da03fe3d9b6fa11f04f1b92",
+          "historical_body_status": "NOT_LOCATED_IN_EXAMINED_OBJECTS",
+          "historical_locator": null,
+          "delta_vs_this_historical_body": "DIFFERENT_BODY"
+        }
+      ],
+      "manifest": {
+        "path": "device-region-routing-0263-r01/handoff/SOURCE_MEMBERS.json",
+        "sha256": "cebaf8ae27b295c4520ee7c2ad0dfd0d1a08e04b3bc9530d1d1f93db10d53787"
+      },
+      "manifest_remote_locator": null,
+      "manifest_member_scope_local82": {
+        "state": "PARTIAL_HISTORICAL_BODIES",
+        "listed": 290,
+        "same_at_current_path": 192,
+        "exact_in_named_paths": 215,
+        "unlocated_in_named_paths": 75
+      },
+      "original_scenario": "选择地区、最近一次检查及失败反馈。",
+      "verification_as_recorded": "NOT_RUN",
+      "indexed_local_facts": [
+        {
+          "path": "device-region-routing-0263-r01/handoff/SIGNED_BINDING.json",
+          "sha256": "a64e3d3d35ba9d7ee1742001183384a7ca55a1788b17ee2b5a47b90dfe3e8716"
+        },
+        {
+          "path": "device-region-routing-0263-r01/report.json",
+          "sha256": "ca7a3b2ae174ebf2d5d6ecff3d8f82f81c5202230f546fd2196c6d1ea5631943"
+        }
+      ],
+      "specific_evidence": [],
+      "consumers": "CW01 current source; Local Mac for signed/platform verification; historical replay uses named source and receipts",
+      "release_condition": "Ops must map actual remaining readers and recovery source; Auditor determines the exact asset scope",
+      "owner": "Local Rust (version/release), CW01 (cloud readers), Operations (physical owner), original Auditor (independent verdict)",
+      "required_recovery_inputs": {
+        "historical": [
+          "device-region-routing-0263-r01/handoff/SOURCE_MEMBERS.json",
+          "device-region-routing-0263-r01/handoff/SIGNED_BINDING.json",
+          "device-region-routing-0263-r01/report.json"
+        ],
+        "reference_version_export": "https://github.com/osszhaoke/PTDS-Rust/blob/c26b2ba54b2c8deb2eb841dfaccf5ac0c8d6699f/cloud-authority/2026-12-05/local-version-release-view.json",
+        "current_source": "6c9c3a3a2c1308838f227267553da109beca9653",
+        "scenario": "选择地区、最近一次检查及失败反馈。"
+      }
+    },
+    {
+      "row": 6,
+      "edition_or_build": "0.2.63 build263.3 OCR",
+      "source_anchor": "report-ocr-0263-r03",
+      "current_disposition": "差量并入",
+      "current_anchor": "6c9c3a3a2c1308838f227267553da109beca9653",
+      "features": [
+        {
+          "path": "adapters/ocr/report_worker.py",
+          "current_git_blob": "12f48f8e1d3240890426d32bd990daca5f70a29d",
+          "current_sha256": "c71e86cdef50823fee45deff9cf4e5e97be7c9a76790a6db09050b88e0605184",
+          "ledger_sha256": "c71e86cdef50823fee45deff9cf4e5e97be7c9a76790a6db09050b88e0605184",
+          "same_as_recorded_feature_body": true,
+          "ledger_feature_remote_locator": {
+            "type": "git_blob",
+            "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+            "path": "adapters/ocr/report_worker.py",
+            "git_blob": "12f48f8e1d3240890426d32bd990daca5f70a29d"
+          },
+          "historical_sha256": "b89ea56583923b969a4b4404e7f74fbe2330d81a94b743d31d261f0e0b6d076f",
+          "historical_body_status": "EXACT_REMOTE",
+          "historical_locator": {
+            "type": "git_blob",
+            "commit": "cc15171b35d8132e4eb7b55e8057cb825081e158",
+            "path": "archive/ocr-source-history/0263/adapters/ocr/report_worker.py",
+            "git_blob": "022c6f3e947e5e3cb41eb282674644d12599633f"
+          },
+          "delta_vs_this_historical_body": "DIFFERENT_BODY"
+        },
+        {
+          "path": "crates/ptds-desktop/src/commands/reports.rs",
+          "current_git_blob": "14727bc7e6a04f774bad23302288f85351cc1756",
+          "current_sha256": "ce041b6fdb4f902d2e5563263cbb63e9f5177f83e51de3c65463247ef7fe7fe8",
+          "ledger_sha256": "8b3d13cb9bb1a984b03cdeab6cf79c6ff7befe75405a5e5cf259b6db41c8c96e",
+          "same_as_recorded_feature_body": false,
+          "ledger_feature_remote_locator": {
+            "type": "git_blob",
+            "commit": "070ce9f3b227dff39ff20fe0b117534ab885519d",
+            "path": "crates/ptds-desktop/src/commands/reports.rs",
+            "git_blob": "133c77b76ff7292f8c3ed218767004cef5390792"
+          },
+          "historical_sha256": "0be2499547cfcf971ab2614159c6e5d3e80b9a1edd81a4ad0ea4827efc9abd78",
+          "historical_body_status": "NOT_LOCATED_IN_EXAMINED_OBJECTS",
+          "historical_locator": null,
+          "delta_vs_this_historical_body": "DIFFERENT_BODY"
+        }
+      ],
+      "manifest": {
+        "path": "report-ocr-0263-r03/handoff/candidate10/SOURCE_MEMBERS.json",
+        "sha256": "a60a8a82f35f27f7b46529d7ca6626f3abcf01e37b342a47a3c1d16561d1097a"
+      },
+      "manifest_remote_locator": null,
+      "manifest_member_scope_local82": {
+        "state": "PARTIAL_HISTORICAL_BODIES",
+        "listed": 303,
+        "same_at_current_path": 200,
+        "exact_in_named_paths": 231,
+        "unlocated_in_named_paths": 72
+      },
+      "original_scenario": "合成 PDF/图像识别、逐字段检查。",
+      "verification_as_recorded": "PARTIAL_LINUX_IMAGE_OCR_SIGNED_MAC_R02_NOT_RUN",
+      "indexed_local_facts": [
+        {
+          "path": "report-ocr-0263-r03/report.json",
+          "sha256": "e98411d9da3176239b51aff6a65d0044c7bcf50d168c312e4a2d224e2fb0e049"
+        }
+      ],
+      "specific_evidence": [
+        {
+          "file": "10H-CHECKPOINT.jsonl",
+          "sha256": "5928e594114f9d66b7e2b243b2be15ddbe65f35d0175c929baa6eaf30e69651b"
+        },
+        {
+          "file": "RESULT.json",
+          "sha256": "c391b61f018f059d6315395f4d3a8c3dff29759e3d2bdf3da3d3e81fa0074c0d"
+        },
+        {
+          "file": "RUST_D23_OCR_DIAGNOSIS_AND_DEFERRAL.json",
+          "sha256": "2e6bd1ae3270a3ce4f128ac9b87a3aed71b3b5767f419d1f5eff531df1269edb"
+        }
+      ],
+      "consumers": "CW01 current source; Local Mac for signed/platform verification; historical replay uses named source and receipts",
+      "release_condition": "Ops must map actual remaining readers and recovery source; Auditor determines the exact asset scope",
+      "owner": "Local Rust (version/release), CW01 (cloud readers), Operations (physical owner), original Auditor (independent verdict)",
+      "required_recovery_inputs": {
+        "historical": [
+          "report-ocr-0263-r03/handoff/candidate10/SOURCE_MEMBERS.json",
+          "report-ocr-0263-r03/report.json"
+        ],
+        "reference_version_export": "https://github.com/osszhaoke/PTDS-Rust/blob/c26b2ba54b2c8deb2eb841dfaccf5ac0c8d6699f/cloud-authority/2026-12-05/local-version-release-view.json",
+        "current_source": "6c9c3a3a2c1308838f227267553da109beca9653",
+        "scenario": "合成 PDF/图像识别、逐字段检查。"
+      }
+    },
+    {
+      "row": 7,
+      "edition_or_build": "0.2.64 OCR 与迁移",
+      "source_anchor": "report-ocr-0264-r01",
+      "current_disposition": "已继承",
+      "current_anchor": "6c9c3a3a2c1308838f227267553da109beca9653",
+      "features": [
+        {
+          "path": "adapters/ocr/report_fields.py",
+          "current_git_blob": "2ed2da40fa772ddd750c298b5e953c2c8a832bc4",
+          "current_sha256": "b43331df65284544e89ae253377c3721f139003463e77937143dc54f0f25b18b",
+          "ledger_sha256": "b43331df65284544e89ae253377c3721f139003463e77937143dc54f0f25b18b",
+          "same_as_recorded_feature_body": true,
+          "ledger_feature_remote_locator": {
+            "type": "git_blob",
+            "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+            "path": "adapters/ocr/report_fields.py",
+            "git_blob": "2ed2da40fa772ddd750c298b5e953c2c8a832bc4"
+          },
+          "historical_sha256": "b43331df65284544e89ae253377c3721f139003463e77937143dc54f0f25b18b",
+          "historical_body_status": "EXACT_REMOTE",
+          "historical_locator": {
+            "type": "git_blob",
+            "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+            "path": "adapters/ocr/report_fields.py",
+            "git_blob": "2ed2da40fa772ddd750c298b5e953c2c8a832bc4"
+          },
+          "delta_vs_this_historical_body": "BYTE_IDENTICAL"
+        },
+        {
+          "path": "crates/ptds-sqlite/src/recovery.rs",
+          "current_git_blob": "f61451a1b09c148b2d0a0c86527e55c65e0abee9",
+          "current_sha256": "0aeaf323907633fbc12b5869d63f0e8475201739043d9a22138d2068fb4bfe09",
+          "ledger_sha256": "0aeaf323907633fbc12b5869d63f0e8475201739043d9a22138d2068fb4bfe09",
+          "same_as_recorded_feature_body": true,
+          "ledger_feature_remote_locator": {
+            "type": "git_blob",
+            "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+            "path": "crates/ptds-sqlite/src/recovery.rs",
+            "git_blob": "f61451a1b09c148b2d0a0c86527e55c65e0abee9"
+          },
+          "historical_sha256": "64a7f92fa4badbe62d09c32ef07877ea6de7400807d414c879868fd2201c4af6",
+          "historical_body_status": "NOT_LOCATED_IN_EXAMINED_OBJECTS",
+          "historical_locator": null,
+          "delta_vs_this_historical_body": "DIFFERENT_BODY"
+        }
+      ],
+      "manifest": {
+        "path": "report-ocr-0264-r01/handoff/candidate04/SOURCE_MEMBERS.json",
+        "sha256": "975006a0d9f412cca6ce6f943cc6b6b49552fbcda65edf029bfcb7689d237e88"
+      },
+      "manifest_remote_locator": null,
+      "manifest_member_scope_local82": {
+        "state": "PARTIAL_HISTORICAL_BODIES",
+        "listed": 305,
+        "same_at_current_path": 207,
+        "exact_in_named_paths": 233,
+        "unlocated_in_named_paths": 72
+      },
+      "original_scenario": "离线恢复既存合成库、按号查原页和字段。",
+      "verification_as_recorded": "PARTIAL_SIGNED_NEW_ID_PAGE1_AND_PAGE7_AND_SYNTHETIC_RESTORE",
+      "indexed_local_facts": [
+        {
+          "path": "report-ocr-0264-r01/report.json",
+          "sha256": "76d962d59aa74343f71232f5937795ac9a99175dc31d73f6739ad6f16362829e"
+        }
+      ],
+      "specific_evidence": [
+        {
+          "file": "AUDITOR_D23_30017_RESTORE_C03_SYNTHETIC_BACKUP_REVIEW.json",
+          "sha256": "354ae75a4202749f80fb25314a0e0453d1620920521ded3718a1a2db7db3a442"
+        },
+        {
+          "file": "AUDITOR_D23_30017_SIGNED_GUI_C03_PAGE1_REVIEW.json",
+          "sha256": "f2428f29a0d5b8ae80b84da9d8d347ffcd86032aa67183b4482985d3432b4e5f"
+        },
+        {
+          "file": "AUDITOR_D23_30017_SIGNED_GUI_NEW_ID_PAGE7_REVIEW.json",
+          "sha256": "1b8cb09fe2cfd882bd925d3f7234017a5ee806b19df4685524366b009bb84981"
+        },
+        {
+          "file": "AUDITOR_D23_C03_TO_30017_SYNTHETIC_STORE_REVIEW.json",
+          "sha256": "e222dcc19c8817a2d46268e55ceaf60f51b9b136811bd4699cfd72258a19bc59"
+        },
+        {
+          "file": "AUDITOR_D23_PAGE7_COMPONENT_RERUN.json",
+          "sha256": "cad5b66aaf1c47b588d3e2d8124399a4c3471fda5e5214d62fc472bac73f6d0c"
+        },
+        {
+          "file": "RUST_D23_30017_RESTORE_C03_SYNTHETIC_BACKUP.json",
+          "sha256": "7d41d61d4fcc3d3600fb119300a819546dffbb115fa5f4a330ab36ab3ed1172a"
+        },
+        {
+          "file": "RUST_D23_30017_SIGNED_GUI_NEW_ID_SAME_TEN_PAGE_PDF.json",
+          "sha256": "b592fdbe1cb548b0c7b8a410a04477ccfed72affa46a4046a7944177641b5fa9"
+        },
+        {
+          "file": "RUST_D23_30017_SIGNED_GUI_REOPEN_C03_SAVED_PAGE1.json",
+          "sha256": "fed069b9ba12bff3075f54545ea09c11e35c3ce7b448e42c2df01f31d5763031"
+        },
+        {
+          "file": "RUST_D23_C03_TO_30017_SYNTHETIC_REPORT_REOPEN.json",
+          "sha256": "1b90217b6c0710ae86ea97e1fc30081b944a6f6f0e5826f24fed390774070d02"
+        },
+        {
+          "file": "RUST_D23_OCR_DIAGNOSIS_AND_DEFERRAL.json",
+          "sha256": "2e6bd1ae3270a3ce4f128ac9b87a3aed71b3b5767f419d1f5eff531df1269edb"
+        },
+        {
+          "file": "RUST_D23_REPORT_READ_AUDIT_BOUNDARY.json",
+          "sha256": "aa8cd12b2061d5bc34ba5e8ce3b8be441d72349841f9f541146bc84cbee3ac1d"
+        },
+        {
+          "file": "RUST_D23_SAVED_PAGE7_ORIGINAL_LOCATOR.json",
+          "sha256": "74fcf621215239c09aec2276f663e4fcf110208ad9a7402c1b41f10bbd0c572d"
+        },
+        {
+          "file": "RUST_D23_SAVED_PAGE7_RENDER_COMPONENT.json",
+          "sha256": "4f819ae311f38c34ba6927a0f4eee6b31f965cee4e7c6efcf0e840903a6eb6ad"
+        }
+      ],
+      "consumers": "CW01 current source; Local Mac for signed/platform verification; historical replay uses named source and receipts",
+      "release_condition": "Ops must map actual remaining readers and recovery source; Auditor determines the exact asset scope",
+      "owner": "Local Rust (version/release), CW01 (cloud readers), Operations (physical owner), original Auditor (independent verdict)",
+      "required_recovery_inputs": {
+        "historical": [
+          "report-ocr-0264-r01/handoff/candidate04/SOURCE_MEMBERS.json",
+          "report-ocr-0264-r01/report.json"
+        ],
+        "reference_version_export": "https://github.com/osszhaoke/PTDS-Rust/blob/c26b2ba54b2c8deb2eb841dfaccf5ac0c8d6699f/cloud-authority/2026-12-05/local-version-release-view.json",
+        "current_source": "6c9c3a3a2c1308838f227267553da109beca9653",
+        "scenario": "离线恢复既存合成库、按号查原页和字段。"
+      }
+    },
+    {
+      "row": 8,
+      "edition_or_build": "0.2.65 Garmin 中国个人路径",
+      "source_anchor": "garmin-cn-personal-0265-r01",
+      "current_disposition": "差量并入",
+      "current_anchor": "6c9c3a3a2c1308838f227267553da109beca9653",
+      "features": [
+        {
+          "path": "crates/ptds-desktop/src/commands/garmin_personal.rs",
+          "current_git_blob": "a5bd996af984a0708dbce49a5d196c2757443bfa",
+          "current_sha256": "b4b570cee0b1edce9abd215a05972cdaec261ddbaa3d7f60dd8ec62ccacab5ed",
+          "ledger_sha256": "b4b570cee0b1edce9abd215a05972cdaec261ddbaa3d7f60dd8ec62ccacab5ed",
+          "same_as_recorded_feature_body": true,
+          "ledger_feature_remote_locator": {
+            "type": "git_blob",
+            "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+            "path": "crates/ptds-desktop/src/commands/garmin_personal.rs",
+            "git_blob": "a5bd996af984a0708dbce49a5d196c2757443bfa"
+          },
+          "historical_sha256": "9889e960b91353718cab17824bc1b27d1d179101dc0145320e28ad71905b3d8e",
+          "historical_body_status": "NOT_LOCATED_IN_EXAMINED_OBJECTS",
+          "historical_locator": null,
+          "delta_vs_this_historical_body": "DIFFERENT_BODY"
+        },
+        {
+          "path": "desktop/src/garmin_personal.ts",
+          "current_git_blob": "4a019e83a86b5ca926916ac7cfb8184c9bf3f989",
+          "current_sha256": "98b27b67c5b51240099e3b952d1b11d509decc2767d61c695a5daf3a0e5b1023",
+          "ledger_sha256": "98b27b67c5b51240099e3b952d1b11d509decc2767d61c695a5daf3a0e5b1023",
+          "same_as_recorded_feature_body": true,
+          "ledger_feature_remote_locator": {
+            "type": "git_blob",
+            "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+            "path": "desktop/src/garmin_personal.ts",
+            "git_blob": "4a019e83a86b5ca926916ac7cfb8184c9bf3f989"
+          },
+          "historical_sha256": "9fc126e9a8333e320013ea85191fcebcc886382c5c7042a76ed1dca88701e6e5",
+          "historical_body_status": "NOT_LOCATED_IN_EXAMINED_OBJECTS",
+          "historical_locator": null,
+          "delta_vs_this_historical_body": "DIFFERENT_BODY"
+        }
+      ],
+      "manifest": {
+        "path": "garmin-cn-personal-0265-r01/handoff/candidate03/SOURCE_MEMBERS.json",
+        "sha256": "b24d310e365ab4684312fdf04814a0b3f1dbefd4014a4dd2dc06ac542815c6ce"
+      },
+      "manifest_remote_locator": null,
+      "manifest_member_scope_local82": {
+        "state": "PARTIAL_HISTORICAL_BODIES",
+        "listed": 312,
+        "same_at_current_path": 207,
+        "exact_in_named_paths": 232,
+        "unlocated_in_named_paths": 80
+      },
+      "original_scenario": "地区差异、每日步数来源、无真实凭据的取消路径。",
+      "verification_as_recorded": "NOT_RUN",
+      "indexed_local_facts": [
+        {
+          "path": "garmin-cn-personal-0265-r01/report.json",
+          "sha256": "e5516f897d1a2090384754c151a9b6ca78dee5e270fc60f4e7eb0a06dde4aa2c"
+        }
+      ],
+      "specific_evidence": [],
+      "consumers": "CW01 current source; Local Mac for signed/platform verification; historical replay uses named source and receipts",
+      "release_condition": "Ops must map actual remaining readers and recovery source; Auditor determines the exact asset scope",
+      "owner": "Local Rust (version/release), CW01 (cloud readers), Operations (physical owner), original Auditor (independent verdict)",
+      "required_recovery_inputs": {
+        "historical": [
+          "garmin-cn-personal-0265-r01/handoff/candidate03/SOURCE_MEMBERS.json",
+          "garmin-cn-personal-0265-r01/report.json"
+        ],
+        "reference_version_export": "https://github.com/osszhaoke/PTDS-Rust/blob/c26b2ba54b2c8deb2eb841dfaccf5ac0c8d6699f/cloud-authority/2026-12-05/local-version-release-view.json",
+        "current_source": "6c9c3a3a2c1308838f227267553da109beca9653",
+        "scenario": "地区差异、每日步数来源、无真实凭据的取消路径。"
+      }
+    },
+    {
+      "row": 9,
+      "edition_or_build": "0.2.66 设备统一体验",
+      "source_anchor": "unified-device-experience-0266-r01",
+      "current_disposition": "差量并入",
+      "current_anchor": "6c9c3a3a2c1308838f227267553da109beca9653",
+      "features": [
+        {
+          "path": "desktop/src/device_setup.ts",
+          "current_git_blob": "90eda5992b00d99de9f16071e85c906cae2c44b3",
+          "current_sha256": "61000a0481e8578474c227e337d1c938bdf34d5da740a09fd70b588f5395f984",
+          "ledger_sha256": "61000a0481e8578474c227e337d1c938bdf34d5da740a09fd70b588f5395f984",
+          "same_as_recorded_feature_body": true,
+          "ledger_feature_remote_locator": {
+            "type": "git_blob",
+            "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+            "path": "desktop/src/device_setup.ts",
+            "git_blob": "90eda5992b00d99de9f16071e85c906cae2c44b3"
+          },
+          "historical_sha256": "faedbd35340e3a54e3c79b3a05cb7c428885450c2461abdc917dc9bcce608f6a",
+          "historical_body_status": "NOT_LOCATED_IN_EXAMINED_OBJECTS",
+          "historical_locator": null,
+          "delta_vs_this_historical_body": "DIFFERENT_BODY"
+        },
+        {
+          "path": "desktop/src/device_sections.ts",
+          "current_git_blob": "a537b3eaf748e5079a14c458b426824aa199a905",
+          "current_sha256": "b0abce4889d63871d8e7fe322881d4d65ee7620cbc4a0d854d1c7e3e722539cb",
+          "ledger_sha256": "b0abce4889d63871d8e7fe322881d4d65ee7620cbc4a0d854d1c7e3e722539cb",
+          "same_as_recorded_feature_body": true,
+          "ledger_feature_remote_locator": {
+            "type": "git_blob",
+            "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+            "path": "desktop/src/device_sections.ts",
+            "git_blob": "a537b3eaf748e5079a14c458b426824aa199a905"
+          },
+          "historical_sha256": null,
+          "historical_body_status": "NO_HISTORICAL_DIGEST_IN_EXPORT",
+          "historical_locator": null,
+          "delta_vs_this_historical_body": "NO_HISTORICAL_DIGEST"
+        }
+      ],
+      "manifest": {
+        "path": "unified-device-experience-0266-r01/handoff/candidate04/SOURCE_MEMBERS.json",
+        "sha256": "c54cfc9c6a6972ed566242207222a50f1b341609cec68417175ca53f52305750"
+      },
+      "manifest_remote_locator": null,
+      "manifest_member_scope_local82": {
+        "state": "PARTIAL_HISTORICAL_BODIES",
+        "listed": 316,
+        "same_at_current_path": 207,
+        "exact_in_named_paths": 232,
+        "unlocated_in_named_paths": 84
+      },
+      "original_scenario": "四卡状态、取消及历史同步反馈。",
+      "verification_as_recorded": "NOT_RUN",
+      "indexed_local_facts": [
+        {
+          "path": "unified-device-experience-0266-r01/report.json",
+          "sha256": "118fac3cc67f832ef59b2484e4bd96f28fe247f012d1d1935196b5746670ff41"
+        }
+      ],
+      "specific_evidence": [],
+      "consumers": "CW01 current source; Local Mac for signed/platform verification; historical replay uses named source and receipts",
+      "release_condition": "Ops must map actual remaining readers and recovery source; Auditor determines the exact asset scope",
+      "owner": "Local Rust (version/release), CW01 (cloud readers), Operations (physical owner), original Auditor (independent verdict)",
+      "required_recovery_inputs": {
+        "historical": [
+          "unified-device-experience-0266-r01/handoff/candidate04/SOURCE_MEMBERS.json",
+          "unified-device-experience-0266-r01/report.json"
+        ],
+        "reference_version_export": "https://github.com/osszhaoke/PTDS-Rust/blob/c26b2ba54b2c8deb2eb841dfaccf5ac0c8d6699f/cloud-authority/2026-12-05/local-version-release-view.json",
+        "current_source": "6c9c3a3a2c1308838f227267553da109beca9653",
+        "scenario": "四卡状态、取消及历史同步反馈。"
+      }
+    },
+    {
+      "row": 10,
+      "edition_or_build": "0.2.67 来源字典",
+      "source_anchor": "source-dictionary-0267-r01",
+      "current_disposition": "差量并入",
+      "current_anchor": "6c9c3a3a2c1308838f227267553da109beca9653",
+      "features": [
+        {
+          "path": "desktop/src/source_dictionary_data.ts",
+          "current_git_blob": "094cb27c917903a1274d296a8bd44f77dfb1b010",
+          "current_sha256": "f373d2a50772acffe29440dcdc108d27a55a636874526dc332fe703f845dbda5",
+          "ledger_sha256": "f373d2a50772acffe29440dcdc108d27a55a636874526dc332fe703f845dbda5",
+          "same_as_recorded_feature_body": true,
+          "ledger_feature_remote_locator": {
+            "type": "git_blob",
+            "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+            "path": "desktop/src/source_dictionary_data.ts",
+            "git_blob": "094cb27c917903a1274d296a8bd44f77dfb1b010"
+          },
+          "historical_sha256": "42bbe90550553209be2b47a98de0179b7a8d85701e7f76ed973d838f0733c376",
+          "historical_body_status": "NOT_LOCATED_IN_EXAMINED_OBJECTS",
+          "historical_locator": null,
+          "delta_vs_this_historical_body": "DIFFERENT_BODY"
+        },
+        {
+          "path": "desktop/src/source_dictionary_view.ts",
+          "current_git_blob": "b160048f9d5c15af0438bb858b75f6336fa179d0",
+          "current_sha256": "8dcfd31e66cebd3c83d86b8443de72a19c432fb2595ebd09935dd917d8a555c3",
+          "ledger_sha256": "8dcfd31e66cebd3c83d86b8443de72a19c432fb2595ebd09935dd917d8a555c3",
+          "same_as_recorded_feature_body": true,
+          "ledger_feature_remote_locator": {
+            "type": "git_blob",
+            "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+            "path": "desktop/src/source_dictionary_view.ts",
+            "git_blob": "b160048f9d5c15af0438bb858b75f6336fa179d0"
+          },
+          "historical_sha256": "9a33519c4e54eaeac97b3cd1b4e6cd25cee62327a3e5016d7d508cd4c4474e52",
+          "historical_body_status": "NOT_LOCATED_IN_EXAMINED_OBJECTS",
+          "historical_locator": null,
+          "delta_vs_this_historical_body": "DIFFERENT_BODY"
+        }
+      ],
+      "manifest": {
+        "path": "source-dictionary-0267-r01/handoff/candidate03/SOURCE_MEMBERS.json",
+        "sha256": "87266dc2c648618b7cefe3f25648bdcd7bc6e2903a3bf0d648755bfe983ddbf8"
+      },
+      "manifest_remote_locator": null,
+      "manifest_member_scope_local82": {
+        "state": "PARTIAL_HISTORICAL_BODIES",
+        "listed": 318,
+        "same_at_current_path": 207,
+        "exact_in_named_paths": 232,
+        "unlocated_in_named_paths": 86
+      },
+      "original_scenario": "字段发行方、原词、单位与出处。",
+      "verification_as_recorded": "PARTIAL_COMPONENT_VERIFIED_SIGNED_GUI_CAPACITY_HOLD",
+      "indexed_local_facts": [
+        {
+          "path": "source-dictionary-0267-r01/report.json",
+          "sha256": "d4d48b6031fb9c1ba1911b7d86493f5710fb0cbc338be9c6ea3de6dc3781a7b0"
+        }
+      ],
+      "specific_evidence": [
+        {
+          "file": "AUDITOR_D23_08H_SOURCE_DICTIONARY_COMPONENT_AND_GUARD.json",
+          "sha256": "55bbc13637d8afaa88b2937d84037c9570c6ab394d495f2fc55d836ba93147f3"
+        },
+        {
+          "file": "RUST_D23_30017_SOURCE_DICTIONARY_08H.json",
+          "sha256": "76d1792fff9f1678d8666e8fe332aa4b21fc286fd03c288ff1f5f2e8f020e62f"
+        },
+        {
+          "file": "run.py",
+          "sha256": "11c079d7bd147daba0cc58d8bbb294d0d4458c4154f9951245f0ece90fa17ad1"
+        }
+      ],
+      "consumers": "CW01 current source; Local Mac for signed/platform verification; historical replay uses named source and receipts",
+      "release_condition": "Ops must map actual remaining readers and recovery source; Auditor determines the exact asset scope",
+      "owner": "Local Rust (version/release), CW01 (cloud readers), Operations (physical owner), original Auditor (independent verdict)",
+      "required_recovery_inputs": {
+        "historical": [
+          "source-dictionary-0267-r01/handoff/candidate03/SOURCE_MEMBERS.json",
+          "source-dictionary-0267-r01/report.json"
+        ],
+        "reference_version_export": "https://github.com/osszhaoke/PTDS-Rust/blob/c26b2ba54b2c8deb2eb841dfaccf5ac0c8d6699f/cloud-authority/2026-12-05/local-version-release-view.json",
+        "current_source": "6c9c3a3a2c1308838f227267553da109beca9653",
+        "scenario": "字段发行方、原词、单位与出处。"
+      }
+    },
+    {
+      "row": 11,
+      "edition_or_build": "0.2.67 build267.2 时间定义",
+      "source_anchor": "source-dictionary-0267-r01",
+      "current_disposition": "差量并入",
+      "current_anchor": "6c9c3a3a2c1308838f227267553da109beca9653",
+      "features": [
+        {
+          "path": "desktop/src/source_dictionary_data.ts",
+          "current_git_blob": "094cb27c917903a1274d296a8bd44f77dfb1b010",
+          "current_sha256": "f373d2a50772acffe29440dcdc108d27a55a636874526dc332fe703f845dbda5",
+          "ledger_sha256": "f373d2a50772acffe29440dcdc108d27a55a636874526dc332fe703f845dbda5",
+          "same_as_recorded_feature_body": true,
+          "ledger_feature_remote_locator": {
+            "type": "git_blob",
+            "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+            "path": "desktop/src/source_dictionary_data.ts",
+            "git_blob": "094cb27c917903a1274d296a8bd44f77dfb1b010"
+          },
+          "historical_sha256": "42bbe90550553209be2b47a98de0179b7a8d85701e7f76ed973d838f0733c376",
+          "historical_body_status": "NOT_LOCATED_IN_EXAMINED_OBJECTS",
+          "historical_locator": null,
+          "delta_vs_this_historical_body": "DIFFERENT_BODY"
+        },
+        {
+          "path": "crates/ptds-app/src/time_profile.rs",
+          "current_git_blob": "59d38eb19c6da998db196893b0cc7d69db1fe104",
+          "current_sha256": "504460ab2b1abb274fd0395bcd45af1c604cb3f322a9877bf0ab403c9b3d8cf8",
+          "ledger_sha256": "504460ab2b1abb274fd0395bcd45af1c604cb3f322a9877bf0ab403c9b3d8cf8",
+          "same_as_recorded_feature_body": true,
+          "ledger_feature_remote_locator": {
+            "type": "git_blob",
+            "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+            "path": "crates/ptds-app/src/time_profile.rs",
+            "git_blob": "59d38eb19c6da998db196893b0cc7d69db1fe104"
+          },
+          "historical_sha256": "504460ab2b1abb274fd0395bcd45af1c604cb3f322a9877bf0ab403c9b3d8cf8",
+          "historical_body_status": "EXACT_REMOTE",
+          "historical_locator": {
+            "type": "git_blob",
+            "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+            "path": "crates/ptds-app/src/time_profile.rs",
+            "git_blob": "59d38eb19c6da998db196893b0cc7d69db1fe104"
+          },
+          "delta_vs_this_historical_body": "BYTE_IDENTICAL"
+        }
+      ],
+      "manifest": {
+        "path": "source-dictionary-0267-r01/handoff/candidate03/SOURCE_MEMBERS.json",
+        "sha256": "87266dc2c648618b7cefe3f25648bdcd7bc6e2903a3bf0d648755bfe983ddbf8"
+      },
+      "manifest_remote_locator": null,
+      "manifest_member_scope_local82": {
+        "state": "PARTIAL_HISTORICAL_BODIES",
+        "listed": 318,
+        "same_at_current_path": 207,
+        "exact_in_named_paths": 232,
+        "unlocated_in_named_paths": 86
+      },
+      "original_scenario": "四个恢复指标的时间语义、跨日与缺时区。",
+      "verification_as_recorded": "Linux 与 Mac 测试构建分别完成 W1 的 12 个合成阶段。Mac 另核 UTC 排序、时间角色、跨日和缺失时区。四个恢复指标逐项定义与签名 GUI 日历待验。",
+      "indexed_local_facts": [
+        {
+          "path": "source-dictionary-0267-r01/handoff/candidate03/SOURCE_DELTA.json",
+          "sha256": "5cf58c7a73afbfc9c244bf178a32ac2bb2f490a94b6014d8e0469e38ff9c571a"
+        },
+        {
+          "path": "source-dictionary-0267-r01/handoff/candidate03/SOURCE_FREEZE.json",
+          "sha256": "a54545f935285ca99e08bd324f42c5228756e497023db875f363fa0c44d20f09"
+        }
+      ],
+      "specific_evidence": [
+        {
+          "file": "AUDITOR_D23_MAC_30017_INPUT_CALENDAR_REVIEW.json",
+          "sha256": "81c10fc9701aeb0eed0e83774923826e487246c38a57fc20e7c646a3e6768ba8"
+        },
+        {
+          "file": "AUDITOR_D23_MAC_30017_W1_TWELVE_AND_KEYS_R02_REVIEW.json",
+          "sha256": "c4215ee582d8e6c4dc5b4f2efff5714b5458b5713b104e4b062980dc3e67dc9a"
+        },
+        {
+          "file": "RUST_D23_MAC_30017_INPUT_AND_CALENDAR_CONTRACTS.json",
+          "sha256": "4b71c958db1cad0ba76b3a9355563503d8393061231775905877283dd6682248"
+        },
+        {
+          "file": "RUST_D23_MAC_30017_W1_TWELVE_AND_KEYS_R02.json",
+          "sha256": "0872f0e18afec47e76bf939c8f892064d8c56fbc24ee1f79de41f9db1067766a"
+        }
+      ],
+      "consumers": "CW01 current source; Local Mac for signed/platform verification; historical replay uses named source and receipts",
+      "release_condition": "Ops must map actual remaining readers and recovery source; Auditor determines the exact asset scope",
+      "owner": "Local Rust (version/release), CW01 (cloud readers), Operations (physical owner), original Auditor (independent verdict)",
+      "required_recovery_inputs": {
+        "historical": [
+          "source-dictionary-0267-r01/handoff/candidate03/SOURCE_MEMBERS.json",
+          "source-dictionary-0267-r01/handoff/candidate03/SOURCE_DELTA.json",
+          "source-dictionary-0267-r01/handoff/candidate03/SOURCE_FREEZE.json"
+        ],
+        "reference_version_export": "https://github.com/osszhaoke/PTDS-Rust/blob/c26b2ba54b2c8deb2eb841dfaccf5ac0c8d6699f/cloud-authority/2026-12-05/local-version-release-view.json",
+        "current_source": "6c9c3a3a2c1308838f227267553da109beca9653",
+        "scenario": "四个恢复指标的时间语义、跨日与缺时区。"
+      }
+    },
+    {
+      "row": 12,
+      "edition_or_build": "0.2.68 分支一 Eight Sleep 数据域",
+      "source_anchor": "device-domains-eight-sleep-0268-r01",
+      "current_disposition": "差量并入",
+      "current_anchor": "6c9c3a3a2c1308838f227267553da109beca9653",
+      "features": [
+        {
+          "path": "crates/ptds-desktop/src/commands/eight_sleep.rs",
+          "current_git_blob": "9ce1a8b6764e28757b58ca7385c3fd76c4ecd21a",
+          "current_sha256": "1b86e2d8c9981c27cc3ffb01c252793f2b45165ff55ded858eb283c84c79e967",
+          "ledger_sha256": "1b86e2d8c9981c27cc3ffb01c252793f2b45165ff55ded858eb283c84c79e967",
+          "same_as_recorded_feature_body": true,
+          "ledger_feature_remote_locator": {
+            "type": "git_blob",
+            "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+            "path": "crates/ptds-desktop/src/commands/eight_sleep.rs",
+            "git_blob": "9ce1a8b6764e28757b58ca7385c3fd76c4ecd21a"
+          },
+          "historical_sha256": "67e328305b8ee14c82862c5da0608102b70d9ace2235dd671bf9852f361afb07",
+          "historical_body_status": "NOT_LOCATED_IN_EXAMINED_OBJECTS",
+          "historical_locator": null,
+          "delta_vs_this_historical_body": "DIFFERENT_BODY"
+        },
+        {
+          "path": "desktop/src/eight_sleep.ts",
+          "current_git_blob": "8efb03c54a9cfc3b69d17d4050dcc6815d6f29e5",
+          "current_sha256": "711839af8aec7ecd27896be63aaa60c8e3f9ebb48f2d3f87f62224103aa76a97",
+          "ledger_sha256": "711839af8aec7ecd27896be63aaa60c8e3f9ebb48f2d3f87f62224103aa76a97",
+          "same_as_recorded_feature_body": true,
+          "ledger_feature_remote_locator": {
+            "type": "git_blob",
+            "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+            "path": "desktop/src/eight_sleep.ts",
+            "git_blob": "8efb03c54a9cfc3b69d17d4050dcc6815d6f29e5"
+          },
+          "historical_sha256": "cfdf53856183426d361d8ccb9dd75eaf5644dd226da6a5c4da7dd4bca7440268",
+          "historical_body_status": "NOT_LOCATED_IN_EXAMINED_OBJECTS",
+          "historical_locator": null,
+          "delta_vs_this_historical_body": "DIFFERENT_BODY"
+        }
+      ],
+      "manifest": {
+        "path": "device-domains-eight-sleep-0268-r01/handoff/candidate13/SOURCE_MEMBERS.json",
+        "sha256": "e124e2e18b6e1115bb7484429da901ddb2e8da663aeb28e1dfe80f68574d568f"
+      },
+      "manifest_remote_locator": null,
+      "manifest_member_scope_local82": {
+        "state": "PARTIAL_HISTORICAL_BODIES",
+        "listed": 330,
+        "same_at_current_path": 216,
+        "exact_in_named_paths": 241,
+        "unlocated_in_named_paths": 89
+      },
+      "original_scenario": "床侧和指标域分离，核时间、单位和缺省值。",
+      "verification_as_recorded": "Eight Sleep 三项侧别与数据粒度合成用例通过；实际账户接入待验。",
+      "indexed_local_facts": [
+        {
+          "path": "device-domains-eight-sleep-0268-r01/report.json",
+          "sha256": "35a07789b7be64f4611ee8ae997731a9693307475cfb51ade8698bdb36e9800a"
+        }
+      ],
+      "specific_evidence": [
+        {
+          "file": "AUDITOR_D23_30017_MAC_DEVICE_TERMINOLOGY_REVIEW.json",
+          "sha256": "a5255608a0d16b586be3b145098789a56572fc285719f5d0d6d08a7007174817"
+        },
+        {
+          "file": "RUST_D23_30017_MAC_DEVICE_TERMINOLOGY_REGRESSION.json",
+          "sha256": "9cf265f7b66f88740193be4f5dabe839396d8dfacfa581cf8f9e09b00915c95b"
+        }
+      ],
+      "consumers": "CW01 current source; Local Mac for signed/platform verification; historical replay uses named source and receipts",
+      "release_condition": "Ops must map actual remaining readers and recovery source; Auditor determines the exact asset scope",
+      "owner": "Local Rust (version/release), CW01 (cloud readers), Operations (physical owner), original Auditor (independent verdict)",
+      "required_recovery_inputs": {
+        "historical": [
+          "device-domains-eight-sleep-0268-r01/handoff/candidate13/SOURCE_MEMBERS.json",
+          "device-domains-eight-sleep-0268-r01/report.json"
+        ],
+        "reference_version_export": "https://github.com/osszhaoke/PTDS-Rust/blob/c26b2ba54b2c8deb2eb841dfaccf5ac0c8d6699f/cloud-authority/2026-12-05/local-version-release-view.json",
+        "current_source": "6c9c3a3a2c1308838f227267553da109beca9653",
+        "scenario": "床侧和指标域分离，核时间、单位和缺省值。"
+      }
+    },
+    {
+      "row": 13,
+      "edition_or_build": "0.2.68 分支二 显示与接入",
+      "source_anchor": "device-display-access-0268-r02",
+      "current_disposition": "已继承",
+      "current_anchor": "6c9c3a3a2c1308838f227267553da109beca9653",
+      "features": [
+        {
+          "path": "desktop/src/device_fields.ts",
+          "current_git_blob": "6b701194d536dd14c19ba4d61918f54f5170031c",
+          "current_sha256": "cc514c78aa356a5e32f59f41ba5a323e39db7dbaceb2718d11914381831bc04f",
+          "ledger_sha256": "cc514c78aa356a5e32f59f41ba5a323e39db7dbaceb2718d11914381831bc04f",
+          "same_as_recorded_feature_body": true,
+          "ledger_feature_remote_locator": {
+            "type": "git_blob",
+            "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+            "path": "desktop/src/device_fields.ts",
+            "git_blob": "6b701194d536dd14c19ba4d61918f54f5170031c"
+          },
+          "historical_sha256": "cc514c78aa356a5e32f59f41ba5a323e39db7dbaceb2718d11914381831bc04f",
+          "historical_body_status": "EXACT_REMOTE",
+          "historical_locator": {
+            "type": "git_blob",
+            "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+            "path": "desktop/src/device_fields.ts",
+            "git_blob": "6b701194d536dd14c19ba4d61918f54f5170031c"
+          },
+          "delta_vs_this_historical_body": "BYTE_IDENTICAL"
+        },
+        {
+          "path": "desktop/src/measurement_display.ts",
+          "current_git_blob": "b2a4a147546530c15a8efb6a88681bcfa646a5b9",
+          "current_sha256": "1b4b1b0eeb43e059df6fd54f5f71cb2a8e915d18b326fddad1bf7af965b6b151",
+          "ledger_sha256": "1b4b1b0eeb43e059df6fd54f5f71cb2a8e915d18b326fddad1bf7af965b6b151",
+          "same_as_recorded_feature_body": true,
+          "ledger_feature_remote_locator": {
+            "type": "git_blob",
+            "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+            "path": "desktop/src/measurement_display.ts",
+            "git_blob": "b2a4a147546530c15a8efb6a88681bcfa646a5b9"
+          },
+          "historical_sha256": "1b4b1b0eeb43e059df6fd54f5f71cb2a8e915d18b326fddad1bf7af965b6b151",
+          "historical_body_status": "EXACT_REMOTE",
+          "historical_locator": {
+            "type": "git_blob",
+            "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+            "path": "desktop/src/measurement_display.ts",
+            "git_blob": "b2a4a147546530c15a8efb6a88681bcfa646a5b9"
+          },
+          "delta_vs_this_historical_body": "BYTE_IDENTICAL"
+        }
+      ],
+      "manifest": {
+        "path": "device-display-access-0268-r02/handoff/candidate09/SOURCE_MEMBERS.json",
+        "sha256": "affd210fe3fe86d50a474e20e6862b7e6ed9031bb90d8954dbfa1d44f71a0e0e"
+      },
+      "manifest_remote_locator": null,
+      "manifest_member_scope_local82": {
+        "state": "PARTIAL_HISTORICAL_BODIES",
+        "listed": 330,
+        "same_at_current_path": 225,
+        "exact_in_named_paths": 250,
+        "unlocated_in_named_paths": 80
+      },
+      "original_scenario": "指标来源、设备最近数据与计算窗口。",
+      "verification_as_recorded": "NOT_RUN",
+      "indexed_local_facts": [
+        {
+          "path": "device-display-access-0268-r02/report.json",
+          "sha256": "e1a9618d6105686a43324e1279f1939f81496e5291bcb830ec482c239b2c8eb7"
+        },
+        {
+          "path": "device-display-access-0268-r02/handoff/SIGNED_BINDING.json",
+          "sha256": "5975f22ae6a60595893c16d7351d9b814ffb0109a5a3328980b94f11144b1849"
+        }
+      ],
+      "specific_evidence": [],
+      "consumers": "CW01 current source; Local Mac for signed/platform verification; historical replay uses named source and receipts",
+      "release_condition": "Ops must map actual remaining readers and recovery source; Auditor determines the exact asset scope",
+      "owner": "Local Rust (version/release), CW01 (cloud readers), Operations (physical owner), original Auditor (independent verdict)",
+      "required_recovery_inputs": {
+        "historical": [
+          "device-display-access-0268-r02/handoff/candidate09/SOURCE_MEMBERS.json",
+          "device-display-access-0268-r02/report.json",
+          "device-display-access-0268-r02/handoff/SIGNED_BINDING.json"
+        ],
+        "reference_version_export": "https://github.com/osszhaoke/PTDS-Rust/blob/c26b2ba54b2c8deb2eb841dfaccf5ac0c8d6699f/cloud-authority/2026-12-05/local-version-release-view.json",
+        "current_source": "6c9c3a3a2c1308838f227267553da109beca9653",
+        "scenario": "指标来源、设备最近数据与计算窗口。"
+      }
+    },
+    {
+      "row": 14,
+      "edition_or_build": "0.2.68 分支三 报告显示",
+      "source_anchor": "device-report-display-0268-r03",
+      "current_disposition": "已继承",
+      "current_anchor": "6c9c3a3a2c1308838f227267553da109beca9653",
+      "features": [
+        {
+          "path": "desktop/src/measurement_display.ts",
+          "current_git_blob": "b2a4a147546530c15a8efb6a88681bcfa646a5b9",
+          "current_sha256": "1b4b1b0eeb43e059df6fd54f5f71cb2a8e915d18b326fddad1bf7af965b6b151",
+          "ledger_sha256": "1b4b1b0eeb43e059df6fd54f5f71cb2a8e915d18b326fddad1bf7af965b6b151",
+          "same_as_recorded_feature_body": true,
+          "ledger_feature_remote_locator": {
+            "type": "git_blob",
+            "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+            "path": "desktop/src/measurement_display.ts",
+            "git_blob": "b2a4a147546530c15a8efb6a88681bcfa646a5b9"
+          },
+          "historical_sha256": "1b4b1b0eeb43e059df6fd54f5f71cb2a8e915d18b326fddad1bf7af965b6b151",
+          "historical_body_status": "EXACT_REMOTE",
+          "historical_locator": {
+            "type": "git_blob",
+            "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+            "path": "desktop/src/measurement_display.ts",
+            "git_blob": "b2a4a147546530c15a8efb6a88681bcfa646a5b9"
+          },
+          "delta_vs_this_historical_body": "BYTE_IDENTICAL"
+        },
+        {
+          "path": "crates/ptds-desktop/src/commands/reports.rs",
+          "current_git_blob": "14727bc7e6a04f774bad23302288f85351cc1756",
+          "current_sha256": "ce041b6fdb4f902d2e5563263cbb63e9f5177f83e51de3c65463247ef7fe7fe8",
+          "ledger_sha256": "8b3d13cb9bb1a984b03cdeab6cf79c6ff7befe75405a5e5cf259b6db41c8c96e",
+          "same_as_recorded_feature_body": false,
+          "ledger_feature_remote_locator": {
+            "type": "git_blob",
+            "commit": "070ce9f3b227dff39ff20fe0b117534ab885519d",
+            "path": "crates/ptds-desktop/src/commands/reports.rs",
+            "git_blob": "133c77b76ff7292f8c3ed218767004cef5390792"
+          },
+          "historical_sha256": "415e2241f40da1c87c4b5791e735217753f1097e9da7eb5801b9854cc4660e5a",
+          "historical_body_status": "NOT_LOCATED_IN_EXAMINED_OBJECTS",
+          "historical_locator": null,
+          "delta_vs_this_historical_body": "DIFFERENT_BODY"
+        }
+      ],
+      "manifest": {
+        "path": "device-report-display-0268-r03/handoff/candidate05/SOURCE_MEMBERS.json",
+        "sha256": "e2523b60667b4e756b692fad24ada8a7d41e2e49fff9952ec9983ca973d40348"
+      },
+      "manifest_remote_locator": null,
+      "manifest_member_scope_local82": {
+        "state": "PARTIAL_HISTORICAL_BODIES",
+        "listed": 341,
+        "same_at_current_path": 234,
+        "exact_in_named_paths": 258,
+        "unlocated_in_named_paths": 83
+      },
+      "original_scenario": "来源详情与报告读回，而后核双语显示。",
+      "verification_as_recorded": "同一合成保存号的签名界面在中英两种语言均显示文件来源、保存时间标签、同一完整保存号及已核报告行。两次点按定位原行后均显示第 7 页图像，切回英文仍为同号，应用正常退出。",
+      "indexed_local_facts": [
+        {
+          "path": "device-report-display-0268-r03/report.json",
+          "sha256": "95b01144406a261a55628ea0d415a823ad0db2d268304d747361dbcec6576eff"
+        }
+      ],
+      "specific_evidence": [
+        {
+          "file": "AUDITOR_D23_30017_REPORT_SOURCE_BILINGUAL_07H_REVIEW.json",
+          "sha256": "45ebac46f9ba020ba43857d46170a4775bc884a9e1f4abbc72ebaa609e7581da"
+        },
+        {
+          "file": "AUDITOR_D23_30017_SIGNED_GUI_NEW_ID_PAGE7_REVIEW.json",
+          "sha256": "1b8cb09fe2cfd882bd925d3f7234017a5ee806b19df4685524366b009bb84981"
+        },
+        {
+          "file": "RESULT.json",
+          "sha256": "51a239a61f06b890595fe5bc703daae55774b5af43361a3da667e0db4da68863"
+        },
+        {
+          "file": "RUST_D23_30017_REPORT_SOURCE_BILINGUAL_07H.json",
+          "sha256": "b2c368f7c6a343e12656c7b95f01be24b82cd5c6223f7e49acfd909bf499a78b"
+        }
+      ],
+      "consumers": "CW01 current source; Local Mac for signed/platform verification; historical replay uses named source and receipts",
+      "release_condition": "Ops must map actual remaining readers and recovery source; Auditor determines the exact asset scope",
+      "owner": "Local Rust (version/release), CW01 (cloud readers), Operations (physical owner), original Auditor (independent verdict)",
+      "required_recovery_inputs": {
+        "historical": [
+          "device-report-display-0268-r03/handoff/candidate05/SOURCE_MEMBERS.json",
+          "device-report-display-0268-r03/report.json"
+        ],
+        "reference_version_export": "https://github.com/osszhaoke/PTDS-Rust/blob/c26b2ba54b2c8deb2eb841dfaccf5ac0c8d6699f/cloud-authority/2026-12-05/local-version-release-view.json",
+        "current_source": "6c9c3a3a2c1308838f227267553da109beca9653",
+        "scenario": "来源详情与报告读回，而后核双语显示。"
+      }
+    },
+    {
+      "row": 15,
+      "edition_or_build": "0.2.69 候选一 账号入口",
+      "source_anchor": "eight-private-login-0269-r01",
+      "current_disposition": "差量并入",
+      "current_anchor": "6c9c3a3a2c1308838f227267553da109beca9653",
+      "features": [
+        {
+          "path": "crates/ptds-desktop/src/commands/eight_sleep.rs",
+          "current_git_blob": "9ce1a8b6764e28757b58ca7385c3fd76c4ecd21a",
+          "current_sha256": "1b86e2d8c9981c27cc3ffb01c252793f2b45165ff55ded858eb283c84c79e967",
+          "ledger_sha256": "1b86e2d8c9981c27cc3ffb01c252793f2b45165ff55ded858eb283c84c79e967",
+          "same_as_recorded_feature_body": true,
+          "ledger_feature_remote_locator": {
+            "type": "git_blob",
+            "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+            "path": "crates/ptds-desktop/src/commands/eight_sleep.rs",
+            "git_blob": "9ce1a8b6764e28757b58ca7385c3fd76c4ecd21a"
+          },
+          "historical_sha256": "3d4b373a75d4797fc965a5efddfe9e990e79ca8318b6af3612b1ec06bb5ffac9",
+          "historical_body_status": "NOT_LOCATED_IN_EXAMINED_OBJECTS",
+          "historical_locator": null,
+          "delta_vs_this_historical_body": "DIFFERENT_BODY"
+        },
+        {
+          "path": "desktop/src/eight_sleep.ts",
+          "current_git_blob": "8efb03c54a9cfc3b69d17d4050dcc6815d6f29e5",
+          "current_sha256": "711839af8aec7ecd27896be63aaa60c8e3f9ebb48f2d3f87f62224103aa76a97",
+          "ledger_sha256": "711839af8aec7ecd27896be63aaa60c8e3f9ebb48f2d3f87f62224103aa76a97",
+          "same_as_recorded_feature_body": true,
+          "ledger_feature_remote_locator": {
+            "type": "git_blob",
+            "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+            "path": "desktop/src/eight_sleep.ts",
+            "git_blob": "8efb03c54a9cfc3b69d17d4050dcc6815d6f29e5"
+          },
+          "historical_sha256": "ac2041fffa9f7b848ecfd5854ce63482c4ca621075483fe7a43744fbd708378d",
+          "historical_body_status": "NOT_LOCATED_IN_EXAMINED_OBJECTS",
+          "historical_locator": null,
+          "delta_vs_this_historical_body": "DIFFERENT_BODY"
+        }
+      ],
+      "manifest": {
+        "path": "eight-private-login-0269-r01/handoff/candidate01/SOURCE_MEMBERS.json",
+        "sha256": "e8235504981efe0b509475a2754979702b986fe4fea32c7ddd6b4cb40ebebdb5"
+      },
+      "manifest_remote_locator": null,
+      "manifest_member_scope_local82": {
+        "state": "PARTIAL_HISTORICAL_BODIES",
+        "listed": 341,
+        "same_at_current_path": 236,
+        "exact_in_named_paths": 260,
+        "unlocated_in_named_paths": 81
+      },
+      "original_scenario": "合法服务的身份门槛、取消及错误恢复。",
+      "verification_as_recorded": "NOT_RUN",
+      "indexed_local_facts": [
+        {
+          "path": "eight-private-login-0269-r01/report.json",
+          "sha256": "b218cee757646b3b97b93a3bf65df199b471d0ad173a4ac530817c9538a91672"
+        }
+      ],
+      "specific_evidence": [],
+      "consumers": "CW01 current source; Local Mac for signed/platform verification; historical replay uses named source and receipts",
+      "release_condition": "Ops must map actual remaining readers and recovery source; Auditor determines the exact asset scope",
+      "owner": "Local Rust (version/release), CW01 (cloud readers), Operations (physical owner), original Auditor (independent verdict)",
+      "required_recovery_inputs": {
+        "historical": [
+          "eight-private-login-0269-r01/handoff/candidate01/SOURCE_MEMBERS.json",
+          "eight-private-login-0269-r01/report.json"
+        ],
+        "reference_version_export": "https://github.com/osszhaoke/PTDS-Rust/blob/c26b2ba54b2c8deb2eb841dfaccf5ac0c8d6699f/cloud-authority/2026-12-05/local-version-release-view.json",
+        "current_source": "6c9c3a3a2c1308838f227267553da109beca9653",
+        "scenario": "合法服务的身份门槛、取消及错误恢复。"
+      }
+    },
+    {
+      "row": 16,
+      "edition_or_build": "0.2.69 候选2 个人节点",
+      "source_anchor": "personal-node-global-0269-r01",
+      "current_disposition": "差量并入",
+      "current_anchor": "6c9c3a3a2c1308838f227267553da109beca9653",
+      "features": [
+        {
+          "path": "crates/ptds-desktop/src/personal_node.rs",
+          "current_git_blob": "c9191c095a4bc319ac6deea822e4b6696a9dd1dd",
+          "current_sha256": "445ad84ef5a9cf69e2c70a97151fd7288afc2375ce32dde07bf02b7f89b4c0af",
+          "ledger_sha256": "445ad84ef5a9cf69e2c70a97151fd7288afc2375ce32dde07bf02b7f89b4c0af",
+          "same_as_recorded_feature_body": true,
+          "ledger_feature_remote_locator": {
+            "type": "git_blob",
+            "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+            "path": "crates/ptds-desktop/src/personal_node.rs",
+            "git_blob": "c9191c095a4bc319ac6deea822e4b6696a9dd1dd"
+          },
+          "historical_sha256": null,
+          "historical_body_status": "NO_HISTORICAL_DIGEST_IN_EXPORT",
+          "historical_locator": null,
+          "delta_vs_this_historical_body": "NO_HISTORICAL_DIGEST"
+        },
+        {
+          "path": "desktop/src/manual_time.ts",
+          "current_git_blob": "3bc68e2e83918182a77e10b66113e4e37aba86b7",
+          "current_sha256": "fc6918279735014143ca5bc6da6db50ce4ddd5743931ba121a5fe2d4eebc85ad",
+          "ledger_sha256": "fc6918279735014143ca5bc6da6db50ce4ddd5743931ba121a5fe2d4eebc85ad",
+          "same_as_recorded_feature_body": true,
+          "ledger_feature_remote_locator": {
+            "type": "git_blob",
+            "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+            "path": "desktop/src/manual_time.ts",
+            "git_blob": "3bc68e2e83918182a77e10b66113e4e37aba86b7"
+          },
+          "historical_sha256": "fc6918279735014143ca5bc6da6db50ce4ddd5743931ba121a5fe2d4eebc85ad",
+          "historical_body_status": "EXACT_REMOTE",
+          "historical_locator": {
+            "type": "git_blob",
+            "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+            "path": "desktop/src/manual_time.ts",
+            "git_blob": "3bc68e2e83918182a77e10b66113e4e37aba86b7"
+          },
+          "delta_vs_this_historical_body": "BYTE_IDENTICAL"
+        }
+      ],
+      "manifest": {
+        "path": "personal-node-global-0269-r01/handoff/candidate02/SOURCE_MEMBERS.json",
+        "sha256": "4241f1aa38110095abf94368e33959d4694e062daec2f1c69eb8c7733a8d6865"
+      },
+      "manifest_remote_locator": null,
+      "manifest_member_scope_local82": {
+        "state": "PARTIAL_HISTORICAL_BODIES",
+        "listed": 351,
+        "same_at_current_path": 259,
+        "exact_in_named_paths": 283,
+        "unlocated_in_named_paths": 68
+      },
+      "original_scenario": "用虚构个人节点切换旧来源，核账号入口、原保存号与来源归属。",
+      "verification_as_recorded": "NOT_RUN",
+      "indexed_local_facts": [
+        {
+          "path": "personal-node-global-0269-r01/report.json",
+          "sha256": "008fd25a93cd712d4bcfaeb895c5b8be681f2d887f94c7d4efac993bc9b17b1f"
+        }
+      ],
+      "specific_evidence": [
+        {
+          "file": "SOURCE_DELTA.json",
+          "sha256": "fbf0ce3557da8d97ec4968c0327e88a1430ee5bd3b3cbe88c6f2a5004ab07fab"
+        }
+      ],
+      "consumers": "CW01 current source; Local Mac for signed/platform verification; historical replay uses named source and receipts",
+      "release_condition": "Ops must map actual remaining readers and recovery source; Auditor determines the exact asset scope",
+      "owner": "Local Rust (version/release), CW01 (cloud readers), Operations (physical owner), original Auditor (independent verdict)",
+      "required_recovery_inputs": {
+        "historical": [
+          "personal-node-global-0269-r01/handoff/candidate02/SOURCE_MEMBERS.json",
+          "personal-node-global-0269-r01/report.json"
+        ],
+        "reference_version_export": "https://github.com/osszhaoke/PTDS-Rust/blob/c26b2ba54b2c8deb2eb841dfaccf5ac0c8d6699f/cloud-authority/2026-12-05/local-version-release-view.json",
+        "current_source": "6c9c3a3a2c1308838f227267553da109beca9653",
+        "scenario": "用虚构个人节点切换旧来源，核账号入口、原保存号与来源归属。"
+      }
+    },
+    {
+      "row": 17,
+      "edition_or_build": "0.2.69 候选3 个人节点",
+      "source_anchor": "personal-node-global-0269-r02",
+      "current_disposition": "差量并入",
+      "current_anchor": "6c9c3a3a2c1308838f227267553da109beca9653",
+      "features": [
+        {
+          "path": "crates/ptds-desktop/src/personal_node.rs",
+          "current_git_blob": "c9191c095a4bc319ac6deea822e4b6696a9dd1dd",
+          "current_sha256": "445ad84ef5a9cf69e2c70a97151fd7288afc2375ce32dde07bf02b7f89b4c0af",
+          "ledger_sha256": "445ad84ef5a9cf69e2c70a97151fd7288afc2375ce32dde07bf02b7f89b4c0af",
+          "same_as_recorded_feature_body": true,
+          "ledger_feature_remote_locator": {
+            "type": "git_blob",
+            "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+            "path": "crates/ptds-desktop/src/personal_node.rs",
+            "git_blob": "c9191c095a4bc319ac6deea822e4b6696a9dd1dd"
+          },
+          "historical_sha256": null,
+          "historical_body_status": "NO_HISTORICAL_DIGEST_IN_EXPORT",
+          "historical_locator": null,
+          "delta_vs_this_historical_body": "NO_HISTORICAL_DIGEST"
+        },
+        {
+          "path": "desktop/src/manual_time.ts",
+          "current_git_blob": "3bc68e2e83918182a77e10b66113e4e37aba86b7",
+          "current_sha256": "fc6918279735014143ca5bc6da6db50ce4ddd5743931ba121a5fe2d4eebc85ad",
+          "ledger_sha256": "fc6918279735014143ca5bc6da6db50ce4ddd5743931ba121a5fe2d4eebc85ad",
+          "same_as_recorded_feature_body": true,
+          "ledger_feature_remote_locator": {
+            "type": "git_blob",
+            "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+            "path": "desktop/src/manual_time.ts",
+            "git_blob": "3bc68e2e83918182a77e10b66113e4e37aba86b7"
+          },
+          "historical_sha256": "fc6918279735014143ca5bc6da6db50ce4ddd5743931ba121a5fe2d4eebc85ad",
+          "historical_body_status": "EXACT_REMOTE",
+          "historical_locator": {
+            "type": "git_blob",
+            "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+            "path": "desktop/src/manual_time.ts",
+            "git_blob": "3bc68e2e83918182a77e10b66113e4e37aba86b7"
+          },
+          "delta_vs_this_historical_body": "BYTE_IDENTICAL"
+        }
+      ],
+      "manifest": {
+        "path": "personal-node-global-0269-r02/handoff/candidate03/SOURCE_MEMBERS.json",
+        "sha256": "baa84090e69b50fa19e84000c9d4b964f76c961014c230b3fbc3cd88051a6ad0"
+      },
+      "manifest_remote_locator": null,
+      "manifest_member_scope_local82": {
+        "state": "PARTIAL_HISTORICAL_BODIES",
+        "listed": 351,
+        "same_at_current_path": 259,
+        "exact_in_named_paths": 283,
+        "unlocated_in_named_paths": 68
+      },
+      "original_scenario": "用合成账户夹具核 Eight Sleep 兼容映射，并在重开后核个人记录归属。",
+      "verification_as_recorded": "NOT_RUN",
+      "indexed_local_facts": [
+        {
+          "path": "personal-node-global-0269-r02/report.json",
+          "sha256": "f355f8d2c6c0efeaa84e40483968463b269aff8b0f136b98bbdb853eaf757fba"
+        }
+      ],
+      "specific_evidence": [
+        {
+          "file": "SOURCE_DELTA.json",
+          "sha256": "f7606461c9a0789d39401e1de0e89e2100aef3bda10b03c3eb5e8ee0142690ab"
+        }
+      ],
+      "consumers": "CW01 current source; Local Mac for signed/platform verification; historical replay uses named source and receipts",
+      "release_condition": "Ops must map actual remaining readers and recovery source; Auditor determines the exact asset scope",
+      "owner": "Local Rust (version/release), CW01 (cloud readers), Operations (physical owner), original Auditor (independent verdict)",
+      "required_recovery_inputs": {
+        "historical": [
+          "personal-node-global-0269-r02/handoff/candidate03/SOURCE_MEMBERS.json",
+          "personal-node-global-0269-r02/report.json"
+        ],
+        "reference_version_export": "https://github.com/osszhaoke/PTDS-Rust/blob/c26b2ba54b2c8deb2eb841dfaccf5ac0c8d6699f/cloud-authority/2026-12-05/local-version-release-view.json",
+        "current_source": "6c9c3a3a2c1308838f227267553da109beca9653",
+        "scenario": "用合成账户夹具核 Eight Sleep 兼容映射，并在重开后核个人记录归属。"
+      }
+    },
+    {
+      "row": 18,
+      "edition_or_build": "0.2.69 候选4 个人节点",
+      "source_anchor": "personal-node-global-0269-r03",
+      "current_disposition": "差量并入",
+      "current_anchor": "6c9c3a3a2c1308838f227267553da109beca9653",
+      "features": [
+        {
+          "path": "crates/ptds-desktop/src/personal_node.rs",
+          "current_git_blob": "c9191c095a4bc319ac6deea822e4b6696a9dd1dd",
+          "current_sha256": "445ad84ef5a9cf69e2c70a97151fd7288afc2375ce32dde07bf02b7f89b4c0af",
+          "ledger_sha256": "445ad84ef5a9cf69e2c70a97151fd7288afc2375ce32dde07bf02b7f89b4c0af",
+          "same_as_recorded_feature_body": true,
+          "ledger_feature_remote_locator": {
+            "type": "git_blob",
+            "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+            "path": "crates/ptds-desktop/src/personal_node.rs",
+            "git_blob": "c9191c095a4bc319ac6deea822e4b6696a9dd1dd"
+          },
+          "historical_sha256": null,
+          "historical_body_status": "NO_HISTORICAL_DIGEST_IN_EXPORT",
+          "historical_locator": null,
+          "delta_vs_this_historical_body": "NO_HISTORICAL_DIGEST"
+        },
+        {
+          "path": "desktop/src/manual_time.ts",
+          "current_git_blob": "3bc68e2e83918182a77e10b66113e4e37aba86b7",
+          "current_sha256": "fc6918279735014143ca5bc6da6db50ce4ddd5743931ba121a5fe2d4eebc85ad",
+          "ledger_sha256": "fc6918279735014143ca5bc6da6db50ce4ddd5743931ba121a5fe2d4eebc85ad",
+          "same_as_recorded_feature_body": true,
+          "ledger_feature_remote_locator": {
+            "type": "git_blob",
+            "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+            "path": "desktop/src/manual_time.ts",
+            "git_blob": "3bc68e2e83918182a77e10b66113e4e37aba86b7"
+          },
+          "historical_sha256": "fc6918279735014143ca5bc6da6db50ce4ddd5743931ba121a5fe2d4eebc85ad",
+          "historical_body_status": "EXACT_REMOTE",
+          "historical_locator": {
+            "type": "git_blob",
+            "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+            "path": "desktop/src/manual_time.ts",
+            "git_blob": "3bc68e2e83918182a77e10b66113e4e37aba86b7"
+          },
+          "delta_vs_this_historical_body": "BYTE_IDENTICAL"
+        }
+      ],
+      "manifest": {
+        "path": "personal-node-global-0269-r03/handoff/candidate04/SOURCE_MEMBERS.json",
+        "sha256": "89137ad640e85699cec80466fc967fac63f5805745e277c2df9cb96dfab4479f"
+      },
+      "manifest_remote_locator": null,
+      "manifest_member_scope_local82": {
+        "state": "PARTIAL_HISTORICAL_BODIES",
+        "listed": 351,
+        "same_at_current_path": 259,
+        "exact_in_named_paths": 283,
+        "unlocated_in_named_paths": 68
+      },
+      "original_scenario": "用无真实账号的 Eight Sleep 演练核传输边界、账号提示及失败回执。",
+      "verification_as_recorded": "NOT_RUN",
+      "indexed_local_facts": [
+        {
+          "path": "personal-node-global-0269-r03/report.json",
+          "sha256": "aec4ea6020d1ae03d4ea2c064c3809842257dde00ba4aa85731dca2b348d668f"
+        }
+      ],
+      "specific_evidence": [
+        {
+          "file": "SOURCE_DELTA.json",
+          "sha256": "2c4acd5dcc948c7772980a6af959ba2840fef6a89cd118d525544afc96267cd2"
+        }
+      ],
+      "consumers": "CW01 current source; Local Mac for signed/platform verification; historical replay uses named source and receipts",
+      "release_condition": "Ops must map actual remaining readers and recovery source; Auditor determines the exact asset scope",
+      "owner": "Local Rust (version/release), CW01 (cloud readers), Operations (physical owner), original Auditor (independent verdict)",
+      "required_recovery_inputs": {
+        "historical": [
+          "personal-node-global-0269-r03/handoff/candidate04/SOURCE_MEMBERS.json",
+          "personal-node-global-0269-r03/report.json"
+        ],
+        "reference_version_export": "https://github.com/osszhaoke/PTDS-Rust/blob/c26b2ba54b2c8deb2eb841dfaccf5ac0c8d6699f/cloud-authority/2026-12-05/local-version-release-view.json",
+        "current_source": "6c9c3a3a2c1308838f227267553da109beca9653",
+        "scenario": "用无真实账号的 Eight Sleep 演练核传输边界、账号提示及失败回执。"
+      }
+    },
+    {
+      "row": 19,
+      "edition_or_build": "0.2.70 联合验收",
+      "source_anchor": "joint-owner-0270-r01",
+      "current_disposition": "已继承",
+      "current_anchor": "6c9c3a3a2c1308838f227267553da109beca9653",
+      "features": [
+        {
+          "path": "crates/ptds-desktop/src/joint.rs",
+          "current_git_blob": "57c03ba46bf40de6672219fca3ecf363a67f38a7",
+          "current_sha256": "4b4cb6d889285b1653e609e8dd672a6e65fcbf43fbf65b48f805cac8ce8c55be",
+          "ledger_sha256": "8ea8dd2ec80ca3714106a0c2a40ec5cbd78f657f1a10b96c7634ca1c869f9aae",
+          "same_as_recorded_feature_body": false,
+          "ledger_feature_remote_locator": {
+            "type": "git_blob",
+            "commit": "070ce9f3b227dff39ff20fe0b117534ab885519d",
+            "path": "crates/ptds-desktop/src/joint.rs",
+            "git_blob": "caf3412c19c88b4e4e43d01b921514053a113ab9"
+          },
+          "historical_sha256": "8ea8dd2ec80ca3714106a0c2a40ec5cbd78f657f1a10b96c7634ca1c869f9aae",
+          "historical_body_status": "EXACT_REMOTE",
+          "historical_locator": {
+            "type": "git_blob",
+            "commit": "070ce9f3b227dff39ff20fe0b117534ab885519d",
+            "path": "crates/ptds-desktop/src/joint.rs",
+            "git_blob": "caf3412c19c88b4e4e43d01b921514053a113ab9"
+          },
+          "delta_vs_this_historical_body": "DIFFERENT_BODY"
+        },
+        {
+          "path": "desktop/src/joint_acceptance.ts",
+          "current_git_blob": "e7899e0745f06cff1a6a2081d98ce78d835a16f5",
+          "current_sha256": "55f293689a4a079b5f4726f667afbf1180ab22b3ec0379b6c4b5933cc08e55e3",
+          "ledger_sha256": "2993ce24fb0b03ad2f0cbd82658bccd281bc43f0b5c1d9792eb69ac157e769d6",
+          "same_as_recorded_feature_body": false,
+          "ledger_feature_remote_locator": {
+            "type": "git_blob",
+            "commit": "070ce9f3b227dff39ff20fe0b117534ab885519d",
+            "path": "desktop/src/joint_acceptance.ts",
+            "git_blob": "907939b0cd6a7a0c03a21c7376053f7ac5e9c9c3"
+          },
+          "historical_sha256": "f69991c45781cc6fcbdeef753649b5d600447a7c254442693e361933c458a492",
+          "historical_body_status": "NOT_LOCATED_IN_EXAMINED_OBJECTS",
+          "historical_locator": null,
+          "delta_vs_this_historical_body": "DIFFERENT_BODY"
+        }
+      ],
+      "manifest": {
+        "path": "joint-owner-0270-r01/handoff/candidate01/SOURCE_MEMBERS.json",
+        "sha256": "23c5d13bba76438192eca3db9d15d1f05dd64cd5fc15c61230b967cad1431e5c"
+      },
+      "manifest_remote_locator": null,
+      "manifest_member_scope_local82": {
+        "state": "PARTIAL_HISTORICAL_BODIES",
+        "listed": 399,
+        "same_at_current_path": 306,
+        "exact_in_named_paths": 337,
+        "unlocated_in_named_paths": 62
+      },
+      "original_scenario": "同一候选完成录入、详情、原号重开和输出。",
+      "verification_as_recorded": "PARTIAL_SIGNED_SAMPLE_CSV_STORE_REOPEN_EXPORT",
+      "indexed_local_facts": [
+        {
+          "path": "joint-owner-0270-r01/handoff/candidate01/LINEAGE.json",
+          "sha256": "d985399628819134d59913f5ad64aa654055814f0f5ecdf55b4e8e4d1d085bf2"
+        },
+        {
+          "path": "joint-owner-0270-r01/evidence/BUILD.json",
+          "sha256": "b9ddd8f1cd1340deb61eb5c738857a1d0d5f3b090dbdda386f4539e333679866"
+        }
+      ],
+      "specific_evidence": [
+        {
+          "file": "RESULT.json",
+          "sha256": "d293770c65b6f728579df9de5ec5649fa7f6adbd6196cdc32a60324670b06efc"
+        }
+      ],
+      "consumers": "CW01 current source; Local Mac for signed/platform verification; historical replay uses named source and receipts",
+      "release_condition": "Ops must map actual remaining readers and recovery source; Auditor determines the exact asset scope",
+      "owner": "Local Rust (version/release), CW01 (cloud readers), Operations (physical owner), original Auditor (independent verdict)",
+      "required_recovery_inputs": {
+        "historical": [
+          "joint-owner-0270-r01/handoff/candidate01/SOURCE_MEMBERS.json",
+          "joint-owner-0270-r01/handoff/candidate01/LINEAGE.json",
+          "joint-owner-0270-r01/evidence/BUILD.json"
+        ],
+        "reference_version_export": "https://github.com/osszhaoke/PTDS-Rust/blob/c26b2ba54b2c8deb2eb841dfaccf5ac0c8d6699f/cloud-authority/2026-12-05/local-version-release-view.json",
+        "current_source": "6c9c3a3a2c1308838f227267553da109beca9653",
+        "scenario": "同一候选完成录入、详情、原号重开和输出。"
+      }
+    },
+    {
+      "row": 20,
+      "edition_or_build": "0.2.71 升级、空间选择、兼容和术语",
+      "source_anchor": "personal-node-upgrade-0271-r01",
+      "current_disposition": "差量并入",
+      "current_anchor": "6c9c3a3a2c1308838f227267553da109beca9653",
+      "features": [
+        {
+          "path": "crates/ptds-desktop/src/personal_node.rs",
+          "current_git_blob": "c9191c095a4bc319ac6deea822e4b6696a9dd1dd",
+          "current_sha256": "445ad84ef5a9cf69e2c70a97151fd7288afc2375ce32dde07bf02b7f89b4c0af",
+          "ledger_sha256": "445ad84ef5a9cf69e2c70a97151fd7288afc2375ce32dde07bf02b7f89b4c0af",
+          "same_as_recorded_feature_body": true,
+          "ledger_feature_remote_locator": {
+            "type": "git_blob",
+            "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+            "path": "crates/ptds-desktop/src/personal_node.rs",
+            "git_blob": "c9191c095a4bc319ac6deea822e4b6696a9dd1dd"
+          },
+          "historical_sha256": "5cad4c29f190a36c898f84af89cbffec00c8b9101e160c137f8db1dfe3a54c1f",
+          "historical_body_status": "NOT_LOCATED_IN_EXAMINED_OBJECTS",
+          "historical_locator": null,
+          "delta_vs_this_historical_body": "DIFFERENT_BODY"
+        },
+        {
+          "path": "crates/ptds-desktop/src/commands/medical_adoption.rs",
+          "current_git_blob": "c10d5f465b6afaab9a88607c5b35e74af560e6d7",
+          "current_sha256": "9a4c3f2664b38c76ff3f69971bb97e117b0b2df70512b0e8d871bdcf2ada8c7d",
+          "ledger_sha256": "9a4c3f2664b38c76ff3f69971bb97e117b0b2df70512b0e8d871bdcf2ada8c7d",
+          "same_as_recorded_feature_body": true,
+          "ledger_feature_remote_locator": {
+            "type": "git_blob",
+            "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+            "path": "crates/ptds-desktop/src/commands/medical_adoption.rs",
+            "git_blob": "c10d5f465b6afaab9a88607c5b35e74af560e6d7"
+          },
+          "historical_sha256": "f2a887cab099e1c48ce8dd180ea970646121703c85feb5cdf75e14eb9d483133",
+          "historical_body_status": "NOT_LOCATED_IN_EXAMINED_OBJECTS",
+          "historical_locator": null,
+          "delta_vs_this_historical_body": "DIFFERENT_BODY"
+        }
+      ],
+      "manifest": {
+        "path": "personal-node-upgrade-0271-r01/handoff/candidate01/SOURCE_MEMBERS.json",
+        "sha256": "52b641f4ef75866a1f5b3dc7a0ab6c000c9ada94e6d479a86806f20a4dd54a8b"
+      },
+      "manifest_remote_locator": null,
+      "manifest_member_scope_local82": {
+        "state": "PARTIAL_HISTORICAL_BODIES",
+        "listed": 408,
+        "same_at_current_path": 321,
+        "exact_in_named_paths": 357,
+        "unlocated_in_named_paths": 51
+      },
+      "original_scenario": "仅合成旧库的选址和向后兼容，术语候选保持待审。",
+      "verification_as_recorded": "同提交 Mac 合成库以正确密钥重开后读回原保存，错钥及无钥均拒绝。空间选择与升级界面待验。",
+      "indexed_local_facts": [
+        {
+          "path": "personal-node-upgrade-0271-r01/candidate05/evidence/BUILD.json",
+          "sha256": "cbfaeb26dee283fc0cfc30c7d2be7146de5ebd792ec76738338ba3f3f79c6b07"
+        },
+        {
+          "path": "personal-node-upgrade-0271-r01/candidate05/evidence/TESTS.json",
+          "sha256": "0c81de0b38b37ef45e23fae8925aeb6ba1373e214bdac239eb082d8e98e0e8bf"
+        }
+      ],
+      "specific_evidence": [
+        {
+          "file": "AUDITOR_D23_MAC_30017_W1_TWELVE_AND_KEYS_R02_REVIEW.json",
+          "sha256": "c4215ee582d8e6c4dc5b4f2efff5714b5458b5713b104e4b062980dc3e67dc9a"
+        },
+        {
+          "file": "RUST_D23_MAC_30017_W1_TWELVE_AND_KEYS_R02.json",
+          "sha256": "0872f0e18afec47e76bf939c8f892064d8c56fbc24ee1f79de41f9db1067766a"
+        }
+      ],
+      "consumers": "CW01 current source; Local Mac for signed/platform verification; historical replay uses named source and receipts",
+      "release_condition": "Ops must map actual remaining readers and recovery source; Auditor determines the exact asset scope",
+      "owner": "Local Rust (version/release), CW01 (cloud readers), Operations (physical owner), original Auditor (independent verdict)",
+      "required_recovery_inputs": {
+        "historical": [
+          "personal-node-upgrade-0271-r01/handoff/candidate01/SOURCE_MEMBERS.json",
+          "personal-node-upgrade-0271-r01/candidate05/evidence/BUILD.json",
+          "personal-node-upgrade-0271-r01/candidate05/evidence/TESTS.json"
+        ],
+        "reference_version_export": "https://github.com/osszhaoke/PTDS-Rust/blob/c26b2ba54b2c8deb2eb841dfaccf5ac0c8d6699f/cloud-authority/2026-12-05/local-version-release-view.json",
+        "current_source": "6c9c3a3a2c1308838f227267553da109beca9653",
+        "scenario": "仅合成旧库的选址和向后兼容，术语候选保持待审。"
+      }
+    },
+    {
+      "row": 21,
+      "edition_or_build": "0.2.72 build272 / R04 C01",
+      "source_anchor": "personal-node-release-0272-r01/candidate01",
+      "current_disposition": "已继承",
+      "current_anchor": "6c9c3a3a2c1308838f227267553da109beca9653",
+      "features": [
+        {
+          "path": "crates/ptds-desktop/src/main.rs",
+          "current_git_blob": "decac6f99ef3382b633536faf8aab39f4fb191b2",
+          "current_sha256": "df404de93a4e9976bcd3a45b76cba0727cd17af3214c9e1f1ffbc9500a874a73",
+          "ledger_sha256": "b8c1b53ec37b88236331e68da0ecfc06022cc954a20b41e027ea24aed70d9133",
+          "same_as_recorded_feature_body": false,
+          "ledger_feature_remote_locator": {
+            "type": "git_blob",
+            "commit": "070ce9f3b227dff39ff20fe0b117534ab885519d",
+            "path": "crates/ptds-desktop/src/main.rs",
+            "git_blob": "ae0736ca3b13e03066ca92e014da9b6164bd6185"
+          },
+          "historical_sha256": "b8c1b53ec37b88236331e68da0ecfc06022cc954a20b41e027ea24aed70d9133",
+          "historical_body_status": "EXACT_REMOTE",
+          "historical_locator": {
+            "type": "git_blob",
+            "commit": "6d20cbbc4675251fa70a070558e437cf3d1b04c5",
+            "path": "crates/ptds-desktop/src/main.rs",
+            "git_blob": "ae0736ca3b13e03066ca92e014da9b6164bd6185"
+          },
+          "delta_vs_this_historical_body": "DIFFERENT_BODY"
+        },
+        {
+          "path": "desktop/src/joint_acceptance.ts",
+          "current_git_blob": "e7899e0745f06cff1a6a2081d98ce78d835a16f5",
+          "current_sha256": "55f293689a4a079b5f4726f667afbf1180ab22b3ec0379b6c4b5933cc08e55e3",
+          "ledger_sha256": "2993ce24fb0b03ad2f0cbd82658bccd281bc43f0b5c1d9792eb69ac157e769d6",
+          "same_as_recorded_feature_body": false,
+          "ledger_feature_remote_locator": {
+            "type": "git_blob",
+            "commit": "070ce9f3b227dff39ff20fe0b117534ab885519d",
+            "path": "desktop/src/joint_acceptance.ts",
+            "git_blob": "907939b0cd6a7a0c03a21c7376053f7ac5e9c9c3"
+          },
+          "historical_sha256": "2993ce24fb0b03ad2f0cbd82658bccd281bc43f0b5c1d9792eb69ac157e769d6",
+          "historical_body_status": "EXACT_REMOTE",
+          "historical_locator": {
+            "type": "git_blob",
+            "commit": "070ce9f3b227dff39ff20fe0b117534ab885519d",
+            "path": "desktop/src/joint_acceptance.ts",
+            "git_blob": "907939b0cd6a7a0c03a21c7376053f7ac5e9c9c3"
+          },
+          "delta_vs_this_historical_body": "DIFFERENT_BODY"
+        }
+      ],
+      "manifest": {
+        "path": "personal-node-release-0272-r01/candidate01/handoff/candidate01/SOURCE_MEMBERS.json",
+        "sha256": "716061ae8e3267ded7a4f53390eaef9c59266436101aa1365ed90e0b1b4f2bfa"
+      },
+      "manifest_remote_locator": null,
+      "manifest_member_scope_local82": {
+        "state": "PARTIAL_HISTORICAL_BODIES",
+        "listed": 414,
+        "same_at_current_path": 357,
+        "exact_in_named_paths": 402,
+        "unlocated_in_named_paths": 12
+      },
+      "original_scenario": "原工程与回退绑定，新预览使用独立目录。",
+      "verification_as_recorded": "NOT_RUN",
+      "indexed_local_facts": [
+        {
+          "path": "personal-node-release-0272-r01/candidate01/evidence/BUILD.json",
+          "sha256": "12d2c77766242bb6eaf4690c1dc04d838c72a256b90ce181b10de7399bccb8d9"
+        },
+        {
+          "path": "personal-node-release-0272-r01/candidate01/evidence/CLIENT_BASIS.json",
+          "sha256": "ba053823f437a1cf14622698dda15c6737eb1736846d2462dd9746101ded3c39"
+        }
+      ],
+      "specific_evidence": [],
+      "consumers": "CW01 current source; Local Mac for signed/platform verification; historical replay uses named source and receipts",
+      "release_condition": "Ops must map actual remaining readers and recovery source; Auditor determines the exact asset scope",
+      "owner": "Local Rust (version/release), CW01 (cloud readers), Operations (physical owner), original Auditor (independent verdict)",
+      "required_recovery_inputs": {
+        "historical": [
+          "personal-node-release-0272-r01/candidate01/handoff/candidate01/SOURCE_MEMBERS.json",
+          "personal-node-release-0272-r01/candidate01/evidence/BUILD.json",
+          "personal-node-release-0272-r01/candidate01/evidence/CLIENT_BASIS.json"
+        ],
+        "reference_version_export": "https://github.com/osszhaoke/PTDS-Rust/blob/c26b2ba54b2c8deb2eb841dfaccf5ac0c8d6699f/cloud-authority/2026-12-05/local-version-release-view.json",
+        "current_source": "6c9c3a3a2c1308838f227267553da109beca9653",
+        "scenario": "原工程与回退绑定，新预览使用独立目录。"
+      }
+    },
+    {
+      "row": 22,
+      "edition_or_build": "R04 C01 云切点",
+      "source_anchor": "r04-product-cloud-20261201-r01",
+      "current_disposition": "差量并入",
+      "current_anchor": "6c9c3a3a2c1308838f227267553da109beca9653",
+      "features": [
+        {
+          "path": "crates/ptds-desktop/src/main.rs",
+          "current_git_blob": "decac6f99ef3382b633536faf8aab39f4fb191b2",
+          "current_sha256": "df404de93a4e9976bcd3a45b76cba0727cd17af3214c9e1f1ffbc9500a874a73",
+          "ledger_sha256": "b8c1b53ec37b88236331e68da0ecfc06022cc954a20b41e027ea24aed70d9133",
+          "same_as_recorded_feature_body": false,
+          "ledger_feature_remote_locator": {
+            "type": "git_blob",
+            "commit": "070ce9f3b227dff39ff20fe0b117534ab885519d",
+            "path": "crates/ptds-desktop/src/main.rs",
+            "git_blob": "ae0736ca3b13e03066ca92e014da9b6164bd6185"
+          },
+          "historical_sha256": null,
+          "historical_body_status": "NO_HISTORICAL_DIGEST_IN_EXPORT",
+          "historical_locator": null,
+          "delta_vs_this_historical_body": "NO_HISTORICAL_DIGEST"
+        },
+        {
+          "path": "crates/ptds-sqlite/src/scope.rs",
+          "current_git_blob": "bce1d0e165a7eb48fb2ba980e793e126092cbaa3",
+          "current_sha256": "1f83144daca949391a4f0bdcc630ecee0dd51fd9d1ff6b6925d4b5c32c0da40d",
+          "ledger_sha256": "c0a439412000453c32bccb093bd1d2757ac4e002dfa596c24cb76bf63cf54b1f",
+          "same_as_recorded_feature_body": false,
+          "ledger_feature_remote_locator": {
+            "type": "git_blob",
+            "commit": "070ce9f3b227dff39ff20fe0b117534ab885519d",
+            "path": "crates/ptds-sqlite/src/scope.rs",
+            "git_blob": "453bea4e64396fa004c466d43fb1c5120e5c4073"
+          },
+          "historical_sha256": null,
+          "historical_body_status": "NO_HISTORICAL_DIGEST_IN_EXPORT",
+          "historical_locator": null,
+          "delta_vs_this_historical_body": "NO_HISTORICAL_DIGEST"
+        }
+      ],
+      "manifest": null,
+      "manifest_remote_locator": null,
+      "manifest_member_scope_local82": {
+        "state": "NO_BOUND_FREEZE_MANIFEST",
+        "listed": null,
+        "same_at_current_path": null,
+        "exact_in_named_paths": null,
+        "unlocated_in_named_paths": null
+      },
+      "original_scenario": "签发身份、源码与候选分支对应。",
+      "verification_as_recorded": "NOT_RUN",
+      "indexed_local_facts": [
+        {
+          "path": "r04-product-cloud-20261201-r01/handoff/P01-FREEZE.json",
+          "sha256": "f864448dd2a054138f5737283faed12250758c33fcf1ea3a176dda0547c35e5e"
+        },
+        {
+          "path": "r04-product-cloud-20261201-r01/evidence/BUILD.json",
+          "sha256": "394c660682976b7d966c90608857a7b9233dcdf46b7f3db62561261fcdaafefd"
+        }
+      ],
+      "specific_evidence": [],
+      "consumers": "CW01 current source; Local Mac for signed/platform verification; historical replay uses named source and receipts",
+      "release_condition": "Ops must map actual remaining readers and recovery source; Auditor determines the exact asset scope",
+      "owner": "Local Rust (version/release), CW01 (cloud readers), Operations (physical owner), original Auditor (independent verdict)",
+      "required_recovery_inputs": {
+        "historical": [
+          "original role version/decision anchor",
+          "r04-product-cloud-20261201-r01/handoff/P01-FREEZE.json",
+          "r04-product-cloud-20261201-r01/evidence/BUILD.json"
+        ],
+        "reference_version_export": "https://github.com/osszhaoke/PTDS-Rust/blob/c26b2ba54b2c8deb2eb841dfaccf5ac0c8d6699f/cloud-authority/2026-12-05/local-version-release-view.json",
+        "current_source": "6c9c3a3a2c1308838f227267553da109beca9653",
+        "scenario": "签发身份、源码与候选分支对应。"
+      }
+    },
+    {
+      "row": 23,
+      "edition_or_build": "R04 C02 条件守卫",
+      "source_anchor": "r04-product-cloud-20261201-r01/candidate02-condition-guard",
+      "current_disposition": "差量并入",
+      "current_anchor": "6c9c3a3a2c1308838f227267553da109beca9653",
+      "features": [
+        {
+          "path": "crates/ptds-desktop/src/commands/medical_preview.rs",
+          "current_git_blob": "fcd2f08c9b56a18141a492be10f7122842dd06c4",
+          "current_sha256": "f273dc20409c4a741b9ec4a2d4133aaadf356960eb5a7f3a00d6b4ea6217ed1f",
+          "ledger_sha256": "f273dc20409c4a741b9ec4a2d4133aaadf356960eb5a7f3a00d6b4ea6217ed1f",
+          "same_as_recorded_feature_body": true,
+          "ledger_feature_remote_locator": {
+            "type": "git_blob",
+            "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+            "path": "crates/ptds-desktop/src/commands/medical_preview.rs",
+            "git_blob": "fcd2f08c9b56a18141a492be10f7122842dd06c4"
+          },
+          "historical_sha256": "e90a66d5d9b3c628d3fe7542bf42db4c4f1aaf9e98686d90997ae9eaed5a77e7",
+          "historical_body_status": "NOT_LOCATED_IN_EXAMINED_OBJECTS",
+          "historical_locator": null,
+          "delta_vs_this_historical_body": "DIFFERENT_BODY"
+        },
+        {
+          "path": "crates/ptds-desktop/src/commands/medical_adoption.rs",
+          "current_git_blob": "c10d5f465b6afaab9a88607c5b35e74af560e6d7",
+          "current_sha256": "9a4c3f2664b38c76ff3f69971bb97e117b0b2df70512b0e8d871bdcf2ada8c7d",
+          "ledger_sha256": "9a4c3f2664b38c76ff3f69971bb97e117b0b2df70512b0e8d871bdcf2ada8c7d",
+          "same_as_recorded_feature_body": true,
+          "ledger_feature_remote_locator": {
+            "type": "git_blob",
+            "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+            "path": "crates/ptds-desktop/src/commands/medical_adoption.rs",
+            "git_blob": "c10d5f465b6afaab9a88607c5b35e74af560e6d7"
+          },
+          "historical_sha256": "f2a887cab099e1c48ce8dd180ea970646121703c85feb5cdf75e14eb9d483133",
+          "historical_body_status": "NOT_LOCATED_IN_EXAMINED_OBJECTS",
+          "historical_locator": null,
+          "delta_vs_this_historical_body": "DIFFERENT_BODY"
+        }
+      ],
+      "manifest": {
+        "path": "r04-product-cloud-20261201-r01/candidate02-condition-guard/handoff/SOURCE_MEMBERS.json",
+        "sha256": "77b7f83e2a85ed91a8c7e194cc29b88b9bd849d887c7dd85310816cb446333de"
+      },
+      "manifest_remote_locator": null,
+      "manifest_member_scope_local82": {
+        "state": "PARTIAL_HISTORICAL_BODIES",
+        "listed": 418,
+        "same_at_current_path": 371,
+        "exact_in_named_paths": 415,
+        "unlocated_in_named_paths": 3
+      },
+      "original_scenario": "守卫对不允许的来源/结果拒绝。",
+      "verification_as_recorded": "NOT_RUN",
+      "indexed_local_facts": [
+        {
+          "path": "r04-product-cloud-20261201-r01/candidate02-condition-guard/handoff/P01-C02-FREEZE.json",
+          "sha256": "0302a7b2b695c57d52914f44f17df89dab14bc28e71d67d86fa72a4dada0be18"
+        }
+      ],
+      "specific_evidence": [],
+      "consumers": "CW01 current source; Local Mac for signed/platform verification; historical replay uses named source and receipts",
+      "release_condition": "Ops must map actual remaining readers and recovery source; Auditor determines the exact asset scope",
+      "owner": "Local Rust (version/release), CW01 (cloud readers), Operations (physical owner), original Auditor (independent verdict)",
+      "required_recovery_inputs": {
+        "historical": [
+          "r04-product-cloud-20261201-r01/candidate02-condition-guard/handoff/SOURCE_MEMBERS.json",
+          "r04-product-cloud-20261201-r01/candidate02-condition-guard/handoff/P01-C02-FREEZE.json"
+        ],
+        "reference_version_export": "https://github.com/osszhaoke/PTDS-Rust/blob/c26b2ba54b2c8deb2eb841dfaccf5ac0c8d6699f/cloud-authority/2026-12-05/local-version-release-view.json",
+        "current_source": "6c9c3a3a2c1308838f227267553da109beca9653",
+        "scenario": "守卫对不允许的来源/结果拒绝。"
+      }
+    },
+    {
+      "row": 24,
+      "edition_or_build": "R04 C03 报告 AST 暂停",
+      "source_anchor": "r04-product-cloud-20261201-r01/candidate03-report-ast-hold",
+      "current_disposition": "已继承",
+      "current_anchor": "6c9c3a3a2c1308838f227267553da109beca9653",
+      "features": [
+        {
+          "path": "crates/ptds-desktop/src/commands/medical_preview.rs",
+          "current_git_blob": "fcd2f08c9b56a18141a492be10f7122842dd06c4",
+          "current_sha256": "f273dc20409c4a741b9ec4a2d4133aaadf356960eb5a7f3a00d6b4ea6217ed1f",
+          "ledger_sha256": "f273dc20409c4a741b9ec4a2d4133aaadf356960eb5a7f3a00d6b4ea6217ed1f",
+          "same_as_recorded_feature_body": true,
+          "ledger_feature_remote_locator": {
+            "type": "git_blob",
+            "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+            "path": "crates/ptds-desktop/src/commands/medical_preview.rs",
+            "git_blob": "fcd2f08c9b56a18141a492be10f7122842dd06c4"
+          },
+          "historical_sha256": "f273dc20409c4a741b9ec4a2d4133aaadf356960eb5a7f3a00d6b4ea6217ed1f",
+          "historical_body_status": "EXACT_REMOTE",
+          "historical_locator": {
+            "type": "git_blob",
+            "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+            "path": "crates/ptds-desktop/src/commands/medical_preview.rs",
+            "git_blob": "fcd2f08c9b56a18141a492be10f7122842dd06c4"
+          },
+          "delta_vs_this_historical_body": "BYTE_IDENTICAL"
+        },
+        {
+          "path": "crates/ptds-desktop/src/commands/medical_adoption.rs",
+          "current_git_blob": "c10d5f465b6afaab9a88607c5b35e74af560e6d7",
+          "current_sha256": "9a4c3f2664b38c76ff3f69971bb97e117b0b2df70512b0e8d871bdcf2ada8c7d",
+          "ledger_sha256": "9a4c3f2664b38c76ff3f69971bb97e117b0b2df70512b0e8d871bdcf2ada8c7d",
+          "same_as_recorded_feature_body": true,
+          "ledger_feature_remote_locator": {
+            "type": "git_blob",
+            "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+            "path": "crates/ptds-desktop/src/commands/medical_adoption.rs",
+            "git_blob": "c10d5f465b6afaab9a88607c5b35e74af560e6d7"
+          },
+          "historical_sha256": "9a4c3f2664b38c76ff3f69971bb97e117b0b2df70512b0e8d871bdcf2ada8c7d",
+          "historical_body_status": "EXACT_REMOTE",
+          "historical_locator": {
+            "type": "git_blob",
+            "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+            "path": "crates/ptds-desktop/src/commands/medical_adoption.rs",
+            "git_blob": "c10d5f465b6afaab9a88607c5b35e74af560e6d7"
+          },
+          "delta_vs_this_historical_body": "BYTE_IDENTICAL"
+        },
+        {
+          "path": "desktop/src/medical_preview.ts",
+          "current_git_blob": "51cb0f6a73eeae263864df813bca0b8846fa34ba",
+          "current_sha256": "bb371efcfa056e2151d779fe174b7c37f1272d85fb67f0d7f09a4a461e17ac24",
+          "ledger_sha256": "bb371efcfa056e2151d779fe174b7c37f1272d85fb67f0d7f09a4a461e17ac24",
+          "same_as_recorded_feature_body": true,
+          "ledger_feature_remote_locator": {
+            "type": "git_blob",
+            "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+            "path": "desktop/src/medical_preview.ts",
+            "git_blob": "51cb0f6a73eeae263864df813bca0b8846fa34ba"
+          },
+          "historical_sha256": "bb371efcfa056e2151d779fe174b7c37f1272d85fb67f0d7f09a4a461e17ac24",
+          "historical_body_status": "EXACT_REMOTE",
+          "historical_locator": {
+            "type": "git_blob",
+            "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+            "path": "desktop/src/medical_preview.ts",
+            "git_blob": "51cb0f6a73eeae263864df813bca0b8846fa34ba"
+          },
+          "delta_vs_this_historical_body": "BYTE_IDENTICAL"
+        }
+      ],
+      "manifest": {
+        "path": "r04-product-cloud-20261201-r01/candidate03-report-ast-hold/handoff/SOURCE_MEMBERS.json",
+        "sha256": "9dfca14524b9aa547f49f798633f43ada29623ef15d3fe978e5318280f1fcdc9"
+      },
+      "manifest_remote_locator": null,
+      "manifest_member_scope_local82": {
+        "state": "ALL_LISTED_BODIES_LOCATED",
+        "listed": 418,
+        "same_at_current_path": 374,
+        "exact_in_named_paths": 418,
+        "unlocated_in_named_paths": 0
+      },
+      "original_scenario": "报告 AST 候选和采纳暂停，原 97 项 DO_NOT_ACCEPT。",
+      "verification_as_recorded": "NOT_RUN",
+      "indexed_local_facts": [
+        {
+          "path": "r04-product-cloud-20261201-r01/candidate03-report-ast-hold/handoff/P01-C03-FREEZE.json",
+          "sha256": "291be9032035548cdea027cba623bc676514b15aee9a25f56c28b4826377cb90"
+        }
+      ],
+      "specific_evidence": [],
+      "consumers": "CW01 current source; Local Mac for signed/platform verification; historical replay uses named source and receipts",
+      "release_condition": "Ops must map actual remaining readers and recovery source; Auditor determines the exact asset scope",
+      "owner": "Local Rust (version/release), CW01 (cloud readers), Operations (physical owner), original Auditor (independent verdict)",
+      "required_recovery_inputs": {
+        "historical": [
+          "r04-product-cloud-20261201-r01/candidate03-report-ast-hold/handoff/SOURCE_MEMBERS.json",
+          "r04-product-cloud-20261201-r01/candidate03-report-ast-hold/handoff/P01-C03-FREEZE.json"
+        ],
+        "reference_version_export": "https://github.com/osszhaoke/PTDS-Rust/blob/c26b2ba54b2c8deb2eb841dfaccf5ac0c8d6699f/cloud-authority/2026-12-05/local-version-release-view.json",
+        "current_source": "6c9c3a3a2c1308838f227267553da109beca9653",
+        "scenario": "报告 AST 候选和采纳暂停，原 97 项 DO_NOT_ACCEPT。"
+      }
+    },
+    {
+      "row": 25,
+      "edition_or_build": "OCR unified candidate01",
+      "source_anchor": "ocr-unified-20261202-r01",
+      "current_disposition": "差量并入",
+      "current_anchor": "6c9c3a3a2c1308838f227267553da109beca9653",
+      "features": [
+        {
+          "path": "adapters/ocr/report_worker.py",
+          "current_git_blob": "12f48f8e1d3240890426d32bd990daca5f70a29d",
+          "current_sha256": "c71e86cdef50823fee45deff9cf4e5e97be7c9a76790a6db09050b88e0605184",
+          "ledger_sha256": "c71e86cdef50823fee45deff9cf4e5e97be7c9a76790a6db09050b88e0605184",
+          "same_as_recorded_feature_body": true,
+          "ledger_feature_remote_locator": {
+            "type": "git_blob",
+            "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+            "path": "adapters/ocr/report_worker.py",
+            "git_blob": "12f48f8e1d3240890426d32bd990daca5f70a29d"
+          },
+          "historical_sha256": null,
+          "historical_body_status": "NO_HISTORICAL_DIGEST_IN_EXPORT",
+          "historical_locator": null,
+          "delta_vs_this_historical_body": "NO_HISTORICAL_DIGEST"
+        },
+        {
+          "path": "crates/ptds-desktop/src/commands/reports.rs",
+          "current_git_blob": "14727bc7e6a04f774bad23302288f85351cc1756",
+          "current_sha256": "ce041b6fdb4f902d2e5563263cbb63e9f5177f83e51de3c65463247ef7fe7fe8",
+          "ledger_sha256": "8b3d13cb9bb1a984b03cdeab6cf79c6ff7befe75405a5e5cf259b6db41c8c96e",
+          "same_as_recorded_feature_body": false,
+          "ledger_feature_remote_locator": {
+            "type": "git_blob",
+            "commit": "070ce9f3b227dff39ff20fe0b117534ab885519d",
+            "path": "crates/ptds-desktop/src/commands/reports.rs",
+            "git_blob": "133c77b76ff7292f8c3ed218767004cef5390792"
+          },
+          "historical_sha256": null,
+          "historical_body_status": "NO_HISTORICAL_DIGEST_IN_EXPORT",
+          "historical_locator": null,
+          "delta_vs_this_historical_body": "NO_HISTORICAL_DIGEST"
+        }
+      ],
+      "manifest": null,
+      "manifest_remote_locator": null,
+      "manifest_member_scope_local82": {
+        "state": "NO_BOUND_FREEZE_MANIFEST",
+        "listed": null,
+        "same_at_current_path": null,
+        "exact_in_named_paths": null,
+        "unlocated_in_named_paths": null
+      },
+      "original_scenario": "识别预览与保存分列；新进程原件和页码回查。",
+      "verification_as_recorded": "PARTIAL_LINUX_IMAGE_OCR_SIGNED_MAC_R02_NOT_RUN",
+      "indexed_local_facts": [
+        {
+          "path": "ocr-unified-20261202-r01/candidate01/BASELINE.json",
+          "sha256": "d09c8c34fac5987fd3e117d4d2542c1b703351021c34d2e10946b7d7310141c3"
+        },
+        {
+          "path": "ocr-unified-20261202-r01/ops/directory-handoff-d06/AUDITOR_D15_OBSERVATION_POSTCHECK.json",
+          "sha256": "298d7dc2b58dab4bebae86d0eab12cd61edb466436b1d76277e2ed16808dc2cb"
+        }
+      ],
+      "specific_evidence": [
+        {
+          "file": "10H-CHECKPOINT.jsonl",
+          "sha256": "5928e594114f9d66b7e2b243b2be15ddbe65f35d0175c929baa6eaf30e69651b"
+        },
+        {
+          "file": "RESULT.json",
+          "sha256": "c391b61f018f059d6315395f4d3a8c3dff29759e3d2bdf3da3d3e81fa0074c0d"
+        },
+        {
+          "file": "RUST_D23_OCR_DIAGNOSIS_AND_DEFERRAL.json",
+          "sha256": "2e6bd1ae3270a3ce4f128ac9b87a3aed71b3b5767f419d1f5eff531df1269edb"
+        }
+      ],
+      "consumers": "CW01 current source; Local Mac for signed/platform verification; historical replay uses named source and receipts",
+      "release_condition": "Ops must map actual remaining readers and recovery source; Auditor determines the exact asset scope",
+      "owner": "Local Rust (version/release), CW01 (cloud readers), Operations (physical owner), original Auditor (independent verdict)",
+      "required_recovery_inputs": {
+        "historical": [
+          "original role version/decision anchor",
+          "ocr-unified-20261202-r01/candidate01/BASELINE.json",
+          "ocr-unified-20261202-r01/ops/directory-handoff-d06/AUDITOR_D15_OBSERVATION_POSTCHECK.json"
+        ],
+        "reference_version_export": "https://github.com/osszhaoke/PTDS-Rust/blob/c26b2ba54b2c8deb2eb841dfaccf5ac0c8d6699f/cloud-authority/2026-12-05/local-version-release-view.json",
+        "current_source": "6c9c3a3a2c1308838f227267553da109beca9653",
+        "scenario": "识别预览与保存分列；新进程原件和页码回查。"
+      }
+    },
+    {
+      "row": 26,
+      "edition_or_build": "Terminology R03 26 模块",
+      "source_anchor": "r04-product-cloud-20261201-r01/terminology-exit-r03",
+      "current_disposition": "差量并入",
+      "current_anchor": "6c9c3a3a2c1308838f227267553da109beca9653",
+      "features": [
+        {
+          "path": "terminology-r03/reference/term-r03/MODULE_DELTA.json",
+          "current_git_blob": "45d32c65b69f5786641f00ef27a98131947ad2e2",
+          "current_sha256": "fd090c43454b2163e22a06a09ff7a9f1a16ea7bfbc1c1847872af86031b1e5e8",
+          "ledger_sha256": "fd090c43454b2163e22a06a09ff7a9f1a16ea7bfbc1c1847872af86031b1e5e8",
+          "same_as_recorded_feature_body": true,
+          "ledger_feature_remote_locator": {
+            "type": "git_blob",
+            "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+            "path": "terminology-r03/reference/term-r03/MODULE_DELTA.json",
+            "git_blob": "45d32c65b69f5786641f00ef27a98131947ad2e2"
+          },
+          "historical_sha256": null,
+          "historical_body_status": "NO_HISTORICAL_DIGEST_IN_EXPORT",
+          "historical_locator": null,
+          "delta_vs_this_historical_body": "NO_HISTORICAL_DIGEST"
+        },
+        {
+          "path": "crates/ptds-desktop/src/commands/medical_adoption.rs",
+          "current_git_blob": "c10d5f465b6afaab9a88607c5b35e74af560e6d7",
+          "current_sha256": "9a4c3f2664b38c76ff3f69971bb97e117b0b2df70512b0e8d871bdcf2ada8c7d",
+          "ledger_sha256": "9a4c3f2664b38c76ff3f69971bb97e117b0b2df70512b0e8d871bdcf2ada8c7d",
+          "same_as_recorded_feature_body": true,
+          "ledger_feature_remote_locator": {
+            "type": "git_blob",
+            "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+            "path": "crates/ptds-desktop/src/commands/medical_adoption.rs",
+            "git_blob": "c10d5f465b6afaab9a88607c5b35e74af560e6d7"
+          },
+          "historical_sha256": null,
+          "historical_body_status": "NO_HISTORICAL_DIGEST_IN_EXPORT",
+          "historical_locator": null,
+          "delta_vs_this_historical_body": "NO_HISTORICAL_DIGEST"
+        }
+      ],
+      "manifest": null,
+      "manifest_remote_locator": null,
+      "manifest_member_scope_local82": {
+        "state": "NO_BOUND_FREEZE_MANIFEST",
+        "listed": null,
+        "same_at_current_path": null,
+        "exact_in_named_paths": null,
+        "unlocated_in_named_paths": null
+      },
+      "original_scenario": "26模块来源映射、只读术语展示和人工批准界限。",
+      "verification_as_recorded": "术语规范化与契约的 36 项合成用例通过；全 26 模块复核与专业批准仍分别登记。",
+      "indexed_local_facts": [
+        {
+          "path": "r04-product-cloud-20261201-r01/terminology-exit-r03/evidence/VERIFICATION.json",
+          "sha256": "fd461b1ebd20cef857d22be94ec586b673d867a3f01da97e858e026c8fb75d1d"
+        },
+        {
+          "path": "r04-product-cloud-20261201-r01/terminology-exit-r03/evidence/CLOSE.json",
+          "sha256": "799b1ca36729d6f2aa43c3d00f95b2bf47d0acbdaaa390eb137d0b105f1b2675"
+        }
+      ],
+      "specific_evidence": [
+        {
+          "file": "AUDITOR_D23_30017_MAC_DEVICE_TERMINOLOGY_REVIEW.json",
+          "sha256": "a5255608a0d16b586be3b145098789a56572fc285719f5d0d6d08a7007174817"
+        },
+        {
+          "file": "RUST_D23_30017_MAC_DEVICE_TERMINOLOGY_REGRESSION.json",
+          "sha256": "9cf265f7b66f88740193be4f5dabe839396d8dfacfa581cf8f9e09b00915c95b"
+        }
+      ],
+      "consumers": "CW01 current source; Local Mac for signed/platform verification; historical replay uses named source and receipts",
+      "release_condition": "Ops must map actual remaining readers and recovery source; Auditor determines the exact asset scope",
+      "owner": "Local Rust (version/release), CW01 (cloud readers), Operations (physical owner), original Auditor (independent verdict)",
+      "required_recovery_inputs": {
+        "historical": [
+          "original role version/decision anchor",
+          "r04-product-cloud-20261201-r01/terminology-exit-r03/evidence/VERIFICATION.json",
+          "r04-product-cloud-20261201-r01/terminology-exit-r03/evidence/CLOSE.json"
+        ],
+        "reference_version_export": "https://github.com/osszhaoke/PTDS-Rust/blob/c26b2ba54b2c8deb2eb841dfaccf5ac0c8d6699f/cloud-authority/2026-12-05/local-version-release-view.json",
+        "current_source": "6c9c3a3a2c1308838f227267553da109beca9653",
+        "scenario": "26模块来源映射、只读术语展示和人工批准界限。"
+      }
+    }
+  ],
+  "git_delta": {
+    "from": "aab4e4d75cc4ed5fdf6c3332772120f204aab2e2",
+    "from_tree": "00c4deefc52598a75d2bc536f1815132d83fbcd2",
+    "to": "6c9c3a3a2c1308838f227267553da109beca9653",
+    "to_tree": "7cd0b38bbc59a7b49ad68eea21cbea0f903ce0a3",
+    "linux_tested": "e2ed27c7e272e77e5e8c3fc4bed2609ba0c0eb68",
+    "linux_tree": "4382c92e09263cc0f06fd28221ad7b9d5271ff2a",
+    "post_linux_docs": [
+      "AGENTS.md",
+      "README.md",
+      "docs/governance/LEGACY_INHERITANCE.md",
+      "docs/governance/OWNER_CLOUD_AUTHORITY_22H_ADDENDUM_20261205.md",
+      "docs/handoff/CW01-STOCK-ARCHITECTURE.md",
+      "docs/handoff/cloud-recovery.md"
+    ],
+    "category_counts": {
+      "文档与治理": 9,
+      "平台与构建输入": 8,
+      "功能与界面": 10
+    },
+    "commits": [
+      {
+        "commit": "3d50099032f35622196a3f0100fd79d226e984d0",
+        "subject": "Integrate local image OCR as a read-only report preview",
+        "parents": [
+          "aab4e4d75cc4ed5fdf6c3332772120f204aab2e2"
+        ],
+        "first_parent_paths": [
+          "README.md",
+          "THIRD_PARTY_NOTICES.md",
+          "crates/ptds-desktop/build.rs",
+          "crates/ptds-desktop/src/commands.rs",
+          "crates/ptds-desktop/src/commands/ocr_preview.rs",
+          "crates/ptds-desktop/src/commands/report_page.m",
+          "crates/ptds-desktop/src/commands/reports.rs",
+          "crates/ptds-desktop/src/main.rs",
+          "crates/ptds-desktop/src/report_ocr.rs",
+          "crates/ptds-desktop/src/report_ocr_linux.rs",
+          "desktop/src/catalog_common.ts",
+          "desktop/src/experimental_report.ts",
+          "desktop/src/report_view.ts",
+          "desktop/src/sources_ui.ts",
+          "desktop/src/styles.css",
+          "docs/preview-quickstart.md"
+        ],
+        "categories": [
+          "功能与界面",
+          "平台与构建输入",
+          "文档与治理"
+        ],
+        "tree": "cde4c2a04b498a9e7ac74cfd70e07ae8f0edc340"
+      },
+      {
+        "commit": "373c546456a3cad22138e8320d02d4cfdd2383ec",
+        "subject": "Integrate the experimental on-device report OCR preview (#5)",
+        "parents": [
+          "aab4e4d75cc4ed5fdf6c3332772120f204aab2e2",
+          "3d50099032f35622196a3f0100fd79d226e984d0"
+        ],
+        "first_parent_paths": [
+          "README.md",
+          "THIRD_PARTY_NOTICES.md",
+          "crates/ptds-desktop/build.rs",
+          "crates/ptds-desktop/src/commands.rs",
+          "crates/ptds-desktop/src/commands/ocr_preview.rs",
+          "crates/ptds-desktop/src/commands/report_page.m",
+          "crates/ptds-desktop/src/commands/reports.rs",
+          "crates/ptds-desktop/src/main.rs",
+          "crates/ptds-desktop/src/report_ocr.rs",
+          "crates/ptds-desktop/src/report_ocr_linux.rs",
+          "desktop/src/catalog_common.ts",
+          "desktop/src/experimental_report.ts",
+          "desktop/src/report_view.ts",
+          "desktop/src/sources_ui.ts",
+          "desktop/src/styles.css",
+          "docs/preview-quickstart.md"
+        ],
+        "categories": [
+          "功能与界面",
+          "平台与构建输入",
+          "文档与治理"
+        ],
+        "tree": "cde4c2a04b498a9e7ac74cfd70e07ae8f0edc340"
+      },
+      {
+        "commit": "7e3fc92477a52f1ed0ac3bac0456ebb5dccc7ae5",
+        "subject": "Document the signed Mac OCR input and its observed limits",
+        "parents": [
+          "aab4e4d75cc4ed5fdf6c3332772120f204aab2e2"
+        ],
+        "first_parent_paths": [
+          "docs/handoff/experimental-ocr-mac-r02.json"
+        ],
+        "categories": [
+          "平台与构建输入"
+        ],
+        "tree": "1e18d0a6807286413ed5daab2f198b791cc70eae"
+      },
+      {
+        "commit": "06e0807049f42c02659266eb74af4f75b0f1aa8b",
+        "subject": "Verify a relocated warm reference and require the restored Mac work buffer",
+        "parents": [
+          "7e3fc92477a52f1ed0ac3bac0456ebb5dccc7ae5"
+        ],
+        "first_parent_paths": [
+          "tools/build-preview-macos.py"
+        ],
+        "categories": [
+          "平台与构建输入"
+        ],
+        "tree": "d9b2aad2fd1df7141f7ce027058c20cd7b0d7dc4"
+      },
+      {
+        "commit": "ac436b4c07a129de4d40e4460b192517d3821709",
+        "subject": "Integrate the Mac OCR handoff and custodied warm-build inputs (#6)",
+        "parents": [
+          "373c546456a3cad22138e8320d02d4cfdd2383ec",
+          "06e0807049f42c02659266eb74af4f75b0f1aa8b"
+        ],
+        "first_parent_paths": [
+          "docs/handoff/experimental-ocr-mac-r02.json",
+          "tools/build-preview-macos.py"
+        ],
+        "categories": [
+          "平台与构建输入"
+        ],
+        "tree": "32b00ee460d50b809420fbc49ebf551e64650754"
+      },
+      {
+        "commit": "6d20cbbc4675251fa70a070558e437cf3d1b04c5",
+        "subject": "Check native Vision in both signed Mac editions and keep legacy OCR assets separate",
+        "parents": [
+          "06e0807049f42c02659266eb74af4f75b0f1aa8b"
+        ],
+        "first_parent_paths": [
+          "docs/handoff/experimental-ocr-mac-r02.json",
+          "tools/build-preview-macos.py"
+        ],
+        "categories": [
+          "平台与构建输入"
+        ],
+        "tree": "ab58d05e6b2d9845016071170e1399fe1eaeccbd"
+      },
+      {
+        "commit": "aeb546f7052262a96066c65ddcb728e0a9063718",
+        "subject": "Verify system Vision linkage in both signed macOS executables (#7)",
+        "parents": [
+          "ac436b4c07a129de4d40e4460b192517d3821709",
+          "6d20cbbc4675251fa70a070558e437cf3d1b04c5"
+        ],
+        "first_parent_paths": [
+          "docs/handoff/experimental-ocr-mac-r02.json",
+          "tools/build-preview-macos.py"
+        ],
+        "categories": [
+          "平台与构建输入"
+        ],
+        "tree": "11f41803a27b882119c1e7e85a7808f71b5adb8e"
+      },
+      {
+        "commit": "ff689e11cea431b3414a3738c6b98454e4cfc03a",
+        "subject": "Fix native desktop compile guards on Linux",
+        "parents": [
+          "aeb546f7052262a96066c65ddcb728e0a9063718"
+        ],
+        "first_parent_paths": [
+          "crates/ptds-desktop/src/commands.rs",
+          "crates/ptds-desktop/src/platform.rs"
+        ],
+        "categories": [
+          "功能与界面",
+          "平台与构建输入"
+        ],
+        "tree": "2fba99ba1ac5741676c17ff90b16ec712809eeb6"
+      },
+      {
+        "commit": "c1df2baf9dbbe8dba489c3c95b4b45f103b75474",
+        "subject": "Fix the native desktop platform guards on Linux (#8)",
+        "parents": [
+          "aeb546f7052262a96066c65ddcb728e0a9063718",
+          "ff689e11cea431b3414a3738c6b98454e4cfc03a"
+        ],
+        "first_parent_paths": [
+          "crates/ptds-desktop/src/commands.rs",
+          "crates/ptds-desktop/src/platform.rs"
+        ],
+        "categories": [
+          "功能与界面",
+          "平台与构建输入"
+        ],
+        "tree": "2fba99ba1ac5741676c17ff90b16ec712809eeb6"
+      },
+      {
+        "commit": "c49e155448162112ff195d528ae91814e3b5687b",
+        "subject": "Bind macOS preview packaging to the verified Build30017 release seed",
+        "parents": [
+          "c1df2baf9dbbe8dba489c3c95b4b45f103b75474"
+        ],
+        "first_parent_paths": [
+          "docs/handoff/mac-seed-30017-members.json",
+          "docs/handoff/mac-seed-30017.md",
+          "tools/build-preview-macos-30017.py"
+        ],
+        "categories": [
+          "平台与构建输入",
+          "文档与治理"
+        ],
+        "tree": "4382c92e09263cc0f06fd28221ad7b9d5271ff2a"
+      },
+      {
+        "commit": "e2ed27c7e272e77e5e8c3fc4bed2609ba0c0eb68",
+        "subject": "Merge pull request #9 from osszhaoke/codex/local-30017-managed-seed-r01",
+        "parents": [
+          "c1df2baf9dbbe8dba489c3c95b4b45f103b75474",
+          "c49e155448162112ff195d528ae91814e3b5687b"
+        ],
+        "first_parent_paths": [
+          "docs/handoff/mac-seed-30017-members.json",
+          "docs/handoff/mac-seed-30017.md",
+          "tools/build-preview-macos-30017.py"
+        ],
+        "categories": [
+          "平台与构建输入",
+          "文档与治理"
+        ],
+        "tree": "4382c92e09263cc0f06fd28221ad7b9d5271ff2a"
+      },
+      {
+        "commit": "37db5ecc2b3ff83de55859204bcbe7fdb9ffc3f8",
+        "subject": "Publish the governed cloud entry, recovery inputs and historical routes",
+        "parents": [
+          "e2ed27c7e272e77e5e8c3fc4bed2609ba0c0eb68"
+        ],
+        "first_parent_paths": [
+          "AGENTS.md",
+          "README.md",
+          "docs/governance/LEGACY_INHERITANCE.md",
+          "docs/governance/OWNER_CLOUD_AUTHORITY_22H_ADDENDUM_20261205.md",
+          "docs/handoff/CW01-STOCK-ARCHITECTURE.md",
+          "docs/handoff/cloud-recovery.md"
+        ],
+        "categories": [
+          "文档与治理"
+        ],
+        "tree": "0a3be314b05a5fc7d2bef9933734cd9d73996303"
+      },
+      {
+        "commit": "45223c46fa20f741ce7f6f9c923289ceade73f7c",
+        "subject": "Bind each historical source export to its own recovery index",
+        "parents": [
+          "37db5ecc2b3ff83de55859204bcbe7fdb9ffc3f8"
+        ],
+        "first_parent_paths": [
+          "docs/handoff/cloud-recovery.md"
+        ],
+        "categories": [
+          "文档与治理"
+        ],
+        "tree": "7cd0b38bbc59a7b49ad68eea21cbea0f903ce0a3"
+      },
+      {
+        "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+        "subject": "Merge pull request #10 from osszhaoke/codex/cw01-r04-cloud-authority-20261205",
+        "parents": [
+          "e2ed27c7e272e77e5e8c3fc4bed2609ba0c0eb68",
+          "45223c46fa20f741ce7f6f9c923289ceade73f7c"
+        ],
+        "first_parent_paths": [
+          "AGENTS.md",
+          "README.md",
+          "docs/governance/LEGACY_INHERITANCE.md",
+          "docs/governance/OWNER_CLOUD_AUTHORITY_22H_ADDENDUM_20261205.md",
+          "docs/handoff/CW01-STOCK-ARCHITECTURE.md",
+          "docs/handoff/cloud-recovery.md"
+        ],
+        "categories": [
+          "文档与治理"
+        ],
+        "tree": "7cd0b38bbc59a7b49ad68eea21cbea0f903ce0a3"
+      }
+    ],
+    "net_paths": [
+      {
+        "path": "AGENTS.md",
+        "category": "文档与治理",
+        "change": "modified",
+        "before_blob": "4096bf1134ff4e45662c247c7b50c03853d98876",
+        "after_blob": "cf95dc1177044ffd006d611963ac7b65209f3255",
+        "after_sha256": "4c4eea9ae4c1b1449890fd7406b1f25722c4d3e4b638767a7840b10a06c21ac5",
+        "same_at_linux_tested_commit": false,
+        "body": "https://github.com/osszhaoke/PTDS-Rust/blob/6c9c3a3a2c1308838f227267553da109beca9653/AGENTS.md",
+        "verification_scope": "导航或治理正文已核。Directory 对两份历史清单及已具名入口有单独回读。",
+        "evidence": [
+          "directory_navigation"
+        ]
+      },
+      {
+        "path": "README.md",
+        "category": "文档与治理",
+        "change": "modified",
+        "before_blob": "fb43dac7b85b4be2e92267c350cd9491acbd55e0",
+        "after_blob": "3f84f5de554d6b9723e92dcea2f0b36859c19032",
+        "after_sha256": "0bff238f37274d2e9d9819a40a8b5a45c1d23e73fba2af60cde56a7c02959f01",
+        "same_at_linux_tested_commit": false,
+        "body": "https://github.com/osszhaoke/PTDS-Rust/blob/6c9c3a3a2c1308838f227267553da109beca9653/README.md",
+        "verification_scope": "导航或治理正文已核。Directory 对两份历史清单及已具名入口有单独回读。",
+        "evidence": [
+          "directory_navigation"
+        ]
+      },
+      {
+        "path": "THIRD_PARTY_NOTICES.md",
+        "category": "文档与治理",
+        "change": "modified",
+        "before_blob": "572586db9b01a3ffab7171996ff0aabb00712912",
+        "after_blob": "e482b192651df369035982767a02e0f44acb1595",
+        "after_sha256": "0cca6a93f2935874c5a5c73a1a9b27ca6eda50438ac0d13497b2b752d994a4bc",
+        "same_at_linux_tested_commit": true,
+        "body": "https://github.com/osszhaoke/PTDS-Rust/blob/6c9c3a3a2c1308838f227267553da109beca9653/THIRD_PARTY_NOTICES.md",
+        "verification_scope": "已核文档正文与前版差量。许可索引和操作说明分别保留原权利及平台执行边界。",
+        "evidence": [
+          "recovery_recipe"
+        ]
+      },
+      {
+        "path": "crates/ptds-desktop/build.rs",
+        "category": "平台与构建输入",
+        "change": "modified",
+        "before_blob": "a3e55ca9c25a15d47a47a59c1d41f589cbe80d35",
+        "after_blob": "0cfbcf9abda594857ca27ddff6d6a4eb2cb828a5",
+        "after_sha256": "18b493a5296d5a65c839a8b4c548273163698472f1a8b3d4163bffa9cbd35118",
+        "same_at_linux_tested_commit": true,
+        "body": "https://github.com/osszhaoke/PTDS-Rust/blob/6c9c3a3a2c1308838f227267553da109beca9653/crates/ptds-desktop/build.rs",
+        "verification_scope": "已核源码差量。c1df Linux 桌面构建、工程预览和原用例按记录覆盖；没有该路径全部功能、普通版 GUI 或 Mac 平台的单项通过。",
+        "evidence": [
+          "ocr_native_linux",
+          "ocr_chromium"
+        ]
+      },
+      {
+        "path": "crates/ptds-desktop/src/commands.rs",
+        "category": "功能与界面",
+        "change": "modified",
+        "before_blob": "9e26ccac1c16a3953de2bee5cf461368651e42a1",
+        "after_blob": "cf6b01ad471d6cbeb1ba71db382db112248e1432",
+        "after_sha256": "0222264ce65688904816b62b03b29ac703e72ce0b41cb7c8d27c20573a666458",
+        "same_at_linux_tested_commit": true,
+        "body": "https://github.com/osszhaoke/PTDS-Rust/blob/6c9c3a3a2c1308838f227267553da109beca9653/crates/ptds-desktop/src/commands.rs",
+        "verification_scope": "已核源码差量。c1df Linux 桌面构建、工程预览和原用例按记录覆盖；没有该路径全部功能、普通版 GUI 或 Mac 平台的单项通过。",
+        "evidence": [
+          "ocr_native_linux",
+          "ocr_chromium"
+        ]
+      },
+      {
+        "path": "crates/ptds-desktop/src/commands/ocr_preview.rs",
+        "category": "功能与界面",
+        "change": "added",
+        "before_blob": null,
+        "after_blob": "2aa9ed899769809293928e26260247e86bbc5a20",
+        "after_sha256": "b362f0da561e96fc4d2ada7e972bbe6ee5a1daf04bd4abe4d1270bd0c478898e",
+        "same_at_linux_tested_commit": true,
+        "body": "https://github.com/osszhaoke/PTDS-Rust/blob/6c9c3a3a2c1308838f227267553da109beca9653/crates/ptds-desktop/src/commands/ocr_preview.rs",
+        "verification_scope": "旧 aeb 工程链和 c1df Linux 工程版原生窗口覆盖实际像素、空页与预览。普通版提交图像 0/3，工程版 3/3，Store 新写 0；新签 Mac 未验。",
+        "evidence": [
+          "ocr_chromium",
+          "ocr_native_linux"
+        ]
+      },
+      {
+        "path": "crates/ptds-desktop/src/commands/report_page.m",
+        "category": "平台与构建输入",
+        "change": "modified",
+        "before_blob": "84e7c5e528bc9a2538eb4237dbd89b6b30df40ff",
+        "after_blob": "a7c52af93d2ddf928586049f51d891ea5d9ad0ab",
+        "after_sha256": "872a34ad07375dd4afc930311544c5ec1115ccb87918a2f059617cc0d2d5fb90",
+        "same_at_linux_tested_commit": true,
+        "body": "https://github.com/osszhaoke/PTDS-Rust/blob/6c9c3a3a2c1308838f227267553da109beca9653/crates/ptds-desktop/src/commands/report_page.m",
+        "verification_scope": "Mac Vision 源码可取。此桥的新 arm64 签名包、首次打开和像素结果待平台执行。",
+        "evidence": [
+          "ocr_native_linux",
+          "original_linux_and_seed_audit"
+        ]
+      },
+      {
+        "path": "crates/ptds-desktop/src/commands/reports.rs",
+        "category": "功能与界面",
+        "change": "modified",
+        "before_blob": "a31e8cd548c7138591eddd53911c3b8b5b7b62ad",
+        "after_blob": "14727bc7e6a04f774bad23302288f85351cc1756",
+        "after_sha256": "ce041b6fdb4f902d2e5563263cbb63e9f5177f83e51de3c65463247ef7fe7fe8",
+        "same_at_linux_tested_commit": true,
+        "body": "https://github.com/osszhaoke/PTDS-Rust/blob/6c9c3a3a2c1308838f227267553da109beca9653/crates/ptds-desktop/src/commands/reports.rs",
+        "verification_scope": "已核源码差量。c1df Linux 桌面构建、工程预览和原用例按记录覆盖；没有该路径全部功能、普通版 GUI 或 Mac 平台的单项通过。",
+        "evidence": [
+          "ocr_native_linux",
+          "ocr_chromium"
+        ]
+      },
+      {
+        "path": "crates/ptds-desktop/src/main.rs",
+        "category": "功能与界面",
+        "change": "modified",
+        "before_blob": "ae0736ca3b13e03066ca92e014da9b6164bd6185",
+        "after_blob": "decac6f99ef3382b633536faf8aab39f4fb191b2",
+        "after_sha256": "df404de93a4e9976bcd3a45b76cba0727cd17af3214c9e1f1ffbc9500a874a73",
+        "same_at_linux_tested_commit": true,
+        "body": "https://github.com/osszhaoke/PTDS-Rust/blob/6c9c3a3a2c1308838f227267553da109beca9653/crates/ptds-desktop/src/main.rs",
+        "verification_scope": "已核源码差量。c1df Linux 桌面构建、工程预览和原用例按记录覆盖；没有该路径全部功能、普通版 GUI 或 Mac 平台的单项通过。",
+        "evidence": [
+          "ocr_native_linux",
+          "ocr_chromium"
+        ]
+      },
+      {
+        "path": "crates/ptds-desktop/src/platform.rs",
+        "category": "平台与构建输入",
+        "change": "modified",
+        "before_blob": "52c37a56f4fded42b73a3acac6af727908f83531",
+        "after_blob": "8ef3ccad40013710d43f01a9574afe302cdcaf6b",
+        "after_sha256": "5b931d265eb3eb6100d427b319fa6280e8bf07cd81a816704de633f2183143dd",
+        "same_at_linux_tested_commit": true,
+        "body": "https://github.com/osszhaoke/PTDS-Rust/blob/6c9c3a3a2c1308838f227267553da109beca9653/crates/ptds-desktop/src/platform.rs",
+        "verification_scope": "已核源码差量。c1df Linux 桌面构建、工程预览和原用例按记录覆盖；没有该路径全部功能、普通版 GUI 或 Mac 平台的单项通过。",
+        "evidence": [
+          "ocr_native_linux",
+          "ocr_chromium"
+        ]
+      },
+      {
+        "path": "crates/ptds-desktop/src/report_ocr.rs",
+        "category": "功能与界面",
+        "change": "added",
+        "before_blob": null,
+        "after_blob": "a18671305ac103bcbfdfb50f5424500705db13b6",
+        "after_sha256": "7d78e4b93868d8550fa76fbff7e9c618e589cec74dac5d06f27bc7be7d0076fc",
+        "same_at_linux_tested_commit": true,
+        "body": "https://github.com/osszhaoke/PTDS-Rust/blob/6c9c3a3a2c1308838f227267553da109beca9653/crates/ptds-desktop/src/report_ocr.rs",
+        "verification_scope": "旧 aeb 工程链和 c1df Linux 工程版原生窗口覆盖实际像素、空页与预览。普通版提交图像 0/3，工程版 3/3，Store 新写 0；新签 Mac 未验。",
+        "evidence": [
+          "ocr_chromium",
+          "ocr_native_linux"
+        ]
+      },
+      {
+        "path": "crates/ptds-desktop/src/report_ocr_linux.rs",
+        "category": "平台与构建输入",
+        "change": "added",
+        "before_blob": null,
+        "after_blob": "1e1f3edd9248a38336854b767ce32aa7f72a6390",
+        "after_sha256": "441b398c919c5e6107c8da6a0915aad30cde40643edb94d7e90b7c83e92b5895",
+        "same_at_linux_tested_commit": true,
+        "body": "https://github.com/osszhaoke/PTDS-Rust/blob/6c9c3a3a2c1308838f227267553da109beca9653/crates/ptds-desktop/src/report_ocr_linux.rs",
+        "verification_scope": "旧 aeb 工程链和 c1df Linux 工程版原生窗口覆盖实际像素、空页与预览。普通版提交图像 0/3，工程版 3/3，Store 新写 0；新签 Mac 未验。",
+        "evidence": [
+          "ocr_chromium",
+          "ocr_native_linux"
+        ]
+      },
+      {
+        "path": "desktop/src/catalog_common.ts",
+        "category": "功能与界面",
+        "change": "modified",
+        "before_blob": "909e4f6841e6b0523781fdeef2b451c57b079faa",
+        "after_blob": "f30e3f624810c8e13e7081a434ffc36807c78680",
+        "after_sha256": "73ddc02dc829b02de85eecf3e598dc85bbf4bd07372d633a6012420d9276276c",
+        "same_at_linux_tested_commit": true,
+        "body": "https://github.com/osszhaoke/PTDS-Rust/blob/6c9c3a3a2c1308838f227267553da109beca9653/desktop/src/catalog_common.ts",
+        "verification_scope": "已核源码差量。c1df Linux 桌面构建、工程预览和原用例按记录覆盖；没有该路径全部功能、普通版 GUI 或 Mac 平台的单项通过。",
+        "evidence": [
+          "ocr_native_linux",
+          "ocr_chromium"
+        ]
+      },
+      {
+        "path": "desktop/src/experimental_report.ts",
+        "category": "功能与界面",
+        "change": "added",
+        "before_blob": null,
+        "after_blob": "17739c1b4ff4c0f072daf80f231784c5926f08f0",
+        "after_sha256": "03f406d8e2ff560c7684d1b12d4c3e3760e1acb5641b60ba07c080c18532fafd",
+        "same_at_linux_tested_commit": true,
+        "body": "https://github.com/osszhaoke/PTDS-Rust/blob/6c9c3a3a2c1308838f227267553da109beca9653/desktop/src/experimental_report.ts",
+        "verification_scope": "旧 aeb 工程链和 c1df Linux 工程版原生窗口覆盖实际像素、空页与预览。普通版提交图像 0/3，工程版 3/3，Store 新写 0；新签 Mac 未验。",
+        "evidence": [
+          "ocr_chromium",
+          "ocr_native_linux"
+        ]
+      },
+      {
+        "path": "desktop/src/report_view.ts",
+        "category": "功能与界面",
+        "change": "modified",
+        "before_blob": "e27d80580a5b43fb9a0b5639da1c6bb8da461a08",
+        "after_blob": "2229225d835e7f2562debb672dfb052800047d22",
+        "after_sha256": "716ffc153f2001d6fe7f49582650779ecd6df50a93fc7d12dc4dfeeae99318ca",
+        "same_at_linux_tested_commit": true,
+        "body": "https://github.com/osszhaoke/PTDS-Rust/blob/6c9c3a3a2c1308838f227267553da109beca9653/desktop/src/report_view.ts",
+        "verification_scope": "已核源码差量。c1df Linux 桌面构建、工程预览和原用例按记录覆盖；没有该路径全部功能、普通版 GUI 或 Mac 平台的单项通过。",
+        "evidence": [
+          "ocr_native_linux",
+          "ocr_chromium"
+        ]
+      },
+      {
+        "path": "desktop/src/sources_ui.ts",
+        "category": "功能与界面",
+        "change": "modified",
+        "before_blob": "13229aeb2eca80c036e4a647cb89fbf3360993f2",
+        "after_blob": "d3c0104fcd51b555079d14d35bac4b73407db2f5",
+        "after_sha256": "7aab305eb72fbaeed0071144b3746fdd603772c05f5f9d245137e520772c9ddf",
+        "same_at_linux_tested_commit": true,
+        "body": "https://github.com/osszhaoke/PTDS-Rust/blob/6c9c3a3a2c1308838f227267553da109beca9653/desktop/src/sources_ui.ts",
+        "verification_scope": "已核源码差量。c1df Linux 桌面构建、工程预览和原用例按记录覆盖；没有该路径全部功能、普通版 GUI 或 Mac 平台的单项通过。",
+        "evidence": [
+          "ocr_native_linux",
+          "ocr_chromium"
+        ]
+      },
+      {
+        "path": "desktop/src/styles.css",
+        "category": "功能与界面",
+        "change": "modified",
+        "before_blob": "f80d948fa125f988e4ff79b9b7f78b8ed76a391b",
+        "after_blob": "86b999912eb0f0861c75f861e5fa1e1615e99db2",
+        "after_sha256": "186d129702290baa63e85f7e9d9b93d17e5cabdcf779b6f8a306264fac4e5a9c",
+        "same_at_linux_tested_commit": true,
+        "body": "https://github.com/osszhaoke/PTDS-Rust/blob/6c9c3a3a2c1308838f227267553da109beca9653/desktop/src/styles.css",
+        "verification_scope": "已核源码差量。c1df Linux 桌面构建、工程预览和原用例按记录覆盖；没有该路径全部功能、普通版 GUI 或 Mac 平台的单项通过。",
+        "evidence": [
+          "ocr_native_linux",
+          "ocr_chromium"
+        ]
+      },
+      {
+        "path": "docs/governance/LEGACY_INHERITANCE.md",
+        "category": "文档与治理",
+        "change": "modified",
+        "before_blob": "a787565208172e43128322ba0c693ede69b5a058",
+        "after_blob": "1ee5d2f3306c9c2959782c819ca2cd67b199968e",
+        "after_sha256": "6518c4683002511e8802dbd58fd611cd9f542d198d33af68c4b7c0de549a78b2",
+        "same_at_linux_tested_commit": false,
+        "body": "https://github.com/osszhaoke/PTDS-Rust/blob/6c9c3a3a2c1308838f227267553da109beca9653/docs/governance/LEGACY_INHERITANCE.md",
+        "verification_scope": "导航或治理正文已核。Directory 对两份历史清单及已具名入口有单独回读。",
+        "evidence": [
+          "directory_navigation"
+        ]
+      },
+      {
+        "path": "docs/governance/OWNER_CLOUD_AUTHORITY_22H_ADDENDUM_20261205.md",
+        "category": "文档与治理",
+        "change": "added",
+        "before_blob": null,
+        "after_blob": "c16976129fe47f2e8ac761c514d0509d15cbcdc1",
+        "after_sha256": "ec6336e257660f5b28f270f5c5b9b3c8c9d3029d98e4f20cce6410f3d2dec00a",
+        "same_at_linux_tested_commit": false,
+        "body": "https://github.com/osszhaoke/PTDS-Rust/blob/6c9c3a3a2c1308838f227267553da109beca9653/docs/governance/OWNER_CLOUD_AUTHORITY_22H_ADDENDUM_20261205.md",
+        "verification_scope": "导航或治理正文已核。Directory 对两份历史清单及已具名入口有单独回读。",
+        "evidence": [
+          "directory_navigation"
+        ]
+      },
+      {
+        "path": "docs/handoff/CW01-STOCK-ARCHITECTURE.md",
+        "category": "文档与治理",
+        "change": "added",
+        "before_blob": null,
+        "after_blob": "9225d1aa06bbbdadf61333df9d64f30d6f370cd9",
+        "after_sha256": "09b34bc18210f586d86d65f094eda29c7385e6b22cb40d3030e8f3e7eb94f11a",
+        "same_at_linux_tested_commit": false,
+        "body": "https://github.com/osszhaoke/PTDS-Rust/blob/6c9c3a3a2c1308838f227267553da109beca9653/docs/handoff/CW01-STOCK-ARCHITECTURE.md",
+        "verification_scope": "导航或治理正文已核。Directory 对两份历史清单及已具名入口有单独回读。",
+        "evidence": [
+          "directory_navigation"
+        ]
+      },
+      {
+        "path": "docs/handoff/cloud-recovery.md",
+        "category": "文档与治理",
+        "change": "added",
+        "before_blob": null,
+        "after_blob": "9c09fca7bb06490f27ca9e74ad5b980cdbd46789",
+        "after_sha256": "448f1642a90c159f850ff5711f0214949f0c828f9dcb0f6c680b07cfd028306a",
+        "same_at_linux_tested_commit": false,
+        "body": "https://github.com/osszhaoke/PTDS-Rust/blob/6c9c3a3a2c1308838f227267553da109beca9653/docs/handoff/cloud-recovery.md",
+        "verification_scope": "导航或治理正文已核。Directory 对两份历史清单及已具名入口有单独回读。",
+        "evidence": [
+          "directory_navigation"
+        ]
+      },
+      {
+        "path": "docs/handoff/experimental-ocr-mac-r02.json",
+        "category": "平台与构建输入",
+        "change": "added",
+        "before_blob": null,
+        "after_blob": "85c918521e234bcdf00053b7fd536bc89b4e1562",
+        "after_sha256": "500975f5e54660fc4fc7b9f5ccc025191c42f2a7eb21d83ee0e1f895a8c10185",
+        "same_at_linux_tested_commit": true,
+        "body": "https://github.com/osszhaoke/PTDS-Rust/blob/6c9c3a3a2c1308838f227267553da109beca9653/docs/handoff/experimental-ocr-mac-r02.json",
+        "verification_scope": "已核打包契约、30017 源包及两件冷种子。新 warm 引用及签名整包仍待 Mac。",
+        "evidence": [
+          "mac_seed_bytes",
+          "original_linux_and_seed_audit",
+          "recovery_recipe"
+        ]
+      },
+      {
+        "path": "docs/handoff/mac-seed-30017-members.json",
+        "category": "平台与构建输入",
+        "change": "added",
+        "before_blob": null,
+        "after_blob": "f4efd4d8790026b55d03d351f2e605306d521233",
+        "after_sha256": "f9243751139a044bb40f235b4c670616bd8a626f7b994afd6c5c790ce8a44e40",
+        "same_at_linux_tested_commit": true,
+        "body": "https://github.com/osszhaoke/PTDS-Rust/blob/6c9c3a3a2c1308838f227267553da109beca9653/docs/handoff/mac-seed-30017-members.json",
+        "verification_scope": "已核打包契约、30017 源包及两件冷种子。新 warm 引用及签名整包仍待 Mac。",
+        "evidence": [
+          "mac_seed_bytes",
+          "original_linux_and_seed_audit",
+          "recovery_recipe"
+        ]
+      },
+      {
+        "path": "docs/handoff/mac-seed-30017.md",
+        "category": "文档与治理",
+        "change": "added",
+        "before_blob": null,
+        "after_blob": "af451d8e4dcb2832943ed70f88bd0deec1744cb2",
+        "after_sha256": "4ad70f22f8c510bbae1a37a246d41faa4b96851fc519468b5646c7affc68d7f2",
+        "same_at_linux_tested_commit": true,
+        "body": "https://github.com/osszhaoke/PTDS-Rust/blob/6c9c3a3a2c1308838f227267553da109beca9653/docs/handoff/mac-seed-30017.md",
+        "verification_scope": "已核打包契约、30017 源包及两件冷种子。新 warm 引用及签名整包仍待 Mac。",
+        "evidence": [
+          "mac_seed_bytes",
+          "original_linux_and_seed_audit",
+          "recovery_recipe"
+        ]
+      },
+      {
+        "path": "docs/preview-quickstart.md",
+        "category": "文档与治理",
+        "change": "modified",
+        "before_blob": "25cf1dea98001a606e57252ea136e68cf013f657",
+        "after_blob": "21d043423c5cc9753ea30cdb668d45b389d87b27",
+        "after_sha256": "36f7787bfa23fd5b35a7eec0f730950cd5f0677b10545821a9ec44b4ca63b007",
+        "same_at_linux_tested_commit": true,
+        "body": "https://github.com/osszhaoke/PTDS-Rust/blob/6c9c3a3a2c1308838f227267553da109beca9653/docs/preview-quickstart.md",
+        "verification_scope": "已核文档正文与前版差量。许可索引和操作说明分别保留原权利及平台执行边界。",
+        "evidence": [
+          "recovery_recipe"
+        ]
+      },
+      {
+        "path": "tools/build-preview-macos-30017.py",
+        "category": "平台与构建输入",
+        "change": "added",
+        "before_blob": null,
+        "after_blob": "1db6244f6aa244e3b9e3b07a671b63d3159098d8",
+        "after_sha256": "227d09c84fa2f37f4a875fe42649ee90066b315ed62734b9113364af7b3ea86c",
+        "same_at_linux_tested_commit": true,
+        "body": "https://github.com/osszhaoke/PTDS-Rust/blob/6c9c3a3a2c1308838f227267553da109beca9653/tools/build-preview-macos-30017.py",
+        "verification_scope": "已核打包契约、30017 源包及两件冷种子。新 warm 引用及签名整包仍待 Mac。",
+        "evidence": [
+          "mac_seed_bytes",
+          "original_linux_and_seed_audit",
+          "recovery_recipe"
+        ]
+      },
+      {
+        "path": "tools/build-preview-macos.py",
+        "category": "平台与构建输入",
+        "change": "modified",
+        "before_blob": "05016446e9b1f64792edb7a697113bc7c3c5df63",
+        "after_blob": "3a640365271dc8d12a8bea780980d634697a4daa",
+        "after_sha256": "f9b267633c5ae2e605b590eea698d8fbad1688f3cca803d27bac9c49be25352d",
+        "same_at_linux_tested_commit": true,
+        "body": "https://github.com/osszhaoke/PTDS-Rust/blob/6c9c3a3a2c1308838f227267553da109beca9653/tools/build-preview-macos.py",
+        "verification_scope": "已核打包契约、30017 源包及两件冷种子。新 warm 引用及签名整包仍待 Mac。",
+        "evidence": [
+          "mac_seed_bytes",
+          "original_linux_and_seed_audit",
+          "recovery_recipe"
+        ]
+      }
+    ]
+  },
+  "evidence": {
+    "local_version_release": {
+      "commit": "c26b2ba54b2c8deb2eb841dfaccf5ac0c8d6699f",
+      "path": "cloud-authority/2026-12-05/local-version-release-view.json",
+      "git_blob": "152b2e73e5da84cb8b9cbdac0cbe2a7a30318ddf",
+      "sha256": "98497ba88129442a223771cda95081b7c3ac153e89e4ef369463d95af9910aae",
+      "url": "https://github.com/osszhaoke/PTDS-Rust/blob/c26b2ba54b2c8deb2eb841dfaccf5ac0c8d6699f/cloud-authority/2026-12-05/local-version-release-view.json"
+    },
+    "linux_22_w1": {
+      "commit": "b76f42909f827bdb1026bec331890e9796bb177d",
+      "path": "cloud-authority/2026-12-05/commands.json",
+      "git_blob": "9dac26c238bba675f25e33b8f047a560d2666b5c",
+      "sha256": "39a8635339af13f7a2a582b070b5be0c4017afd1be4a9f0341d1be192c938c85",
+      "url": "https://github.com/osszhaoke/PTDS-Rust/blob/b76f42909f827bdb1026bec331890e9796bb177d/cloud-authority/2026-12-05/commands.json"
+    },
+    "linux_cold": {
+      "commit": "b76f42909f827bdb1026bec331890e9796bb177d",
+      "path": "cloud-authority/2026-12-05/index.json",
+      "git_blob": "9d73dd5bd172704c7441a0fece433e5a23c341e6",
+      "sha256": "8a95563d9cf28663149e771e6683ab88471834da983fb816131d50c598774c05",
+      "url": "https://github.com/osszhaoke/PTDS-Rust/blob/b76f42909f827bdb1026bec331890e9796bb177d/cloud-authority/2026-12-05/index.json"
+    },
+    "linux_wrong_key": {
+      "commit": "b76f42909f827bdb1026bec331890e9796bb177d",
+      "path": "cloud-authority/2026-12-05/isolated-restore.log",
+      "git_blob": "5a8cce9d2af22a87fb055e63a7ca26f67f3d56e9",
+      "sha256": "c506141b91dd26770c496cfa2ed0f5962c93f8f3e7c7841a8a6b6e5bb24d82a1",
+      "url": "https://github.com/osszhaoke/PTDS-Rust/blob/b76f42909f827bdb1026bec331890e9796bb177d/cloud-authority/2026-12-05/isolated-restore.log"
+    },
+    "original_linux_and_seed_audit": {
+      "commit": "695fe15221784322bf14ad9794f879b0780d753b",
+      "path": "cloud-authority/2026-12-05/handoff-after-pr9.json",
+      "git_blob": "b16bca02d2c231ef7b359f2ea65dec48d082575f",
+      "sha256": "b84ce6b3421802dcf0f1a7fa9c29d81af3a88a9a110b009b7f5d40f3af5da73c",
+      "url": "https://github.com/osszhaoke/PTDS-Rust/blob/695fe15221784322bf14ad9794f879b0780d753b/cloud-authority/2026-12-05/handoff-after-pr9.json"
+    },
+    "directory_navigation": {
+      "commit": "49cf301a4ff78ed9a004af08ca3e6f2ee5fa24f4",
+      "path": "cloud-authority/2026-12-05/directory-merged-navigation.json",
+      "git_blob": "abda8050a0b6d3f922db8c6e624deef6b1ba1cca",
+      "sha256": "863be2acefb85b05261a8735055ab7f77953881c5b03cdf4acd9564f44ca6f68",
+      "url": "https://github.com/osszhaoke/PTDS-Rust/blob/49cf301a4ff78ed9a004af08ca3e6f2ee5fa24f4/cloud-authority/2026-12-05/directory-merged-navigation.json"
+    },
+    "historical_ocr_archive": {
+      "commit": "bb2e00e12f3c30a1422982ab02f18673af7624fe",
+      "path": "cloud-authority/2026-12-05/index.json",
+      "git_blob": "7ef8c54b12ae193a82bd091e35c1c4f17bf1fe5e",
+      "sha256": "1a3b6aef32caaee98fab1b0009f5ffe02f3c8bd19ebf2d1dfbb851571d3add61",
+      "url": "https://github.com/osszhaoke/PTDS-Rust/blob/bb2e00e12f3c30a1422982ab02f18673af7624fe/cloud-authority/2026-12-05/index.json"
+    },
+    "ocr_chromium": {
+      "commit": "ee211b91a93052c9ebfe6bad124290a07ac27625",
+      "path": "engineering/ocr/aeb546f70522/index.json",
+      "git_blob": "784f4bdd36cec3f0695613eae1656eb6a3526196",
+      "sha256": "2c503a4df75bbf258d15057e7c6895d8c5c98496502aa0b8370e6cee873e0eb7",
+      "url": "https://github.com/osszhaoke/PTDS-Rust/blob/ee211b91a93052c9ebfe6bad124290a07ac27625/engineering/ocr/aeb546f70522/index.json"
+    },
+    "ocr_native_linux": {
+      "commit": "a313bce3265dc07c8edc4e274972480dfc22d540",
+      "path": "engineering/ocr/c1df2baf9dbb/index.json",
+      "git_blob": "2b3d028f3f2d151a1e186b22d71416e5b7a9c11a",
+      "sha256": "cf537ecaf775370cf7cbc15147ca2887aa4dc3856c61ba702156cc76401b1113",
+      "url": "https://github.com/osszhaoke/PTDS-Rust/blob/a313bce3265dc07c8edc4e274972480dfc22d540/engineering/ocr/c1df2baf9dbb/index.json"
+    },
+    "mac_seed_bytes": {
+      "commit": "b76f42909f827bdb1026bec331890e9796bb177d",
+      "path": "cloud-authority/2026-12-05/mac-members.json",
+      "git_blob": "706bccdfe5bfafe4ac5d5b801f84cf66e2476be6",
+      "sha256": "6d485b26faa747752094e0ff048e458f08a0feee929338db33e2778e220c4917",
+      "url": "https://github.com/osszhaoke/PTDS-Rust/blob/b76f42909f827bdb1026bec331890e9796bb177d/cloud-authority/2026-12-05/mac-members.json"
+    },
+    "mac_release_bytes": {
+      "commit": "b76f42909f827bdb1026bec331890e9796bb177d",
+      "path": "cloud-authority/2026-12-05/release-asset.json",
+      "git_blob": "092c7fba18f8c59bffcc89c9f07a9ea93345f456",
+      "sha256": "155c61556378b27ac20c3fdd20feb6e86403d2716aa5369a7315047a135b2a7b",
+      "url": "https://github.com/osszhaoke/PTDS-Rust/blob/b76f42909f827bdb1026bec331890e9796bb177d/cloud-authority/2026-12-05/release-asset.json"
+    },
+    "cargo_registry": {
+      "commit": "b76f42909f827bdb1026bec331890e9796bb177d",
+      "path": "cloud-authority/2026-12-05/core-registry.json",
+      "git_blob": "49ee5edb32438a2fac04f063911643379a620408",
+      "sha256": "45e44c269dd852086fcc026121b37ce8e0c8f4bad664cad70c04eb9ad7445b90",
+      "url": "https://github.com/osszhaoke/PTDS-Rust/blob/b76f42909f827bdb1026bec331890e9796bb177d/cloud-authority/2026-12-05/core-registry.json"
+    },
+    "public_tools": {
+      "commit": "b76f42909f827bdb1026bec331890e9796bb177d",
+      "path": "cloud-authority/2026-12-05/public-tools.json",
+      "git_blob": "11da4588c5ec7a1096d8e4c1be9b83320e05c905",
+      "sha256": "13f3e86dd05b4acee19875682644f5b55d9617affe0e7263301a842e86134522",
+      "url": "https://github.com/osszhaoke/PTDS-Rust/blob/b76f42909f827bdb1026bec331890e9796bb177d/cloud-authority/2026-12-05/public-tools.json"
+    },
+    "recovery_recipe": {
+      "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+      "path": "docs/handoff/cloud-recovery.md",
+      "git_blob": "9c09fca7bb06490f27ca9e74ad5b980cdbd46789",
+      "sha256": "448f1642a90c159f850ff5711f0214949f0c828f9dcb0f6c680b07cfd028306a",
+      "url": "https://github.com/osszhaoke/PTDS-Rust/blob/6c9c3a3a2c1308838f227267553da109beca9653/docs/handoff/cloud-recovery.md"
+    },
+    "export_1": {
+      "commit": "e2bd38fa9ef468147bcaabddb85b85e03799ba4a",
+      "path": "source-export/aeb546f70522/index.json",
+      "git_blob": "6b2231086acd1e7c39b0eecfab5270cfa91912fe",
+      "sha256": "581ef3f51e931334517b9d63ef259c6255a0ac30029147b50deb9be4c9069501",
+      "url": "https://github.com/osszhaoke/PTDS-Rust/blob/e2bd38fa9ef468147bcaabddb85b85e03799ba4a/source-export/aeb546f70522/index.json"
+    },
+    "export_2": {
+      "commit": "a313bce3265dc07c8edc4e274972480dfc22d540",
+      "path": "source-export/c1df2baf9dbb/index.json",
+      "git_blob": "1c43f8ba9a1f09dec3aec393708cfe98c1c5fbee",
+      "sha256": "330da215ad9150fa3b4fede6c837f6e6b49b2865336253a8a192338b4c7bac88",
+      "url": "https://github.com/osszhaoke/PTDS-Rust/blob/a313bce3265dc07c8edc4e274972480dfc22d540/source-export/c1df2baf9dbb/index.json"
+    }
+  },
+  "signed_mac": {
+    "build": 30017,
+    "draft_release": 468379126,
+    "asset_id": 829136165,
+    "bytes": 43168878,
+    "zip_sha256": "2c280746e88e6ccbebbd313157814bb275a7debd1ed9f7b0fd185e76bcf0ccfc",
+    "exceptions": [
+      "Mac SDK/WebKit/Vision and signing identity stay on Mac",
+      "New signed build, ordinary interactive first open and GUI verification pending",
+      "Previous warm receipt differs from managed two-member seed; generate new reference after successful normal build",
+      "Stable 20 GiB buffer plus task budget before build",
+      "30016 APP160 original rollback and TSF ZIP held; private transfer 0 B"
+    ]
+  },
+  "ocr_archive": {
+    "run_index": "ee211b91a93052c9ebfe6bad124290a07ac27625:engineering/ocr/aeb546f70522/index.json",
+    "historical_selected_bodies": "13/13",
+    "archive_commit": "cc15171b35d8132e4eb7b55e8057cb825081e158",
+    "index": "bb2e00e12f3c30a1422982ab02f18673af7624fe:cloud-authority/2026-12-05/index.json",
+    "restored_old_build": "NOT_RUN"
+  },
+  "historical_exports": [
+    {
+      "count": 457,
+      "index": "e2bd38fa9ef468147bcaabddb85b85e03799ba4a:source-export/aeb546f70522/index.json",
+      "sha256": "82cb1253864c3bcdb861b14abff753876fce2881f4110d99cfd56cfa15a4fb85"
+    },
+    {
+      "count": 457,
+      "index": "a313bce3265dc07c8edc4e274972480dfc22d540:source-export/c1df2baf9dbb/index.json",
+      "sha256": "111c600c1753b67eb344c5b6748adf04277ed69236f769f7fec5db5213064038"
+    }
+  ],
+  "assets_and_reproduction": [
+    {
+      "id": "candidate",
+      "edition": "0.3.0-preview.1 / 6c9c3a3a",
+      "coverage": "远端同体",
+      "required_input": "受管 Git 对象、九个现役 crate、工程契约和冻结输入。",
+      "evidence": [
+        "recovery_recipe",
+        "local_version_release"
+      ],
+      "reproduction": "准确 tree 可检出。与 e2ed27c7 相差六个文档路径。新候选签名及端到端产品验收待验。",
+      "remaining_consumer": "CW01 日常研发，Local 平台出包。",
+      "release_condition": "平台用例和新成品按准确提交另证。",
+      "owner": "CW01 / Local / Auditor"
+    },
+    {
+      "id": "signed-30017",
+      "edition": "0.3.0-preview.1 / Build 30017",
+      "coverage": "远端同体",
+      "required_input": "已签 aab4e4d75cc4ed5fdf6c3332772120f204aab2e2；私有草稿 Release 468379126 的资产 829136165。",
+      "evidence": [
+        "mac_release_bytes",
+        "mac_seed_bytes"
+      ],
+      "reproduction": "43,168,878 B 签名 ZIP，SHA-256 2c280746e88e6ccbebbd313157814bb275a7debd1ed9f7b0fd185e76bcf0ccfc。相同包已取回。",
+      "remaining_consumer": "日常 Mac 与普通打包冷种子。",
+      "release_condition": "当前成品持续保管。后继成品须有单独的原生构建与签发回执。",
+      "owner": "Local Rust / Operations"
+    },
+    {
+      "id": "cold-seed",
+      "edition": "0.3.0-preview.1 / PR9",
+      "coverage": "精简替代",
+      "required_input": "复用 30017 ZIP 中签名连接配置 1,205 B 与合成 PDF 9,988 B，固定 mac-seed-30017-members.json 共 384 B。",
+      "evidence": [
+        "mac_seed_bytes",
+        "original_linux_and_seed_audit",
+        "recovery_recipe"
+      ],
+      "reproduction": "普通构建入口验证两件及源包。五件历史 warm 需不同清单，原独审 WARM_REFERENCE_MISMATCH。",
+      "remaining_consumer": "普通 Mac 构建已可离开 C03 旧 App 的固定展开路径。",
+      "release_condition": "用新提交实际出包并建立其 warm 对照，再复演 warm。",
+      "owner": "Local Rust / Auditor"
+    },
+    {
+      "id": "cargo",
+      "edition": "e2ed27c7 / Linux 核心",
+      "coverage": "可再生",
+      "required_input": "Cargo.lock、官方原包校验和、已验 Rust/Cargo 1.99.1、C/C++ 链接器。",
+      "evidence": [
+        "cargo_registry",
+        "public_tools",
+        "linux_cold"
+      ],
+      "reproduction": "空 Cargo home 取回 98 个公开包 23,869,855 B。隔离、离线核心 22 条命令、W1 十二阶段和异钥恢复 1/1。",
+      "remaining_consumer": "云端核心及合成测试。",
+      "release_condition": "保留锁和可信取回配方。其他平台需分别核对依赖图。",
+      "owner": "CW01"
+    },
+    {
+      "id": "frontend",
+      "edition": "0.3.0-preview.1 / WebView",
+      "coverage": "可再生",
+      "required_input": "TypeScript 5.9.3、npm 锁 integrity、官方原包及受管前端源码。",
+      "evidence": [
+        "public_tools",
+        "recovery_recipe"
+      ],
+      "reproduction": "编译器包 4,377,468 B。源与配方可取，Mac GUI 由平台验证。",
+      "remaining_consumer": "CW01 前端工程与 Local WebView。",
+      "release_condition": "按锁重新生成产物，确认所选提交及平台。",
+      "owner": "CW01 / Local"
+    },
+    {
+      "id": "source-export-aeb",
+      "edition": "aeb546f7052262a96066c65ddcb728e0a9063718",
+      "coverage": "远端同体",
+      "required_input": "该版 457 项清单、同提交 recover.py、准确源码树。",
+      "evidence": [
+        "export_1",
+        "directory_navigation"
+      ],
+      "reproduction": "完整导出可恢复。tar SHA-256 82cb1253864c3bcdb861b14abff753876fce2881f4110d99cfd56cfa15a4fb85，原包已有独审。",
+      "remaining_consumer": "历史工程与独审。",
+      "release_condition": "按此版固定索引复原，复用原回执。",
+      "owner": "CW01 / Auditor"
+    },
+    {
+      "id": "source-export-c1df",
+      "edition": "c1df2baf9dbbe8dba489c3c95b4b45f103b75474",
+      "coverage": "远端同体",
+      "required_input": "该版 457 项清单、同提交 recover.py、准确源码树。",
+      "evidence": [
+        "export_2",
+        "directory_navigation"
+      ],
+      "reproduction": "CW01 已复得 tar SHA-256 111c600c1753b67eb344c5b6748adf04277ed69236f769f7fec5db5213064038。Directory 独立核过清单。",
+      "remaining_consumer": "历史工程与独审。",
+      "release_condition": "使用 c1df 对应清单；保留该版独审范围。",
+      "owner": "CW01 / Auditor"
+    },
+    {
+      "id": "ocr-13",
+      "edition": "0.2.63 build263.3 / 0.2.64",
+      "coverage": "远端同体",
+      "required_input": "12 件固定归档 144,794 B，0264 report_page.m 另复用既存 4,978 B。",
+      "evidence": [
+        "historical_ocr_archive",
+        "local_version_release"
+      ],
+      "reproduction": "13/13 选定正文可恢复。原独审 PASS_PRIVATE_ARCHIVE_12_OF_12 仅覆盖该归档。旧版整套构建 NOT_RUN。",
+      "remaining_consumer": "历史版本复演；当前 Linux/Mac OCR 各有独立路径。",
+      "release_condition": "历史全版另核输入，原 303/305 项冷归档继续由 Ops 保管。",
+      "owner": "Local / Operations / Auditor"
+    },
+    {
+      "id": "ocr-current",
+      "edition": "0.3.0-preview.1 / aeb、c1df",
+      "coverage": "远端同体",
+      "required_input": "受管源码、合成像素和工程配方；Linux 为 Tesseract/英语数据与 GTK/WebKit，Mac 为系统 Vision。",
+      "evidence": [
+        "ocr_chromium",
+        "ocr_native_linux"
+      ],
+      "reproduction": "aeb 工程 Chromium + 适配 IPC；c1df 普通版构建、工程版 GTK/WebKit 3/3 张图，普通版送图 0/3，Store 0 写入。桌面单测 17/19。",
+      "remaining_consumer": "Linux 工程预览；Local 单独验新签名 Mac 及首次打开。",
+      "release_condition": "两项原失败和 Mac 平台用例按各自范围记录。OCR-8 STOP_ATTACH_NO_REPLAY。",
+      "owner": "CW01 / Local / Auditor"
+    },
+    {
+      "id": "old-governance",
+      "edition": "旧任务与发布事实",
+      "coverage": "仅定位",
+      "required_input": "原批准、签发及精确恢复锚点；当前已发布的精简治理导航。",
+      "evidence": [
+        "recovery_recipe",
+        "directory_navigation"
+      ],
+      "reproduction": "当前导航可读。仅留原 Mac/TSF 相对引用的历史正文尚不能从云端恢复。",
+      "remaining_consumer": "重放批准边界或历史签发的原执行方。",
+      "release_condition": "由 Directory/Local 提供必要原文或可验证精简替代及摘要；由原 Auditor 核范围。",
+      "owner": "Directory / Local / Auditor"
+    },
+    {
+      "id": "0272-donor",
+      "edition": "D-070/2918 · 0.2.72 build272 candidate01 / 414项",
+      "coverage": "仅定位",
+      "required_input": "准确冻件与实际供体—受益映射；原 Git HEAD UNKNOWN。",
+      "evidence": [
+        "local_version_release",
+        "directory_navigation"
+      ],
+      "reproduction": "Local 限定搜索 402/414 个正文可定位，12 个未定位。不能由 6c9c 的同路径推定全部可恢复。",
+      "remaining_consumer": "旧平台打包和历史回退中的实际供体。",
+      "release_condition": "先查12项的准确摘要、必要消费者及现行替代，仅补获准独有件。",
+      "owner": "Local / Operations / Directory"
+    },
+    {
+      "id": "C01-C03",
+      "edition": "R04 C01/C02/C03",
+      "coverage": "仅定位",
+      "required_input": "冻结源码清单、C01/C03 历史重链接、目标索引与原生属性。",
+      "evidence": [
+        "local_version_release",
+        "original_linux_and_seed_audit"
+      ],
+      "reproduction": "Local 原清单内 C02 为 415/418，C03 为 418/418 件；同体源码不覆盖旧重链接、原生属性或全版构建。",
+      "remaining_consumer": "旧 warm/原位恢复及故障复演。",
+      "release_condition": "原角色给具名数据流、必要属性与可复现配方，普通冷种子已可独立使用。",
+      "owner": "Local / Operations / Auditor"
+    },
+    {
+      "id": "rollback-30016",
+      "edition": "Build 30016 / APP-160",
+      "coverage": "未覆盖",
+      "required_input": "319,049,218 B，SHA-256 f1a1a08a1345c629916a322539b8dcd1180703a14ddd1f20cdab37c3efcf1609；原址与 TSF 精确 ZIP。",
+      "evidence": [
+        "historical_ocr_archive",
+        "local_version_release"
+      ],
+      "reproduction": "归档传输 0 B。第三方包分发、fixture 来源及随包材料的处置待证；旧回退保留。",
+      "remaining_consumer": "30017 人工回退，APP-160 原址。",
+      "release_condition": "Local/Ops 给出包内第三方许可和 fixture 来源/密钥材料处置证据，由原 Auditor 决定整包范围。",
+      "owner": "Local / Operations / Auditor"
+    },
+    {
+      "id": "mac-platform",
+      "edition": "6c9c3a3a 后继 Mac 签名包",
+      "coverage": "明确例外",
+      "required_input": "Mac SDK、WebKit、Vision、获准签名身份与隔离合成工作区。",
+      "evidence": [
+        "original_linux_and_seed_audit",
+        "recovery_recipe",
+        "local_version_release"
+      ],
+      "reproduction": "平台签名、普通 GUI 首开及新包实机验收待验。云端继续做源码、Linux 和合成验证。",
+      "remaining_consumer": "Local 受管 Mac 的签名与实机 GUI。",
+      "release_condition": "稳定 20 GiB 加任务预算后，从云端固定提交和 30017 种子实际出包；密钥保持本机。",
+      "owner": "Local Rust / Auditor"
+    },
+    {
+      "id": "terminology",
+      "edition": "Terminology R03 · 26模块",
+      "coverage": "精简替代",
+      "required_input": "专项公共契约、治理映射、分集源码与许可证；专业采纳保留原批准路线。",
+      "evidence": [
+        "local_version_release",
+        "recovery_recipe"
+      ],
+      "reproduction": "记录 36 项术语/契约合成通过；原 97 例 DO_NOT_ACCEPT 和专业采纳 0 继续保留。",
+      "remaining_consumer": "术语专项、核心只读展示、人工批准。",
+      "release_condition": "26 模块职责和专业结论分别由专项及原 Auditor 核对。",
+      "owner": "原术语 Writer / Local / Auditor"
+    }
+  ],
+  "remaining_actions": [
+    {
+      "id": "physical-denominator",
+      "status": "PENDING_INPUT",
+      "owner": "Operations",
+      "missing": "三账中 ASSET-CAPACITY 的可披露工程派生、资产族分母、实际消费者、当前人工保留/可退的精确范围。",
+      "next": "经 PR #11 提供原账 SHA 与受管交件；清理资格仅取 Ops 停写交回和原 Auditor 裁决。"
+    },
+    {
+      "id": "historical-source-gaps",
+      "status": "PARTIAL",
+      "owner": "Local Rust / Directory / CW01",
+      "missing": "0272 及 C02 未定位正文、必要供体映射、C01/C03 重链接与旧治理批准/签发中仍有价值的正文。",
+      "next": "从原许可范围给成员路径、长度、摘要、消费者及必要性，先跨可达 Git 正文和归档查重，再接获准缺件。"
+    },
+    {
+      "id": "mac-signing",
+      "status": "PLATFORM_NOT_RUN",
+      "owner": "Local Rust / Auditor",
+      "missing": "当前 6c9c 的签名 arm64 成品、普通版首开、Vision、GUI 与新 warm 回执。",
+      "next": "20 GiB 稳定缓冲和任务预算达到后在最小 Mac 执行区核查。"
+    },
+    {
+      "id": "30016",
+      "status": "HOLD",
+      "owner": "Local Rust / Operations / Auditor",
+      "missing": "第三方打包分发权、fixture 来源与随包材料处置。",
+      "next": "沿原票逐项核清，保留原 APP160 与 TSF 精确 ZIP，当前上传 0 B。"
+    },
+    {
+      "id": "old-scenarios",
+      "status": "NOT_RUN",
+      "owner": "Local / CW01 / Auditor",
+      "missing": "15 个来源行原场景未跑；旧版全套构建及平台复演未证。",
+      "next": "按仍有独有恢复职责的版本取必要输入；优先具名合成或恢复验证。"
+    },
+    {
+      "id": "navigation-independent",
+      "status": "AWAITING_EXACT_VIEW",
+      "owner": "Directory / original Auditor",
+      "missing": "本增量完整候选的入口回读及独立核验。",
+      "next": "从 PR #11 固定提交取回矩阵，按行核对象或登记准确例外。"
+    }
+  ],
+  "source12_coverage": "12 archive blob bodies + 1 existing Git blob; old full version builds NOT_RUN",
+  "asset_capacity_view": null,
+  "cutoff": "21:55 original Inspector evening report target; 22:00 handoff cutoff, product and deletion acceptance separate.",
+  "release_current": {
+    "previous_snapshot_seed": "MAC_SEED_VERIFIED_PR_OPEN",
+    "state_now": "PR9_MERGED_SEED_BYTES_VERIFIED",
+    "prs": [
+      {
+        "n": 11,
+        "head": "f7873650db86432372bf5c8514fb60d2bc4d3d13",
+        "merge": "070ce9f3b227dff39ff20fe0b117534ab885519d"
+      },
+      {
+        "n": 10,
+        "head": "45223c46fa20f741ce7f6f9c923289ceade73f7c",
+        "merge": "6c9c3a3a2c1308838f227267553da109beca9653"
+      },
+      {
+        "n": 9,
+        "head": "c49e155448162112ff195d528ae91814e3b5687b",
+        "merge": "e2ed27c7e272e77e5e8c3fc4bed2609ba0c0eb68"
+      }
+    ],
+    "signed_release_source": "aab4e4d75cc4ed5fdf6c3332772120f204aab2e2",
+    "candidate": "6c9c3a3a2c1308838f227267553da109beca9653",
+    "current_signed_candidate": "NOT_RUN",
+    "source_only_drift_after_linux": [
+      "AGENTS.md",
+      "README.md",
+      "docs/governance/LEGACY_INHERITANCE.md",
+      "docs/governance/OWNER_CLOUD_AUTHORITY_22H_ADDENDUM_20261205.md",
+      "docs/handoff/CW01-STOCK-ARCHITECTURE.md",
+      "docs/handoff/cloud-recovery.md"
+    ]
+  },
+  "initial_independent_scope": {
+    "file": "AUDITOR_R04_18H_CLOUD_ASSETS_REPRO_FIRST_REVIEW.json",
+    "sha256": "ada55e2cf299ae2ee8957b58b7d24e9a25a3900d6d757b29b22e0f4f809d89c0",
+    "asset_capacity_original_and_mirror_at_initial_review": "630897bdb5cac75ed873491a7afeb6723538a68eb575672e55633f352324c3a9",
+    "scope": "18时原三账/方向和27路径的独立初核。未覆盖本次派生视图的完整逐族结果。"
+  }
+}

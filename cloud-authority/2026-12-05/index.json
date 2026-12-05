@@ -225,5 +225,13 @@
       "status": "HOLD",
       "transferred_bytes": 0
     }
+  },
+  "assets_repro_view": {
+    "key": "R04/CLOUD-ASSETS-REPRO-DELTA/2026-12-05T18:00+07:00",
+    "status": "FIRST_VIEW",
+    "page": "assets-repro.md",
+    "page_sha256": "06b35f5ab341885f7eb37469a5e9a6af4ca8e72f85844825e958b240d0e4dfcc",
+    "records": "assets-repro.json",
+    "records_sha256": "74fda86030f29ba624c5a292ff6c0a7dbe731bc3978a53ad623b4b1873da89fc"
   }
 }
