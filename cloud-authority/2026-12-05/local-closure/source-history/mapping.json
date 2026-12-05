@@ -1,0 +1,146 @@
+{
+  "scope": "Private historical custody only",
+  "decision_sha256": "ea907ff331b5e67988aa06aba64727e5343f9b25193ed1965ae22f8571bbcaf9",
+  "source_index_sha256": "498ecb458ba5b256d3a79966855511e7c5832deffd64521a5f33f74a6844f6ec",
+  "reference_rows": [
+    {
+      "edition": "0272",
+      "historical_path": "crates/ptds-app/src/eight_sleep/compat.rs",
+      "bytes": 25234,
+      "sha256": "623be5e103e4d47261d0401636ab665ae0b4acdad7e44ea67e48c7eea4422490",
+      "archive_path": "cloud-authority/2026-12-05/local-closure/source-history/blobs/623be5e103e4d47261d0401636ab665ae0b4acdad7e44ea67e48c7eea4422490",
+      "git_blob": "0de0ef5fdd0a79e5a2c0729f0635c9b746a07835"
+    },
+    {
+      "edition": "0272",
+      "historical_path": "crates/ptds-cli/src/eight_sleep/personal/http.rs",
+      "bytes": 21325,
+      "sha256": "9648e718004b890b34a6bc405ea32e00a6a2edcfd6206f9134f6c17965fe2373",
+      "archive_path": "cloud-authority/2026-12-05/local-closure/source-history/blobs/9648e718004b890b34a6bc405ea32e00a6a2edcfd6206f9134f6c17965fe2373",
+      "git_blob": "9cfa440afd2a4554dfb7d5038860929522f33238"
+    },
+    {
+      "edition": "0272",
+      "historical_path": "crates/ptds-desktop/src/commands/eight_sleep.rs",
+      "bytes": 23058,
+      "sha256": "19bd10b624f560c7f93f004eac7b3f096684a67d435e9b646f2a72a5498326fa",
+      "archive_path": "cloud-authority/2026-12-05/local-closure/source-history/blobs/19bd10b624f560c7f93f004eac7b3f096684a67d435e9b646f2a72a5498326fa",
+      "git_blob": "6f34b931c2d8c01a9546a87e4708007806474366"
+    },
+    {
+      "edition": "0272",
+      "historical_path": "crates/ptds-desktop/src/commands/eight_sleep/personal_account.rs",
+      "bytes": 45907,
+      "sha256": "a11b6b3ec09eb1b43eebc8a8ff3ddf598fc1eb1238f0c3f4ff2520e53fb7e734",
+      "archive_path": "cloud-authority/2026-12-05/local-closure/source-history/blobs/a11b6b3ec09eb1b43eebc8a8ff3ddf598fc1eb1238f0c3f4ff2520e53fb7e734",
+      "git_blob": "10f877b1dcb4f761906452b5cd55d8e052c49a63"
+    },
+    {
+      "edition": "0272",
+      "historical_path": "crates/ptds-desktop/src/commands/medical_adoption.rs",
+      "bytes": 4875,
+      "sha256": "f2a887cab099e1c48ce8dd180ea970646121703c85feb5cdf75e14eb9d483133",
+      "archive_path": "cloud-authority/2026-12-05/local-closure/source-history/blobs/f2a887cab099e1c48ce8dd180ea970646121703c85feb5cdf75e14eb9d483133",
+      "git_blob": "50f46e0e073f9847b2151b835444cc4807dc7803"
+    },
+    {
+      "edition": "0272",
+      "historical_path": "crates/ptds-desktop/src/commands/medical_preview.rs",
+      "bytes": 15080,
+      "sha256": "0a0d31f5403f7dd0fa85d75fa755ceb44fb0300d0ffed26f15889e51a5dadc8b",
+      "archive_path": "cloud-authority/2026-12-05/local-closure/source-history/blobs/0a0d31f5403f7dd0fa85d75fa755ceb44fb0300d0ffed26f15889e51a5dadc8b",
+      "git_blob": "c4b1b419b26f95db69c70e16fbdad39542832cb6"
+    },
+    {
+      "edition": "0272",
+      "historical_path": "crates/ptds-medical-normalization/src/catalog.rs",
+      "bytes": 5514,
+      "sha256": "5a7ff9ffcefaf92e19c46aa656a3df432d086415fa1f0ef071138dea98996ced",
+      "archive_path": "cloud-authority/2026-12-05/local-closure/source-history/blobs/5a7ff9ffcefaf92e19c46aa656a3df432d086415fa1f0ef071138dea98996ced",
+      "git_blob": "064fda3f166d4f923b845340657f65a827d52104"
+    },
+    {
+      "edition": "0272",
+      "historical_path": "crates/ptds-medical-normalization/tests/limits_and_identity.rs",
+      "bytes": 10874,
+      "sha256": "b406ace32a387b5e83a72fa0562952ee7ac9f9d5676116d095db60a56730e39d",
+      "archive_path": "cloud-authority/2026-12-05/local-closure/source-history/blobs/b406ace32a387b5e83a72fa0562952ee7ac9f9d5676116d095db60a56730e39d",
+      "git_blob": "0077fb88f48b36bd8d03435233700976bc1c771a"
+    },
+    {
+      "edition": "0272",
+      "historical_path": "crates/ptds-medical-normalization/tests/semantics.rs",
+      "bytes": 15815,
+      "sha256": "3cc57ff27027e40e6d2164e7d2913eb0b942dcc552284bdc6ad88295902598cd",
+      "archive_path": "cloud-authority/2026-12-05/local-closure/source-history/blobs/3cc57ff27027e40e6d2164e7d2913eb0b942dcc552284bdc6ad88295902598cd",
+      "git_blob": "ceb25ed0a92d313bdfabf4a39929b5f06ebd97bd"
+    },
+    {
+      "edition": "0272",
+      "historical_path": "crates/ptds-sqlite/src/eight_sleep.rs",
+      "bytes": 31674,
+      "sha256": "93d243d00948e87b3850b9a14007884f75eebfe85c8ab75f5934a82171dc08a8",
+      "archive_path": "cloud-authority/2026-12-05/local-closure/source-history/blobs/93d243d00948e87b3850b9a14007884f75eebfe85c8ab75f5934a82171dc08a8",
+      "git_blob": "0a4b2b15958b5e9c6dbeadc0174e5fc0efe2e93a"
+    },
+    {
+      "edition": "0272",
+      "historical_path": "desktop/src/medical_preview.ts",
+      "bytes": 9039,
+      "sha256": "2cb3cad71960b86663fef0dbaed4ebc3e7ef117d701139069696d9b505e440e0",
+      "archive_path": "cloud-authority/2026-12-05/local-closure/source-history/blobs/2cb3cad71960b86663fef0dbaed4ebc3e7ef117d701139069696d9b505e440e0",
+      "git_blob": "42503aee34b99cacafd9744a87b3b385b5745a0e"
+    },
+    {
+      "edition": "C02",
+      "historical_path": "crates/ptds-desktop/src/commands/medical_adoption.rs",
+      "bytes": 4875,
+      "sha256": "f2a887cab099e1c48ce8dd180ea970646121703c85feb5cdf75e14eb9d483133",
+      "archive_path": "cloud-authority/2026-12-05/local-closure/source-history/blobs/f2a887cab099e1c48ce8dd180ea970646121703c85feb5cdf75e14eb9d483133",
+      "git_blob": "50f46e0e073f9847b2151b835444cc4807dc7803"
+    },
+    {
+      "edition": "C02",
+      "historical_path": "crates/ptds-desktop/src/commands/medical_preview.rs",
+      "bytes": 16193,
+      "sha256": "e90a66d5d9b3c628d3fe7542bf42db4c4f1aaf9e98686d90997ae9eaed5a77e7",
+      "archive_path": "cloud-authority/2026-12-05/local-closure/source-history/blobs/e90a66d5d9b3c628d3fe7542bf42db4c4f1aaf9e98686d90997ae9eaed5a77e7",
+      "git_blob": "fb89d20e9cb8ec660c32979b293dd93a3a4d6924"
+    },
+    {
+      "edition": "C02",
+      "historical_path": "desktop/src/medical_preview.ts",
+      "bytes": 9039,
+      "sha256": "2cb3cad71960b86663fef0dbaed4ebc3e7ef117d701139069696d9b505e440e0",
+      "archive_path": "cloud-authority/2026-12-05/local-closure/source-history/blobs/2cb3cad71960b86663fef0dbaed4ebc3e7ef117d701139069696d9b505e440e0",
+      "git_blob": "42503aee34b99cacafd9744a87b3b385b5745a0e"
+    },
+    {
+      "edition": "0263.3",
+      "historical_path": "crates/ptds-desktop/src/commands/reports.rs",
+      "bytes": 11416,
+      "sha256": "0be2499547cfcf971ab2614159c6e5d3e80b9a1edd81a4ad0ea4827efc9abd78",
+      "archive_path": "cloud-authority/2026-12-05/local-closure/source-history/blobs/0be2499547cfcf971ab2614159c6e5d3e80b9a1edd81a4ad0ea4827efc9abd78",
+      "git_blob": "58e2394f4e1e0153c3c660b17891bd6526208d74"
+    },
+    {
+      "edition": "0264",
+      "historical_path": "crates/ptds-sqlite/src/recovery.rs",
+      "bytes": 50551,
+      "sha256": "64a7f92fa4badbe62d09c32ef07877ea6de7400807d414c879868fd2201c4af6",
+      "archive_path": "cloud-authority/2026-12-05/local-closure/source-history/blobs/64a7f92fa4badbe62d09c32ef07877ea6de7400807d414c879868fd2201c4af6",
+      "git_blob": "d7bf12c6654f322102552ba66202d395ffe75808"
+    }
+  ],
+  "excluded_metadata_only": [
+    {
+      "edition": "0272",
+      "path": "crates/ptds-medical-normalization/tests/fixtures/reviewed-report.json",
+      "bytes": 3516,
+      "sha256": "4387ccbdcdbd5c641801c38c7c492d115d9a0efc58baedbcea58823adabf8478",
+      "decision": "HOLD"
+    }
+  ],
+  "distinct_bodies": 14,
+  "distinct_body_bytes": 286555
+}

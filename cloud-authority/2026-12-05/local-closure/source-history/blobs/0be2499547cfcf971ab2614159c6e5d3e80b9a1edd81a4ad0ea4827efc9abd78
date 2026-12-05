@@ -1,0 +1,330 @@
+use super::*;
+use catalog_files::Book;
+use ptds_app::{commands::Context, report};
+use std::{
+    fs,
+    io::{Read, Write},
+    path::{Path, PathBuf},
+    process::{Command, Stdio},
+    time::{Duration, Instant},
+};
+
+pub type DraftSlot = Option<Draft>;
+pub struct Draft {
+    context: Context,
+    id: String,
+    name: String,
+    bytes: Vec<u8>,
+    document: Value,
+}
+pub fn known(op: &str) -> bool {
+    matches!(
+        op,
+        "REPORT_READ" | "REPORT_PAGE" | "REPORT_DISMISS" | report::IMPORT | report::AMEND
+    )
+}
+fn invalid() -> Error {
+    Error::new("REPORT_INVALID")
+}
+fn failed() -> Error {
+    Error::new("REPORT_READER_FAILED")
+}
+struct Temp(PathBuf);
+impl Drop for Temp {
+    fn drop(&mut self) {
+        let _ = fs::remove_dir_all(&self.0);
+    }
+}
+fn scratch() -> Result<Temp> {
+    let dir = std::env::temp_dir()
+        .canonicalize()
+        .map_err(|_| failed())?
+        .join(format!("ptds-report-{}", NativeIds.next()?));
+    let mut b = fs::DirBuilder::new();
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::DirBuilderExt;
+        b.mode(0o700);
+    }
+    b.create(&dir).map_err(|_| failed())?;
+    Ok(Temp(dir))
+}
+fn runtime() -> Result<PathBuf> {
+    let exe = std::env::current_exe().map_err(|_| failed())?;
+    let path = exe
+        .parent()
+        .and_then(Path::parent)
+        .ok_or_else(failed)?
+        .join("Resources/report-runtime");
+    path.canonicalize()
+        .map_err(|_| Error::new("REPORT_MODEL_UNAVAILABLE"))
+}
+fn worker(data: &[u8], cancel: &dyn Fn() -> bool) -> Result<Vec<u8>> {
+    let rt = runtime()?;
+    let temp = scratch()?;
+    let literal =
+        |p: &Path| serde_json::to_string(p.to_str().ok_or_else(failed)?).map_err(|_| failed());
+    let base = literal(&rt)?;
+    let dir = literal(&temp.0)?;
+    let policy = format!(
+        r#"(version 1)(allow default)(deny network*)(deny file-write*)(allow file-write* (subpath {dir}) (literal "/dev/null"))
+       (deny file-read-data)(allow file-read-data (literal "/")(subpath {base})(subpath {dir})(subpath "/System")(subpath "/usr")(subpath "/bin")
+       (subpath "/sbin")(subpath "/Library/Apple")(subpath "/dev")(subpath "/private/etc")(subpath "/private/var/db/timezone")
+       (subpath "/Library/Preferences")(subpath "/private/var/select"))"#
+    );
+    let mut cmd = Command::new("/usr/bin/sandbox-exec");
+    cmd.args(["-p", &policy])
+        .arg(rt.join("bin/python3"))
+        .args(["-s", "-B"])
+        .arg(rt.join("worker/report_worker.py"))
+        .arg(rt.join("models"));
+    cmd.env_clear()
+        .env("LANG", "en_US.UTF-8")
+        .env("PATH", "/usr/bin:/bin:/usr/sbin:/sbin")
+        .env("PYTHONHOME", &rt)
+        .env("PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK", "True")
+        .env("PYTHONDONTWRITEBYTECODE", "1")
+        .env("PYTHONNOUSERSITE", "1");
+    for key in [
+        "TMPDIR",
+        "XDG_CACHE_HOME",
+        "PADDLE_HOME",
+        "PADDLE_PDX_CACHE_HOME",
+        "MPLCONFIGDIR",
+        "PYTHONPYCACHEPREFIX",
+    ] {
+        cmd.env(key, &temp.0);
+    }
+    let mut child = cmd
+        .current_dir(&temp.0)
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::null())
+        .spawn()
+        .map_err(|_| failed())?;
+    let mut input = child.stdin.take().ok_or_else(failed)?;
+    let output = child.stdout.take().ok_or_else(failed)?;
+    let cutoff = Instant::now() + Duration::from_secs(150);
+    std::thread::scope(|scope| {
+        let writer = scope.spawn(move || input.write_all(data));
+        let reader = scope.spawn(move || {
+            let mut b = Vec::new();
+            output.take(2_000_001).read_to_end(&mut b).map(|_| b)
+        });
+        let status = loop {
+            if let Some(status) = child.try_wait().map_err(|_| failed())? {
+                break status;
+            }
+            if cancel() || Instant::now() >= cutoff {
+                let _ = child.kill();
+                let _ = child.wait();
+                return Err(Error::new(if cancel() {
+                    "CANCELLED"
+                } else {
+                    "REPORT_TIMEOUT"
+                }));
+            }
+            std::thread::sleep(Duration::from_millis(45));
+        };
+        let bytes = reader.join().map_err(|_| failed())?.map_err(|_| failed())?;
+        if bytes.len() > 2_000_000 {
+            return Err(Error::new("REPORT_TEXT_LIMIT"));
+        }
+        if !status.success() {
+            let result = serde_json::from_slice::<Value>(&bytes).unwrap_or(Value::Null);
+            let allowed = [
+                "REPORT_MIXED_PAGE",
+                "REPORT_ENCRYPTED",
+                "REPORT_PAGE_LIMIT",
+                "REPORT_IMAGE_LIMIT",
+                "REPORT_TEXT_LIMIT",
+                "REPORT_FORMAT_UNSUPPORTED",
+                "REPORT_NO_TEXT",
+                "REPORT_MODEL_UNAVAILABLE",
+                "REPORT_UNREADABLE",
+            ];
+            return Err(Error::new(
+                allowed
+                    .into_iter()
+                    .find(|code| result["error"] == *code)
+                    .unwrap_or("REPORT_READER_FAILED"),
+            ));
+        }
+        writer.join().map_err(|_| failed())?.map_err(|_| failed())?;
+        Ok(bytes)
+    })
+}
+fn key<'a>(q: &'a Value, k: &str) -> Result<&'a str> {
+    let s = q[k].as_str().ok_or_else(invalid)?;
+    ptds_app::grants::id(s)?;
+    Ok(s)
+}
+
+#[cfg(target_os = "macos")]
+fn render_original(raw: &[u8], page: u32) -> Result<Vec<u8>> {
+    unsafe extern "C" {
+        fn ptds_report_page(
+            bytes: *const u8,
+            count: usize,
+            page: u32,
+            target: *mut u8,
+            capacity: usize,
+        ) -> usize;
+    }
+    let mut pixels = vec![0; 2_000_000];
+    // Only the current Store/draft supplies bytes. The native renderer borrows both buffers for this call.
+    let len = unsafe {
+        ptds_report_page(
+            raw.as_ptr(),
+            raw.len(),
+            page,
+            pixels.as_mut_ptr(),
+            pixels.len(),
+        )
+    };
+    if len == 0 || len > pixels.len() {
+        return Err(failed());
+    }
+    pixels.truncate(len);
+    Ok(pixels)
+}
+#[cfg(not(target_os = "macos"))]
+fn render_original(_raw: &[u8], _page: u32) -> Result<Vec<u8>> {
+    Err(Error::new("REPORT_MODEL_UNAVAILABLE"))
+}
+
+pub fn execute(
+    service: &mut ConnectService,
+    op: &str,
+    q: &Value,
+    chosen: &Mutex<Book>,
+    slot: &mut DraftSlot,
+    bridge: &mut Bridge,
+    clock: &NativeClock,
+    cancel: &dyn Fn() -> bool,
+    ticket: Option<&str>,
+) -> Result<Value> {
+    let mut state = service.state();
+    let session = &service.flow.session;
+    let store = &mut service.flow.store;
+    let ctx = session.context()?.clone();
+    if slot.as_ref().is_some_and(|d| d.context != ctx) {
+        *slot = None;
+    }
+    if !cfg!(target_os = "macos") {
+        return Err(Error::new("REPORT_MODEL_UNAVAILABLE"));
+    }
+    let current = |slot: &DraftSlot, id: &str| {
+        slot.as_ref()
+            .is_some_and(|d| d.context == ctx && d.id == id)
+    };
+    match op {
+        "REPORT_DISMISS" => {
+            if current(slot, key(q, "draft")?) {
+                *slot = None;
+            }
+        }
+        "REPORT_READ" => {
+            *slot = None;
+            let id = key(q, "id")?;
+            let selected = chosen.lock().map_err(|_| failed())?.get(id)?;
+            let (bytes, location) = selected.contents(cancel)?;
+            report::checked_media(&bytes)?;
+            let document = ptds_app::canonical::parse(&worker(&bytes, cancel)?)?;
+            report::validate_draft(&document)?;
+            if document["sha256"] != location.digest {
+                return Err(Error::new("IMPORT_BINDING"));
+            }
+            if cancel() {
+                return Err(Error::new("CANCELLED"));
+            }
+            state["report_draft"] = json!({"id":id,"label":selected.label(),"document":document});
+            *slot = Some(Draft {
+                context: ctx.clone(),
+                id: id.into(),
+                name: selected.label().into(),
+                bytes,
+                document,
+            });
+        }
+        "REPORT_PAGE" => {
+            let page = q["page"]
+                .as_u64()
+                .filter(|i| (1..=32).contains(i))
+                .ok_or_else(invalid)? as u32;
+            let saved;
+            let raw = if let Some(id) = q["draft"].as_str() {
+                if !current(slot, id) {
+                    return Err(Error::new("PREVIEW_EXPIRED"));
+                }
+                &slot.as_ref().unwrap().bytes
+            } else {
+                saved = store.report_media(session, key(q, "original")?, &clock.utc())?;
+                &saved
+            };
+            if cancel() {
+                return Err(Error::new("CANCELLED"));
+            }
+            let pixels = render_original(raw, page)?;
+            if cancel() {
+                return Err(Error::new("CANCELLED"));
+            }
+            if !pixels.starts_with(&[255, 216, 255]) {
+                return Err(failed());
+            }
+            state["report_page"] =
+                json!({"page":page,"image":ptds_app::canonical::base64(&pixels)});
+        }
+        report::IMPORT | report::AMEND => {
+            let ticket = ticket.ok_or_else(invalid)?;
+            let p = if op == report::IMPORT {
+                if !current(slot, key(q, "draft")?) {
+                    return Err(Error::new("PREVIEW_EXPIRED"));
+                }
+                let d = slot.as_ref().unwrap();
+                ptds_sqlite::catalog::reports::payload(
+                    &d.document,
+                    &d.name,
+                    &q["review"],
+                    None,
+                    None,
+                )?
+            } else {
+                let original = key(q, "original")?;
+                let previous = key(q, "previous")?;
+                let detail = store.catalog_detail(session, original, 0, &clock.utc())?;
+                if detail["latest"] != previous {
+                    return Err(Error::new("VERSION_CONFLICT"));
+                }
+                ptds_sqlite::catalog::reports::payload(
+                    &detail["report"]["document"],
+                    detail["title"].as_str().ok_or_else(invalid)?,
+                    &q["review"],
+                    Some(original),
+                    Some(previous),
+                )?
+            };
+            let mut action = session.prepare_action(op, p, bridge, &NativeIds, clock)?;
+            let request = action.request().to_owned();
+            let original = action.payload()["original"]
+                .as_str()
+                .unwrap_or(&request)
+                .to_owned();
+            store.track_catalog_delivery(session, Some(ticket), op, &request, &original)?;
+            let input = if op == report::IMPORT {
+                slot.as_ref().map(|d| (d.bytes.as_slice(), &d.document))
+            } else {
+                None
+            };
+            let receipt = store.commit_report(session, &mut action, input, clock, cancel)?;
+            *slot = None;
+            #[cfg(feature = "engineering")]
+            super::catalog::after_manual_commit(&request)?;
+            state["report_saved"] =
+                json!({"original":receipt.source_id,"request":receipt.request_id});
+            state["catalog_revision"] = json!(receipt.data_revision);
+        }
+        _ => return Err(invalid()),
+    }
+    Ok(state)
+}
