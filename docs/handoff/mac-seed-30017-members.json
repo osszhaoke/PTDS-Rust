@@ -1,0 +1,12 @@
+{
+  "Contents/Helpers/PTDS Sample.app/Contents/Resources/Synthetic clinical panel.pdf": {
+    "bytes": 9988,
+    "mode": 420,
+    "sha256": "5877fcfb184717290ce30c9ca43f4ae75c499af8929c349151a69376ec9e4d87"
+  },
+  "Contents/Resources/connector-release.json": {
+    "bytes": 1205,
+    "mode": 420,
+    "sha256": "1b68277f556137e652ecdd30f29fcca09d8b5dd8874b3e6ff183a912f5dc5df7"
+  }
+}
