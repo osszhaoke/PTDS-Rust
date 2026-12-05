@@ -1,6 +1,6 @@
 # 存量工程资产线上覆盖、版本差量与复现
 
-**完整候选 · 2026-12-05T18:44:50+07:00（清迈）**。本页从原 VERSION-COVERAGE、RELEASE-RECORD 和已收到的 ASSET-CAPACITY 数据派生。逐项 Git 身份、正文 SHA-256、原场景、剩余消费者及解除条件见同一提交的[机器可读视图](assets-repro.json)。[Local 两账固定交件](https://github.com/osszhaoke/PTDS-Rust/blob/c26b2ba54b2c8deb2eb841dfaccf5ac0c8d6699f/cloud-authority/2026-12-05/local-version-release-view.json)
+**完整候选 · 2026-12-05T18:51:34+07:00（清迈）**。本页从原 VERSION-COVERAGE、RELEASE-RECORD 和已收到的 ASSET-CAPACITY 数据派生。逐项 Git 身份、正文 SHA-256、原场景、剩余消费者及解除条件见同一提交的[机器可读视图](assets-repro.json)。[Local 两账固定交件](https://github.com/osszhaoke/PTDS-Rust/blob/c26b2ba54b2c8deb2eb841dfaccf5ac0c8d6699f/cloud-authority/2026-12-05/local-version-release-view.json)
 
 ASSET-CAPACITY 的本轮来源、对象范围和原账摘要见下方实物覆盖。
 原 Inspector 已于 2026-12-05 18:31:00 清迈时间从私仓取回首版 Markdown 与 JSON，各自的 Git blob、字节数及 SHA-256 均与交件相符。[首版交件](https://github.com/osszhaoke/PTDS-Rust/pull/11#issuecomment-7437107817)
@@ -58,7 +58,7 @@ ASSET-CAPACITY 的本轮来源、对象范围和原账摘要见下方实物覆�
 
 ## 按原版本行对照
 
-Local 以 82 个可达提交和原冻结路径比对 23 份清单。CW01 另从干净私仓对象库读到 83 个可达提交，核对 52 次现行特征引用、31 个不同正文。原账特征摘要有 9 次与现行正文不同，旧摘要和可取回位置逐项保留。52 次引用中有历史摘要的逐体结果为 16 次可取回、23 次未定位；另有 13 次没有历史摘要。
+Local 以 82 个可达提交和原冻结路径比对 23 条清单引用。CW01 另从干净私仓对象库读到 83 个可达提交，核对 52 次现行特征引用、31 个不同正文。原账特征摘要有 9 次与现行正文不同，旧摘要和可取回位置逐项保留。52 次引用中有历史摘要的逐体结果为 16 次可取回、23 次未定位；另有 13 次没有历史摘要。
 将有历史 SHA-256 的引用去重，得到 34 个准确旧正文，其中 13 个有远端取回位置，21 个尚未按这些摘要定位。机器视图把每个摘要连回原版本、路径和全部出现行。
 按每次历史特征引用与现行候选比较，有 12 次正文相同、27 次正文不同、13 次缺历史摘要。该比较与上文旧登记特征的 9 次差异使用不同字段。
 下表的已定位数沿用 Local 冻结清单搜索口径；各版有重叠成员。原验证栏取自原版回执，15 行原场景为 NOT_RUN。
@@ -95,7 +95,8 @@ Local 以 82 个可达提交和原冻结路径比对 23 份清单。CW01 另从�
 
 ## 旧账正文与现行差量的取回
 
-原账点名的历史回执按 SHA-256 去重共 66 份。原件状态为 ORIGINAL_LOCATOR_ONLY 66。对有记录的行为，Local 导出保留事实摘要及指纹。23 份 SOURCE_MEMBERS 原清单中，在本次 Git 与仓内归档按原摘要命中 0 份。
+原账点名的历史回执按 SHA-256 去重共 66 份。原件状态为 ORIGINAL_LOCATOR_ONLY 66。Local 导出保留各行可核的事实摘要及指纹。原版本表的 23 条冻结清单引用按路径和 SHA-256 均归并为 22 份不同 SOURCE_MEMBERS 正文，其中 0 份已在本次 Git 与仓内归档按原摘要命中。
+来源行 10, 11 共用 `source-dictionary-0267-r01/handoff/candidate03/SOURCE_MEMBERS.json`，有 318 项，SHA-256 `87266dc2c648618b7cefe3f25648bdcd7bc6e2903a3bf0d648755bfe983ddbf8`。两行均保留各自的版本职责。
 旧账与候选不同的 9 次特征引用归并为 5 个旧正文。已从新检出的私仓按旧指纹逐一取回，取回命令可用 git show 后核 SHA-256。
 
 | 来源行 | 旧正文路径 | 旧字节 | 准确 Git blob / 可取回对象 |

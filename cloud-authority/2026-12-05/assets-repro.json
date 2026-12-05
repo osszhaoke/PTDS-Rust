@@ -1,7 +1,7 @@
 {
   "task": "R04/CLOUD-ASSETS-REPRO-DELTA/2026-12-05T18:00+07:00",
   "view_status": "COMPLETE_CANDIDATE",
-  "recorded_bangkok": "2026-12-05T18:44:50+07:00",
+  "recorded_bangkok": "2026-12-05T18:51:34+07:00",
   "adopted": {
     "key": "R04/CLOUD-ASSETS-REPRO-DELTA/2026-12-05T18:00+07:00",
     "session": "6b0d6150-1f70-83ee-bffb-5072106030bb",
@@ -67,7 +67,9 @@
       "仅定位": 3,
       "未覆盖": 1,
       "明确例外": 2
-    }
+    },
+    "distinct_source_anchors": 25,
+    "distinct_frozen_manifest_documents": 22
   },
   "version_sources": [
     {
@@ -4561,8 +4563,283 @@
       "ORIGINAL_LOCATOR_ONLY": 77
     },
     "frozen_manifest_documents_remote_exact": 0,
-    "frozen_manifest_documents_named": 23,
-    "semantics": "The Local view preserves documented facts and digests. A summary or hash does not make its original signed receipt or full frozen member list remotely recoverable. Counts refer to selected original receipt hashes, not unique engineering assets."
+    "frozen_manifest_documents_named": 22,
+    "semantics": "The Local view preserves documented facts and digests. A summary or hash does not make its original signed receipt or full frozen member list remotely recoverable. Counts refer to selected original receipt hashes, not unique engineering assets.",
+    "frozen_manifest_reference_rows": 23,
+    "frozen_manifest_distinct_sha256": 22,
+    "frozen_manifest_reference_groups": [
+      {
+        "sha256": "2a5c16546878e77bc79f752cfa5a1cf87a9b26deb3f82a9e564e4fdc3615d2ba",
+        "references": [
+          {
+            "row": 1,
+            "edition": "0.2.59 WHOOP 回流",
+            "path": "whoop-callback-scope-0259-r01/handoff/SOURCE_MEMBERS.json",
+            "member_entries": 278,
+            "remote_locator": null
+          }
+        ]
+      },
+      {
+        "sha256": "0178e2219ff30c7343b23f6fd11e71b4023b85717d8c2aa7f2ef4b53a36ff423",
+        "references": [
+          {
+            "row": 2,
+            "edition": "0.2.60 设备显示",
+            "path": "device-analysis-display-0260-r01/handoff/SOURCE_MEMBERS.json",
+            "member_entries": 280,
+            "remote_locator": null
+          }
+        ]
+      },
+      {
+        "sha256": "9db4b19c5406493690d98797074b919e1126431c879c66b55798b62cdaae525b",
+        "references": [
+          {
+            "row": 3,
+            "edition": "0.2.61 设备清单与 Garmin",
+            "path": "device-inventory-garmin-0261-r01/handoff/SOURCE_MEMBERS.json",
+            "member_entries": 284,
+            "remote_locator": null
+          }
+        ]
+      },
+      {
+        "sha256": "acb084751d8dd5235898d13b010ea94c5d04973f2a8872cbedb31bdf50a29a19",
+        "references": [
+          {
+            "row": 4,
+            "edition": "0.2.62 设备维护",
+            "path": "maintenance-renewal-0262-r01/handoff/SOURCE_MEMBERS.json",
+            "member_entries": 285,
+            "remote_locator": null
+          }
+        ]
+      },
+      {
+        "sha256": "cebaf8ae27b295c4520ee7c2ad0dfd0d1a08e04b3bc9530d1d1f93db10d53787",
+        "references": [
+          {
+            "row": 5,
+            "edition": "0.2.63 build263.2 地区与路由",
+            "path": "device-region-routing-0263-r01/handoff/SOURCE_MEMBERS.json",
+            "member_entries": 290,
+            "remote_locator": null
+          }
+        ]
+      },
+      {
+        "sha256": "a60a8a82f35f27f7b46529d7ca6626f3abcf01e37b342a47a3c1d16561d1097a",
+        "references": [
+          {
+            "row": 6,
+            "edition": "0.2.63 build263.3 OCR",
+            "path": "report-ocr-0263-r03/handoff/candidate10/SOURCE_MEMBERS.json",
+            "member_entries": 303,
+            "remote_locator": null
+          }
+        ]
+      },
+      {
+        "sha256": "975006a0d9f412cca6ce6f943cc6b6b49552fbcda65edf029bfcb7689d237e88",
+        "references": [
+          {
+            "row": 7,
+            "edition": "0.2.64 OCR 与迁移",
+            "path": "report-ocr-0264-r01/handoff/candidate04/SOURCE_MEMBERS.json",
+            "member_entries": 305,
+            "remote_locator": null
+          }
+        ]
+      },
+      {
+        "sha256": "b24d310e365ab4684312fdf04814a0b3f1dbefd4014a4dd2dc06ac542815c6ce",
+        "references": [
+          {
+            "row": 8,
+            "edition": "0.2.65 Garmin 中国个人路径",
+            "path": "garmin-cn-personal-0265-r01/handoff/candidate03/SOURCE_MEMBERS.json",
+            "member_entries": 312,
+            "remote_locator": null
+          }
+        ]
+      },
+      {
+        "sha256": "c54cfc9c6a6972ed566242207222a50f1b341609cec68417175ca53f52305750",
+        "references": [
+          {
+            "row": 9,
+            "edition": "0.2.66 设备统一体验",
+            "path": "unified-device-experience-0266-r01/handoff/candidate04/SOURCE_MEMBERS.json",
+            "member_entries": 316,
+            "remote_locator": null
+          }
+        ]
+      },
+      {
+        "sha256": "87266dc2c648618b7cefe3f25648bdcd7bc6e2903a3bf0d648755bfe983ddbf8",
+        "references": [
+          {
+            "row": 10,
+            "edition": "0.2.67 来源字典",
+            "path": "source-dictionary-0267-r01/handoff/candidate03/SOURCE_MEMBERS.json",
+            "member_entries": 318,
+            "remote_locator": null
+          },
+          {
+            "row": 11,
+            "edition": "0.2.67 build267.2 时间定义",
+            "path": "source-dictionary-0267-r01/handoff/candidate03/SOURCE_MEMBERS.json",
+            "member_entries": 318,
+            "remote_locator": null
+          }
+        ]
+      },
+      {
+        "sha256": "e124e2e18b6e1115bb7484429da901ddb2e8da663aeb28e1dfe80f68574d568f",
+        "references": [
+          {
+            "row": 12,
+            "edition": "0.2.68 分支一 Eight Sleep 数据域",
+            "path": "device-domains-eight-sleep-0268-r01/handoff/candidate13/SOURCE_MEMBERS.json",
+            "member_entries": 330,
+            "remote_locator": null
+          }
+        ]
+      },
+      {
+        "sha256": "affd210fe3fe86d50a474e20e6862b7e6ed9031bb90d8954dbfa1d44f71a0e0e",
+        "references": [
+          {
+            "row": 13,
+            "edition": "0.2.68 分支二 显示与接入",
+            "path": "device-display-access-0268-r02/handoff/candidate09/SOURCE_MEMBERS.json",
+            "member_entries": 330,
+            "remote_locator": null
+          }
+        ]
+      },
+      {
+        "sha256": "e2523b60667b4e756b692fad24ada8a7d41e2e49fff9952ec9983ca973d40348",
+        "references": [
+          {
+            "row": 14,
+            "edition": "0.2.68 分支三 报告显示",
+            "path": "device-report-display-0268-r03/handoff/candidate05/SOURCE_MEMBERS.json",
+            "member_entries": 341,
+            "remote_locator": null
+          }
+        ]
+      },
+      {
+        "sha256": "e8235504981efe0b509475a2754979702b986fe4fea32c7ddd6b4cb40ebebdb5",
+        "references": [
+          {
+            "row": 15,
+            "edition": "0.2.69 候选一 账号入口",
+            "path": "eight-private-login-0269-r01/handoff/candidate01/SOURCE_MEMBERS.json",
+            "member_entries": 341,
+            "remote_locator": null
+          }
+        ]
+      },
+      {
+        "sha256": "4241f1aa38110095abf94368e33959d4694e062daec2f1c69eb8c7733a8d6865",
+        "references": [
+          {
+            "row": 16,
+            "edition": "0.2.69 候选2 个人节点",
+            "path": "personal-node-global-0269-r01/handoff/candidate02/SOURCE_MEMBERS.json",
+            "member_entries": 351,
+            "remote_locator": null
+          }
+        ]
+      },
+      {
+        "sha256": "baa84090e69b50fa19e84000c9d4b964f76c961014c230b3fbc3cd88051a6ad0",
+        "references": [
+          {
+            "row": 17,
+            "edition": "0.2.69 候选3 个人节点",
+            "path": "personal-node-global-0269-r02/handoff/candidate03/SOURCE_MEMBERS.json",
+            "member_entries": 351,
+            "remote_locator": null
+          }
+        ]
+      },
+      {
+        "sha256": "89137ad640e85699cec80466fc967fac63f5805745e277c2df9cb96dfab4479f",
+        "references": [
+          {
+            "row": 18,
+            "edition": "0.2.69 候选4 个人节点",
+            "path": "personal-node-global-0269-r03/handoff/candidate04/SOURCE_MEMBERS.json",
+            "member_entries": 351,
+            "remote_locator": null
+          }
+        ]
+      },
+      {
+        "sha256": "23c5d13bba76438192eca3db9d15d1f05dd64cd5fc15c61230b967cad1431e5c",
+        "references": [
+          {
+            "row": 19,
+            "edition": "0.2.70 联合验收",
+            "path": "joint-owner-0270-r01/handoff/candidate01/SOURCE_MEMBERS.json",
+            "member_entries": 399,
+            "remote_locator": null
+          }
+        ]
+      },
+      {
+        "sha256": "52b641f4ef75866a1f5b3dc7a0ab6c000c9ada94e6d479a86806f20a4dd54a8b",
+        "references": [
+          {
+            "row": 20,
+            "edition": "0.2.71 升级、空间选择、兼容和术语",
+            "path": "personal-node-upgrade-0271-r01/handoff/candidate01/SOURCE_MEMBERS.json",
+            "member_entries": 408,
+            "remote_locator": null
+          }
+        ]
+      },
+      {
+        "sha256": "716061ae8e3267ded7a4f53390eaef9c59266436101aa1365ed90e0b1b4f2bfa",
+        "references": [
+          {
+            "row": 21,
+            "edition": "0.2.72 build272 / R04 C01",
+            "path": "personal-node-release-0272-r01/candidate01/handoff/candidate01/SOURCE_MEMBERS.json",
+            "member_entries": 414,
+            "remote_locator": null
+          }
+        ]
+      },
+      {
+        "sha256": "77b7f83e2a85ed91a8c7e194cc29b88b9bd849d887c7dd85310816cb446333de",
+        "references": [
+          {
+            "row": 23,
+            "edition": "R04 C02 条件守卫",
+            "path": "r04-product-cloud-20261201-r01/candidate02-condition-guard/handoff/SOURCE_MEMBERS.json",
+            "member_entries": 418,
+            "remote_locator": null
+          }
+        ]
+      },
+      {
+        "sha256": "9dfca14524b9aa547f49f798633f43ada29623ef15d3fe978e5318280f1fcdc9",
+        "references": [
+          {
+            "row": 24,
+            "edition": "R04 C03 报告 AST 暂停",
+            "path": "r04-product-cloud-20261201-r01/candidate03-report-ast-hold/handoff/SOURCE_MEMBERS.json",
+            "member_entries": 418,
+            "remote_locator": null
+          }
+        ]
+      }
+    ]
   },
   "historical_named_features": {
     "distinct_known_bodies": 34,

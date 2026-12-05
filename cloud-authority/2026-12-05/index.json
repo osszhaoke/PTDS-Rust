@@ -230,8 +230,8 @@
     "key": "R04/CLOUD-ASSETS-REPRO-DELTA/2026-12-05T18:00+07:00",
     "status": "COMPLETE_CANDIDATE",
     "page": "assets-repro.md",
-    "page_sha256": "9111b31e2a4c4a710da1e422a8e63884231e182a3c3046b9e1021bf91f9c42f3",
+    "page_sha256": "66e71a443032d9cdbaf0e36449186fedc5a7960ec35477a19ca28dcc3be4db17",
     "records": "assets-repro.json",
-    "records_sha256": "df8a8d370d4b1d1c366740a1c5edb210bed407fd946e59145b7e14f2e0da20f5"
+    "records_sha256": "c9a374e976de0ee2394f5703e60bce9d2317bed6a7cc254653185e9cd7bf77e1"
   }
 }
