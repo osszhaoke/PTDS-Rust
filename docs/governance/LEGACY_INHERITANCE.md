@@ -1,6 +1,6 @@
 # 旧工程纪律继承映射
 
-参考根：`000-PTDSv0.3-StarTorchv2 - astra`。六份命名文档的原字节与 SHA-256 见 [source-bindings.json](../reference/source-bindings.json)。快照中的链接仍属旧上下文，不自动跟随，不作新项目入口。
+参考根：`000-PTDSv0.3-StarTorchv2 - astra`。六份命名文档的原字节与 SHA-256 见 原工程 `docs/reference/source-bindings.json`（[保管与取回定位](../handoff/CW01-STOCK-ARCHITECTURE.md#legacy-bindings)）。快照中的链接仍属旧上下文，不自动跟随，不作新项目入口。
 
 | 旧来源 | 新处理 | 理由与位置 |
 | --- | --- | --- |

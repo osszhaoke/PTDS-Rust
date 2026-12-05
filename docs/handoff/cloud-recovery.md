@@ -1,0 +1,63 @@
+# 云端输入与干净恢复
+
+以私仓候选分支的准确提交恢复。现用 Mac 成品、普通打包种子及历史预热分别绑定下列实物。[权威分支、职责与历史索引](CW01-STOCK-ARCHITECTURE.md)
+
+## 输入清单
+
+| 对象、内容身份 | 用途、保管与取回 |
+| --- | --- |
+| 私有 Git commit/tree | 项目源码、Tauri 外壳、合成夹具、字典及已准入资源由 Git 管理。按项目 LICENSE、NOTICE、第三方原许可及受限工程范围使用。9 个现役 crate 取根 workspace，实际版本由本次 checkout 的 commit/tree 回读。[成员](../../Cargo.toml) · [许可](../../THIRD_PARTY_NOTICES.md) |
+| `rust-toolchain.toml`，86 B，SHA-256 `d13306be0ecda81ce779baa290ffb417380d525928477f16200884b5169cca33` | Linux x86_64 使用 Rust/Cargo 1.99.1、对应 rust-std 与 GNU 工具链。Rust 官方发行清单 SHA-256 `fb152be80975c194aa5fc684b2aec3a6e14e2b855efe2faa4e5f8ae6e590f463`。按组件许可从 2026-10-15 发行目录取原包。三件的准确长度、摘要和直接来源见[组件实收表](https://github.com/osszhaoke/PTDS-Rust/blob/b76f42909f827bdb1026bec331890e9796bb177d/cloud-authority/2026-12-05/public-tools.json)。[固定版本](../../rust-toolchain.toml) · [官方清单](https://static.rust-lang.org/dist/channel-rust-1.99.1.toml) |
+| `Cargo.lock`，134,034 B，SHA-256 `17d7b0aba44869bcae58b38c64ab20d6be9144e54e61c52397c5c559af8aa8b2` | crates.io 官方 sparse 索引与原包依锁中的 name、version、checksum 解析，按实际目标和 features 取用。空 Cargo home 实取 98 个公开原包、23,869,855 B，逐包复算与锁记录一致。逐件长度、摘要、获取地址与包内许可见[实际取回表](https://github.com/osszhaoke/PTDS-Rust/blob/b76f42909f827bdb1026bec331890e9796bb177d/cloud-authority/2026-12-05/core-registry.json)。存储使用 rusqlite 与 bundled SQLCipher。历史 `inputs/public-dependencies.json` 是当时的获取清单。Linux 核心使用 C/C++、链接器、CMake、Perl、OpenSSL 开发文件、GNU date、IANA 时区。桌面另需 GTK/WebKitGTK；工程图像预览另需系统 Tesseract 与英语数据。[锁记录](../../Cargo.lock) · [Store features](../../crates/ptds-sqlite/Cargo.toml) |
+| `desktop/package-lock.json`，743 B，SHA-256 `853630b88e7e20d5a2efc09ac03fc786eddf56d09bea895fd67df471cd84de69` | WebView 编译器为 TypeScript 5.9.3。从 npm 官方取回的原包 4,377,468 B，SHA-256 `10e108c9cf7d5f2879053dff18515fb405abf2ccef63eaaf017d9c571687a1d3`，已对上锁内 SHA-512 integrity。沿用 Apache-2.0 许可。前端产物按同一 commit 生成。[前端锁](../../desktop/package-lock.json) |
+| 受管私有草稿 Release `468379126`、asset `829136165`，43,168,878 B，SHA-256 `2c280746e88e6ccbebbd313157814bb275a7debd1ed9f7b0fd185e76bcf0ccfc` | 已签日常包为 Build 30017，来源 `aab4e4d75cc4ed5fdf6c3332772120f204aab2e2`。普通 Mac 打包读取这一个现有 ZIP 和其中已签 App。覆盖包取回和两项资源，许可范围为既有私包及此次受管工程使用。[私有资产元数据](https://api.github.com/repos/osszhaoke/PTDS-Rust/releases/assets/829136165) |
+| `docs/handoff/mac-seed-30017-members.json`，384 B，SHA-256 `f9243751139a044bb40f235b4c670616bd8a626f7b994afd6c5c790ce8a44e40` | Git 保管两项路径、长度、模式和正文摘要。ZIP 内签名连接配置 1,205 B、合成 PDF 9,988 B，均为 0644。两项由既有受管 ZIP 供应。普通入口核实整包、App、主程序和两件资源后调用原打包器。[逐件清单](mac-seed-30017-members.json) · [实际入口](../../tools/build-preview-macos-30017.py) |
+| 历史 warm 的五件输入及三份索引指向的目标文件 | 旧回执绑定完整 C03 清单 `30ba060c26676302ca8757faea705b2d26537433964255f5281b76cd2c9c7ae0`。旧五件合集 `d4ea766d7a4529470a26adb7fbed8c4ceb533dc2f756e019d1e51f3d5a5960ee` 依原 TSF 保管；目标文件 743/743/225 项。它们仅供该预热配方和历史复演。普通冷构建使用上行的双资源清单。[历史输入索引](experimental-ocr-mac-r02.json) · [种子与预热原独审讨论](https://github.com/osszhaoke/PTDS-Rust/pull/9) |
+
+<a id="verification"></a>
+
+## Linux 核心与合成恢复
+
+12 月 5 日在远端检出的 `e2ed27c7e272e77e5e8c3fc4bed2609ba0c0eb68` 上，以新 Cargo home、空 target 和隔离合成空间运行。核心验收 22/22 个步骤符合预期，W1 包含 12 个阶段，SQLCipher 为 4.20.0 community。另行运行的异钥备份恢复用例通过 1/1。下列固定证据含实际挂载、命令、退出码和取回清单。[证据索引](https://github.com/osszhaoke/PTDS-Rust/blob/b76f42909f827bdb1026bec331890e9796bb177d/cloud-authority/2026-12-05/index.json) · [逐条退出码](https://github.com/osszhaoke/PTDS-Rust/blob/b76f42909f827bdb1026bec331890e9796bb177d/cloud-authority/2026-12-05/commands.json) · [隔离恢复结果](https://github.com/osszhaoke/PTDS-Rust/blob/b76f42909f827bdb1026bec331890e9796bb177d/cloud-authority/2026-12-05/isolated-restore.log)
+
+在具有现行私仓读取权的环境中，从空目录检出。将 `APPROVED_COMMIT` 设为交件回执的完整提交。保存实际回读的 commit 与 tree。
+
+```sh
+umask 077
+git -c credential.helper= -c 'credential.helper=!gh auth git-credential' clone --branch candidate/0.3.0-preview.1 https://github.com/osszhaoke/PTDS-Rust.git core
+git -C core switch --detach "$APPROVED_COMMIT"
+git -C core rev-parse HEAD 'HEAD^{tree}'
+```
+
+使用空的 `CARGO_HOME` 从官方公开源准备本次图，再在无网络的 Linux x86_64 环境运行。将工具链、系统编译工具、核准源码、该 registry 和新输出目录挂入隔离环境。验收入口自行建立合成空间和空 Cargo target。各阶段的命令和退出码见输出的 `commands.json`。W1 的故意中断预期退出 73，随后由新进程恢复。[验收入口](../../tools/accept_linux.py) · [W1 观察器](../../verification/w1_test.rs) · [错误密钥与重开](../../verification/cipher_keys.rs)
+
+```sh
+cd core
+cargo tree --locked --target x86_64-unknown-linux-gnu -p ptds-cli -p ptds-core -p ptds-app -p ptds-sqlite -p ptds-medical-rules -p ptds-medical-contract -p ptds-medical-normalization --features ptds-cli/storage
+python3 -B tools/accept_linux.py CW01 "$NEW_WORK_DIR" --cargo-home "$CARGO_HOME"
+```
+
+独立恢复用例在全新合成目录运行。先把 `PTDS_R02_SYNTHETIC_PARENT` 设为隔离环境中预留的绝对路径，再编译。用例覆盖独立恢复口令、错误目标钥、按授权建新分支和重开。[平台绑定](../../crates/ptds-sqlite/src/scope.rs) · [恢复断言](../../crates/ptds-sqlite/tests/r02_oura_security.rs)
+
+```sh
+export PTDS_O3_TEST_ROOT="$PTDS_R02_SYNTHETIC_PARENT/PTDS-Rust-R02-Oura-O3-Synthetic-Run-01/restore"
+for part in spaces fixtures exports backups; do mkdir -p "$PTDS_O3_TEST_ROOT/$part"; done
+cargo test --locked --offline -p ptds-sqlite --test r02_oura_security portable_backup_different_key_identity_and_restore_isolation -- --exact --test-threads=1
+```
+
+如需恢复历史的 457 件源码导出，使用对应证据提交内的 manifest、recover.py 和被指名的源码 Git 对象。旧审核对象为 `aeb546f7`，新一轮应从本轮实际提交检出。[历史取回配方与摘要](https://github.com/osszhaoke/PTDS-Rust/blob/a313bce3265dc07c8edc4e274972480dfc22d540/source-export/c1df2baf9dbb/index.json)
+
+<a id="mac"></a>
+
+## Mac 执行区与旧路径解绑
+
+取回既有资产到新的私有工作目录，先核 ZIP。macOS 使用 ditto 解出 `PTDS Preview.app`。执行受管入口的 `--verify-only` 后再依实际批准的 build number、容量和签名身份打包。签名密钥、用户库、GUI 和系统 Vision 实机验证均留在 Mac。Local 和 Auditor 已在 PR #9 的准确 head `c49e155448162112ff195d528ae91814e3b5687b` 验证资源和 Mac 验签。独审件 `AUDITOR_CLOUD_AUTHORITY_PR9_MANAGED_SEED_REOPEN.json` SHA-256 为 `ee798bac05f789eddffa771104909c6dd6eed850249d4fb7f4421eed4e4f8353`。[参数、资源与签名边界](mac-seed-30017.md)
+
+```sh
+gh api -H 'Accept: application/octet-stream' repos/osszhaoke/PTDS-Rust/releases/assets/829136165 > PTDS-30017.zip
+printf '%s  %s\n' 2c280746e88e6ccbebbd313157814bb275a7debd1ed9f7b0fd185e76bcf0ccfc PTDS-30017.zip | shasum -a 256 -c -
+ditto -x -k PTDS-30017.zip seed
+python3 tools/build-preview-macos-30017.py --seed-zip PTDS-30017.zip --seed-app 'seed/PTDS Preview.app' --verify-only
+```
+
+普通构建的资源消费者已可脱离旧 C03 App 的固定展开路径。C03 的历史签发、0263/0264 的原版本复演、0272 的独有差量和选定回退仍按 Local、Ops 和 Auditor 的具名账核对。旧 warm 对双资源清单的独审反例为 `WARM_REFERENCE_MISMATCH`，回执 SHA-256 `e84b588f69d6e290573bcf9398f484967acb87fd6996f93640c17064348ffb94`。保留例外须给出消费者及解除条件，22:00 人工交回以具名完整路径清单为准。
