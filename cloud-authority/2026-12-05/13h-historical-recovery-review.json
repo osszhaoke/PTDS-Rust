@@ -1,0 +1,88 @@
+{
+  "task": "R04/CLOUD-AUTHORITY-22H/2026-12-05",
+  "scope": "Writer verification on corrected PR heads",
+  "time_bangkok": "2026-12-05T13:08:25+07:00",
+  "original_auditor_turn": "01a244af-8f0e-79c1-8187-a2e8bd33cb7f",
+  "original_auditor_message": "msg_063bc0d709fc3d69016b13a2121cb487d081baf3925f55cb6f",
+  "original_auditor_receipt": "AUDITOR_CLOUD_AUTHORITY_1230_PR10_PR11_REVIEW.json",
+  "heads": {
+    "candidate": {
+      "pr": 10,
+      "base_ref": "candidate/0.3.0-preview.1",
+      "base": "e2ed27c7e272e77e5e8c3fc4bed2609ba0c0eb68",
+      "branch": "codex/cw01-r04-cloud-authority-20261205",
+      "previous": "37db5ecc2b3ff83de55859204bcbe7fdb9ffc3f8",
+      "head": "45223c46fa20f741ce7f6f9c923289ceade73f7c",
+      "tree": "7cd0b38bbc59a7b49ad68eea21cbea0f903ce0a3",
+      "path": "docs/handoff/cloud-recovery.md"
+    },
+    "default": {
+      "pr": 11,
+      "base_ref": "migration/b2plus-20261203",
+      "base": "c6b0daab3d538f6722a761429e2d164445282aaf",
+      "branch": "codex/cw01-r04-default-navigation-20261205",
+      "previous": "1d2f1e097a697a8d11f86568df753b84b2d77d81",
+      "head": "f7873650db86432372bf5c8514fb60d2bc4d3d13",
+      "tree": "7fcfec9cced040febaa047e1c7fc2fab335fbb26",
+      "path": "README.md"
+    }
+  },
+  "corrected_source_archives": [
+    {
+      "source": "aeb546f7052262a96066c65ddcb728e0a9063718",
+      "source_tree": "11f41803a27b882119c1e7e85a7808f71b5adb8e",
+      "index_url": "https://github.com/osszhaoke/PTDS-Rust/blob/e2bd38fa9ef468147bcaabddb85b85e03799ba4a/source-export/aeb546f70522/index.json",
+      "checked_files": {
+        "index.json": "581ef3f51e931334517b9d63ef259c6255a0ac30029147b50deb9be4c9069501",
+        "manifest.json": "8f6ae2d3f71be1f5cc710f75e7f16fdc21778fa78745e8f41b98250aae943e3f",
+        "recover.py": "736056d9c279040190f4ead3a4fa6dd5197e419be985ae2e6a4d41ad3dbd4394"
+      },
+      "members": 457,
+      "tar_bytes": 5877760,
+      "actual_tar_sha256": "82cb1253864c3bcdb861b14abff753876fce2881f4110d99cfd56cfa15a4fb85"
+    },
+    {
+      "source": "c1df2baf9dbbe8dba489c3c95b4b45f103b75474",
+      "source_tree": "2fba99ba1ac5741676c17ff90b16ec712809eeb6",
+      "index_url": "https://github.com/osszhaoke/PTDS-Rust/blob/a313bce3265dc07c8edc4e274972480dfc22d540/source-export/c1df2baf9dbb/index.json",
+      "checked_files": {
+        "index.json": "330da215ad9150fa3b4fede6c837f6e6b49b2865336253a8a192338b4c7bac88",
+        "manifest.json": "9eb4d869e3139af4b2a7222ad401b93eae92193bde09d443a31fd50b1572499f",
+        "recover.py": "3dbef0aa1e42967474c71b835c7bfd0df64f9130ce51a80b148461eea049ba37"
+      },
+      "members": 457,
+      "tar_bytes": 5877760,
+      "actual_tar_sha256": "111c600c1753b67eb344c5b6748adf04277ed69236f769f7fec5db5213064038"
+    }
+  ],
+  "candidate_page_read_from_service": {
+    "commit": "45223c46fa20f741ce7f6f9c923289ceade73f7c",
+    "path": "docs/handoff/cloud-recovery.md",
+    "bytes": 9421,
+    "git_blob": "9c09fca7bb06490f27ca9e74ad5b980cdbd46789",
+    "sha256": "448f1642a90c159f850ff5711f0214949f0c828f9dcb0f6c680b07cfd028306a"
+  },
+  "negative_controls": {
+    "old_paragraph": "REJECTED",
+    "substituted_url": "REJECTED"
+  },
+  "navigation": {
+    "current_agents_links": 21,
+    "relative_links_checked": 121,
+    "archive_references_accounted": 39,
+    "landing_links": 8,
+    "service_file_reads": 20
+  },
+  "review_handoff": {
+    "time": "2026-12-05T13:05:48+07:00",
+    "url": "https://github.com/osszhaoke/PTDS-Rust/pull/10#issuecomment-7433099650",
+    "id": 7433099650,
+    "body_sha256": "0c051fe37f6e52fcc611e8a0deef9012ec2c087c5e2d0d1e63fe945ab0c17a30",
+    "state": "PUBLISHED_ON_NAMED_PRIVATE_PR",
+    "recipient_acknowledgement": "PENDING"
+  },
+  "at_publication": {
+    "independent_verdict_on_revised_heads": "PENDING",
+    "live_merge_and_default_readback": "NOT_RUN"
+  }
+}
