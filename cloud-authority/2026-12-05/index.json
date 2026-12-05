@@ -228,10 +228,10 @@
   },
   "assets_repro_view": {
     "key": "R04/CLOUD-ASSETS-REPRO-DELTA/2026-12-05T18:00+07:00",
-    "status": "FIRST_VIEW",
+    "status": "COMPLETE_CANDIDATE",
     "page": "assets-repro.md",
-    "page_sha256": "06b35f5ab341885f7eb37469a5e9a6af4ca8e72f85844825e958b240d0e4dfcc",
+    "page_sha256": "9111b31e2a4c4a710da1e422a8e63884231e182a3c3046b9e1021bf91f9c42f3",
     "records": "assets-repro.json",
-    "records_sha256": "74fda86030f29ba624c5a292ff6c0a7dbe731bc3978a53ad623b4b1873da89fc"
+    "records_sha256": "df8a8d370d4b1d1c366740a1c5edb210bed407fd946e59145b7e14f2e0da20f5"
   }
 }
