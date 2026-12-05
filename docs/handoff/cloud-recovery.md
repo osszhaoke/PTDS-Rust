@@ -45,7 +45,10 @@ for part in spaces fixtures exports backups; do mkdir -p "$PTDS_O3_TEST_ROOT/$pa
 cargo test --locked --offline -p ptds-sqlite --test r02_oura_security portable_backup_different_key_identity_and_restore_isolation -- --exact --test-threads=1
 ```
 
-如需恢复历史的 457 件源码导出，使用对应证据提交内的 manifest、recover.py 和被指名的源码 Git 对象。旧审核对象为 `aeb546f7`，新一轮应从本轮实际提交检出。[历史取回配方与摘要](https://github.com/osszhaoke/PTDS-Rust/blob/a313bce3265dc07c8edc4e274972480dfc22d540/source-export/c1df2baf9dbb/index.json)
+恢复历史源码导出时，从所选索引的同一提交、同一目录取 `manifest.json` 和 `recover.py`，使用索引指定的源码 Git 对象。恢复后核对 tar 的 SHA-256。
+
+- **`aeb546f7` 已独审导出**共 457 项，tar SHA-256 为 `82cb1253864c3bcdb861b14abff753876fce2881f4110d99cfd56cfa15a4fb85`。[该版本的固定恢复索引](https://github.com/osszhaoke/PTDS-Rust/blob/e2bd38fa9ef468147bcaabddb85b85e03799ba4a/source-export/aeb546f70522/index.json)
+- **`c1df2baf` 后续导出**共 457 项，tar SHA-256 为 `111c600c1753b67eb344c5b6748adf04277ed69236f769f7fec5db5213064038`。CW01 已从私仓 Git 对象恢复并核对该摘要。[该版本的固定恢复索引](https://github.com/osszhaoke/PTDS-Rust/blob/a313bce3265dc07c8edc4e274972480dfc22d540/source-export/c1df2baf9dbb/index.json)
 
 <a id="mac"></a>
 
