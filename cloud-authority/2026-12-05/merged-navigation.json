@@ -1,0 +1,510 @@
+{
+  "task": "R04/CLOUD-AUTHORITY-22H/2026-12-05",
+  "state": "MERGED_IN_APPROVED_ORDER_WRITER_READBACK_PASS",
+  "completed_bangkok": "2026-12-05T13:56:36+07:00",
+  "writer_session": "6b0d6150-1f70-83ee-bffb-5072106030bb",
+  "auditor": {
+    "verdict": "APPROVE_EXACT_HEADS_IN_ORDER",
+    "thread": "01a1f494-e542-76a0-9322-8432a7a9cb0f",
+    "turn": "01a244e6-27fc-7103-9446-56b05339b967",
+    "message": "msg_063bc0d709fc3d69016b13afcbe50087d08c88a332ac9495c3",
+    "receipt": "AUDITOR_CLOUD_AUTHORITY_1330_PR10_PR11_RECHECK.json",
+    "sha256": "f7c14ed5863db4dfa724442998e2f7f0bbcc935168c3db7f2b853b6eb4c61bdc",
+    "relay": {
+      "thread": "01a23ced-585f-7141-a2d8-870f2767ec23",
+      "turn": "01a244f8-2953-7022-8cfa-4f1b8c25ef63",
+      "item": "exec-0123b037-cdb5-43d9-942d-494e40d08131"
+    }
+  },
+  "candidate_merge": {
+    "number": 10,
+    "branch": "candidate/0.3.0-preview.1",
+    "base": "e2ed27c7e272e77e5e8c3fc4bed2609ba0c0eb68",
+    "head": "45223c46fa20f741ce7f6f9c923289ceade73f7c",
+    "merge": "6c9c3a3a2c1308838f227267553da109beca9653",
+    "tree": "7cd0b38bbc59a7b49ad68eea21cbea0f903ce0a3",
+    "parents": [
+      "e2ed27c7e272e77e5e8c3fc4bed2609ba0c0eb68",
+      "45223c46fa20f741ce7f6f9c923289ceade73f7c"
+    ],
+    "merged_at_utc": "2026-12-05T06:53:02Z",
+    "merged_at_bangkok": "2026-12-05T13:53:02+07:00",
+    "live_ref": "6c9c3a3a2c1308838f227267553da109beca9653",
+    "readback_at_bangkok": "2026-12-05T13:53:06+07:00",
+    "private_repo_id": 1478084999,
+    "files": [
+      "AGENTS.md",
+      "README.md",
+      "docs/governance/LEGACY_INHERITANCE.md",
+      "docs/governance/OWNER_CLOUD_AUTHORITY_22H_ADDENDUM_20261205.md",
+      "docs/handoff/CW01-STOCK-ARCHITECTURE.md",
+      "docs/handoff/cloud-recovery.md"
+    ],
+    "auditor_verdict": "APPROVE_EXACT_HEADS_IN_ORDER",
+    "auditor_receipt_sha256": "f7c14ed5863db4dfa724442998e2f7f0bbcc935168c3db7f2b853b6eb4c61bdc"
+  },
+  "readback_before_second_merge": {
+    "status": "PASS",
+    "started": "2026-12-05T13:54:05+07:00",
+    "ended": "2026-12-05T13:54:10+07:00",
+    "branch": "candidate/0.3.0-preview.1",
+    "merge": "6c9c3a3a2c1308838f227267553da109beca9653",
+    "tree": "7cd0b38bbc59a7b49ad68eea21cbea0f903ce0a3",
+    "head": "45223c46fa20f741ce7f6f9c923289ceade73f7c",
+    "default_during_readback": "c6b0daab3d538f6722a761429e2d164445282aaf",
+    "pr11_during_readback": "OPEN",
+    "agents_links": 21,
+    "relative_links": 121,
+    "historic_custody_references": 39,
+    "unexplained_breaks": [],
+    "archive_sources_checked": 2,
+    "archive_indices": [
+      {
+        "url": "https://github.com/osszhaoke/PTDS-Rust/blob/e2bd38fa9ef468147bcaabddb85b85e03799ba4a/source-export/aeb546f70522/index.json",
+        "source": "aeb546f7052262a96066c65ddcb728e0a9063718",
+        "source_tree": "11f41803a27b882119c1e7e85a7808f71b5adb8e",
+        "members": 457,
+        "tar_sha256": "82cb1253864c3bcdb861b14abff753876fce2881f4110d99cfd56cfa15a4fb85",
+        "index_sha256": "581ef3f51e931334517b9d63ef259c6255a0ac30029147b50deb9be4c9069501"
+      },
+      {
+        "url": "https://github.com/osszhaoke/PTDS-Rust/blob/a313bce3265dc07c8edc4e274972480dfc22d540/source-export/c1df2baf9dbb/index.json",
+        "source": "c1df2baf9dbbe8dba489c3c95b4b45f103b75474",
+        "source_tree": "2fba99ba1ac5741676c17ff90b16ec712809eeb6",
+        "members": 457,
+        "tar_sha256": "111c600c1753b67eb344c5b6748adf04277ed69236f769f7fec5db5213064038",
+        "index_sha256": "330da215ad9150fa3b4fede6c837f6e6b49b2865336253a8a192338b4c7bac88"
+      }
+    ],
+    "candidate_service_files": [
+      {
+        "path": "README.md",
+        "ref": "candidate/0.3.0-preview.1",
+        "verified_commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+        "blob": "3f84f5de554d6b9723e92dcea2f0b36859c19032",
+        "bytes": 9786,
+        "sha256": "0bff238f37274d2e9d9819a40a8b5a45c1d23e73fba2af60cde56a7c02959f01"
+      },
+      {
+        "path": "AGENTS.md",
+        "ref": "candidate/0.3.0-preview.1",
+        "verified_commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+        "blob": "cf95dc1177044ffd006d611963ac7b65209f3255",
+        "bytes": 7236,
+        "sha256": "4c4eea9ae4c1b1449890fd7406b1f25722c4d3e4b638767a7840b10a06c21ac5"
+      },
+      {
+        "path": "ACCEPTANCE_MATRIX.md",
+        "ref": "candidate/0.3.0-preview.1",
+        "verified_commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+        "blob": "e3df0f0554ce1cf8b1e0121d6fcbe9b307951461",
+        "bytes": 55217,
+        "sha256": "f7f44740ce6b511417adf6077f8cbd00c81981b59a8934a936567f29f3cfdd56"
+      },
+      {
+        "path": "CLAUDE.md",
+        "ref": "candidate/0.3.0-preview.1",
+        "verified_commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+        "blob": "935527e78568eb751c36af5b80b74f194829c2ec",
+        "bytes": 929,
+        "sha256": "50ca7803262780bafadb0fbf405d749933eb9a2fedc956b2f8fadb0c2453ea69"
+      },
+      {
+        "path": "CONSTITUTION.md",
+        "ref": "candidate/0.3.0-preview.1",
+        "verified_commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+        "blob": "5b3ab981df26375235b4a304f0de0cbac22efd4f",
+        "bytes": 8297,
+        "sha256": "0f67a99f72359ec747a192bed2029ff9a131e76c8c3fd43a8d67200d1a8f704a"
+      },
+      {
+        "path": "docs/governance/ENGINEERING.md",
+        "ref": "candidate/0.3.0-preview.1",
+        "verified_commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+        "blob": "5c2b3aa3ff65c27438e7015b7c6643be966a3b14",
+        "bytes": 12282,
+        "sha256": "dda855e64c121908f5901cd1696bf428404d16b18bd1d9a953da6749c1bec880"
+      },
+      {
+        "path": "docs/governance/LEGACY_INHERITANCE.md",
+        "ref": "candidate/0.3.0-preview.1",
+        "verified_commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+        "blob": "1ee5d2f3306c9c2959782c819ca2cd67b199968e",
+        "bytes": 2914,
+        "sha256": "6518c4683002511e8802dbd58fd611cd9f542d198d33af68c4b7c0de549a78b2"
+      },
+      {
+        "path": "docs/governance/OWNER_CLOUD_AUTHORITY_22H_ADDENDUM_20261205.md",
+        "ref": "candidate/0.3.0-preview.1",
+        "verified_commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+        "blob": "c16976129fe47f2e8ac761c514d0509d15cbcdc1",
+        "bytes": 10833,
+        "sha256": "ec6336e257660f5b28f270f5c5b9b3c8c9d3029d98e4f20cce6410f3d2dec00a"
+      },
+      {
+        "path": "docs/governance/REPORTING.md",
+        "ref": "candidate/0.3.0-preview.1",
+        "verified_commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+        "blob": "5950311d2f8cb2aa42960fd04d21d98a9d37775f",
+        "bytes": 3800,
+        "sha256": "053d25cf4d448d86a8ab564651f4921ccd051681883c2b216a4e3f70ab8122c5"
+      },
+      {
+        "path": "docs/handoff/CW01-STOCK-ARCHITECTURE.md",
+        "ref": "candidate/0.3.0-preview.1",
+        "verified_commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+        "blob": "9225d1aa06bbbdadf61333df9d64f30d6f370cd9",
+        "bytes": 7646,
+        "sha256": "09b34bc18210f586d86d65f094eda29c7385e6b22cb40d3030e8f3e7eb94f11a"
+      },
+      {
+        "path": "docs/handoff/cloud-recovery.md",
+        "ref": "candidate/0.3.0-preview.1",
+        "verified_commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+        "blob": "9c09fca7bb06490f27ca9e74ad5b980cdbd46789",
+        "bytes": 9421,
+        "sha256": "448f1642a90c159f850ff5711f0214949f0c828f9dcb0f6c680b07cfd028306a"
+      },
+      {
+        "path": "reference/local/.agents/skills/ptds-connect-source/SKILL.md",
+        "ref": "candidate/0.3.0-preview.1",
+        "verified_commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+        "blob": "189068d2b1f80a35c8ff50ba4fcaa9f27822b340",
+        "bytes": 7772,
+        "sha256": "7f5963812f2dceb1cfde3d68a803e7d75155ba4e845e25ed5e5c559f318fff25"
+      },
+      {
+        "path": "reference/local/CORE_CONTRACT.md",
+        "ref": "candidate/0.3.0-preview.1",
+        "verified_commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+        "blob": "25f83fdd1da709e3b9660cf7446066bc578879fd",
+        "bytes": 64688,
+        "sha256": "a51052b41e0b9b79031a1122efe54ef8ae138d3c0555beeb31c1800d144683b0"
+      },
+      {
+        "path": "reference/local/docs/handoff/WRITER_GOVERNANCE_PROMPT.md",
+        "ref": "candidate/0.3.0-preview.1",
+        "verified_commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+        "blob": "d6cfa52a154e2129961697b4eeae9a00e40b451a",
+        "bytes": 7956,
+        "sha256": "0ede9352af5f217e2cfdcdefbdafa627fe21c084d9ec6a6edd6b42d6bdcf9e57"
+      }
+    ]
+  },
+  "default_merge": {
+    "number": 11,
+    "branch": "migration/b2plus-20261203",
+    "base": "c6b0daab3d538f6722a761429e2d164445282aaf",
+    "head": "f7873650db86432372bf5c8514fb60d2bc4d3d13",
+    "merge": "070ce9f3b227dff39ff20fe0b117534ab885519d",
+    "tree": "7fcfec9cced040febaa047e1c7fc2fab335fbb26",
+    "parents": [
+      "c6b0daab3d538f6722a761429e2d164445282aaf",
+      "f7873650db86432372bf5c8514fb60d2bc4d3d13"
+    ],
+    "merged_at_utc": "2026-12-05T06:54:26Z",
+    "merged_at_bangkok": "2026-12-05T13:54:26+07:00",
+    "live_ref": "070ce9f3b227dff39ff20fe0b117534ab885519d",
+    "readback_at_bangkok": "2026-12-05T13:54:29+07:00",
+    "private_repo_id": 1478084999,
+    "files": [
+      "README.md"
+    ],
+    "auditor_verdict": "APPROVE_EXACT_HEADS_IN_ORDER",
+    "auditor_receipt_sha256": "f7c14ed5863db4dfa724442998e2f7f0bbcc935168c3db7f2b853b6eb4c61bdc"
+  },
+  "public_interface_of_private_repository": {
+    "status": "PASS",
+    "started_bangkok": "2026-12-05T13:55:34+07:00",
+    "ended_bangkok": "2026-12-05T13:55:39+07:00",
+    "repository_home": "https://github.com/osszhaoke/PTDS-Rust",
+    "default_branch": "migration/b2plus-20261203",
+    "default_merge": "070ce9f3b227dff39ff20fe0b117534ab885519d",
+    "default_tree": "7fcfec9cced040febaa047e1c7fc2fab335fbb26",
+    "live_default_readme_url": "https://github.com/osszhaoke/PTDS-Rust/blob/migration/b2plus-20261203/README.md",
+    "pinned_default_readme_url": "https://github.com/osszhaoke/PTDS-Rust/blob/070ce9f3b227dff39ff20fe0b117534ab885519d/README.md",
+    "unaffixed_readme_endpoint": "GET /repos/osszhaoke/PTDS-Rust/readme",
+    "readme": {
+      "commit": "070ce9f3b227dff39ff20fe0b117534ab885519d",
+      "path": "README.md",
+      "bytes": 1821,
+      "git_blob": "56e250566ae71cda841ed42711b252f0967757b7",
+      "sha256": "7174cd885621d5a3481c9cd9e9216177c21b4afdc9b05c8908792b02f0a664a2"
+    },
+    "candidate_branch": "candidate/0.3.0-preview.1",
+    "candidate_merge": "6c9c3a3a2c1308838f227267553da109beca9653",
+    "candidate_tree": "7cd0b38bbc59a7b49ad68eea21cbea0f903ce0a3",
+    "links": [
+      {
+        "url": "https://github.com/osszhaoke/PTDS-Rust/tree/candidate/0.3.0-preview.1",
+        "kind": "tree",
+        "ref": "candidate/0.3.0-preview.1",
+        "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+        "tree": "7cd0b38bbc59a7b49ad68eea21cbea0f903ce0a3"
+      },
+      {
+        "url": "https://github.com/osszhaoke/PTDS-Rust/blob/candidate/0.3.0-preview.1/README.md",
+        "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+        "path": "README.md",
+        "bytes": 9786,
+        "git_blob": "3f84f5de554d6b9723e92dcea2f0b36859c19032",
+        "sha256": "0bff238f37274d2e9d9819a40a8b5a45c1d23e73fba2af60cde56a7c02959f01",
+        "kind": "file",
+        "ref": "candidate/0.3.0-preview.1"
+      },
+      {
+        "url": "https://github.com/osszhaoke/PTDS-Rust/blob/candidate/0.3.0-preview.1/AGENTS.md",
+        "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+        "path": "AGENTS.md",
+        "bytes": 7236,
+        "git_blob": "cf95dc1177044ffd006d611963ac7b65209f3255",
+        "sha256": "4c4eea9ae4c1b1449890fd7406b1f25722c4d3e4b638767a7840b10a06c21ac5",
+        "kind": "file",
+        "ref": "candidate/0.3.0-preview.1"
+      },
+      {
+        "url": "https://github.com/osszhaoke/PTDS-Rust/blob/45223c46fa20f741ce7f6f9c923289ceade73f7c/docs/governance/OWNER_CLOUD_AUTHORITY_22H_ADDENDUM_20261205.md",
+        "commit": "45223c46fa20f741ce7f6f9c923289ceade73f7c",
+        "path": "docs/governance/OWNER_CLOUD_AUTHORITY_22H_ADDENDUM_20261205.md",
+        "bytes": 10833,
+        "git_blob": "c16976129fe47f2e8ac761c514d0509d15cbcdc1",
+        "sha256": "ec6336e257660f5b28f270f5c5b9b3c8c9d3029d98e4f20cce6410f3d2dec00a",
+        "kind": "file",
+        "ref": "45223c46fa20f741ce7f6f9c923289ceade73f7c"
+      },
+      {
+        "url": "https://github.com/osszhaoke/PTDS-Rust/blob/candidate/0.3.0-preview.1/docs/handoff/CW01-STOCK-ARCHITECTURE.md",
+        "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+        "path": "docs/handoff/CW01-STOCK-ARCHITECTURE.md",
+        "bytes": 7646,
+        "git_blob": "9225d1aa06bbbdadf61333df9d64f30d6f370cd9",
+        "sha256": "09b34bc18210f586d86d65f094eda29c7385e6b22cb40d3030e8f3e7eb94f11a",
+        "kind": "file",
+        "ref": "candidate/0.3.0-preview.1"
+      },
+      {
+        "url": "https://github.com/osszhaoke/PTDS-Rust/blob/candidate/0.3.0-preview.1/docs/handoff/cloud-recovery.md",
+        "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+        "path": "docs/handoff/cloud-recovery.md",
+        "bytes": 9421,
+        "git_blob": "9c09fca7bb06490f27ca9e74ad5b980cdbd46789",
+        "sha256": "448f1642a90c159f850ff5711f0214949f0c828f9dcb0f6c680b07cfd028306a",
+        "kind": "file",
+        "ref": "candidate/0.3.0-preview.1"
+      },
+      {
+        "url": "https://github.com/osszhaoke/PTDS-Rust/blob/b76f42909f827bdb1026bec331890e9796bb177d/cloud-authority/2026-12-05/index.json",
+        "commit": "b76f42909f827bdb1026bec331890e9796bb177d",
+        "path": "cloud-authority/2026-12-05/index.json",
+        "bytes": 4080,
+        "git_blob": "9d73dd5bd172704c7441a0fece433e5a23c341e6",
+        "sha256": "8a95563d9cf28663149e771e6683ab88471834da983fb816131d50c598774c05",
+        "kind": "file",
+        "ref": "b76f42909f827bdb1026bec331890e9796bb177d"
+      },
+      {
+        "url": "https://github.com/osszhaoke/PTDS-Rust/blob/45223c46fa20f741ce7f6f9c923289ceade73f7c/README.md",
+        "commit": "45223c46fa20f741ce7f6f9c923289ceade73f7c",
+        "path": "README.md",
+        "bytes": 9786,
+        "git_blob": "3f84f5de554d6b9723e92dcea2f0b36859c19032",
+        "sha256": "0bff238f37274d2e9d9819a40a8b5a45c1d23e73fba2af60cde56a7c02959f01",
+        "kind": "file",
+        "ref": "45223c46fa20f741ce7f6f9c923289ceade73f7c"
+      }
+    ],
+    "archives": [
+      {
+        "url": "https://github.com/osszhaoke/PTDS-Rust/blob/e2bd38fa9ef468147bcaabddb85b85e03799ba4a/source-export/aeb546f70522/index.json",
+        "source": "aeb546f7052262a96066c65ddcb728e0a9063718",
+        "source_tree": "11f41803a27b882119c1e7e85a7808f71b5adb8e",
+        "members": 457,
+        "tar_sha256": "82cb1253864c3bcdb861b14abff753876fce2881f4110d99cfd56cfa15a4fb85",
+        "index_sha256": "581ef3f51e931334517b9d63ef259c6255a0ac30029147b50deb9be4c9069501"
+      },
+      {
+        "url": "https://github.com/osszhaoke/PTDS-Rust/blob/a313bce3265dc07c8edc4e274972480dfc22d540/source-export/c1df2baf9dbb/index.json",
+        "source": "c1df2baf9dbbe8dba489c3c95b4b45f103b75474",
+        "source_tree": "2fba99ba1ac5741676c17ff90b16ec712809eeb6",
+        "members": 457,
+        "tar_sha256": "111c600c1753b67eb344c5b6748adf04277ed69236f769f7fec5db5213064038",
+        "index_sha256": "330da215ad9150fa3b4fede6c837f6e6b49b2865336253a8a192338b4c7bac88"
+      }
+    ]
+  },
+  "navigation": {
+    "markdown_files": 34,
+    "current_agents_links": 21,
+    "relative_links": 121,
+    "historical_references_with_custody": 39,
+    "unexplained_breaks": []
+  },
+  "evidence_index_verification": {
+    "private_contents_read": 22,
+    "evidence_files_including_index": 12,
+    "status": "PASS",
+    "timestamp": "2026-12-05T13:55:45.200835+07:00",
+    "files": [
+      {
+        "commit": "070ce9f3b227dff39ff20fe0b117534ab885519d",
+        "path": "README.md",
+        "bytes": 1821,
+        "git_blob": "56e250566ae71cda841ed42711b252f0967757b7",
+        "sha256": "7174cd885621d5a3481c9cd9e9216177c21b4afdc9b05c8908792b02f0a664a2"
+      },
+      {
+        "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+        "path": "README.md",
+        "bytes": 9786,
+        "git_blob": "3f84f5de554d6b9723e92dcea2f0b36859c19032",
+        "sha256": "0bff238f37274d2e9d9819a40a8b5a45c1d23e73fba2af60cde56a7c02959f01"
+      },
+      {
+        "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+        "path": "AGENTS.md",
+        "bytes": 7236,
+        "git_blob": "cf95dc1177044ffd006d611963ac7b65209f3255",
+        "sha256": "4c4eea9ae4c1b1449890fd7406b1f25722c4d3e4b638767a7840b10a06c21ac5"
+      },
+      {
+        "commit": "45223c46fa20f741ce7f6f9c923289ceade73f7c",
+        "path": "docs/governance/OWNER_CLOUD_AUTHORITY_22H_ADDENDUM_20261205.md",
+        "bytes": 10833,
+        "git_blob": "c16976129fe47f2e8ac761c514d0509d15cbcdc1",
+        "sha256": "ec6336e257660f5b28f270f5c5b9b3c8c9d3029d98e4f20cce6410f3d2dec00a"
+      },
+      {
+        "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+        "path": "docs/handoff/CW01-STOCK-ARCHITECTURE.md",
+        "bytes": 7646,
+        "git_blob": "9225d1aa06bbbdadf61333df9d64f30d6f370cd9",
+        "sha256": "09b34bc18210f586d86d65f094eda29c7385e6b22cb40d3030e8f3e7eb94f11a"
+      },
+      {
+        "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+        "path": "docs/handoff/cloud-recovery.md",
+        "bytes": 9421,
+        "git_blob": "9c09fca7bb06490f27ca9e74ad5b980cdbd46789",
+        "sha256": "448f1642a90c159f850ff5711f0214949f0c828f9dcb0f6c680b07cfd028306a"
+      },
+      {
+        "commit": "b76f42909f827bdb1026bec331890e9796bb177d",
+        "path": "cloud-authority/2026-12-05/index.json",
+        "bytes": 4080,
+        "git_blob": "9d73dd5bd172704c7441a0fece433e5a23c341e6",
+        "sha256": "8a95563d9cf28663149e771e6683ab88471834da983fb816131d50c598774c05"
+      },
+      {
+        "commit": "45223c46fa20f741ce7f6f9c923289ceade73f7c",
+        "path": "README.md",
+        "bytes": 9786,
+        "git_blob": "3f84f5de554d6b9723e92dcea2f0b36859c19032",
+        "sha256": "0bff238f37274d2e9d9819a40a8b5a45c1d23e73fba2af60cde56a7c02959f01"
+      },
+      {
+        "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+        "path": "docs/governance/OWNER_CLOUD_AUTHORITY_22H_ADDENDUM_20261205.md",
+        "bytes": 10833,
+        "git_blob": "c16976129fe47f2e8ac761c514d0509d15cbcdc1",
+        "sha256": "ec6336e257660f5b28f270f5c5b9b3c8c9d3029d98e4f20cce6410f3d2dec00a"
+      },
+      {
+        "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+        "path": "docs/handoff/mac-seed-30017-members.json",
+        "bytes": 384,
+        "git_blob": "f4efd4d8790026b55d03d351f2e605306d521233",
+        "sha256": "f9243751139a044bb40f235b4c670616bd8a626f7b994afd6c5c790ce8a44e40"
+      },
+      {
+        "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+        "path": "tools/build-preview-macos-30017.py",
+        "bytes": 3389,
+        "git_blob": "1db6244f6aa244e3b9e3b07a671b63d3159098d8",
+        "sha256": "227d09c84fa2f37f4a875fe42649ee90066b315ed62734b9113364af7b3ea86c"
+      },
+      {
+        "commit": "b76f42909f827bdb1026bec331890e9796bb177d",
+        "path": "cloud-authority/2026-12-05/commands.json",
+        "bytes": 7868,
+        "git_blob": "9dac26c238bba675f25e33b8f047a560d2666b5c",
+        "sha256": "39a8635339af13f7a2a582b070b5be0c4017afd1be4a9f0341d1be192c938c85"
+      },
+      {
+        "commit": "b76f42909f827bdb1026bec331890e9796bb177d",
+        "path": "cloud-authority/2026-12-05/core-registry.json",
+        "bytes": 35617,
+        "git_blob": "49ee5edb32438a2fac04f063911643379a620408",
+        "sha256": "45e44c269dd852086fcc026121b37ce8e0c8f4bad664cad70c04eb9ad7445b90"
+      },
+      {
+        "commit": "b76f42909f827bdb1026bec331890e9796bb177d",
+        "path": "cloud-authority/2026-12-05/isolated-restore.log",
+        "bytes": 424,
+        "git_blob": "5a8cce9d2af22a87fb055e63a7ca26f67f3d56e9",
+        "sha256": "c506141b91dd26770c496cfa2ed0f5962c93f8f3e7c7841a8a6b6e5bb24d82a1"
+      },
+      {
+        "commit": "b76f42909f827bdb1026bec331890e9796bb177d",
+        "path": "cloud-authority/2026-12-05/isolation-argv.json",
+        "bytes": 1653,
+        "git_blob": "4cb2fdc89310248c038f2ae132f6f4aed2be5f8e",
+        "sha256": "eda66c6b935ebc23395b653a990e6c6a6160d40bc6db738d3bfae571a22a122c"
+      },
+      {
+        "commit": "b76f42909f827bdb1026bec331890e9796bb177d",
+        "path": "cloud-authority/2026-12-05/linux-run.json",
+        "bytes": 1743,
+        "git_blob": "7bd2d61b2127c7688513be4ecbca877cc8da9f78",
+        "sha256": "a6ef0712f7dbc22a3f7e9a020af30906c0dcfa9f1e8ff7ca627f364bf142ccbb"
+      },
+      {
+        "commit": "b76f42909f827bdb1026bec331890e9796bb177d",
+        "path": "cloud-authority/2026-12-05/mac-members.json",
+        "bytes": 1115,
+        "git_blob": "706bccdfe5bfafe4ac5d5b801f84cf66e2476be6",
+        "sha256": "6d485b26faa747752094e0ff048e458f08a0feee929338db33e2778e220c4917"
+      },
+      {
+        "commit": "b76f42909f827bdb1026bec331890e9796bb177d",
+        "path": "cloud-authority/2026-12-05/pr9-merge.json",
+        "bytes": 638,
+        "git_blob": "69ba2f62e205cf9f13a33e5052d0769bfd3277d4",
+        "sha256": "e45312e21f5c48f2e73924ce6674541766e2e54ee0f051d89c13d50177044bbc"
+      },
+      {
+        "commit": "b76f42909f827bdb1026bec331890e9796bb177d",
+        "path": "cloud-authority/2026-12-05/public-tools.json",
+        "bytes": 1674,
+        "git_blob": "11da4588c5ec7a1096d8e4c1be9b83320e05c905",
+        "sha256": "13f3e86dd05b4acee19875682644f5b55d9617affe0e7263301a842e86134522"
+      },
+      {
+        "commit": "b76f42909f827bdb1026bec331890e9796bb177d",
+        "path": "cloud-authority/2026-12-05/release-asset.json",
+        "bytes": 1082,
+        "git_blob": "092c7fba18f8c59bffcc89c9f07a9ea93345f456",
+        "sha256": "155c61556378b27ac20c3fdd20feb6e86403d2716aa5369a7315047a135b2a7b"
+      },
+      {
+        "commit": "b76f42909f827bdb1026bec331890e9796bb177d",
+        "path": "cloud-authority/2026-12-05/reopen-keys.json",
+        "bytes": 220,
+        "git_blob": "d366f1f84e28c236903052aaccd35c700099b9d2",
+        "sha256": "ecb24f4e0cc8b71110230881a8718d5034ea280e28d859244aa9c7ffe2f2c836"
+      },
+      {
+        "commit": "b76f42909f827bdb1026bec331890e9796bb177d",
+        "path": "cloud-authority/2026-12-05/run-cold.py",
+        "bytes": 3912,
+        "git_blob": "6228699c48b5aa96458254910cdef22a5b1cab8f",
+        "sha256": "8f03d343073e94af48c326ebb62219b26418147a4d09bce225500e38d1a07f39"
+      }
+    ]
+  },
+  "directory_handoff": {
+    "recipient_thread": "01a20e19-febd-7292-8b7f-3ae49904f2ca",
+    "recipient_role": "original Directory",
+    "scope": "Independent readback from the repository default README to the candidate architecture, recovery page and both immutable export indices. Separate Directory receipt."
+  },
+  "product_scope": "Only the six reviewed candidate documentation paths and the default README changed."
+}
