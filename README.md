@@ -1,5 +1,7 @@
 # PTDS · 0.3.0-preview.1
 
+云端研发使用私仓的 `candidate/0.3.0-preview.1`。已签 Mac Build 30017 对应 `aab4e4d75cc4ed5fdf6c3332772120f204aab2e2`。工程状态、原授权与待验边界从同一入口核对。[现行架构与权限](docs/handoff/CW01-STOCK-ARCHITECTURE.md) · [输入与干净恢复](docs/handoff/cloud-recovery.md)
+
 [Mac 离线样例与导出 / Mac sample and export guide](docs/preview-quickstart.md)
 
 PTDS 在本机保存记录及其来源。这个预览的桌面目标是 Apple Silicon Mac。Linux x86_64 用于核心开发和 SQLCipher 验证。Windows、Android 与报告 AST 采纳均未列入此次桌面试用。
@@ -49,6 +51,8 @@ cargo build --release --locked --offline --target aarch64-apple-darwin \
 正式配置由 build.rs 合并 `tauri.production.conf.json`，产品身份为 `org.ptds.connect`。在全新 shell 构建，沿用当前版本，避免历史 `PTDS_STANDING_SYNC`、`PTDS_DESKTOP_BUILD_VERSION` 或 `PTDS_FRONTEND_DIST` 覆盖输入。启用具体连接能力时由保管人提供与配置相匹配的公开验证材料；私钥、用户账户和个人数据均不属于构建输入。
 
 The command produces the executable. The Mac packager records the exact commit, build number, bundle resources, notices, signature and package digest. The sample helper, when included, uses a separate identity and space. Confirm first launch, save, reopen and output on the packaged application before using it for acceptance.
+
+普通 Mac 打包使用私有草稿 30017 的已签资源。入口固定 ZIP、主程序和两件资源，再调用原打包器。旧 warm 配方按自身清单复演。[受管 Mac 验证与打包](docs/handoff/mac-seed-30017.md)
 
 ### 必要资源 · Required resources
 

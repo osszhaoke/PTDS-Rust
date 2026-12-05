@@ -1,17 +1,17 @@
 # PTDS Rust Native｜所有 Agent 的共同入口
 
 本工程是约束驱动的全新 Rust 产品，不是旧 Python 产品的逐文件迁移。
-当前执行权以[任务登记](.ai-context/ACTIVE_TASK.json)及其绑定的授权清单、[对应决定](.ai-context/DECISIONS.md)和测试计划为准；[项目状态](.ai-context/PROJECT_STATE.md)提供导航，历史段落不得覆盖最新授权。目录后缀 .04 不是已发布版本号。
+当前云端写集以[任务与角色](docs/handoff/CW01-STOCK-ARCHITECTURE.md#roles)、[Owner 增补原文](docs/governance/OWNER_CLOUD_AUTHORITY_22H_ADDENDUM_20261205.md)和本次测试范围为准。原任务的 ACTIVE_TASK、授权清单、决定及测试计划继续按原对象绑定。来源目录后缀 .04 只标识工程目录。历史段落不得覆盖最新授权。[项目状态与实际能力](docs/handoff/CW01-STOCK-ARCHITECTURE.md#architecture)
 
 本工程按[宪法 P11](CONSTITUTION.md#p11)核对实例和主体。恢复须从当前清单追到实际执行源码、发布资源及当次回执。个人试点及失败登记只在原范围有效。
 
 ## 首次加载与轻量恢复
 
-Writer 从[长期指令入口](docs/handoff/WRITER_GOVERNANCE_PROMPT.md)加载 Owner 生效版本、原文及独立 Auditor 的交接路由。
+恢复历史写集时，Writer 从[存档的长期指令入口](reference/local/docs/handoff/WRITER_GOVERNANCE_PROMPT.md)追到原授权、原文与 Auditor 路由。云端新批次先核上方具名决定和实际分支。
 1. 首次进入工程、角色变化或规范内容发生变化时，读取本文件、[CLAUDE导航](CLAUDE.md)、[宪章](CONSTITUTION.md)、[工程纪律](docs/governance/ENGINEERING.md)和[汇报规则](docs/governance/REPORTING.md)，在当前执行索引记录已读版本/摘要。没有可靠已读记录时，不能假称已加载。
-2. 所有角色在新开或恢复会话时先加载[正式正文规则](docs/governance/REPORTING.md)。同一任务恢复先读最新ACTIVE_TASK的任务/Owner/能力/授权引用、绑定清单及对应决定节；核对测试计划中的下一准确命令。再读当前执行索引和直接消费者，不默认全文重读决定史、人员史、旧交接或源码。权限不能从记忆摘要推导。
-3. D-070当前入口：[release/3执行索引](delivery/r02-m1-oura-end-to-end-20261115-r01/RELEASE3_CONTINUATION_20261115.md)顶部；[人员登记](.ai-context/AGENT_REGISTRY.md)只核当前角色及相关追加，[交接](.ai-context/TASK_HANDOFF.md)先读顶部路由。索引是导航，不另立授权或接受台账。
-4. 设计、测试、风险发生变化时再按需读取[契约](CORE_CONTRACT.md)、[验收矩阵](ACCEPTANCE_MATRIX.md)、[待决项](.ai-context/OPEN_QUESTIONS.md)的相关部分及[测试计划](tests/test-plan.json)。不凭节省上下文跳过直接调用方、关键断言或权限检查。
+2. 所有角色在新开或恢复会话时先加载[正式正文规则](docs/governance/REPORTING.md)。云端同一任务恢复先核当前入口的任务、Owner、能力、写集、具名决定与验证命令。恢复原 D-070 写集时先读最新 ACTIVE_TASK 的授权引用、绑定清单、对应决定节和原测试计划。再读当前执行索引和直接消费者，不默认全文重读决定史、人员史、旧交接或源码。权限不能从记忆摘要推导。
+3. D-070 的 [release/3 原索引及保管位置](docs/handoff/CW01-STOCK-ARCHITECTURE.md#history)保留原绑定。云端核[本轮角色](docs/handoff/CW01-STOCK-ARCHITECTURE.md#roles)及[现行交接与恢复](docs/handoff/cloud-recovery.md)。原三账继续记录授权、实物和裁决。
+4. 设计、测试、风险发生变化时再按需读取[契约](reference/local/CORE_CONTRACT.md)、[验收矩阵](ACCEPTANCE_MATRIX.md)、[待决项](docs/handoff/CW01-STOCK-ARCHITECTURE.md#open)的相关部分及[测试计划](docs/handoff/cloud-recovery.md#verification)。不凭节省上下文跳过直接调用方、关键断言或权限检查。
 5. 常规单次读取先取100–200行、工具返回先控制在4–8KiB；长日志保存文件并返回结果与路径，定位失败后按需扩读。这是初始范围，不是截断关键证据的硬限制。
 6. 持续目标、继续/暂停条件按ENGINEERING的E18；内部节点和回合完成不等于工程完成。仍有获准可执行节点就继续，不要求Owner逐模块签收；Goal不能扩大权限或替代独审。
 
@@ -19,7 +19,7 @@ Writer 从[长期指令入口](docs/handoff/WRITER_GOVERNANCE_PROMPT.md)加载 O
 - 最新明确的人类决定优先；宪章是产品不变量；工程纪律是实现约束；契约草案不是已批准的接口。
 - 历史材料只作来源，不是本项目权限。[继承映射](docs/governance/LEGACY_INHERITANCE.md)决定继承/改写/舍弃。
 - 不照搬旧 Writer ID、25AIh、旧 API/错误码、数据库布局、UX、旧真实数据许可或旧测试 PASS。
-- 当前范围由ACTIVE_TASK所引用且Hash绑定到DECISIONS的授权清单、权限及tests/test-plan.json共同限定；工具链可用不代表产品已实现。
+- 原任务由 ACTIVE_TASK 引用且以摘要绑定到 DECISIONS 的授权清单、权限及 tests/test-plan.json 共同限定。本次云端接任仅在起首所指的更新决定及本轮测试范围内执行。
 - 不读个人健康库、真实原件、账户、.env、令牌、全机进程命令行或完整聊天；不改旧工程、旧服务及其他 Owner 的目录。
 - 不自动启动其他 Agent、MCP 服务、浏览器、后台监听或模型调用；不改全局配置与 shell；不自动提交、推送或发布。
 
@@ -41,11 +41,11 @@ Writer 从[长期指令入口](docs/handoff/WRITER_GOVERNANCE_PROMPT.md)加载 O
 - 先契约与验收，再实现；运行和验收证据不得从旧版继承。
 
 ## 常用本地入口
-- 新设备、API、推送、SDK 或文件接入使用项目技能 [ptds-connect-source](.agents/skills/ptds-connect-source/SKILL.md)。来源适配、正式保存和产品回查分别按当前任务取证。
-- 文档校验：`python3 -B tools/check_workspace.py`
+- 新设备、API、推送、SDK 或文件接入使用项目技能 [ptds-connect-source](reference/local/.agents/skills/ptds-connect-source/SKILL.md)。来源适配、正式保存和产品回查分别按当前任务取证。
+- 在具备原 D-070 完整登记的原工程执行 `python3 -B tools/check_workspace.py`。本次精简云端交付分别核验现行链接、授权原件摘要、构建及恢复记录。
 - 汇报校验：按[汇报规范](docs/governance/REPORTING.md)校验本轮报告和实际发给 Owner 的正文。
-- 环境检查：`./tools/dev.sh doctor`
-- 固定 Rust：`./tools/dev.sh rustc --version`、`./tools/dev.sh cargo --version`
+- 原工程环境检查使用 `./tools/dev.sh doctor`。云端按上述恢复入口核对实际平台与依赖。
+- 云端使用 Rust/Cargo 1.99.1，以 `rustc --version` 和 `cargo --version` 核实当前工具链。
 - R01获批后按登记写集创建Cargo workspace；未获批准的任务不得据文件存在开工。工具包装器不是权限沙箱。
 
 ## Code Review Rules
