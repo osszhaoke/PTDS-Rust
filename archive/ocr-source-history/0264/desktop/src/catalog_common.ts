@@ -1,0 +1,194 @@
+type SleepSaveReceipt = {request:string;committed_at:string;count:number;source:string;state:string};
+import {english, text} from './i18n.js';
+import {errorMessage} from './contract.js';
+import type {Delivery} from './catalog_delivery.js';
+
+export {english, text as t};
+export interface Field {id:string;name:string;value:string;unit:string;metric:string|null}
+export interface Form {title:string;day:string;time:string|null;offset:string;note:string;fields:Field[]}
+export type CsvEncoding = 'Utf8'|'Gb18030';
+export interface FileLocator {type:string;mapping?:{encoding:CsvEncoding};location?:{sheet:string;value:string};reviewed_date?:string;span?:{byte_start:string;byte_end:string;line_start:string;line_end:string};width?:string;height?:string;rect?:string[]}
+export interface GarminReading {day:string;offset:string;steps:string}
+export interface Asset {
+  report?:import('./report_view.js').SavedReport;
+  garmin_reviews?:{proposal:string;revision:string;eligible:boolean;saved:GarminReading;incoming:GarminReading}[];
+  device_origin?:{device:string;host_received:string|null};
+  original:string;latest:string;title:string;at:string;kind:string;retracted:boolean;matched?:string;
+  detail:string;source:string;form?:Form;history?:{at:string;operation:string;request:string;form:Form|null}[];
+  records?:{editable_exam?:boolean;location?:FileLocator;id:string;revision:number;status:string;metric:string;value:string|null;raw:string;unit:string;day:string|null;note:string;episode?:string|null;cycle?:{start:string;end:string|null;offset_minutes:string}|null}[];
+  csv_edits_available?:boolean;fixture_edits_available?:boolean;
+  more?:boolean;path?:string;bytes?:number;csv_encoding?:CsvEncoding|null;offset:number;
+}
+export interface ReportPoint {id:string;original_request:string;revision:string;value:string;unit:string;metric:string;day:string}
+export interface TrendPoint {id:string;revision:string;day:string;metric:string;kind:string;origin:string;value:string|null;state:string;unit:string;episode?:string;started?:string|null;ended?:string|null;observed_at?:string|null;device_name?:string|null}
+export function episodeLabel(episode?:string|null){
+  return episode==='main'?text('主睡眠','Main sleep'):episode==='nap'?text('小睡','Nap'):'';
+}
+export interface DeviceSeries {overflow?:boolean;origin:string;metric:string;unit:string;kind:string;days:string[];points:TrendPoint[]}
+export interface Cards {reports?:import('./report_view.js').Comparisons;device_more?:boolean;device_page_size?:number;availability?:{has_assets:boolean;has_trend_measure:boolean};device_series?:DeviceSeries[];trend:{days:string[];points:TrendPoint[]};exams:{records:ReportPoint[];change:string|null}[];manual:{original:string;title:string;day:string;name:string;value:string;unit:string;metric:string;offset:string}[]}
+export interface Preview {unmapped_image?:boolean;hint?:FileLocator;invalid_date?:{line:number;reported:string;cells:string[];headers:string[]};sheets?:string[];options?:import("./catalog_table.js").TableChoice["options"];digest?:string;templates?:import("./catalog_table.js").TableChoice["templates"];id:string;request:string;selection:string;length:number;kind:string;rows:{location?:FileLocator;metric_id:string;value:string;unit:string;observed_date:string;utc_offset:string;value_state:string}[];editable:boolean;offset:number;total_rows:number;page_size:number}
+export interface DeviceSetup {brand:string;unit:string;view:{state:string;readiness?:string;paired?:boolean;receipts:{request:string;at:string;state:string}[];pending?:string[];queued?:number;outcome?:string;attempt_at?:string}}
+export interface State {report_draft?:import('./report_view.js').Draft;report_page?:{page:number;image:string};region_view?:import('./device_regions.js').RegionView;oura_setup_check?:string;whoop_setup_check?:{code:string;redirect:string};device_connections?:Record<string,string>;whoop_local?:{binding_file?:string;supplement_installed?:boolean};device_activity?:Record<string,DeviceSetup|null>;device_setup?:DeviceSetup;state?:string;allowed_actions?:string[];synthetic?:boolean;connected?:boolean;catalog_revision?:string;
+  providers?:Record<string,{connected?:boolean;configured?:boolean;state?:string;receipt_state?:string;request_id?:string;outcome_at?:string}>;
+  connector_activity?:Partial<Record<import('./source_status.js').Device,import('./source_status.js').SourceAttempt>>;
+  whoop_sleep?:{connected:boolean;paused?:boolean;last_attempt?:import('./source_status.js').SourceAttempt|null;current_save?:SleepSaveReceipt|null;receipts:SleepSaveReceipt[]};
+  whoop_standing?:State["standing"];
+  standing_history?:{requests:string[];committed_at:Record<string,string|null>;more:boolean};
+  whoop_selected?:{receipts:{request:string;state:string}[]};
+  read_errors?:Record<string,string|null>;
+  standing?:{provider?:"WHOOP"|"OURA";control_request?:string|null;enabled?:boolean;resume_pending?:boolean;last_poll?:string;save_request?:string;last_poll_at?:string;committed_at?:string};
+  device_readings?:{rows:TrendPoint[];present_metrics?:string[];more:boolean;page_size:number;offset:number;revision:string};
+  catalog?:{rows:Asset[];offset:number;more:boolean};asset?:Asset;analysis_cards?:Cards;catalog_delivery?:Delivery|null;
+  manual_result?:{original:string;request:string};file_result?:{request:string;state:string};file_preview?:Preview;file_preparing?:string;
+  file_schema?:string;workbook_storage_ready?:boolean;file_import_available?:boolean;standard_csv_only?:boolean;file_diagnostic?:{selection:string;row?:number;column?:number};workbook_grid?:{sheet:string;focus:string;rows:{row:number;cells:{address:string;value:string;formula:boolean}[]}[]};
+  original_chunk?:{length:number;offset:number;kind:string;bytes?:number[];base64?:string};}
+export interface Gate {device_save?:{unit:string;request:string;at:string};challenge:string;request:string;operation:string;summary:{form?:Form;rows?:number;timezone?:string;device?:string;saved?:GarminReading;incoming?:GarminReading};provider?:string}
+export interface View {device_exercise?:boolean;soma_exercise?:boolean;busy:boolean;error?:string;review?:Gate;state:State;environment?:string;file_imports?:boolean;png_imports?:boolean;background_capable?:boolean}
+type Api={invoke<T>(op:string,args?:Record<string,unknown>):Promise<T>};
+export const api=(window as unknown as {__TAURI__:{core:Api}}).__TAURI__.core;
+export const dom=<K extends keyof HTMLElementTagNameMap>(tag:K,txt?:string,cls?:string)=>{const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e};
+export function button(label:string,f:()=>void|Promise<void>,cls?:string){const b=dom('button',label,cls);b.type='button';b.onclick=()=>void Promise.resolve().then(f).catch(showError);return b}
+export function pageHeader(title:string,back?:()=>void|Promise<void>){
+  const header=dom('header',undefined,'page-header');
+  header.append(dom('h2',title));
+  if(back)header.append(button(text('返回','Back'),back));
+  return header;
+}
+export async function waitForRead(current:()=>boolean){
+  while(current()&&!free())await new Promise<void>(resolve=>setTimeout(resolve,65));
+  return current();
+}
+export function label(name:string,control:HTMLElement){const l=dom('label',name);l.append(control);return l}
+export const field=(type:string,value='')=>{const i=dom('input');i.type=type;i.value=value;return i};
+export const group=(...children:Node[])=>{const d=dom('div',undefined,'buttons');d.append(...children);return d};
+export const card=(name?:string)=>{const c=dom('article',undefined,'asset-card');if(name)c.append(dom('h3',name));return c};
+export function stamp(s?:string){if(!s)return '—';const d=new Date(s);return Number.isNaN(d.valueOf())?s:new Intl.DateTimeFormat(english?'en-GB':'zh-CN',{dateStyle:'medium',timeStyle:'medium'}).format(d)}
+export function metric(k:string){const d:Record<string,[string,string]>={'OXYGEN.SATURATION':['腕带血氧','Wristband oxygen saturation'],'ACTIVITY.STEPS':['步数','Steps'],'SLEEP.PERIOD_DURATION':['逐段睡眠时长','Sleep duration per episode'],'EXAMPLE.LENGTH':['长度','Length'],'EXAMPLE.DURATION':['时长','Elapsed time']};return d[k]?text(...d[k]):k}
+export function unit(k:string){const d:Record<string,[string,string]>={count:['步','steps'],s:['秒','s'],ms:['毫秒','ms']};return d[k]?text(...d[k]):k}
+export function kind(k:string){return k==='MANUAL'?text('手工','Manual entry'):k==='FILE'?text('文件','Files'):text('设备','Devices')}
+export function notify(s:string){const e=document.querySelector<HTMLElement>('#status')!;e.textContent=s}
+const errors:Record<string,[string,string]>={
+  CONFIRMATION_EXPIRED:['确认已过期，请重新打开资料核对。','The confirmation expired. Reopen the item to review it.'],
+  CATALOG_ORIGIN_CHANGED:['所选原件与记录不符，请返回资料列表重新选择。','This record belongs to a different file. Select it again from Data.'],
+  VERSION_CONFLICT:['记录已有更新，请重新打开资料，核对最新修订。','This record has changed. Reopen it and review the latest revision.'],
+  ACTION_NOT_AVAILABLE:['当前空间未启用这项操作。','This action is unavailable in this space.'],
+  INVALID_VALUE:['请输入本项单位下的有效数值。','Enter a valid number in the displayed unit.'],
+  INVALID_QUERY:['无法核对所选操作，请重新打开资料后再试。','The selection could not be verified. Reopen the item and try again.'],
+  CATALOG_RECOVERY_REQUIRED:['请先回查上次操作的原保存号。','Check the previous save receipt before continuing.'],
+  MANUAL_INPUT_INVALID:['请检查日期、数值和单位。可只写文字。','Check the date, numbers and units. A note by itself is also valid.'],
+  FILE_SIZE_LIMIT:['文件须大于零且不超过 10 MiB，请重新选择。','Choose a non-empty file of up to 10 MiB.'],
+  REPORT_READER_FAILED:['读取中断，请重新选择报告。','Reading stopped. Select the report again.'],
+  REPORT_INVALID:['请核对报告字段以及日期格式。','Check the report fields and the date format.'],
+  REPORT_FORMAT_UNSUPPORTED:['请选择 PDF、PNG、JPEG 或 HEIC 报告。','Choose a PDF, PNG, JPEG or HEIC report.'],
+  REPORT_MODEL_UNAVAILABLE:['本机报告识别组件暂不可用。','The local report reader is unavailable.'],
+  REPORT_MIXED_PAGE:['同页含文字和扫描图像，此版本尚未支持。','This version does not support pages mixing embedded text and scans.'],
+  REPORT_ENCRYPTED:['请先选择一份已解锁的自有报告。','Choose an unlocked copy of the report.'],
+  REPORT_UNREADABLE:['文件无法读取。请核对原件，再重新选择。','This file could not be read. Check the original and select it again.'],
+  REPORT_PAGE_LIMIT:['每份报告支持 1 至 32 页。','Select a report with 1 to 32 pages.'],
+  REPORT_IMAGE_LIMIT:['照片像素超过本机读取上限。','This image exceeds the local pixel limit.'],
+  REPORT_TEXT_LIMIT:['这份报告的文字或行数超过本机读取上限。','This report exceeds the local text or row limit.'],
+  REPORT_NO_TEXT:['未找到可读取文字。请核对所选原件。','No readable text was found. Check the selected original.'],
+  REPORT_TIMEOUT:['读取超时。可以取消后重新选择较小的报告。','Reading timed out. Select a smaller report and try again.'],
+  FILE_BATCH_LIMIT:['每次最多选择 20 份文件。','Choose up to 20 files at a time.'],
+  ORIGINAL_LOCATION_UNAVAILABLE:['找不到导入时的文件。在记录上点「定位数据」可查看已保存的内容。','The imported file is unavailable. Use Show in source on a record to view the saved copy.'],
+  ORIGINAL_REPLACED:['原位置的文件已变更。在记录上点「定位数据」可查看导入时的内容。','The file at this location has changed. Use Show in source on a record to view the imported copy.'],
+  STANDARD_CSV_REQUIRED:['请选择具有标准列标题的 CSV 文件。','Choose a CSV file with the standard column headings.'],
+  FILE_FORMAT_UNSUPPORTED:['请选择 CSV、XLSX 或受支持的 PNG。','Choose CSV, XLSX or a supported PNG.'],
+  FILE_SCHEMA_REQUIRED:['请先在此演练空间启用表格定位，再核对并保存。','Enable spreadsheet origins in this rehearsal space, then review and save the file.'],
+  WORKBOOK_PACKAGE_LIMIT:['工作簿展开后超过读取上限。请另存较小的工作簿。','This workbook exceeds the unpacked size limit. Save a smaller workbook and select it again.'],
+  WORKBOOK_XML_LIMIT:['工作表的结构超过读取上限。请拆分工作表后再试。','This worksheet exceeds the structural limit. Split it into smaller sheets and try again.'],
+  WORKBOOK_CELL_LIMIT:['所选工作表的单元格超过上限。请缩小工作表。','This sheet contains too many cells. Select a smaller sheet.'],
+  WORKBOOK_CELL_TYPE:['所选单元格的类型尚不支持。请核对原表。','This cell type is unsupported. Check the original worksheet.'],
+  WORKBOOK_SHEET_REQUIRED:['请选择工作簿中一张可见的工作表。','Choose a visible sheet from this workbook.'],
+  WORKBOOK_CELL_ADDRESS:['无法核对原单元格的位置。请重新选择工作表。','The cell address could not be verified. Select the worksheet again.'],
+  WORKBOOK_HEADER_CHANGED:['列标题已变化，请重新核对本工作表的列。','The column headers have changed. Review the column mapping again.'],
+  WORKBOOK_PART_MISSING:['工作簿缺少所需的工作表或共享内容。请核对原文件。','A required worksheet or shared component is missing. Check the original workbook.'],
+  WORKBOOK_XML:['工作簿内容无法解析。请核对原文件。','The workbook contents could not be read. Check the original file.'],
+  WORKBOOK_STRUCTURE:['工作簿结构不受支持或文件已损坏，请核对原件。','The workbook is damaged or uses an unsupported structure. Check the original.'],
+  WORKBOOK_FORMULA_TARGET:['所选单元格含公式，请选取含原始报告值的列。','A selected cell contains a formula. Choose a column containing the reported values.'],
+  WORKBOOK_CELL_MISSING:['所选行缺少单元格，请核对原表。','A selected row has a missing cell. Check the original sheet.'],
+  INVALID_EXCEL_DATE:['所选格不是此工作簿日期体系中的有效日期。','The selected cell is not a valid date in this workbook’s date system.'],
+  CONFIRMATION_DECLINED:['已取消，本次更改未保存。','Cancelled. Your changes were not saved.'],
+  HOST_BUSY:['正在处理上一项操作，请稍候。','PTDS is still processing the previous action.'],
+  SCREEN_MAPPING_REQUIRED:['无法可靠对应这份报告的指标、日期或单位，尚未保存。','The measure, date or unit could not be matched reliably. Nothing has been saved.'],
+  TABLE_COLUMNS:['请核对分隔符和每行的列数。','Check the delimiter and the number of fields on each line.'],
+  TABLE_NO_LAYOUT:['无法按支持的编码和分隔符读取此表。','This table could not be read with the supported encodings and delimiters.'],
+  TABLE_METRIC_UNIT:['请核对指标原词和原表的显式单位。','Check the measure label and explicit unit in the source.'],
+  TABLE_AMBIGUOUS_COLUMNS:['有多列的内容完全相同，无法唯一定位。请核对原表。','Two columns contain the same values. Check the source before saving.'],
+  INVALID_DATE:['原行日期无效。请核对原件后更正并重新选择。','The source row has an invalid date. Correct the file and select it again.'],
+  REPORT_REVIEW_REQUIRED:['请先对照原件更正待核数值。','Check uncertain values against the original before saving.']
+};
+export function showError(e:unknown){const k=String(e instanceof Error?e.message:e);notify(errors[k]?text(...errors[k]):errorMessage(k))}
+export let last:View={busy:false,state:{}};
+export let onSnapshot:(v:View)=>void=()=>{};
+export function subscribe(f:typeof onSnapshot){onSnapshot=f}
+export async function snap(){
+  const raw=await api.invoke<Omit<View,'state'> & {state:State|null}>('connect_state');
+  const v:View={...raw,state:raw.state??{state:'OPENING_SPACE'}};
+  last=v;onSnapshot(v);return v;
+}
+const wait=(n:number)=>new Promise<void>(r=>setTimeout(r,n));
+let active=false;
+let inFlightRead:Promise<State>|undefined;
+let waitingActions=0;
+export async function action(name:string,query?:Record<string,unknown>):Promise<State>{
+  if(inFlightRead){
+    waitingActions++;
+    try{await inFlightRead.catch(()=>{});}finally{waitingActions--;}
+  }
+  return performAction(name,query);
+}
+async function performAction(name:string,query?:Record<string,unknown>):Promise<State>{
+  if(active)throw Error('HOST_BUSY');active=true;
+  try{await api.invoke('connect_action',{action:name,query:query??null});
+    const until=Date.now()+(name==='REPORT_READ'?155000:135000);
+    do{const v=await snap();if(!v.busy&&!v.review){if(v.error)throw Error(v.error);return v.state}await wait(85)}while(Date.now()<until);
+    throw Error('HOST_DELIVERY_UNKNOWN');
+  }finally{active=false}
+}
+// A user action can follow an automatic reading without competing for the host.
+export async function passiveRead(name:string,query:Record<string,unknown>,current:()=>boolean,ready:()=>boolean){
+  while(current() && (!free() || inFlightRead || waitingActions || !ready()))await wait(35);
+  if(!current())return;
+  const read=performAction(name,query);
+  inFlightRead=read;
+  try{return await read;}
+  finally{if(inFlightRead===read)inFlightRead=undefined;}
+}
+export async function untilPreview(selection:string){const until=Date.now()+120000;
+  do{const v=await snap();if(v.error)throw Error(v.error);
+    if(v.state.file_preview?.selection===selection)return v.state.file_preview;
+    if(!v.state.file_preparing&&!v.busy)throw Error('PREVIEW_EXPIRED');await wait(120)
+  }while(Date.now()<until);throw Error('HOST_DELIVERY_UNKNOWN');
+}
+export const free=()=>!active&&!last.busy&&!last.review;
+export function shortReceipt(id:string){const c=dom('code',id);c.className='receipt';return c}
+export async function originalBytes(original:string,stored:boolean,bytes:number,current:()=>boolean){
+  if(bytes<=0||bytes>10*1024*1024)throw Error('FILE_SIZE_LIMIT');
+  const result=new Uint8Array(bytes);
+  for(let offset=0;offset<bytes;){
+    const deadline=Date.now()+5000;
+    while((active||waitingActions||inFlightRead)&&current()&&Date.now()<deadline)await wait(12);
+    if(!current())return;
+    const read=performAction(stored?'CATALOG_CHUNK':'CATALOG_PREVIEW_CHUNK',stored?{original,offset}:{preview:original,offset});
+    inFlightRead=read;
+    try{
+      const c=(await read).original_chunk;
+      if(!current())return;
+      if(!c || c.offset!==offset || c.length!==bytes)throw Error('SOURCE_INTEGRITY_ERROR');
+      if(!stored && typeof c.base64==='string'){
+        const blockLimit = c.kind === 'IMAGE_OCR' ? 768 * 1024 : 192 * 1024;
+        if(c.base64.length > 4 * Math.ceil(blockLimit / 3))throw Error('SOURCE_INTEGRITY_ERROR');
+        const block=atob(c.base64);
+        if(!block.length || block.length>blockLimit || offset+block.length>bytes)throw Error('SOURCE_INTEGRITY_ERROR');
+        for(let i=0;i<block.length;i++)result[offset+i]=block.charCodeAt(i);
+        offset+=block.length;
+      }else{
+        if(!Array.isArray(c.bytes)||!c.bytes.length||offset+c.bytes.length>bytes)throw Error('SOURCE_INTEGRITY_ERROR');
+        result.set(c.bytes,offset);offset+=c.bytes.length;
+      }
+    }finally{if(inFlightRead===read)inFlightRead=undefined;}
+    await wait(0);
+  }
+  return result;
+}
