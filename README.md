@@ -7,5 +7,6 @@
 | 核角色、约束和这次云端接任的范围 | [共同入口](https://github.com/osszhaoke/PTDS-Rust/blob/candidate/0.3.0-preview.1/AGENTS.md) · [Owner 增补原文](https://github.com/osszhaoke/PTDS-Rust/blob/45223c46fa20f741ce7f6f9c923289ceade73f7c/docs/governance/OWNER_CLOUD_AUTHORITY_22H_ADDENDUM_20261205.md) |
 | 查当前能力、调用、授权存储及本地保留 | [受管架构](https://github.com/osszhaoke/PTDS-Rust/blob/candidate/0.3.0-preview.1/docs/handoff/CW01-STOCK-ARCHITECTURE.md) |
 | 取必要输入、冷建、恢复或交 Mac 验证 | [受管输入与恢复](https://github.com/osszhaoke/PTDS-Rust/blob/candidate/0.3.0-preview.1/docs/handoff/cloud-recovery.md) · [固定工程验证](https://github.com/osszhaoke/PTDS-Rust/blob/b76f42909f827bdb1026bec331890e9796bb177d/cloud-authority/2026-12-05/index.json) |
+| 查存量工程线上覆盖、版本差量和复现边界 | [三账综合视图（候选）](https://github.com/osszhaoke/PTDS-Rust/blob/6e88afa48949e0b369a27af576cb6cecd1fb2958/cloud-authority/2026-12-05/assets-repro.md) |
 
 12 月 5 日受管入口的可复核版本为 `45223c46fa20f741ce7f6f9c923289ceade73f7c`，其工程基线提交 `e2ed27c7e272e77e5e8c3fc4bed2609ba0c0eb68` 已整合普通 Mac 构建的 30017 种子入口并通过云端核心验证。既有已签 Build 30017 的包内来源为 `aab4e4d75cc4ed5fdf6c3332772120f204aab2e2`。[固定研发入口](https://github.com/osszhaoke/PTDS-Rust/blob/45223c46fa20f741ce7f6f9c923289ceade73f7c/README.md)
