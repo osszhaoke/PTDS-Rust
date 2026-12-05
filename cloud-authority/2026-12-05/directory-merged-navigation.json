@@ -1,0 +1,44 @@
+{
+  "status": "DIRECTORY_INDEPENDENT_REMOTE_NAVIGATION_PASS",
+  "recorded_by": "CW01 from original Directory native final message and its handoff to Inspector",
+  "collected_bangkok": "2026-12-05T13:59:10+07:00",
+  "independent_source": {
+    "thread": "01a20e19-febd-7292-8b7f-3ae49904f2ca",
+    "turn": "01a244fc-7b04-7d13-bdac-fb52236e3a3a",
+    "message": "msg_0cc0b15c6d5c887c016b13b5a8f3ec87d08f0d81a8efc48d33",
+    "inspector_dispatch_item": "exec-59896f53-8ee9-4484-865f-ea331caace04"
+  },
+  "maintainer_evidence": "https://github.com/osszhaoke/PTDS-Rust/blob/3c4480d15badd2b0d0b23e266b01e2c53f2b1d56/cloud-authority/2026-12-05/merged-navigation.json",
+  "private_handoff": "https://github.com/osszhaoke/PTDS-Rust/pull/11#issuecomment-7433758030",
+  "default_branch": "migration/b2plus-20261203",
+  "default_merge": "070ce9f3b227dff39ff20fe0b117534ab885519d",
+  "default_tree": "7fcfec9cced040febaa047e1c7fc2fab335fbb26",
+  "candidate_branch": "candidate/0.3.0-preview.1",
+  "candidate_merge": "6c9c3a3a2c1308838f227267553da109beca9653",
+  "candidate_tree": "7cd0b38bbc59a7b49ad68eea21cbea0f903ce0a3",
+  "matched_fixed_candidate": "45223c46fa20f741ce7f6f9c923289ceade73f7c",
+  "findings": {
+    "same_live_and_fixed_blobs": [
+      "README.md",
+      "docs/handoff/CW01-STOCK-ARCHITECTURE.md",
+      "docs/handoff/cloud-recovery.md",
+      "docs/handoff/mac-seed-30017-members.json"
+    ],
+    "manifests": [
+      {
+        "source": "aeb546f7052262a96066c65ddcb728e0a9063718",
+        "index": "https://github.com/osszhaoke/PTDS-Rust/blob/e2bd38fa9ef468147bcaabddb85b85e03799ba4a/source-export/aeb546f70522/index.json",
+        "members": 457,
+        "sha256": "8f6ae2d3f71be1f5cc710f75e7f16fdc21778fa78745e8f41b98250aae943e3f"
+      },
+      {
+        "source": "c1df2baf9dbbe8dba489c3c95b4b45f103b75474",
+        "index": "https://github.com/osszhaoke/PTDS-Rust/blob/a313bce3265dc07c8edc4e274972480dfc22d540/source-export/c1df2baf9dbb/index.json",
+        "members": 457,
+        "sha256": "9eb4d869e3139af4b2a7222ad401b93eae92193bde09d443a31fd50b1572499f"
+      }
+    ],
+    "scope": "Original Directory followed the private default README and verified Git objects and both complete manifests; it recorded both SHA-256 values as matching their respective indices. Its check did not rebuild tar archives or rerun product builds.",
+    "local_entry": "Directory reports updating its own 17-line TASK_HANDOFF.md and returning the result to the original Inspector."
+  }
+}
