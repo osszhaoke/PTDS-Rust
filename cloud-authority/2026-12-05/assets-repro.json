@@ -1,7 +1,7 @@
 {
   "task": "R04/CLOUD-ASSETS-REPRO-DELTA/2026-12-05T18:00+07:00",
-  "view_status": "COMPLETE_CANDIDATE",
-  "recorded_bangkok": "2026-12-05T18:51:34+07:00",
+  "view_status": "CLOSURE_SUPPLEMENT",
+  "recorded_bangkok": "2026-12-05T21:03:36+07:00",
   "adopted": {
     "key": "R04/CLOUD-ASSETS-REPRO-DELTA/2026-12-05T18:00+07:00",
     "session": "6b0d6150-1f70-83ee-bffb-5072106030bb",
@@ -21,7 +21,11 @@
   "registered_sources": {
     "Inspector": "https://github.com/osszhaoke/PTDS-Rust/pull/11#issuecomment-7436900805",
     "Directory": "https://github.com/osszhaoke/PTDS-Rust/pull/11#issuecomment-7436917883",
-    "Local": "https://github.com/osszhaoke/PTDS-Rust/pull/11#issuecomment-7436934277"
+    "Local": "https://github.com/osszhaoke/PTDS-Rust/pull/11#issuecomment-7436934277",
+    "Operations_21h": "https://github.com/osszhaoke/PTDS-Rust/pull/11#issuecomment-7439122401",
+    "Local_21h": "https://github.com/osszhaoke/PTDS-Rust/pull/11#issuecomment-7439141732",
+    "Directory_21h": "https://github.com/osszhaoke/PTDS-Rust/pull/11#issuecomment-7439125245",
+    "Local_history16": "https://github.com/osszhaoke/PTDS-Rust/pull/11#issuecomment-7439192647"
   },
   "git_scope": {
     "time": "2026-12-05T18:14:34+07:00",
@@ -51,9 +55,9 @@
     "current_feature_exact_occurrences": 52,
     "feature_occurrences_changed_vs_ledger": 9,
     "historical_feature_occurrences_by_status": {
-      "NOT_LOCATED_IN_EXAMINED_OBJECTS": 23,
+      "NOT_LOCATED_IN_EXAMINED_OBJECTS": 18,
       "NO_HISTORICAL_DIGEST_IN_EXPORT": 13,
-      "EXACT_REMOTE": 16
+      "EXACT_REMOTE": 21
     },
     "per_edition_manifest_classes": {
       "PARTIAL_HISTORICAL_BODIES": 22,
@@ -69,7 +73,12 @@
       "明确例外": 2
     },
     "distinct_source_anchors": 25,
-    "distinct_frozen_manifest_documents": 22
+    "distinct_frozen_manifest_documents": 22,
+    "18h_historical_occurrences_by_status": {
+      "NOT_LOCATED_IN_EXAMINED_OBJECTS": 23,
+      "NO_HISTORICAL_DIGEST_IN_EXPORT": 13,
+      "EXACT_REMOTE": 16
+    }
   },
   "version_sources": [
     {
@@ -542,9 +551,17 @@
             "git_blob": "133c77b76ff7292f8c3ed218767004cef5390792"
           },
           "historical_sha256": "0be2499547cfcf971ab2614159c6e5d3e80b9a1edd81a4ad0ea4827efc9abd78",
-          "historical_body_status": "NOT_LOCATED_IN_EXAMINED_OBJECTS",
-          "historical_locator": null,
-          "delta_vs_this_historical_body": "DIFFERENT_BODY"
+          "historical_body_status": "EXACT_REMOTE",
+          "historical_locator": {
+            "type": "git_blob",
+            "commit": "f0c02a8b5f066d9baa514bd98c91539a4340696e",
+            "path": "cloud-authority/2026-12-05/local-closure/source-history/blobs/0be2499547cfcf971ab2614159c6e5d3e80b9a1edd81a4ad0ea4827efc9abd78",
+            "git_blob": "58e2394f4e1e0153c3c660b17891bd6526208d74",
+            "sha256": "0be2499547cfcf971ab2614159c6e5d3e80b9a1edd81a4ad0ea4827efc9abd78",
+            "url": "https://github.com/osszhaoke/PTDS-Rust/blob/f0c02a8b5f066d9baa514bd98c91539a4340696e/cloud-authority/2026-12-05/local-closure/source-history/blobs/0be2499547cfcf971ab2614159c6e5d3e80b9a1edd81a4ad0ea4827efc9abd78"
+          },
+          "delta_vs_this_historical_body": "DIFFERENT_BODY",
+          "historical_recovery_command": "git -C \"$repo\" show f0c02a8b5f066d9baa514bd98c91539a4340696e:cloud-authority/2026-12-05/local-closure/source-history/blobs/0be2499547cfcf971ab2614159c6e5d3e80b9a1edd81a4ad0ea4827efc9abd78 | sha256sum"
         }
       ],
       "manifest": {
@@ -610,6 +627,29 @@
           "0263/0264"
         ],
         "scope": "按原 Operations 指定的版本和用途关联。一个版本族的供体不能自动推广到该版本的所有行。"
+      },
+      "local_21h_exact_metadata": {
+        "commit": "90286b86c22fffba3e61528727c1396a0ad86933",
+        "tree": "498eecf4b652a0ebc56b5242f582c06ff335171d",
+        "path": "cloud-authority/2026-12-05/local-closure/index.json",
+        "git_blob": "33afb9dbce01f4bec36f7403d5345110265f3604",
+        "bytes": 19803,
+        "sha256": "498ecb458ba5b256d3a79966855511e7c5832deffd64521a5f33f74a6844f6ec",
+        "url": "https://github.com/osszhaoke/PTDS-Rust/blob/90286b86c22fffba3e61528727c1396a0ad86933/cloud-authority/2026-12-05/local-closure/index.json"
+      },
+      "private_history_supplement": {
+        "edition": "0263.3",
+        "original_body_rows_archived": 1,
+        "original_byte_mapping": {
+          "commit": "f0c02a8b5f066d9baa514bd98c91539a4340696e",
+          "tree": "60b6adee8c426e45bc5a379ea25757a9b1ad17e9",
+          "path": "cloud-authority/2026-12-05/local-closure/source-history/mapping.json",
+          "bytes": 7516,
+          "sha256": "8de1a5bd6b3c282a0987df56032c1bca0270f0bc524e0682aa63ab5a1be5eafe",
+          "git_blob": "f82183ac076020422f19d875f3f4d37ce9703ba6",
+          "url": "https://github.com/osszhaoke/PTDS-Rust/blob/f0c02a8b5f066d9baa514bd98c91539a4340696e/cloud-authority/2026-12-05/local-closure/source-history/mapping.json"
+        },
+        "metadata_only": []
       }
     },
     {
@@ -655,9 +695,17 @@
             "git_blob": "f61451a1b09c148b2d0a0c86527e55c65e0abee9"
           },
           "historical_sha256": "64a7f92fa4badbe62d09c32ef07877ea6de7400807d414c879868fd2201c4af6",
-          "historical_body_status": "NOT_LOCATED_IN_EXAMINED_OBJECTS",
-          "historical_locator": null,
-          "delta_vs_this_historical_body": "DIFFERENT_BODY"
+          "historical_body_status": "EXACT_REMOTE",
+          "historical_locator": {
+            "type": "git_blob",
+            "commit": "f0c02a8b5f066d9baa514bd98c91539a4340696e",
+            "path": "cloud-authority/2026-12-05/local-closure/source-history/blobs/64a7f92fa4badbe62d09c32ef07877ea6de7400807d414c879868fd2201c4af6",
+            "git_blob": "d7bf12c6654f322102552ba66202d395ffe75808",
+            "sha256": "64a7f92fa4badbe62d09c32ef07877ea6de7400807d414c879868fd2201c4af6",
+            "url": "https://github.com/osszhaoke/PTDS-Rust/blob/f0c02a8b5f066d9baa514bd98c91539a4340696e/cloud-authority/2026-12-05/local-closure/source-history/blobs/64a7f92fa4badbe62d09c32ef07877ea6de7400807d414c879868fd2201c4af6"
+          },
+          "delta_vs_this_historical_body": "DIFFERENT_BODY",
+          "historical_recovery_command": "git -C \"$repo\" show f0c02a8b5f066d9baa514bd98c91539a4340696e:cloud-authority/2026-12-05/local-closure/source-history/blobs/64a7f92fa4badbe62d09c32ef07877ea6de7400807d414c879868fd2201c4af6 | sha256sum"
         }
       ],
       "manifest": {
@@ -793,6 +841,29 @@
           "0263/0264"
         ],
         "scope": "按原 Operations 指定的版本和用途关联。一个版本族的供体不能自动推广到该版本的所有行。"
+      },
+      "local_21h_exact_metadata": {
+        "commit": "90286b86c22fffba3e61528727c1396a0ad86933",
+        "tree": "498eecf4b652a0ebc56b5242f582c06ff335171d",
+        "path": "cloud-authority/2026-12-05/local-closure/index.json",
+        "git_blob": "33afb9dbce01f4bec36f7403d5345110265f3604",
+        "bytes": 19803,
+        "sha256": "498ecb458ba5b256d3a79966855511e7c5832deffd64521a5f33f74a6844f6ec",
+        "url": "https://github.com/osszhaoke/PTDS-Rust/blob/90286b86c22fffba3e61528727c1396a0ad86933/cloud-authority/2026-12-05/local-closure/index.json"
+      },
+      "private_history_supplement": {
+        "edition": "0264",
+        "original_body_rows_archived": 1,
+        "original_byte_mapping": {
+          "commit": "f0c02a8b5f066d9baa514bd98c91539a4340696e",
+          "tree": "60b6adee8c426e45bc5a379ea25757a9b1ad17e9",
+          "path": "cloud-authority/2026-12-05/local-closure/source-history/mapping.json",
+          "bytes": 7516,
+          "sha256": "8de1a5bd6b3c282a0987df56032c1bca0270f0bc524e0682aa63ab5a1be5eafe",
+          "git_blob": "f82183ac076020422f19d875f3f4d37ce9703ba6",
+          "url": "https://github.com/osszhaoke/PTDS-Rust/blob/f0c02a8b5f066d9baa514bd98c91539a4340696e/cloud-authority/2026-12-05/local-closure/source-history/mapping.json"
+        },
+        "metadata_only": []
       }
     },
     {
@@ -2033,9 +2104,17 @@
             "git_blob": "c10d5f465b6afaab9a88607c5b35e74af560e6d7"
           },
           "historical_sha256": "f2a887cab099e1c48ce8dd180ea970646121703c85feb5cdf75e14eb9d483133",
-          "historical_body_status": "NOT_LOCATED_IN_EXAMINED_OBJECTS",
-          "historical_locator": null,
-          "delta_vs_this_historical_body": "DIFFERENT_BODY"
+          "historical_body_status": "EXACT_REMOTE",
+          "historical_locator": {
+            "type": "git_blob",
+            "commit": "f0c02a8b5f066d9baa514bd98c91539a4340696e",
+            "path": "cloud-authority/2026-12-05/local-closure/source-history/blobs/f2a887cab099e1c48ce8dd180ea970646121703c85feb5cdf75e14eb9d483133",
+            "git_blob": "50f46e0e073f9847b2151b835444cc4807dc7803",
+            "sha256": "f2a887cab099e1c48ce8dd180ea970646121703c85feb5cdf75e14eb9d483133",
+            "url": "https://github.com/osszhaoke/PTDS-Rust/blob/f0c02a8b5f066d9baa514bd98c91539a4340696e/cloud-authority/2026-12-05/local-closure/source-history/blobs/f2a887cab099e1c48ce8dd180ea970646121703c85feb5cdf75e14eb9d483133"
+          },
+          "delta_vs_this_historical_body": "DIFFERENT_BODY",
+          "historical_recovery_command": "git -C \"$repo\" show f0c02a8b5f066d9baa514bd98c91539a4340696e:cloud-authority/2026-12-05/local-closure/source-history/blobs/f2a887cab099e1c48ce8dd180ea970646121703c85feb5cdf75e14eb9d483133 | sha256sum"
         }
       ],
       "manifest": {
@@ -2206,6 +2285,37 @@
           "R04 C01/C02/C03"
         ],
         "scope": "按原 Operations 指定的版本和用途关联。一个版本族的供体不能自动推广到该版本的所有行。"
+      },
+      "local_21h_exact_metadata": {
+        "commit": "90286b86c22fffba3e61528727c1396a0ad86933",
+        "tree": "498eecf4b652a0ebc56b5242f582c06ff335171d",
+        "path": "cloud-authority/2026-12-05/local-closure/index.json",
+        "git_blob": "33afb9dbce01f4bec36f7403d5345110265f3604",
+        "bytes": 19803,
+        "sha256": "498ecb458ba5b256d3a79966855511e7c5832deffd64521a5f33f74a6844f6ec",
+        "url": "https://github.com/osszhaoke/PTDS-Rust/blob/90286b86c22fffba3e61528727c1396a0ad86933/cloud-authority/2026-12-05/local-closure/index.json"
+      },
+      "private_history_supplement": {
+        "edition": "0272",
+        "original_body_rows_archived": 11,
+        "original_byte_mapping": {
+          "commit": "f0c02a8b5f066d9baa514bd98c91539a4340696e",
+          "tree": "60b6adee8c426e45bc5a379ea25757a9b1ad17e9",
+          "path": "cloud-authority/2026-12-05/local-closure/source-history/mapping.json",
+          "bytes": 7516,
+          "sha256": "8de1a5bd6b3c282a0987df56032c1bca0270f0bc524e0682aa63ab5a1be5eafe",
+          "git_blob": "f82183ac076020422f19d875f3f4d37ce9703ba6",
+          "url": "https://github.com/osszhaoke/PTDS-Rust/blob/f0c02a8b5f066d9baa514bd98c91539a4340696e/cloud-authority/2026-12-05/local-closure/source-history/mapping.json"
+        },
+        "metadata_only": [
+          {
+            "edition": "0272",
+            "path": "crates/ptds-medical-normalization/tests/fixtures/reviewed-report.json",
+            "bytes": 3516,
+            "sha256": "4387ccbdcdbd5c641801c38c7c492d115d9a0efc58baedbcea58823adabf8478",
+            "decision": "HOLD"
+          }
+        ]
       }
     },
     {
@@ -2319,9 +2429,17 @@
             "git_blob": "fcd2f08c9b56a18141a492be10f7122842dd06c4"
           },
           "historical_sha256": "e90a66d5d9b3c628d3fe7542bf42db4c4f1aaf9e98686d90997ae9eaed5a77e7",
-          "historical_body_status": "NOT_LOCATED_IN_EXAMINED_OBJECTS",
-          "historical_locator": null,
-          "delta_vs_this_historical_body": "DIFFERENT_BODY"
+          "historical_body_status": "EXACT_REMOTE",
+          "historical_locator": {
+            "type": "git_blob",
+            "commit": "f0c02a8b5f066d9baa514bd98c91539a4340696e",
+            "path": "cloud-authority/2026-12-05/local-closure/source-history/blobs/e90a66d5d9b3c628d3fe7542bf42db4c4f1aaf9e98686d90997ae9eaed5a77e7",
+            "git_blob": "fb89d20e9cb8ec660c32979b293dd93a3a4d6924",
+            "sha256": "e90a66d5d9b3c628d3fe7542bf42db4c4f1aaf9e98686d90997ae9eaed5a77e7",
+            "url": "https://github.com/osszhaoke/PTDS-Rust/blob/f0c02a8b5f066d9baa514bd98c91539a4340696e/cloud-authority/2026-12-05/local-closure/source-history/blobs/e90a66d5d9b3c628d3fe7542bf42db4c4f1aaf9e98686d90997ae9eaed5a77e7"
+          },
+          "delta_vs_this_historical_body": "DIFFERENT_BODY",
+          "historical_recovery_command": "git -C \"$repo\" show f0c02a8b5f066d9baa514bd98c91539a4340696e:cloud-authority/2026-12-05/local-closure/source-history/blobs/e90a66d5d9b3c628d3fe7542bf42db4c4f1aaf9e98686d90997ae9eaed5a77e7 | sha256sum"
         },
         {
           "path": "crates/ptds-desktop/src/commands/medical_adoption.rs",
@@ -2336,9 +2454,17 @@
             "git_blob": "c10d5f465b6afaab9a88607c5b35e74af560e6d7"
           },
           "historical_sha256": "f2a887cab099e1c48ce8dd180ea970646121703c85feb5cdf75e14eb9d483133",
-          "historical_body_status": "NOT_LOCATED_IN_EXAMINED_OBJECTS",
-          "historical_locator": null,
-          "delta_vs_this_historical_body": "DIFFERENT_BODY"
+          "historical_body_status": "EXACT_REMOTE",
+          "historical_locator": {
+            "type": "git_blob",
+            "commit": "f0c02a8b5f066d9baa514bd98c91539a4340696e",
+            "path": "cloud-authority/2026-12-05/local-closure/source-history/blobs/f2a887cab099e1c48ce8dd180ea970646121703c85feb5cdf75e14eb9d483133",
+            "git_blob": "50f46e0e073f9847b2151b835444cc4807dc7803",
+            "sha256": "f2a887cab099e1c48ce8dd180ea970646121703c85feb5cdf75e14eb9d483133",
+            "url": "https://github.com/osszhaoke/PTDS-Rust/blob/f0c02a8b5f066d9baa514bd98c91539a4340696e/cloud-authority/2026-12-05/local-closure/source-history/blobs/f2a887cab099e1c48ce8dd180ea970646121703c85feb5cdf75e14eb9d483133"
+          },
+          "delta_vs_this_historical_body": "DIFFERENT_BODY",
+          "historical_recovery_command": "git -C \"$repo\" show f0c02a8b5f066d9baa514bd98c91539a4340696e:cloud-authority/2026-12-05/local-closure/source-history/blobs/f2a887cab099e1c48ce8dd180ea970646121703c85feb5cdf75e14eb9d483133 | sha256sum"
         }
       ],
       "manifest": {
@@ -2383,6 +2509,29 @@
           "R04 C01/C02/C03"
         ],
         "scope": "按原 Operations 指定的版本和用途关联。一个版本族的供体不能自动推广到该版本的所有行。"
+      },
+      "local_21h_exact_metadata": {
+        "commit": "90286b86c22fffba3e61528727c1396a0ad86933",
+        "tree": "498eecf4b652a0ebc56b5242f582c06ff335171d",
+        "path": "cloud-authority/2026-12-05/local-closure/index.json",
+        "git_blob": "33afb9dbce01f4bec36f7403d5345110265f3604",
+        "bytes": 19803,
+        "sha256": "498ecb458ba5b256d3a79966855511e7c5832deffd64521a5f33f74a6844f6ec",
+        "url": "https://github.com/osszhaoke/PTDS-Rust/blob/90286b86c22fffba3e61528727c1396a0ad86933/cloud-authority/2026-12-05/local-closure/index.json"
+      },
+      "private_history_supplement": {
+        "edition": "C02",
+        "original_body_rows_archived": 3,
+        "original_byte_mapping": {
+          "commit": "f0c02a8b5f066d9baa514bd98c91539a4340696e",
+          "tree": "60b6adee8c426e45bc5a379ea25757a9b1ad17e9",
+          "path": "cloud-authority/2026-12-05/local-closure/source-history/mapping.json",
+          "bytes": 7516,
+          "sha256": "8de1a5bd6b3c282a0987df56032c1bca0270f0bc524e0682aa63ab5a1be5eafe",
+          "git_blob": "f82183ac076020422f19d875f3f4d37ce9703ba6",
+          "url": "https://github.com/osszhaoke/PTDS-Rust/blob/f0c02a8b5f066d9baa514bd98c91539a4340696e/cloud-authority/2026-12-05/local-closure/source-history/mapping.json"
+        },
+        "metadata_only": []
       }
     },
     {
@@ -2466,7 +2615,16 @@
         "path": "r04-product-cloud-20261201-r01/candidate03-report-ast-hold/handoff/SOURCE_MEMBERS.json",
         "sha256": "9dfca14524b9aa547f49f798633f43ada29623ef15d3fe978e5318280f1fcdc9"
       },
-      "manifest_remote_locator": null,
+      "manifest_remote_locator": {
+        "commit": "90286b86c22fffba3e61528727c1396a0ad86933",
+        "tree": "498eecf4b652a0ebc56b5242f582c06ff335171d",
+        "path": "cloud-authority/2026-12-05/local-closure/C03-SOURCE_MEMBERS.json",
+        "git_blob": "2cc7f3e91a7484bc4502e3967233eedc81a93a34",
+        "bytes": 70691,
+        "sha256": "9dfca14524b9aa547f49f798633f43ada29623ef15d3fe978e5318280f1fcdc9",
+        "url": "https://github.com/osszhaoke/PTDS-Rust/blob/90286b86c22fffba3e61528727c1396a0ad86933/cloud-authority/2026-12-05/local-closure/C03-SOURCE_MEMBERS.json",
+        "type": "git_blob"
+      },
       "manifest_member_scope_local82": {
         "state": "ALL_LISTED_BODIES_LOCATED",
         "listed": 418,
@@ -2504,6 +2662,23 @@
           "R04 C01/C02/C03"
         ],
         "scope": "按原 Operations 指定的版本和用途关联。一个版本族的供体不能自动推广到该版本的所有行。"
+      },
+      "manifest_member_cloud_verification": {
+        "manifest": {
+          "commit": "90286b86c22fffba3e61528727c1396a0ad86933",
+          "tree": "498eecf4b652a0ebc56b5242f582c06ff335171d",
+          "path": "cloud-authority/2026-12-05/local-closure/C03-SOURCE_MEMBERS.json",
+          "git_blob": "2cc7f3e91a7484bc4502e3967233eedc81a93a34",
+          "bytes": 70691,
+          "sha256": "9dfca14524b9aa547f49f798633f43ada29623ef15d3fe978e5318280f1fcdc9",
+          "url": "https://github.com/osszhaoke/PTDS-Rust/blob/90286b86c22fffba3e61528727c1396a0ad86933/cloud-authority/2026-12-05/local-closure/C03-SOURCE_MEMBERS.json"
+        },
+        "source_commit": "c6b0daab3d538f6722a761429e2d164445282aaf",
+        "same_relative_paths": 418,
+        "size_mode_and_sha256_matches": 418,
+        "total_member_bytes": 4983820,
+        "time_bangkok": "2026-12-05T20:57:41+07:00",
+        "source_inputs_status": "原始 C03 成员清单以及同一云端提交中的全部 418 个源文件已按路径、长度、正文和 Git 权限位比对；历史二进制与平台行为仍按各自证据判定。"
       }
     },
     {
@@ -4019,6 +4194,33 @@
       "git_blob": "e482b192651df369035982767a02e0f44acb1595",
       "sha256": "0cca6a93f2935874c5a5c73a1a9b27ca6eda50438ac0d13497b2b752d994a4bc",
       "url": "https://github.com/osszhaoke/PTDS-Rust/blob/6c9c3a3a2c1308838f227267553da109beca9653/THIRD_PARTY_NOTICES.md"
+    },
+    "c03_original_manifest": {
+      "commit": "90286b86c22fffba3e61528727c1396a0ad86933",
+      "tree": "498eecf4b652a0ebc56b5242f582c06ff335171d",
+      "path": "cloud-authority/2026-12-05/local-closure/C03-SOURCE_MEMBERS.json",
+      "git_blob": "2cc7f3e91a7484bc4502e3967233eedc81a93a34",
+      "bytes": 70691,
+      "sha256": "9dfca14524b9aa547f49f798633f43ada29623ef15d3fe978e5318280f1fcdc9",
+      "url": "https://github.com/osszhaoke/PTDS-Rust/blob/90286b86c22fffba3e61528727c1396a0ad86933/cloud-authority/2026-12-05/local-closure/C03-SOURCE_MEMBERS.json"
+    },
+    "local_21h_members": {
+      "commit": "90286b86c22fffba3e61528727c1396a0ad86933",
+      "tree": "498eecf4b652a0ebc56b5242f582c06ff335171d",
+      "path": "cloud-authority/2026-12-05/local-closure/index.json",
+      "git_blob": "33afb9dbce01f4bec36f7403d5345110265f3604",
+      "bytes": 19803,
+      "sha256": "498ecb458ba5b256d3a79966855511e7c5832deffd64521a5f33f74a6844f6ec",
+      "url": "https://github.com/osszhaoke/PTDS-Rust/blob/90286b86c22fffba3e61528727c1396a0ad86933/cloud-authority/2026-12-05/local-closure/index.json"
+    },
+    "history16": {
+      "commit": "f0c02a8b5f066d9baa514bd98c91539a4340696e",
+      "tree": "60b6adee8c426e45bc5a379ea25757a9b1ad17e9",
+      "path": "cloud-authority/2026-12-05/local-closure/source-history/mapping.json",
+      "bytes": 7516,
+      "sha256": "8de1a5bd6b3c282a0987df56032c1bca0270f0bc524e0682aa63ab5a1be5eafe",
+      "git_blob": "f82183ac076020422f19d875f3f4d37ce9703ba6",
+      "url": "https://github.com/osszhaoke/PTDS-Rust/blob/f0c02a8b5f066d9baa514bd98c91539a4340696e/cloud-authority/2026-12-05/local-closure/source-history/mapping.json"
     }
   },
   "signed_mac": {
@@ -4162,9 +4364,10 @@
       "required_input": "12 件固定归档 144,794 B，0264 report_page.m 另复用既存 4,978 B。",
       "evidence": [
         "historical_ocr_archive",
-        "local_version_release"
+        "local_version_release",
+        "history16"
       ],
-      "reproduction": "13/13 选定正文可恢复。原独审 PASS_PRIVATE_ARCHIVE_12_OF_12 仅覆盖该归档。旧版整套构建 NOT_RUN。",
+      "reproduction": "13/13 选定正文可恢复。原独审 PASS_PRIVATE_ARCHIVE_12_OF_12 仅覆盖该归档。旧版整套构建 NOT_RUN。 本次另外两件旧报告/恢复特征源码已有独立的私仓取回回执。",
       "remaining_consumer": "历史版本复演；当前 Linux/Mac OCR 各有独立路径。",
       "release_condition": "历史全版另核输入，原 303/305 项冷归档继续由 Ops 保管。",
       "owner": "Local / Operations / Auditor"
@@ -4204,12 +4407,14 @@
       "coverage": "仅定位",
       "required_input": "准确冻件与实际供体—受益映射；原 Git HEAD UNKNOWN。",
       "evidence": [
+        "local_21h_members",
         "local_version_release",
-        "directory_navigation"
+        "directory_navigation",
+        "history16"
       ],
-      "reproduction": "Local 限定搜索 402/414 个正文可定位，12 个未定位。不能由 6c9c 的同路径推定全部可恢复。",
+      "reproduction": "18 时限定搜索 402/414。12 个待定位项中，11 个历史正文已有私仓版本路径及独审，剩余 3516 B 夹具仅保留元数据。单向供体与原路径消费者按 Operations 原账办理。",
       "remaining_consumer": "旧平台打包和历史回退中的实际供体。",
-      "release_condition": "先查12项的准确摘要、必要消费者及现行替代，仅补获准独有件。",
+      "release_condition": "使用具名索引核独有正文和供体映射，保留未解除的旧消费者。",
       "owner": "Local / Operations / Directory"
     },
     {
@@ -4218,11 +4423,13 @@
       "coverage": "仅定位",
       "required_input": "冻结源码清单、C01/C03 历史重链接、目标索引与原生属性。",
       "evidence": [
+        "c03_original_manifest",
         "signed_source_anchor",
         "warm_input_and_license",
-        "local_version_release"
+        "local_version_release",
+        "history16"
       ],
-      "reproduction": "Local 原清单内 C02 为 415/418，C03 为 418/418 件；同体源码不覆盖旧重链接、原生属性或全版构建。",
+      "reproduction": "C03 原清单以及同一私仓提交的 418 个源成员均可按原路径、长度、SHA-256 与 Git 模式取回。原 C02 三个定位缺口已归档；历史库重链接、原位属性及旧整版构建待验。",
       "remaining_consumer": "旧 warm/原位恢复及故障复演。",
       "release_condition": "原角色给具名数据流、必要属性与可复现配方，普通冷种子已可独立使用。",
       "owner": "Local / Operations / Auditor"
@@ -4238,7 +4445,7 @@
       ],
       "reproduction": "归档传输 0 B。第三方包分发、fixture 来源及随包材料的处置待证；旧回退保留。",
       "remaining_consumer": "30017 人工回退，APP-160 原址。",
-      "release_condition": "Local/Ops 给出包内第三方许可和 fixture 来源/密钥材料处置证据，由原 Auditor 决定整包范围。",
+      "release_condition": "Local 核准确包的再分发、notices 与夹具来源，Auditor 对匹配项裁定；APP160 和原 TSF 回退保管继续。",
       "owner": "Local / Operations / Auditor"
     },
     {
@@ -4304,24 +4511,24 @@
   "remaining_actions": [
     {
       "id": "physical-denominator",
-      "status": "PARTIAL — 七族及实物已核",
+      "status": "七族已由原 Ops 具名核对",
       "owner": "Operations",
-      "missing": "三账已可绑定到版本、发布与实物。唯一工程件的去重分母仍未封口，七个实物族之外的历史版本缺逐项保管/消费者对应；原 Ops 私仓派生交件待回读。",
-      "next": "用原 Ops 的工程交件更新对应行。234 个根独立计量；任何人工退出须经原 Ops 停写交回及 Auditor 准入。"
+      "missing": "234 个根的快照为 18:04:17。全历史唯一件分母及 21:30 原机人工交回另核。",
+      "next": "沿 Operations 原表办具名交回；七族确认有独立的 PR #11 回执。"
     },
     {
       "id": "historical-source-gaps",
-      "status": "PARTIAL",
+      "status": "16 行已归档；1 行限元数据",
       "owner": "Local Rust / Directory / CW01",
-      "missing": "限定路径搜索下 0272 的 12 个、C02 的 3 个成员未定位；C03 的 418 个有路径命中，完整准确成员表尚未从原远端取得。另缺原位重链接、供体属性及仍有执行价值的旧批准。",
-      "next": "原 Local/Directory 在 #11 提供已获准的成员/摘要、必要性及许可。CW01 先比对全 Git 与已有归档正文，再仅接缺件。"
+      "missing": "0272 的 12 行中 11 行有准确归档，1 份夹具仅元数据；C02 的 3 行均有准确归档。旧库原位重链接、供体属性仍按原 Ops/Local 保管。",
+      "next": "按准确映射取回获准正文；该夹具继续限域，其他旧库仅在具名历史复演需要时调用。"
     },
     {
       "id": "0263-0264-feature-bodies",
-      "status": "两件准确旧正文未定位",
+      "status": "DONE_PRIVATE_HISTORY",
       "owner": "Local Rust / CW01 / 原 Auditor",
-      "missing": "已归档的 13 件 OCR 正文之外，原第 6 行另引用 build263.3 的 reports.rs（0be24995…），第 7 行另引用 0264 的 recovery.rs（64a7f92f…）。本轮可达 Git 及仓内归档未按两项完整 SHA 命中。",
-      "next": "由 Local 确认合成 PDF 字段审核及旧库恢复是否仍消费这两版；仍必要且获准则沿 #11 给准确工程正文及来源，不需要则登记具名替代与适用范围。"
+      "missing": "0263.3 reports.rs 与 0264 recovery.rs 已在专用私仓按旧 SHA-256 取回，计入 16 行版本路径。",
+      "next": "历史整版或平台运行仍需对应输入及具名实测。"
     },
     {
       "id": "mac-signing",
@@ -4346,10 +4553,10 @@
     },
     {
       "id": "navigation-independent",
-      "status": "FIRST_VIEW_DELIVERED — 候选待原角色回读",
+      "status": "PARTIAL",
       "owner": "Directory / original Auditor",
-      "missing": "首版已投递至原 PR #11。本次完整候选的入口绑定和原 Auditor 新结论需据实际回执更新。",
-      "next": "原 Directory 在其写集绑定固定入口；原 Auditor 从准确 commit/tree 回读工程视图并标出覆盖范围。"
+      "missing": "原 Auditor 从固定提交取回三件并核对摘要，三件取回 PASS；整体 PARTIAL。原裁决列出全历史分母、七族及现场快照、历史缺件、30016 许可、当前导航与新 Mac 平台验证六项。后到交件按下列范围分别登记。",
+      "next": "原 Directory 回读默认 README 的准确入口；原 Auditor 按本次新增材料另核。"
     }
   ],
   "source12_coverage": "12 archive blob bodies + 1 existing Git blob; old full version builds NOT_RUN",
@@ -4504,11 +4711,16 @@
       "sha256": "6d2af044812ca8b10bf80da26c49e1334653c335b365a3014c8bf40846f25a7d",
       "as_of": "2026-12-05T18:04:17.910390+07:00"
     },
-    "received_via_pr11": false,
-    "summary": "CW01 按准确摘要核到原 Operations 在 ASSET-CAPACITY 的 18:04:17 派生字段。七族原账给出供体、消费者与解除条件。原 Reviewer 实物快照另经摘要绑定。下表保留工程 ID 与汇总，具体物理交回由 Operations 和原 Auditor 办理。",
-    "private_handoff_state": "已核原账最小派生字段及原 Reviewer 来源。原 Operations 的具名私仓交件待从 PR #11 取回。",
-    "url": null,
-    "private_role_receipt": null,
+    "received_via_pr11": true,
+    "summary": "原 Operations 已从 7466c18b 回读取回七族派生，与原 ASSET-CAPACITY 两份镜像逐项核对。",
+    "private_handoff_state": "七族的必要输入、供体、消费者、解除条件及验证范围经具名确认。人工根范围沿用 18:04:17 物理快照；21:30 现场交回由 Operations 单列。",
+    "url": "https://github.com/osszhaoke/PTDS-Rust/pull/11#issuecomment-7439122401",
+    "private_role_receipt": {
+      "url": "https://github.com/osszhaoke/PTDS-Rust/pull/11#issuecomment-7439122401",
+      "posted_utc": "2026-12-05T13:53:50Z",
+      "updated_utc": "2026-12-05T13:53:50Z",
+      "body_sha256_utf8": "cc92225e29b78c2c3af427d8f73a8f15c5ce6b9c268b174c7d0a318c9db49fac"
+    },
     "remote_publication_scope": "本视图在 CW01 写集发布原账七族和人工分类的工程摘要。原实物、原数据库、区域限定输入和坐标不随此表传输。",
     "authority_trace": {
       "original_role_handoff": {
@@ -4518,7 +4730,8 @@
       },
       "original_auditor_first_receipt_sha256": "ada55e2cf299ae2ee8957b58b7d24e9a25a3900d6d757b29b22e0f4f809d89c0",
       "source_ledger_copies_at_audit": "原账和镜像摘要相同",
-      "cw_private_pr11_record": "https://github.com/osszhaoke/PTDS-Rust/pull/11#issuecomment-7437236681"
+      "cw_private_pr11_record": "https://github.com/osszhaoke/PTDS-Rust/pull/11#issuecomment-7437236681",
+      "operations_private_pr11_record": "https://github.com/osszhaoke/PTDS-Rust/pull/11#issuecomment-7439122401"
     }
   },
   "cutoff": "21:55 original Inspector evening report target; 22:00 handoff cutoff, product and deletion acceptance separate.",
@@ -4562,7 +4775,7 @@
     "row_reference_occurrences": {
       "ORIGINAL_LOCATOR_ONLY": 77
     },
-    "frozen_manifest_documents_remote_exact": 0,
+    "frozen_manifest_documents_remote_exact": 1,
     "frozen_manifest_documents_named": 22,
     "semantics": "The Local view preserves documented facts and digests. A summary or hash does not make its original signed receipt or full frozen member list remotely recoverable. Counts refer to selected original receipt hashes, not unique engineering assets.",
     "frozen_manifest_reference_rows": 23,
@@ -4835,17 +5048,33 @@
             "edition": "R04 C03 报告 AST 暂停",
             "path": "r04-product-cloud-20261201-r01/candidate03-report-ast-hold/handoff/SOURCE_MEMBERS.json",
             "member_entries": 418,
-            "remote_locator": null
+            "remote_locator": {
+              "commit": "90286b86c22fffba3e61528727c1396a0ad86933",
+              "tree": "498eecf4b652a0ebc56b5242f582c06ff335171d",
+              "path": "cloud-authority/2026-12-05/local-closure/C03-SOURCE_MEMBERS.json",
+              "git_blob": "2cc7f3e91a7484bc4502e3967233eedc81a93a34",
+              "bytes": 70691,
+              "sha256": "9dfca14524b9aa547f49f798633f43ada29623ef15d3fe978e5318280f1fcdc9",
+              "url": "https://github.com/osszhaoke/PTDS-Rust/blob/90286b86c22fffba3e61528727c1396a0ad86933/cloud-authority/2026-12-05/local-closure/C03-SOURCE_MEMBERS.json",
+              "type": "git_blob"
+            }
           }
         ]
       }
-    ]
+    ],
+    "at_18h_original_scope": {
+      "remote_exact": 0,
+      "distinct_manifests": 22,
+      "reachable_commits": 83,
+      "archive_containers": 6,
+      "bound_view_commit": "7466c18bf3794a6e33c2908a8835bc076c551688"
+    }
   },
   "historical_named_features": {
     "distinct_known_bodies": 34,
     "distinct_by_status": {
-      "NOT_LOCATED_IN_EXAMINED_OBJECTS": 21,
-      "EXACT_REMOTE": 13
+      "NOT_LOCATED_IN_EXAMINED_OBJECTS": 17,
+      "EXACT_REMOTE": 17
     },
     "occurrences_vs_current": {
       "DIFFERENT_BODY": 27,
@@ -4950,8 +5179,15 @@
       },
       {
         "historical_sha256": "0be2499547cfcf971ab2614159c6e5d3e80b9a1edd81a4ad0ea4827efc9abd78",
-        "coverage": "NOT_LOCATED_IN_EXAMINED_OBJECTS",
-        "locator": null,
+        "coverage": "EXACT_REMOTE",
+        "locator": {
+          "type": "git_blob",
+          "commit": "f0c02a8b5f066d9baa514bd98c91539a4340696e",
+          "path": "cloud-authority/2026-12-05/local-closure/source-history/blobs/0be2499547cfcf971ab2614159c6e5d3e80b9a1edd81a4ad0ea4827efc9abd78",
+          "git_blob": "58e2394f4e1e0153c3c660b17891bd6526208d74",
+          "sha256": "0be2499547cfcf971ab2614159c6e5d3e80b9a1edd81a4ad0ea4827efc9abd78",
+          "url": "https://github.com/osszhaoke/PTDS-Rust/blob/f0c02a8b5f066d9baa514bd98c91539a4340696e/cloud-authority/2026-12-05/local-closure/source-history/blobs/0be2499547cfcf971ab2614159c6e5d3e80b9a1edd81a4ad0ea4827efc9abd78"
+        },
         "occurrences": [
           {
             "row": 6,
@@ -4979,8 +5215,15 @@
       },
       {
         "historical_sha256": "64a7f92fa4badbe62d09c32ef07877ea6de7400807d414c879868fd2201c4af6",
-        "coverage": "NOT_LOCATED_IN_EXAMINED_OBJECTS",
-        "locator": null,
+        "coverage": "EXACT_REMOTE",
+        "locator": {
+          "type": "git_blob",
+          "commit": "f0c02a8b5f066d9baa514bd98c91539a4340696e",
+          "path": "cloud-authority/2026-12-05/local-closure/source-history/blobs/64a7f92fa4badbe62d09c32ef07877ea6de7400807d414c879868fd2201c4af6",
+          "git_blob": "d7bf12c6654f322102552ba66202d395ffe75808",
+          "sha256": "64a7f92fa4badbe62d09c32ef07877ea6de7400807d414c879868fd2201c4af6",
+          "url": "https://github.com/osszhaoke/PTDS-Rust/blob/f0c02a8b5f066d9baa514bd98c91539a4340696e/cloud-authority/2026-12-05/local-closure/source-history/blobs/64a7f92fa4badbe62d09c32ef07877ea6de7400807d414c879868fd2201c4af6"
+        },
         "occurrences": [
           {
             "row": 7,
@@ -5240,8 +5483,15 @@
       },
       {
         "historical_sha256": "f2a887cab099e1c48ce8dd180ea970646121703c85feb5cdf75e14eb9d483133",
-        "coverage": "NOT_LOCATED_IN_EXAMINED_OBJECTS",
-        "locator": null,
+        "coverage": "EXACT_REMOTE",
+        "locator": {
+          "type": "git_blob",
+          "commit": "f0c02a8b5f066d9baa514bd98c91539a4340696e",
+          "path": "cloud-authority/2026-12-05/local-closure/source-history/blobs/f2a887cab099e1c48ce8dd180ea970646121703c85feb5cdf75e14eb9d483133",
+          "git_blob": "50f46e0e073f9847b2151b835444cc4807dc7803",
+          "sha256": "f2a887cab099e1c48ce8dd180ea970646121703c85feb5cdf75e14eb9d483133",
+          "url": "https://github.com/osszhaoke/PTDS-Rust/blob/f0c02a8b5f066d9baa514bd98c91539a4340696e/cloud-authority/2026-12-05/local-closure/source-history/blobs/f2a887cab099e1c48ce8dd180ea970646121703c85feb5cdf75e14eb9d483133"
+        },
         "occurrences": [
           {
             "row": 20,
@@ -5291,8 +5541,15 @@
       },
       {
         "historical_sha256": "e90a66d5d9b3c628d3fe7542bf42db4c4f1aaf9e98686d90997ae9eaed5a77e7",
-        "coverage": "NOT_LOCATED_IN_EXAMINED_OBJECTS",
-        "locator": null,
+        "coverage": "EXACT_REMOTE",
+        "locator": {
+          "type": "git_blob",
+          "commit": "f0c02a8b5f066d9baa514bd98c91539a4340696e",
+          "path": "cloud-authority/2026-12-05/local-closure/source-history/blobs/e90a66d5d9b3c628d3fe7542bf42db4c4f1aaf9e98686d90997ae9eaed5a77e7",
+          "git_blob": "fb89d20e9cb8ec660c32979b293dd93a3a4d6924",
+          "sha256": "e90a66d5d9b3c628d3fe7542bf42db4c4f1aaf9e98686d90997ae9eaed5a77e7",
+          "url": "https://github.com/osszhaoke/PTDS-Rust/blob/f0c02a8b5f066d9baa514bd98c91539a4340696e/cloud-authority/2026-12-05/local-closure/source-history/blobs/e90a66d5d9b3c628d3fe7542bf42db4c4f1aaf9e98686d90997ae9eaed5a77e7"
+        },
         "occurrences": [
           {
             "row": 23,
@@ -5353,7 +5610,11 @@
         ]
       }
     ],
-    "scope": "仅计原版本行已给出 SHA-256 的历史特征正文。各行共用的同一摘要计一次。"
+    "scope": "仅计原版本行已给出 SHA-256 的历史特征正文。各行共用的同一摘要计一次。",
+    "18h_distinct_by_status": {
+      "NOT_LOCATED_IN_EXAMINED_OBJECTS": 21,
+      "EXACT_REMOTE": 13
+    }
   },
   "targeted_clean_verification": {
     "fresh_private_clone": "2026-12-05T18:14:34+07:00",
@@ -5666,5 +5927,168 @@
     "sha256": "ada55e2cf299ae2ee8957b58b7d24e9a25a3900d6d757b29b22e0f4f809d89c0",
     "asset_capacity_original_and_mirror_at_initial_review": "630897bdb5cac75ed873491a7afeb6723538a68eb575672e55633f352324c3a9",
     "scope": "18时原三账/方向和27路径的独立初核。未覆盖本次派生视图的完整逐族结果。"
-  }
+  },
+  "closure_review": {
+    "key": "R04/CLOUD-CLOSURE/2026-12-05",
+    "decision_sha256": "2051e2a27fd20565201a3a6607f8da64019acb5a5136e20a852dc1b89844b8b0",
+    "observed_bangkok": "2026-12-05T21:03:36+07:00",
+    "reviewed_view_commit": "7466c18bf3794a6e33c2908a8835bc076c551688",
+    "original_receipts": {
+      "Operations": {
+        "url": "https://github.com/osszhaoke/PTDS-Rust/pull/11#issuecomment-7439122401",
+        "posted_utc": "2026-12-05T13:53:50Z",
+        "updated_utc": "2026-12-05T13:53:50Z",
+        "body_sha256_utf8": "cc92225e29b78c2c3af427d8f73a8f15c5ce6b9c268b174c7d0a318c9db49fac"
+      },
+      "Local": {
+        "url": "https://github.com/osszhaoke/PTDS-Rust/pull/11#issuecomment-7439141732",
+        "posted_utc": "2026-12-05T13:55:19Z",
+        "updated_utc": "2026-12-05T13:55:19Z",
+        "body_sha256_utf8": "4a3d17c79ab68e5f9f66615cd861801fff0032481d0dfafb128182fdc5026063"
+      },
+      "Directory": {
+        "url": "https://github.com/osszhaoke/PTDS-Rust/pull/11#issuecomment-7439125245",
+        "posted_utc": "2026-12-05T13:54:03Z",
+        "updated_utc": "2026-12-05T13:55:03Z",
+        "body_sha256_utf8": "f57209b242044826c3d24514edee9f26ecc3afb4b1fb221b742918ffaf26e420"
+      },
+      "Local_history16": {
+        "url": "https://github.com/osszhaoke/PTDS-Rust/pull/11#issuecomment-7439192647",
+        "posted_utc": "2026-12-05T13:59:10Z",
+        "updated_utc": "2026-12-05T13:59:10Z",
+        "body_sha256_utf8": "972bc86a5260a6d42cda519ead3d25989f9ec523784c656d0455a87ad53642ed"
+      }
+    },
+    "auditor": {
+      "decision": "PARTIAL",
+      "target_commit": "7466c18bf3794a6e33c2908a8835bc076c551688",
+      "url": null,
+      "original_file": "AUDITOR_R04_CLOUD_CLOSURE_7466c18b.json",
+      "original_sha256": "b6bfbcaa33d4cb53d4a0a81c0ca61e5ca5990c6a31f3c7ab4e71fedbcbc972ed",
+      "original_verdict_fields": {
+        "candidate": "7466c18bf3794a6e33c2908a8835bc076c551688",
+        "objects": {
+          "assets-repro.md": {
+            "bytes": 43975,
+            "sha256": "66e71a443032d9cdbaf0e36449186fedc5a7960ec35477a19ca28dcc3be4db17"
+          },
+          "assets-repro.json": {
+            "bytes": 279255,
+            "sha256": "c9a374e976de0ee2394f5703e60bce9d2317bed6a7cc254653185e9cd7bf77e1"
+          },
+          "index.json": {
+            "bytes": 9993,
+            "sha256": "777ebd5eea631f64ebb88f740fcaaeab19b943f1a1356d269e30787342d2ba64"
+          }
+        },
+        "remote_readback": "PASS",
+        "overall": "PARTIAL",
+        "open": [
+          "unique engineering asset denominator unknown",
+          "Ops seven-family signoff and physical snapshot refresh",
+          "0272 12 / C02 3 members, C03 exact freeze manifest and two historical source bodies",
+          "30016 provenance and redistribution",
+          "current navigation to exact aggregate",
+          "Mac candidate packaging and GUI unverified"
+        ],
+        "scope": "candidate at exact commit; earlier source and Linux evidence reused"
+      },
+      "summary": "原 Auditor 从固定提交取回三件并核对摘要，三件取回 PASS；整体 PARTIAL。原裁决列出全历史分母、七族及现场快照、历史缺件、30016 许可、当前导航与新 Mac 平台验证六项。后到交件按下列范围分别登记。"
+    },
+    "source_intake": {
+      "manifest": {
+        "commit": "90286b86c22fffba3e61528727c1396a0ad86933",
+        "tree": "498eecf4b652a0ebc56b5242f582c06ff335171d",
+        "path": "cloud-authority/2026-12-05/local-closure/C03-SOURCE_MEMBERS.json",
+        "git_blob": "2cc7f3e91a7484bc4502e3967233eedc81a93a34",
+        "bytes": 70691,
+        "sha256": "9dfca14524b9aa547f49f798633f43ada29623ef15d3fe978e5318280f1fcdc9",
+        "url": "https://github.com/osszhaoke/PTDS-Rust/blob/90286b86c22fffba3e61528727c1396a0ad86933/cloud-authority/2026-12-05/local-closure/C03-SOURCE_MEMBERS.json"
+      },
+      "source_commit": "c6b0daab3d538f6722a761429e2d164445282aaf",
+      "same_relative_paths": 418,
+      "size_mode_and_sha256_matches": 418,
+      "total_member_bytes": 4983820,
+      "time_bangkok": "2026-12-05T20:57:41+07:00",
+      "source_inputs_status": "原始 C03 成员清单以及同一云端提交中的全部 418 个源文件已按路径、长度、正文和 Git 权限位比对；历史二进制与平台行为仍按各自证据判定。"
+    },
+    "historical_index": {
+      "input": {
+        "commit": "90286b86c22fffba3e61528727c1396a0ad86933",
+        "tree": "498eecf4b652a0ebc56b5242f582c06ff335171d",
+        "path": "cloud-authority/2026-12-05/local-closure/index.json",
+        "git_blob": "33afb9dbce01f4bec36f7403d5345110265f3604",
+        "bytes": 19803,
+        "sha256": "498ecb458ba5b256d3a79966855511e7c5832deffd64521a5f33f74a6844f6ec",
+        "url": "https://github.com/osszhaoke/PTDS-Rust/blob/90286b86c22fffba3e61528727c1396a0ad86933/cloud-authority/2026-12-05/local-closure/index.json"
+      },
+      "groups": {
+        "0272": 12,
+        "C02": 3,
+        "0263.3": 1,
+        "0264": 1
+      },
+      "rows": 17,
+      "distinct_historical_hashes": 15,
+      "matching_cloud_historical_bytes_at_intake": 0,
+      "current_different_bytes_verified": 17,
+      "private_originals": "16 个获准版本路径已实际归档并复开；仅剩 1 个 3516 B 夹具限元数据，维持原地保管。",
+      "rollback_30016": {
+        "status": "HOLD_EXACT_ZIP_TRANSFER",
+        "consumer": "APP160 selected local fallback; Operations holds TSF exact ZIP.",
+        "sha256": "f1a1a08a1345c629916a322539b8dcd1180703a14ddd1f20cdab37c3efcf1609",
+        "open": "Local Rust: establish redistribution and notices for exact bundle, trace 4 CSV and 1 PDF fixture, 10 key-material and 2 access-key pattern matches and 3 account-path members. Auditor: exact disposition. Pattern matches alone do not establish live secrets.",
+        "uploaded_bytes": 0
+      },
+      "after_independent_private_archive": {
+        "verified_at": "2026-12-05T21:01:44+07:00",
+        "commit": "f0c02a8b5f066d9baa514bd98c91539a4340696e",
+        "tree": "60b6adee8c426e45bc5a379ea25757a9b1ad17e9",
+        "mapping_path": "cloud-authority/2026-12-05/local-closure/source-history/mapping.json",
+        "mapping_blob": "f82183ac076020422f19d875f3f4d37ce9703ba6",
+        "mapping_sha256": "8de1a5bd6b3c282a0987df56032c1bca0270f0bc524e0682aa63ab5a1be5eafe",
+        "mapping_bytes": 7516,
+        "allowlist_scope_sha256": "ea907ff331b5e67988aa06aba64727e5343f9b25193ed1965ae22f8571bbcaf9",
+        "verified_edition_rows": 16,
+        "distinct_content_bodies": 14,
+        "distinct_bytes": 286555,
+        "excluded_metadata_only": [
+          {
+            "edition": "0272",
+            "path": "crates/ptds-medical-normalization/tests/fixtures/reviewed-report.json",
+            "bytes": 3516,
+            "sha256": "4387ccbdcdbd5c641801c38c7c492d115d9a0efc58baedbcea58823adabf8478",
+            "decision": "HOLD"
+          }
+        ],
+        "original_auditor_readback": {
+          "file_sha256": "87a89264dc00806f503a6d2c886eeda3c4edd063a2643b6e49edebf7addf6872",
+          "fields": {
+            "verdict": "PASS_PRIVATE_HISTORY_READBACK",
+            "commit": "f0c02a8b5f066d9baa514bd98c91539a4340696e",
+            "tree": "60b6adee8c426e45bc5a379ea25757a9b1ad17e9",
+            "mapping_sha256": "8de1a5bd6b3c282a0987df56032c1bca0270f0bc524e0682aa63ab5a1be5eafe",
+            "approval_sha256": "ea907ff331b5e67988aa06aba64727e5343f9b25193ed1965ae22f8571bbcaf9",
+            "unique_bodies": 14,
+            "unique_bytes": 286555,
+            "rollback30016": "HOLD",
+            "verified_row_count": 16,
+            "metadata_only_count": 1
+          }
+        }
+      },
+      "baseline_absence_scope": "matching_cloud_historical_bytes_at_intake 只描述 f0c02a8b 交件之前的检查。"
+    },
+    "integrated_view_review": "本次增量与基线独审分开绑定；后续原审结论以 PR #11 的准确提交为准。"
+  },
+  "supplemental_remote_inputs": [
+    {
+      "summary": "Local 的 17 行具名历史元数据及消费者已从私仓取回。",
+      "url": "https://github.com/osszhaoke/PTDS-Rust/blob/90286b86c22fffba3e61528727c1396a0ad86933/cloud-authority/2026-12-05/local-closure/index.json"
+    },
+    {
+      "summary": "获准的 16 个版本路径对应 14 个不同正文，原 Auditor 的私仓独立取回裁决为 PASS_PRIVATE_HISTORY_READBACK。",
+      "url": "https://github.com/osszhaoke/PTDS-Rust/blob/f0c02a8b5f066d9baa514bd98c91539a4340696e/cloud-authority/2026-12-05/local-closure/source-history/mapping.json"
+    }
+  ]
 }

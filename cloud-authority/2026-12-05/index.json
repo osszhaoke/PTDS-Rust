@@ -228,10 +228,99 @@
   },
   "assets_repro_view": {
     "key": "R04/CLOUD-ASSETS-REPRO-DELTA/2026-12-05T18:00+07:00",
-    "status": "COMPLETE_CANDIDATE",
+    "status": "CLOSURE_SUPPLEMENT",
     "page": "assets-repro.md",
-    "page_sha256": "66e71a443032d9cdbaf0e36449186fedc5a7960ec35477a19ca28dcc3be4db17",
+    "page_sha256": "aa1ee6c3996a864ca076d7b8236007810e31437dc62e577ff1b6335bff9e8476",
     "records": "assets-repro.json",
-    "records_sha256": "c9a374e976de0ee2394f5703e60bce9d2317bed6a7cc254653185e9cd7bf77e1"
+    "records_sha256": "e18146bb1e55a1c31d1550713b30b8ab37d659e6ec5bea19b29a14d081cb27ee"
+  },
+  "closure_review": {
+    "task": "R04/CLOUD-CLOSURE/2026-12-05",
+    "baseline": "7466c18bf3794a6e33c2908a8835bc076c551688",
+    "source": {
+      "commit": "90286b86c22fffba3e61528727c1396a0ad86933",
+      "tree": "498eecf4b652a0ebc56b5242f582c06ff335171d",
+      "path": "cloud-authority/2026-12-05/local-closure/index.json",
+      "git_blob": "33afb9dbce01f4bec36f7403d5345110265f3604",
+      "bytes": 19803,
+      "sha256": "498ecb458ba5b256d3a79966855511e7c5832deffd64521a5f33f74a6844f6ec",
+      "url": "https://github.com/osszhaoke/PTDS-Rust/blob/90286b86c22fffba3e61528727c1396a0ad86933/cloud-authority/2026-12-05/local-closure/index.json"
+    },
+    "manifest": {
+      "commit": "90286b86c22fffba3e61528727c1396a0ad86933",
+      "tree": "498eecf4b652a0ebc56b5242f582c06ff335171d",
+      "path": "cloud-authority/2026-12-05/local-closure/C03-SOURCE_MEMBERS.json",
+      "git_blob": "2cc7f3e91a7484bc4502e3967233eedc81a93a34",
+      "bytes": 70691,
+      "sha256": "9dfca14524b9aa547f49f798633f43ada29623ef15d3fe978e5318280f1fcdc9",
+      "url": "https://github.com/osszhaoke/PTDS-Rust/blob/90286b86c22fffba3e61528727c1396a0ad86933/cloud-authority/2026-12-05/local-closure/C03-SOURCE_MEMBERS.json"
+    },
+    "operations_confirmation": {
+      "url": "https://github.com/osszhaoke/PTDS-Rust/pull/11#issuecomment-7439122401",
+      "posted_utc": "2026-12-05T13:53:50Z",
+      "updated_utc": "2026-12-05T13:53:50Z",
+      "body_sha256_utf8": "cc92225e29b78c2c3af427d8f73a8f15c5ce6b9c268b174c7d0a318c9db49fac"
+    },
+    "original_auditor": {
+      "decision": "PARTIAL",
+      "target_commit": "7466c18bf3794a6e33c2908a8835bc076c551688",
+      "url": null,
+      "original_file": "AUDITOR_R04_CLOUD_CLOSURE_7466c18b.json",
+      "original_sha256": "b6bfbcaa33d4cb53d4a0a81c0ca61e5ca5990c6a31f3c7ab4e71fedbcbc972ed",
+      "original_verdict_fields": {
+        "candidate": "7466c18bf3794a6e33c2908a8835bc076c551688",
+        "objects": {
+          "assets-repro.md": {
+            "bytes": 43975,
+            "sha256": "66e71a443032d9cdbaf0e36449186fedc5a7960ec35477a19ca28dcc3be4db17"
+          },
+          "assets-repro.json": {
+            "bytes": 279255,
+            "sha256": "c9a374e976de0ee2394f5703e60bce9d2317bed6a7cc254653185e9cd7bf77e1"
+          },
+          "index.json": {
+            "bytes": 9993,
+            "sha256": "777ebd5eea631f64ebb88f740fcaaeab19b943f1a1356d269e30787342d2ba64"
+          }
+        },
+        "remote_readback": "PASS",
+        "overall": "PARTIAL",
+        "open": [
+          "unique engineering asset denominator unknown",
+          "Ops seven-family signoff and physical snapshot refresh",
+          "0272 12 / C02 3 members, C03 exact freeze manifest and two historical source bodies",
+          "30016 provenance and redistribution",
+          "current navigation to exact aggregate",
+          "Mac candidate packaging and GUI unverified"
+        ],
+        "scope": "candidate at exact commit; earlier source and Linux evidence reused"
+      },
+      "summary": "原 Auditor 从固定提交取回三件并核对摘要，三件取回 PASS；整体 PARTIAL。原裁决列出全历史分母、七族及现场快照、历史缺件、30016 许可、当前导航与新 Mac 平台验证六项。后到交件按下列范围分别登记。"
+    },
+    "private_historical_mapping": {
+      "commit": "f0c02a8b5f066d9baa514bd98c91539a4340696e",
+      "tree": "60b6adee8c426e45bc5a379ea25757a9b1ad17e9",
+      "path": "cloud-authority/2026-12-05/local-closure/source-history/mapping.json",
+      "bytes": 7516,
+      "sha256": "8de1a5bd6b3c282a0987df56032c1bca0270f0bc524e0682aa63ab5a1be5eafe",
+      "git_blob": "f82183ac076020422f19d875f3f4d37ce9703ba6",
+      "url": "https://github.com/osszhaoke/PTDS-Rust/blob/f0c02a8b5f066d9baa514bd98c91539a4340696e/cloud-authority/2026-12-05/local-closure/source-history/mapping.json"
+    },
+    "private_history_auditor": {
+      "file_sha256": "87a89264dc00806f503a6d2c886eeda3c4edd063a2643b6e49edebf7addf6872",
+      "fields": {
+        "verdict": "PASS_PRIVATE_HISTORY_READBACK",
+        "commit": "f0c02a8b5f066d9baa514bd98c91539a4340696e",
+        "tree": "60b6adee8c426e45bc5a379ea25757a9b1ad17e9",
+        "mapping_sha256": "8de1a5bd6b3c282a0987df56032c1bca0270f0bc524e0682aa63ab5a1be5eafe",
+        "approval_sha256": "ea907ff331b5e67988aa06aba64727e5343f9b25193ed1965ae22f8571bbcaf9",
+        "unique_bodies": 14,
+        "unique_bytes": 286555,
+        "rollback30016": "HOLD",
+        "verified_row_count": 16,
+        "metadata_only_count": 1
+      }
+    },
+    "scope": "原三账派生、最新工程交件及其独审范围；原实物时间独立登记。"
   }
 }
