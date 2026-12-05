@@ -1,0 +1,30 @@
+{
+  "readback_bangkok": "2026-12-05T11:45:37.275968+07:00",
+  "private_repo": "osszhaoke/PTDS-Rust",
+  "release": 468379126,
+  "asset": 829136165,
+  "archive_bytes": 43168878,
+  "archive_sha256": "2c280746e88e6ccbebbd313157814bb275a7debd1ed9f7b0fd185e76bcf0ccfc",
+  "members": [
+    {
+      "path": "PTDS Preview.app/Contents/Resources/connector-release.json",
+      "bytes": 1205,
+      "sha256": "1b68277f556137e652ecdd30f29fcca09d8b5dd8874b3e6ff183a912f5dc5df7"
+    },
+    {
+      "path": "PTDS Preview.app/Contents/Helpers/PTDS Sample.app/Contents/Resources/Synthetic clinical panel.pdf",
+      "bytes": 9988,
+      "sha256": "5877fcfb184717290ce30c9ca43f4ae75c499af8929c349151a69376ec9e4d87"
+    },
+    {
+      "path": "PTDS Preview.app/Contents/Helpers/PTDS Sample.app/Contents/Info.plist",
+      "bytes": 812,
+      "sha256": "9c90eeeab573df888901012434849ee899de2ebfc52a50ddcc503301e2c268b9"
+    },
+    {
+      "path": "PTDS Preview.app/Contents/Info.plist",
+      "bytes": 819,
+      "sha256": "1fecd6794d7d9839cba20d2ebcc5683378f248f821d32c3bd820e7d6ad98118c"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+   Compiling ptds-sqlite v0.3.0-preview.1 (/input/crates/ptds-sqlite)
+    Finished `test` profile [unoptimized] target(s) in 6.13s
+     Running tests/r02_oura_security.rs (/out/accept/target/debug/deps/r02_oura_security-3e1ed653bd4b6dba)
+
+running 1 test
+test portable_backup_different_key_identity_and_restore_isolation ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 10 filtered out; finished in 1.41s
+

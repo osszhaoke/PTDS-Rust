@@ -1,0 +1,326 @@
+[
+  {
+    "name": "rustc",
+    "argv": [
+      "rustc",
+      "--version"
+    ],
+    "exit": 0,
+    "expected": 0,
+    "log_sha256": "55cd0529c005d3f62869ea6e2271bfa9d5196f56dc65a8be00a371af114a4a98"
+  },
+  {
+    "name": "cargo",
+    "argv": [
+      "cargo",
+      "--version"
+    ],
+    "exit": 0,
+    "expected": 0,
+    "log_sha256": "c35608815f43d0b8788a9b826fad2bb17384f49fb328dc4fe64da9db5f5ef4d6"
+  },
+  {
+    "name": "term-tests",
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "--offline",
+      "-p",
+      "ptds-medical-contract",
+      "-p",
+      "ptds-medical-normalization"
+    ],
+    "exit": 0,
+    "expected": 0,
+    "log_sha256": "d08be0d33dfc51745ea5d76c8b74c92a5f9ec2519fee776dd7d495351d3711b8"
+  },
+  {
+    "name": "core-build",
+    "argv": [
+      "cargo",
+      "build",
+      "--locked",
+      "--offline",
+      "-p",
+      "ptds-core",
+      "-p",
+      "ptds-app",
+      "-p",
+      "ptds-sqlite",
+      "-p",
+      "ptds-medical-rules",
+      "-p",
+      "ptds-cli",
+      "--features",
+      "ptds-cli/storage"
+    ],
+    "exit": 0,
+    "expected": 0,
+    "log_sha256": "aa251478d4550fa17f7df019bfa9892ca885d38fa8ebc2514f6ebe2863b42b18"
+  },
+  {
+    "name": "cipher-transaction",
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "--offline",
+      "-p",
+      "ptds-sqlite",
+      "--test",
+      "medical_p0_adoption",
+      "deferred_failure_is_atomic_and_original_evidence_reopens_by_request",
+      "--",
+      "--exact"
+    ],
+    "exit": 0,
+    "expected": 0,
+    "log_sha256": "e51f19f40e8d2bbcc273ff614d4e88cc0ca00a62e412e8c6f098a0bfc8d31013"
+  },
+  {
+    "name": "observer-build",
+    "argv": [
+      "cargo",
+      "test",
+      "--offline",
+      "--locked",
+      "-p",
+      "ptds-sqlite",
+      "--features",
+      "w1-author-observer",
+      "--test",
+      "w1_observer",
+      "--no-run",
+      "--message-format=json"
+    ],
+    "exit": 0,
+    "expected": 0,
+    "log_sha256": "db92473c92102366035c3a5386ab94e227f27df921110f38bd9c2b1a347c309d"
+  },
+  {
+    "name": "w1-six",
+    "argv": [
+      "/out/accept/target/debug/deps/w1_observer-93057b791ef9f963",
+      "--exact",
+      "scenario",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "exit": 0,
+    "expected": 0,
+    "log_sha256": "dcc525b8a47ce685873a4c167e0ae87aa0f82b4cc5ac4b7a0ffd5ebf6f4fc292"
+  },
+  {
+    "name": "w1-interrupt",
+    "argv": [
+      "/out/accept/target/debug/deps/w1_observer-93057b791ef9f963",
+      "--exact",
+      "scenario",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "exit": 73,
+    "expected": 73,
+    "log_sha256": "660e623840ffd8318512760eddbe4385faf0b6e07a54224843cb54d642252e6c"
+  },
+  {
+    "name": "w1-recover",
+    "argv": [
+      "/out/accept/target/debug/deps/w1_observer-93057b791ef9f963",
+      "--exact",
+      "scenario",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "exit": 0,
+    "expected": 0,
+    "log_sha256": "bd5326e8da59c8db1539e5cc16d7cf8c793b9869dd5d32c2f706b623b30108fa"
+  },
+  {
+    "name": "w1-replay",
+    "argv": [
+      "/out/accept/target/debug/deps/w1_observer-93057b791ef9f963",
+      "--exact",
+      "scenario",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "exit": 0,
+    "expected": 0,
+    "log_sha256": "681efd4312eb303749c7124d309e5dde82d5c9156df26806e027b65b1173d7da"
+  },
+  {
+    "name": "w1-last-open",
+    "argv": [
+      "/out/accept/target/debug/deps/w1_observer-93057b791ef9f963",
+      "--exact",
+      "scenario",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "exit": 0,
+    "expected": 0,
+    "log_sha256": "4ebdc44d9e0ff3125dbbc16ef79ab059915ceecf0274f177a664ba2afc54ecf7"
+  },
+  {
+    "name": "w1-bare-write",
+    "argv": [
+      "/out/accept/target/debug/deps/w1_observer-93057b791ef9f963",
+      "--exact",
+      "scenario",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "exit": 0,
+    "expected": 0,
+    "log_sha256": "3723178ba98ebc800758db130220035af85b2a746e482530e727139d39f446cc"
+  },
+  {
+    "name": "w1-bare-later",
+    "argv": [
+      "/out/accept/target/debug/deps/w1_observer-93057b791ef9f963",
+      "--exact",
+      "scenario",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "exit": 0,
+    "expected": 0,
+    "log_sha256": "dd71eb77eae61d06ff11485bfc48710dd48f9c9240a8723f93b5050f3ef375b6"
+  },
+  {
+    "name": "w1-bare-read",
+    "argv": [
+      "/out/accept/target/debug/deps/w1_observer-93057b791ef9f963",
+      "--exact",
+      "scenario",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "exit": 0,
+    "expected": 0,
+    "log_sha256": "da374c01b2239e24449bf9c61574e1d5d5a17523829287129e9ef9b4f579f8d8"
+  },
+  {
+    "name": "w1-alias-write",
+    "argv": [
+      "/out/accept/target/debug/deps/w1_observer-93057b791ef9f963",
+      "--exact",
+      "scenario",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "exit": 0,
+    "expected": 0,
+    "log_sha256": "5ff991c2009531e68671c46202c97b74a3e2bfb0d7a20945ee27f55f00e86acf"
+  },
+  {
+    "name": "w1-alias-reopen",
+    "argv": [
+      "/out/accept/target/debug/deps/w1_observer-93057b791ef9f963",
+      "--exact",
+      "scenario",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "exit": 0,
+    "expected": 0,
+    "log_sha256": "8685b3dfe55854dd2595010b24a2e964d23465c3d69b708285fcbb16c8649227"
+  },
+  {
+    "name": "w1-scope-write",
+    "argv": [
+      "/out/accept/target/debug/deps/w1_observer-93057b791ef9f963",
+      "--exact",
+      "scenario",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "exit": 0,
+    "expected": 0,
+    "log_sha256": "8e80473506ec0c08d7d7e1737b6251f2d60f2df83961b8b24fec8bb3c5903411"
+  },
+  {
+    "name": "w1-scope-reopen",
+    "argv": [
+      "/out/accept/target/debug/deps/w1_observer-93057b791ef9f963",
+      "--exact",
+      "scenario",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "exit": 0,
+    "expected": 0,
+    "log_sha256": "b109f7d228aa6646e7f6e2e561e7485e983fab3a1c91b54b03b395eaf585cdee"
+  },
+  {
+    "name": "keys",
+    "argv": [
+      "/out/accept/target/debug/deps/w1_observer-93057b791ef9f963",
+      "--exact",
+      "key_controls",
+      "--test-threads=1"
+    ],
+    "exit": 0,
+    "expected": 0,
+    "log_sha256": "775b125ede194718301a4cff15aff032670e1683c21cfa66e899ef374adc50e2"
+  },
+  {
+    "name": "report-deps",
+    "argv": [
+      "cargo",
+      "build",
+      "--offline",
+      "--locked",
+      "--message-format=json",
+      "-p",
+      "ptds-app",
+      "-p",
+      "ptds-medical-contract",
+      "-p",
+      "ptds-medical-normalization"
+    ],
+    "exit": 0,
+    "expected": 0,
+    "log_sha256": "3d40f348d861f29f9141845db924bdc09f42543c87d18d17b9c6beb421a4dc2c"
+  },
+  {
+    "name": "report-host-build",
+    "argv": [
+      "rustc",
+      "--edition=2024",
+      "--test",
+      "/out/accept/work/crates/ptds-sqlite/r04_report_host.rs",
+      "-L",
+      "dependency=/out/accept/target/debug/deps",
+      "-o",
+      "/out/accept/report-host-check",
+      "--extern",
+      "ptds_app=/out/accept/target/debug/libptds_app.rlib",
+      "--extern",
+      "ptds_medical_contract=/out/accept/target/debug/libptds_medical_contract.rlib",
+      "--extern",
+      "ptds_medical_normalization=/out/accept/target/debug/libptds_medical_normalization.rlib",
+      "--extern",
+      "serde=/out/accept/target/debug/deps/libserde-140bc5d297e5bece.rlib",
+      "--extern",
+      "serde_json=/out/accept/target/debug/deps/libserde_json-32b868239da0ca2d.rlib"
+    ],
+    "exit": 0,
+    "expected": 0,
+    "log_sha256": "4da892f1f75ee7fbbbcc5701ffdb24815daafaf8a0d198a81631da9a7f26de56"
+  },
+  {
+    "name": "report-host",
+    "argv": [
+      "/out/accept/report-host-check",
+      "--exact",
+      "held_report_ast_and_supported_zero_use_actual_host",
+      "--test-threads=1"
+    ],
+    "exit": 0,
+    "expected": 0,
+    "log_sha256": "d4f3de308d1e6d100e7397e7dc5a4268e1b47e233852c67012f54de4176a23b7"
+  }
+]

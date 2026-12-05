@@ -1,0 +1,13 @@
+{
+  "time_bangkok": "2026-12-05T11:52:06.620553+07:00",
+  "repo": "osszhaoke/PTDS-Rust",
+  "ref": "candidate/0.3.0-preview.1",
+  "pr": 9,
+  "base": "c1df2baf9dbbe8dba489c3c95b4b45f103b75474",
+  "head": "c49e155448162112ff195d528ae91814e3b5687b",
+  "merge": "e2ed27c7e272e77e5e8c3fc4bed2609ba0c0eb68",
+  "tree": "4382c92e09263cc0f06fd28221ad7b9d5271ff2a",
+  "auditor_native_message": "msg_063bc0d709fc3d69016b1397956d5c87d0a742d8d85ef0a321",
+  "auditor_readback_sha256": "ee798bac05f789eddffa771104909c6dd6eed850249d4fb7f4421eed4e4f8353",
+  "auditor_warm_scope_sha256": "e84b588f69d6e290573bcf9398f484967acb87fd6996f93640c17064348ffb94"
+}

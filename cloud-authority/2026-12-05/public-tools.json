@@ -1,0 +1,36 @@
+{
+  "timestamp": "2026-12-05T11:55:05.896028+07:00",
+  "typescript": {
+    "url": "https://registry.npmjs.org/typescript/-/typescript-5.9.3.tgz",
+    "bytes": 4377468,
+    "sha256": "10e108c9cf7d5f2879053dff18515fb405abf2ccef63eaaf017d9c571687a1d3",
+    "integrity": "sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw==",
+    "license": "Apache-2.0"
+  },
+  "rust": {
+    "version": "1.99.1",
+    "published_manifest_sha256": "fb152be80975c194aa5fc684b2aec3a6e14e2b855efe2faa4e5f8ae6e590f463",
+    "license": "Rust distribution; use per-component license files",
+    "status": "Previously retrieved official archives rehashed; preverified toolchain used for cold core build",
+    "components": [
+      {
+        "name": "rustc-1.99.1-x86_64-unknown-linux-gnu.tar.xz",
+        "bytes": 84098960,
+        "sha256": "2ff05ff9c08a90861e7f6e4065b40a8b87463b4576186fd613871c3e37f2091f",
+        "official": "https://static.rust-lang.org/dist/2026-10-15/rustc-1.99.1-x86_64-unknown-linux-gnu.tar.xz"
+      },
+      {
+        "name": "cargo-1.99.1-x86_64-unknown-linux-gnu.tar.xz",
+        "bytes": 10954816,
+        "sha256": "53f3521949404d595efb06a55c12c5658d4ed1c75566f33d3d514eaebe70bd8a",
+        "official": "https://static.rust-lang.org/dist/2026-10-15/cargo-1.99.1-x86_64-unknown-linux-gnu.tar.xz"
+      },
+      {
+        "name": "rust-std-1.99.1-x86_64-unknown-linux-gnu.tar.xz",
+        "bytes": 31563228,
+        "sha256": "109b074225bf5b9ea3820890876bfdf4ed161adbfaf94b2b4b5984c85ee5d958",
+        "official": "https://static.rust-lang.org/dist/2026-10-15/rust-std-1.99.1-x86_64-unknown-linux-gnu.tar.xz"
+      }
+    ]
+  }
+}

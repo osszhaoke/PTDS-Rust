@@ -1,0 +1,103 @@
+{
+  "decision": "R04/CLOUD-AUTHORITY-22H/2026-12-05",
+  "decision_sha256": "ec6336e257660f5b28f270f5c5b9b3c8c9d3029d98e4f20cce6410f3d2dec00a",
+  "message_source_thread": "01a23ced-585f-7141-a2d8-870f2767ec23",
+  "delivery_turn": "01a24483-4769-7e10-9eb6-611ea06d871e",
+  "delivery_tool_item": "exec-83a51285-fc4d-4d91-8568-e9b2c883ff9d",
+  "author_session": "6b0d6150-1f70-83ee-bffb-5072106030bb",
+  "time_bangkok": "2026-12-05T11:58:00.277208+07:00",
+  "scope": "CW01 author remote intake and cold Linux verification. Mac and independent verdicts are attributed to their original receipts.",
+  "private_repository": "osszhaoke/PTDS-Rust",
+  "candidate_branch": "candidate/0.3.0-preview.1",
+  "source_commit": "e2ed27c7e272e77e5e8c3fc4bed2609ba0c0eb68",
+  "tree": "4382c92e09263cc0f06fd28221ad7b9d5271ff2a",
+  "intake": {
+    "default_branch": "migration/b2plus-20261203",
+    "default_at_intake": "c6b0daab3d538f6722a761429e2d164445282aaf",
+    "candidate_at_intake": "c1df2baf9dbbe8dba489c3c95b4b45f103b75474",
+    "branches_at_first_read": 14,
+    "open_prs_at_first_read": 0,
+    "clean_previous_worktrees": 11,
+    "pr9_received_later": true,
+    "clone_shallow": false,
+    "fsck_command": "git fsck --full --strict --no-dangling",
+    "fsck_exit": 0
+  },
+  "cold": {
+    "fresh_source": "Authenticated full private clone; clean checkout of PR9 integration",
+    "public_registry": "Official crates.io. New Cargo home. Registry package SHA-256 compared to tracked Cargo.lock.",
+    "downloaded_archives": 98,
+    "downloaded_bytes": 23869855,
+    "rust_cargo": "1.99.1 (previously verified official toolchain; three archived components rehashed)",
+    "sandbox": "bwrap --unshare-all --clearenv; read-only source, toolchain, system /usr; no /Users, /Volumes/TSF or original workspace mount inside the build",
+    "cargo_target_empty": true,
+    "commands_matching": 22,
+    "w1_stages": 12,
+    "expected_interruption_exit": 73,
+    "cipher": "4.20.0 community",
+    "separate_backup_restore_named_tests": 1,
+    "linux_mac_signing_or_gui": "NOT_RUN"
+  },
+  "debt": [
+    "New signed Mac package and GUI acceptance belong to the exact subsequent Mac build.",
+    "Warm five-piece historical input needs its original C03 manifest. Two-entry manifest rejection independently confirmed.",
+    "Historical-only restore and local manual retirement remain bound to Ops and Auditor object records."
+  ],
+  "files": [
+    {
+      "name": "commands.json",
+      "bytes": 7868,
+      "sha256": "39a8635339af13f7a2a582b070b5be0c4017afd1be4a9f0341d1be192c938c85"
+    },
+    {
+      "name": "core-registry.json",
+      "bytes": 35617,
+      "sha256": "45e44c269dd852086fcc026121b37ce8e0c8f4bad664cad70c04eb9ad7445b90"
+    },
+    {
+      "name": "isolated-restore.log",
+      "bytes": 424,
+      "sha256": "c506141b91dd26770c496cfa2ed0f5962c93f8f3e7c7841a8a6b6e5bb24d82a1"
+    },
+    {
+      "name": "isolation-argv.json",
+      "bytes": 1653,
+      "sha256": "eda66c6b935ebc23395b653a990e6c6a6160d40bc6db738d3bfae571a22a122c"
+    },
+    {
+      "name": "linux-run.json",
+      "bytes": 1743,
+      "sha256": "a6ef0712f7dbc22a3f7e9a020af30906c0dcfa9f1e8ff7ca627f364bf142ccbb"
+    },
+    {
+      "name": "mac-members.json",
+      "bytes": 1115,
+      "sha256": "6d485b26faa747752094e0ff048e458f08a0feee929338db33e2778e220c4917"
+    },
+    {
+      "name": "pr9-merge.json",
+      "bytes": 638,
+      "sha256": "e45312e21f5c48f2e73924ce6674541766e2e54ee0f051d89c13d50177044bbc"
+    },
+    {
+      "name": "public-tools.json",
+      "bytes": 1674,
+      "sha256": "13f3e86dd05b4acee19875682644f5b55d9617affe0e7263301a842e86134522"
+    },
+    {
+      "name": "release-asset.json",
+      "bytes": 1082,
+      "sha256": "155c61556378b27ac20c3fdd20feb6e86403d2716aa5369a7315047a135b2a7b"
+    },
+    {
+      "name": "reopen-keys.json",
+      "bytes": 220,
+      "sha256": "ecb24f4e0cc8b71110230881a8718d5034ea280e28d859244aa9c7ffe2f2c836"
+    },
+    {
+      "name": "run-cold.py",
+      "bytes": 3912,
+      "sha256": "8f03d343073e94af48c326ebb62219b26418147a4d09bce225500e38d1a07f39"
+    }
+  ]
+}

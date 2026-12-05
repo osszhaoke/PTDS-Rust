@@ -1,0 +1,27 @@
+{
+  "time": "2026-12-05T11:48:51.679298+07:00",
+  "source": "c49e155448162112ff195d528ae91814e3b5687b",
+  "base": "c1df2baf9dbbe8dba489c3c95b4b45f103b75474",
+  "manifest_path": "docs/handoff/mac-seed-30017-members.json",
+  "manifest_bytes": 384,
+  "manifest_sha256": "f9243751139a044bb40f235b4c670616bd8a626f7b994afd6c5c790ce8a44e40",
+  "release": 468379126,
+  "asset": 829136165,
+  "matched": {
+    "Contents/Helpers/PTDS Sample.app/Contents/Resources/Synthetic clinical panel.pdf": {
+      "bytes": 9988,
+      "mode": 420,
+      "sha256": "5877fcfb184717290ce30c9ca43f4ae75c499af8929c349151a69376ec9e4d87"
+    },
+    "Contents/Resources/connector-release.json": {
+      "bytes": 1205,
+      "mode": 420,
+      "sha256": "1b68277f556137e652ecdd30f29fcca09d8b5dd8874b3e6ff183a912f5dc5df7"
+    }
+  },
+  "package_source": "aab4e4d75cc4ed5fdf6c3332772120f204aab2e2",
+  "build": "30017",
+  "main_bytes": 68814032,
+  "main_sha256": "332f6f0f7ec6dce145b630ac9aaeafc137bb2df26a84ca88668a266bf406b0d1",
+  "mac_codesign": "Local receipt cfe0e82831fc72c57c923745b69cf888b4ae62e8a00248b6253b6dd66df2deaa; not run on Linux"
+}

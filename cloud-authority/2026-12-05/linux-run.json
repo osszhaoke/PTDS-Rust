@@ -1,0 +1,59 @@
+{
+  "commit": "e2ed27c7e272e77e5e8c3fc4bed2609ba0c0eb68",
+  "tree": "4382c92e09263cc0f06fd28221ad7b9d5271ff2a",
+  "start": "2026-12-05T11:53:42.669110+07:00",
+  "empty_target": true,
+  "commands": [
+    {
+      "name": "scope",
+      "argv": [
+        "python3",
+        "-IB",
+        "-c",
+        "from pathlib import Path; assert not any(Path(p).exists() for p in ('/Users','/Volumes/TSF','/workspace','/root/.cargo')); print('No Mac home, TSF, workspace or inherited Cargo home mounted.')"
+      ],
+      "exit": 0,
+      "start": "2026-12-05T11:53:42.669309+07:00",
+      "end": "2026-12-05T11:53:42.692424+07:00",
+      "sha256": "9168b0b61329fd1d8e75533feb2355bf6550f4003cc585b1e707de2fc6b754c0"
+    },
+    {
+      "name": "core-accept",
+      "argv": [
+        "python3",
+        "-B",
+        "/input/tools/accept_linux.py",
+        "CW01",
+        "/out/accept",
+        "--cargo-home",
+        "/cargo"
+      ],
+      "exit": 0,
+      "start": "2026-12-05T11:53:42.693436+07:00",
+      "end": "2026-12-05T11:55:04.609692+07:00",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "isolated-restore",
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "ptds-sqlite",
+        "--test",
+        "r02_oura_security",
+        "portable_backup_different_key_identity_and_restore_isolation",
+        "--",
+        "--exact",
+        "--test-threads=1"
+      ],
+      "exit": 0,
+      "start": "2026-12-05T11:55:04.610201+07:00",
+      "end": "2026-12-05T11:55:12.181496+07:00",
+      "sha256": "c506141b91dd26770c496cfa2ed0f5962c93f8f3e7c7841a8a6b6e5bb24d82a1"
+    }
+  ],
+  "end": "2026-12-05T11:55:12.181770+07:00"
+}
