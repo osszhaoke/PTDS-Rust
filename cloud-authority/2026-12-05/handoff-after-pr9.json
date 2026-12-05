@@ -1,0 +1,122 @@
+{
+  "as_of": "2026-12-05T12:16:18+07:00",
+  "task": "R04/CLOUD-AUTHORITY-22H/2026-12-05",
+  "effective_sha256": "ec6336e257660f5b28f270f5c5b9b3c8c9d3029d98e4f20cce6410f3d2dec00a",
+  "session": "6b0d6150-1f70-83ee-bffb-5072106030bb",
+  "refs": {
+    "candidate/0.3.0-preview.1": {
+      "commit": "e2ed27c7e272e77e5e8c3fc4bed2609ba0c0eb68",
+      "tree": "4382c92e09263cc0f06fd28221ad7b9d5271ff2a"
+    },
+    "migration/b2plus-20261203": {
+      "commit": "c6b0daab3d538f6722a761429e2d164445282aaf",
+      "tree": "80a62808309a1e460031cf9b2038947e5df78b7c"
+    }
+  },
+  "prs": [
+    {
+      "number": 1,
+      "head": "aa6d7d2ba8b5089198423584669bafc96e09ae37",
+      "head_tree": "b418292b6528c4a586a76f619ae28cb9eb1240f5",
+      "base": "candidate/0.3.0-preview.1",
+      "state": "closed",
+      "merged": true,
+      "changed_files": 8,
+      "merged_at": "2026-12-03T18:58:51Z",
+      "merge": "70730f59a0c4a434cc355e289b96f84825a11589",
+      "tree": "b418292b6528c4a586a76f619ae28cb9eb1240f5",
+      "parents": [
+        "17582c07736321b0257c4045f432defbf070e8f4",
+        "aa6d7d2ba8b5089198423584669bafc96e09ae37"
+      ]
+    },
+    {
+      "number": 9,
+      "head": "c49e155448162112ff195d528ae91814e3b5687b",
+      "head_tree": "4382c92e09263cc0f06fd28221ad7b9d5271ff2a",
+      "base": "candidate/0.3.0-preview.1",
+      "state": "closed",
+      "merged": true,
+      "changed_files": 3,
+      "merged_at": "2026-12-05T04:52:04Z",
+      "merge": "e2ed27c7e272e77e5e8c3fc4bed2609ba0c0eb68",
+      "tree": "4382c92e09263cc0f06fd28221ad7b9d5271ff2a",
+      "parents": [
+        "c1df2baf9dbbe8dba489c3c95b4b45f103b75474",
+        "c49e155448162112ff195d528ae91814e3b5687b"
+      ]
+    },
+    {
+      "number": 10,
+      "head": "37db5ecc2b3ff83de55859204bcbe7fdb9ffc3f8",
+      "head_tree": "0a3be314b05a5fc7d2bef9933734cd9d73996303",
+      "base": "candidate/0.3.0-preview.1",
+      "state": "open",
+      "merged": false,
+      "changed_files": 6,
+      "service_reviews": []
+    },
+    {
+      "number": 11,
+      "head": "1d2f1e097a697a8d11f86568df753b84b2d77d81",
+      "head_tree": "b9870bcbfeb41ad1c6efa53d117376520aff98bc",
+      "base": "migration/b2plus-20261203",
+      "state": "open",
+      "merged": false,
+      "changed_files": 1,
+      "service_reviews": []
+    }
+  ],
+  "pr1_evidence": {
+    "source_thread": "01a1c617-105f-7231-b8eb-6f11eb45ce1e",
+    "url": "https://github.com/osszhaoke/PTDS-Rust/pull/1#issuecomment-7389144087",
+    "engineering_sha256": "c374513cd803b9c2c340faa910f30a145f78c440c79c132ba2b97a9901cd4ca5",
+    "proof_sha256": "e35751faa8a6d05ba27aa18195810289f0668be9d0384e7b9a2b1857f7e2743f",
+    "mac_evidence_members_rehashed": 51
+  },
+  "pr9_independent": {
+    "time_bangkok": "2026-12-05T11:52:06.620553+07:00",
+    "repo": "osszhaoke/PTDS-Rust",
+    "ref": "candidate/0.3.0-preview.1",
+    "pr": 9,
+    "base": "c1df2baf9dbbe8dba489c3c95b4b45f103b75474",
+    "head": "c49e155448162112ff195d528ae91814e3b5687b",
+    "merge": "e2ed27c7e272e77e5e8c3fc4bed2609ba0c0eb68",
+    "tree": "4382c92e09263cc0f06fd28221ad7b9d5271ff2a",
+    "auditor_native_message": "msg_063bc0d709fc3d69016b1397956d5c87d0a742d8d85ef0a321",
+    "auditor_readback_sha256": "ee798bac05f789eddffa771104909c6dd6eed850249d4fb7f4421eed4e4f8353",
+    "auditor_warm_scope_sha256": "e84b588f69d6e290573bcf9398f484967acb87fd6996f93640c17064348ffb94"
+  },
+  "core_proof": "b76f42909f827bdb1026bec331890e9796bb177d",
+  "navigation_proof": "458cc3de6280026b64380454016caaf3a91fc694",
+  "review_handoff": {
+    "time": "2026-12-05T12:14:17+07:00",
+    "url": "https://github.com/osszhaoke/PTDS-Rust/pull/10#issuecomment-7432473765",
+    "id": 7432473765,
+    "body_sha256": "203fd1fb5564e981c928b8c30437e4c51b3216264884c2873b5d91f83d4b9877",
+    "published_evidence": "458cc3de6280026b64380454016caaf3a91fc694",
+    "recipient": "Original Auditor and Directory via named private PR; service receipt, individual readback pending."
+  },
+  "linux_independent_review": {
+    "thread": "01a1f494-e542-76a0-9322-8432a7a9cb0f",
+    "turn": "01a24493-e762-7403-905d-845e61c92430",
+    "message": "msg_063bc0d709fc3d69016b139bf3c92087d0af5388449f2c0fa5",
+    "original_receipt": "/Volumes/TSF/PTDS-030-EXISTING-ASSETS-CONVERGENCE-R04-20261204/AUDITOR_CLOUD_AUTHORITY_12H_LINUX_E2ED_REVIEW.json",
+    "audited_source": "e2ed27c7e272e77e5e8c3fc4bed2609ba0c0eb68",
+    "evidence": "b76f42909f827bdb1026bec331890e9796bb177d",
+    "finding": "Original Auditor accepted CW01 Linux core and synthetic restore evidence at the PR9 merge. Reviewed 11 evidence files by size and hash, 98 registry checksums against Cargo.lock, 22 command results including expected exit 73 and the key-control results.",
+    "independent_linux_rerun": false,
+    "source_access": "Read the original Auditor native final message. Evidence file on TSF is in original Auditor custody."
+  },
+  "effective_cloud_role": "CW01, original authoritative Rust maintainer within the R04 cloud decision.",
+  "integration_status": {
+    "PR1": "MERGED",
+    "PR9": "MERGED",
+    "PR10": "FROZEN_FOR_NAMED_REVIEW",
+    "PR11": "FROZEN_FOR_NAMED_REVIEW",
+    "default_merged_navigation": "NOT_RUN"
+  },
+  "next_action": "Original Auditor returns a verdict for the two documentation heads. Integrate reviewed candidate navigation before default navigation, then read the live default paths. Original Directory checks the actual entry independently.",
+  "platform_scope": "Signed Mac build 30017 source aab4e4d75cc4ed5fdf6c3332772120f204aab2e2. New signing, real GUI and Owner acceptance are separate. Historical warm remains on C03. No additional rollback artifact or local-only source delta was transferred by CW01.",
+  "local_asset_actions": 0
+}
