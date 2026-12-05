@@ -1,0 +1,2092 @@
+{
+  "Cargo.lock": {
+    "sha256": "843dfa157b8987befd43f9ea921503f9bc68783c3dcc78d4f26a1dc1e4e154f5",
+    "bytes": 133914,
+    "mode": 420
+  },
+  "Cargo.toml": {
+    "sha256": "b7a82941cd3c4afcf6c97bd0eb62e0baee20a62561523e44eb4d6b00a4f82fb3",
+    "bytes": 361,
+    "mode": 420
+  },
+  "adapters/ocr/heic_reader.py": {
+    "sha256": "6a214b43f3f96596f20a256ccb510b6f159bbb52c6c0a02bdda121cb4edc7399",
+    "bytes": 2407,
+    "mode": 420
+  },
+  "adapters/ocr/paddle_worker.py": {
+    "sha256": "3940577ddc39270d1bb77fd8388945b5d312963451bf56d39c08c5641ffb95e4",
+    "bytes": 1443,
+    "mode": 420
+  },
+  "adapters/ocr/report_fields.py": {
+    "sha256": "b43331df65284544e89ae253377c3721f139003463e77937143dc54f0f25b18b",
+    "bytes": 7439,
+    "mode": 420
+  },
+  "adapters/ocr/report_marks.py": {
+    "sha256": "dec08985211499fb673af9b45aa653f7822019c38a4bfceabe12fe5b4e723e17",
+    "bytes": 2341,
+    "mode": 420
+  },
+  "adapters/ocr/report_optics.py": {
+    "sha256": "5f0c960b0cb2b8293ce4385d65e5daad245e224af7002724f1e725e07d0b117e",
+    "bytes": 2252,
+    "mode": 420
+  },
+  "adapters/ocr/report_units.py": {
+    "sha256": "8a7494b47accfcb3e005ea84b461a00d749994cc51b22d6c8b578e8a54a4f936",
+    "bytes": 2956,
+    "mode": 420
+  },
+  "adapters/ocr/report_worker.py": {
+    "sha256": "c71e86cdef50823fee45deff9cf4e5e97be7c9a76790a6db09050b88e0605184",
+    "bytes": 9071,
+    "mode": 420
+  },
+  "adapters/ocr/screenshot_worker.py": {
+    "sha256": "c736f7b033dff1efaff59dc5555cd4b003680823b07f28621398c76368eb34aa",
+    "bytes": 8349,
+    "mode": 420
+  },
+  "adapters/ocr/selected-engine.json": {
+    "sha256": "fc6f3b8aa44ee38375af0e8001f76f78604b63f987e07f8485ca8f162c5b32cb",
+    "bytes": 24337,
+    "mode": 420
+  },
+  "crates/ptds-app/Cargo.toml": {
+    "sha256": "b888baccda89c8732aa4c435570ceb98eab8c9ca467f6a19ae015993af88c601",
+    "bytes": 1102,
+    "mode": 420
+  },
+  "crates/ptds-app/src/access.rs": {
+    "sha256": "9bd8efcdedaca2d2e5828e9a0680d5a39826bfacf5b98162185b98cef7ffe401",
+    "bytes": 7208,
+    "mode": 420
+  },
+  "crates/ptds-app/src/canonical.rs": {
+    "sha256": "c4b959e3365a8146c061e0f3e4a602031142d830b2f1f49cf033149735ad251f",
+    "bytes": 6882,
+    "mode": 420
+  },
+  "crates/ptds-app/src/commands.rs": {
+    "sha256": "32ae1f3feced3fbcddd99bde18e98dc5e8d9a3420bf12618a2cb31d7da8b1acf",
+    "bytes": 18457,
+    "mode": 420
+  },
+  "crates/ptds-app/src/compute.rs": {
+    "sha256": "c5290d044270d7da913eba27653086b7fd482dc424a13d4c197677c80b1e6d5b",
+    "bytes": 3885,
+    "mode": 420
+  },
+  "crates/ptds-app/src/connect_contract.rs": {
+    "sha256": "750af071d9a22934d3762018c2796b4d274efd2e9e44b9e13a8c0f13d3b6b4bf",
+    "bytes": 57277,
+    "mode": 420
+  },
+  "crates/ptds-app/src/connect_contract/oura_policy.rs": {
+    "sha256": "01a418308bb3110cd932be9e444901b98130949439aafb884b03eee348cc4c3d",
+    "bytes": 7323,
+    "mode": 420
+  },
+  "crates/ptds-app/src/connect_contract/rehearsal_access.rs": {
+    "sha256": "fdb031de77f9b4922828030704ed37cc38d4b7546f352f48e7c5b417d3748d8c",
+    "bytes": 1761,
+    "mode": 420
+  },
+  "crates/ptds-app/src/connect_contract/whoop_local.rs": {
+    "sha256": "87fdfe36a6df0fb2a7c6767e56fbe45eecbdb0d6d698eab02ac00425288b8e7c",
+    "bytes": 16990,
+    "mode": 420
+  },
+  "crates/ptds-app/src/csv_input.rs": {
+    "sha256": "953c0d1729ffb56b9d9b2e50652db921d9c245dd961c29a5cc6d4d9e280156f4",
+    "bytes": 10847,
+    "mode": 420
+  },
+  "crates/ptds-app/src/definitions.rs": {
+    "sha256": "b02e4fee5340fa80c3e5ccc76c7416f322794337d3146b698b8be936709ee2fc",
+    "bytes": 814,
+    "mode": 420
+  },
+  "crates/ptds-app/src/device_delivery.rs": {
+    "sha256": "fabab495d15355bb22391b12f929911120170b84790cc7e1103757eb5b3efaec",
+    "bytes": 7428,
+    "mode": 420
+  },
+  "crates/ptds-app/src/eight_sleep.rs": {
+    "sha256": "f80eca566913f74d18620c1f1c85b80e44fd01a27b399b116e9452e1c3d01b23",
+    "bytes": 10141,
+    "mode": 420
+  },
+  "crates/ptds-app/src/eight_sleep/compat.rs": {
+    "sha256": "b68cc3a7e35727a125efa44b98aab505507271cd14b43f8e465c51248428bde7",
+    "bytes": 30425,
+    "mode": 420
+  },
+  "crates/ptds-app/src/eight_sleep/owned_fields.rs": {
+    "sha256": "c185602153dd3504121a99ec997110b78dfc6b38df959c8802309aed69ae3247",
+    "bytes": 8770,
+    "mode": 420
+  },
+  "crates/ptds-app/src/export.rs": {
+    "sha256": "22527e3e151355ec7c533b5cc53c8700042eecdaac51d22327a3a3ad41c0f794",
+    "bytes": 14259,
+    "mode": 420
+  },
+  "crates/ptds-app/src/garmin_personal.rs": {
+    "sha256": "73436cd17efdc8e1bb6637debf238dabad9c32636e9d3721a6a84d449d4613f9",
+    "bytes": 7228,
+    "mode": 420
+  },
+  "crates/ptds-app/src/grants.rs": {
+    "sha256": "92588fc748a96f6bf938bc12839912b9f10b7f51a911b6423e2d26882a3b3a60",
+    "bytes": 8234,
+    "mode": 420
+  },
+  "crates/ptds-app/src/host_contract.rs": {
+    "sha256": "cb071194c25ba67a01566ceb0ff7331cf743c54648a5aba0973dfcbbcc832d34",
+    "bytes": 2060,
+    "mode": 420
+  },
+  "crates/ptds-app/src/ingest.rs": {
+    "sha256": "aea43b15bbd454b7a8466cad2b03bf5622a392e2d98abb159ee2bb5e9a025886",
+    "bytes": 20780,
+    "mode": 420
+  },
+  "crates/ptds-app/src/lib.rs": {
+    "sha256": "c4d4e86e34cd1468208716a6738782442727538dd5ca16d36cb6a91b19a57d93",
+    "bytes": 4771,
+    "mode": 420
+  },
+  "crates/ptds-app/src/manual.rs": {
+    "sha256": "47132ac05e16c2366e780245c9560e71cf34dd1f2d6d0b76b4c5455315dc85c1",
+    "bytes": 2504,
+    "mode": 420
+  },
+  "crates/ptds-app/src/mapped_table.rs": {
+    "sha256": "6583f4d355a86745adfaeb0286ca1ed0bdf83ce94674eba7c7d92ef718451f50",
+    "bytes": 12498,
+    "mode": 420
+  },
+  "crates/ptds-app/src/medical_adoption.rs": {
+    "sha256": "9a2fda4e91e5128ce8d70b880013ea7be0273bb2e2c6143bb6afa4c1ec004e75",
+    "bytes": 1951,
+    "mode": 420
+  },
+  "crates/ptds-app/src/ocr_mapping.rs": {
+    "sha256": "1c7cae9644b00cc4200781293990316b1ee3f05146fab1ac285648743f9eb24f",
+    "bytes": 12772,
+    "mode": 420
+  },
+  "crates/ptds-app/src/official_oura.rs": {
+    "sha256": "a33b5c50ceeea2143c640ade1910d870f4ca11b3564bf932a91d7381a6338a76",
+    "bytes": 4771,
+    "mode": 420
+  },
+  "crates/ptds-app/src/oura.rs": {
+    "sha256": "011aa0e62ce120ac3eb4d1c08e6f7252cb09a047034dd1cba1ccd14f0196c329",
+    "bytes": 9278,
+    "mode": 420
+  },
+  "crates/ptds-app/src/oura_calendar.rs": {
+    "sha256": "9eaed419291e3065a5bff1f2196702a3144af6a466d8deaa638f3ce03306acf0",
+    "bytes": 3302,
+    "mode": 420
+  },
+  "crates/ptds-app/src/ports.rs": {
+    "sha256": "edf5853dd5a9e80c4980c2569a9bc3307d0eef8f7851e3b94cf9c9f1ec512994",
+    "bytes": 1557,
+    "mode": 420
+  },
+  "crates/ptds-app/src/provider_admission.rs": {
+    "sha256": "feb12b76167a969e96667a895ce802a7162bf07073a3d829838d72f1c864d192",
+    "bytes": 23162,
+    "mode": 420
+  },
+  "crates/ptds-app/src/provider_api.rs": {
+    "sha256": "c48f4b6f363c83bade432dacae3490dba4c2ca1605ce6167e662d8d48c80365c",
+    "bytes": 38834,
+    "mode": 420
+  },
+  "crates/ptds-app/src/report.rs": {
+    "sha256": "3f132c2460f75d83cab3d516a7131b0af250d2f73e06e98162bbd186701190cf",
+    "bytes": 8015,
+    "mode": 420
+  },
+  "crates/ptds-app/src/report_layout.rs": {
+    "sha256": "2ea06b5fa2d2a4c2f045611ecb9cf0889879721668ceda4539f8f9a34e48ffc0",
+    "bytes": 5260,
+    "mode": 420
+  },
+  "crates/ptds-app/src/source.rs": {
+    "sha256": "3ab0fe23f70e1c249896407654f9d4d0a1d3ff836816d44895694e7448cb7e0d",
+    "bytes": 14152,
+    "mode": 420
+  },
+  "crates/ptds-app/src/synthetic_events.rs": {
+    "sha256": "a5830147e8e3f2f18b8c8e992363f8a862db7ac8f3982e650e4ceecd21d7aa1f",
+    "bytes": 11694,
+    "mode": 420
+  },
+  "crates/ptds-app/src/table_encoding.rs": {
+    "sha256": "4a324e823c02ac5ca4e342ce389360b80d2967862edf888edfcf04e8a06c3bc6",
+    "bytes": 2249,
+    "mode": 420
+  },
+  "crates/ptds-app/src/time_profile.rs": {
+    "sha256": "504460ab2b1abb274fd0395bcd45af1c604cb3f322a9877bf0ab403c9b3d8cf8",
+    "bytes": 3480,
+    "mode": 420
+  },
+  "crates/ptds-app/src/ui_locale.rs": {
+    "sha256": "1052ecd1d546b18dc206d8203f396778bc96291a5b7cf7a38689ac096255fc75",
+    "bytes": 1527,
+    "mode": 420
+  },
+  "crates/ptds-app/src/whoop.rs": {
+    "sha256": "9117272767038444fe05822d951995229fe32e4762f888924f4d0c07df699865",
+    "bytes": 12487,
+    "mode": 420
+  },
+  "crates/ptds-app/src/whoop_projection.rs": {
+    "sha256": "96bda65ae4e1d8ae187e694d7f6b0f0a25b3d7f2f4c0cf3f563915d2d6d4f208",
+    "bytes": 7202,
+    "mode": 420
+  },
+  "crates/ptds-app/src/workbook.rs": {
+    "sha256": "3918256d9cfd8bfcf28d4ad13241e9279bf34e5b033f4dbfacf2fe71511060e4",
+    "bytes": 16890,
+    "mode": 420
+  },
+  "crates/ptds-app/src/workbook/package.rs": {
+    "sha256": "0db5e315c2c964364ef1348fec283f7a3948e45abe1c530ec0c9a482886efdc7",
+    "bytes": 5684,
+    "mode": 420
+  },
+  "crates/ptds-app/src/workbook/xml.rs": {
+    "sha256": "4f31de8c650582b1bbfa3fa8bd1e30007237dde3ba6831da9b01a5cc0d0cb1e3",
+    "bytes": 4932,
+    "mode": 420
+  },
+  "crates/ptds-app/tests/connect_contract.rs": {
+    "sha256": "014dce3094a9d5e9043c3bab62d7fcd8ebc1c57299ac38782bd2a458a43efa79",
+    "bytes": 27653,
+    "mode": 420
+  },
+  "crates/ptds-app/tests/eight_side_scope.rs": {
+    "sha256": "c5729e04275a9fe295c0d597a305b500f957d043cc106410aadb4751930dc8ef",
+    "bytes": 4274,
+    "mode": 420
+  },
+  "crates/ptds-app/tests/input_contract.rs": {
+    "sha256": "93dd4b05a28c4ebb46515d6e14e585146bfc2d7a0fdfb49b3f285ce0ea82cb45",
+    "bytes": 8495,
+    "mode": 420
+  },
+  "crates/ptds-app/tests/mapped_files.rs": {
+    "sha256": "d158e18f44b6d7a1de7ba680f16af44c6f19f1b35f47371f637c785b7d90e273",
+    "bytes": 9015,
+    "mode": 420
+  },
+  "crates/ptds-app/tests/r02_ingest_contract.rs": {
+    "sha256": "b33451e963f4e7bee90cc8c57c7a443bbb8c7458ba17828d0b58df17b9caf402",
+    "bytes": 4659,
+    "mode": 420
+  },
+  "crates/ptds-app/tests/r02_ocr_mapping.rs": {
+    "sha256": "7ec24d68f8b27ed96f16404cfe39ddae83cbc745e5f9a559bf8a997dbc9bc6c4",
+    "bytes": 4115,
+    "mode": 420
+  },
+  "crates/ptds-app/tests/r02_oura_contract.rs": {
+    "sha256": "30cbf4a83287d643811bcdc5dc21abb60fc222c772e3b5282dd1afe18aac61ac",
+    "bytes": 15468,
+    "mode": 420
+  },
+  "crates/ptds-app/tests/r02_oura_o3_admission.rs": {
+    "sha256": "ab9d9d7c451e0d40792c806ca7385bda0019cdcc34c7babf9ecea536ec915105",
+    "bytes": 3639,
+    "mode": 420
+  },
+  "crates/ptds-app/tests/r02_oura_real_admission.rs": {
+    "sha256": "b8a7e37043cfb6b4cf90d77bc6564faafa84990ee3cdb0669b5dd4a78b9f4181",
+    "bytes": 7706,
+    "mode": 420
+  },
+  "crates/ptds-app/tests/r02_synthetic_event_contract.rs": {
+    "sha256": "ad55cf6ad943f75a8ff7a4842c75a73748fcde079c6346c54aa131ddfd0a5211",
+    "bytes": 4068,
+    "mode": 420
+  },
+  "crates/ptds-app/tests/session_contract.rs": {
+    "sha256": "9ad2e63dfdce93b456e28d648c33763f829ef7fb32228c2c88e29df2adeef1e5",
+    "bytes": 4192,
+    "mode": 420
+  },
+  "crates/ptds-app/tests/whoop_release.rs": {
+    "sha256": "7ad003d3335cb2bfb59779e1dab6f83f25b5b1d0a52f3ac2c253cfb22deb86be",
+    "bytes": 5590,
+    "mode": 420
+  },
+  "crates/ptds-app/tests/whoop_v2.rs": {
+    "sha256": "7f8d3ac1a8fce6ab67243de2b8636507cdcf059e3bf9b1dd7c276acb088a72f3",
+    "bytes": 5683,
+    "mode": 420
+  },
+  "crates/ptds-auth-service/Cargo.toml": {
+    "sha256": "9db3c9ea6784965d466636b39f0a55cbbcfdfa9c71d85af764307024717d50ba",
+    "bytes": 956,
+    "mode": 420
+  },
+  "crates/ptds-auth-service/src/attempt.rs": {
+    "sha256": "3de06f7ef2c464d86f116f74fcaf7eec2263b72daff5121332ef64644c0688cc",
+    "bytes": 28154,
+    "mode": 420
+  },
+  "crates/ptds-auth-service/src/attempt/exchange.rs": {
+    "sha256": "66d2d6c1a3814c50b3c755a507dee8ca295753ffce08f01e233a930b92f80342",
+    "bytes": 8687,
+    "mode": 420
+  },
+  "crates/ptds-auth-service/src/attempt/refresh.rs": {
+    "sha256": "0e8de50ce5792b8aa6c359130bb204f85a19c73d6afb4792f3343a3119e2d883",
+    "bytes": 2618,
+    "mode": 420
+  },
+  "crates/ptds-auth-service/src/config.rs": {
+    "sha256": "3024b5014a0eaff3c24699e8446395086c71adea6d7b798f9e3159d2596f2005",
+    "bytes": 7829,
+    "mode": 420
+  },
+  "crates/ptds-auth-service/src/lib.rs": {
+    "sha256": "021fc6df155d25a11955d9c7eb3904821866dfa123006fab093ad1648f5c6f8f",
+    "bytes": 9655,
+    "mode": 420
+  },
+  "crates/ptds-auth-service/src/main.rs": {
+    "sha256": "ce30e89b9d6305e2b4fb4e2d501bd2565b604a4ee04fdc63b273a904811ce329",
+    "bytes": 3484,
+    "mode": 420
+  },
+  "crates/ptds-auth-service/src/token.rs": {
+    "sha256": "d18bf2bc393344280f68711a56254b8f5df8d1c5236ffc991f5bdfb40a34442a",
+    "bytes": 4901,
+    "mode": 420
+  },
+  "crates/ptds-auth-service/tests/production_contract.rs": {
+    "sha256": "ee622a5b2d37926265bac62e69e9a99413f39372c466547f2d34e5ec17b84fdb",
+    "bytes": 6172,
+    "mode": 420
+  },
+  "crates/ptds-auth-service/tests/synthetic_auth.rs": {
+    "sha256": "721279b4a4b79023168c2101c27dcb6a2833265de6ac2217578c22ac8742681b",
+    "bytes": 48833,
+    "mode": 420
+  },
+  "crates/ptds-cli/Cargo.toml": {
+    "sha256": "0776e887e91b12ee4f7c20e9ae988544d9172fcc0d61531483c3757b75927745",
+    "bytes": 2223,
+    "mode": 420
+  },
+  "crates/ptds-cli/src/bin/connect-release.rs": {
+    "sha256": "e4749c00db996ad59537b2cf610b3f03702d8cbbc82a6d031842004cc7f68841",
+    "bytes": 12969,
+    "mode": 420
+  },
+  "crates/ptds-cli/src/connect_auth_transport.rs": {
+    "sha256": "2e4cc37bfb39ec2af040c0f91ba8b4a30bb041a53420c4b803c5c099ea25e534",
+    "bytes": 44833,
+    "mode": 420
+  },
+  "crates/ptds-cli/src/connect_local.rs": {
+    "sha256": "120a5f661e6a4fae2501f9d24269fe1935726a25cc3b2f736b321968c76c9a4a",
+    "bytes": 15917,
+    "mode": 420
+  },
+  "crates/ptds-cli/src/connect_service.rs": {
+    "sha256": "f7ca8f4fe269a3abfc21b42552317c7cc8abf6367ad49b3b90a2f851a30b8977",
+    "bytes": 55020,
+    "mode": 420
+  },
+  "crates/ptds-cli/src/connect_service/requests.rs": {
+    "sha256": "838dd5b5cb58713d18e0ab852939dd847cdf5e9193c2193fb40e58f7d5430ac1",
+    "bytes": 15057,
+    "mode": 420
+  },
+  "crates/ptds-cli/src/connect_service/standing.rs": {
+    "sha256": "6d1121e4a6814d669d95fce92388c4f59b45ef65597077a5b5708973945ddb77",
+    "bytes": 19641,
+    "mode": 420
+  },
+  "crates/ptds-cli/src/connect_service/standing_refresh.rs": {
+    "sha256": "6da75e15a5d3a7274427667d7d4871dc515d0f5a7cdc27e80c1d383cf20fff35",
+    "bytes": 3946,
+    "mode": 420
+  },
+  "crates/ptds-cli/src/eight_sleep.rs": {
+    "sha256": "90ee3e1e036ff914eb21c1c10e533aa68c382a71ab27c5bb213061b52e52fef1",
+    "bytes": 18684,
+    "mode": 420
+  },
+  "crates/ptds-cli/src/eight_sleep/local_login_tests.rs": {
+    "sha256": "5a41e07233ad8ab174352433c31fe7f0cb52726ddfc3908dc08fe21861032a5c",
+    "bytes": 13800,
+    "mode": 420
+  },
+  "crates/ptds-cli/src/eight_sleep/personal.rs": {
+    "sha256": "1d28105893914e4ff618e323807b5ac034b16078473d16bac2fcc380b5446ced",
+    "bytes": 12630,
+    "mode": 420
+  },
+  "crates/ptds-cli/src/eight_sleep/personal/fixture.rs": {
+    "sha256": "a0ae4dedb9ba3b432c04ec804e82cf307dad14e265a07671a7a2b73c47f87625",
+    "bytes": 9837,
+    "mode": 420
+  },
+  "crates/ptds-cli/src/eight_sleep/personal/http.rs": {
+    "sha256": "85e8672baf51ab21e14c46fbcba91c5957e1140cc2ce84327ddddcc786aeaf68",
+    "bytes": 22154,
+    "mode": 420
+  },
+  "crates/ptds-cli/src/eight_sleep/personal/node_profile.rs": {
+    "sha256": "ab9b64dff4362de55fb79d0e6a722aa907864cc33f710e6ef0741f05a9717319",
+    "bytes": 7076,
+    "mode": 420
+  },
+  "crates/ptds-cli/src/eight_sleep/personal/tests.rs": {
+    "sha256": "da667f9c2063b30c935038892a9bebb04848a639012b5f2f0990172e245f9413",
+    "bytes": 8784,
+    "mode": 420
+  },
+  "crates/ptds-cli/src/files.rs": {
+    "sha256": "1535de37c3a284cef2bd82a94ef981b9d4d2f8e645e81cfe9daa60b375ab2a2b",
+    "bytes": 14547,
+    "mode": 420
+  },
+  "crates/ptds-cli/src/framing.rs": {
+    "sha256": "2c2a2c7b7d3874b979c42c7185bc52bc7ecee1646aa9bdb9b21f10bea3b5ba2c",
+    "bytes": 3754,
+    "mode": 420
+  },
+  "crates/ptds-cli/src/garmin_personal_http.rs": {
+    "sha256": "8fa24f127165b37f964191b86d03ebef5d341e368ff020b15a297da56e4c5a1f",
+    "bytes": 4401,
+    "mode": 420
+  },
+  "crates/ptds-cli/src/host.rs": {
+    "sha256": "862f951c943468ced30030570f428afafc393b651e573fca53f15010afc7a9c0",
+    "bytes": 32968,
+    "mode": 420
+  },
+  "crates/ptds-cli/src/lease.rs": {
+    "sha256": "c1d6c29e3cd78dd7b5b54bd454fe923f367927de226ac3574d683ce77d4a5a82",
+    "bytes": 1644,
+    "mode": 420
+  },
+  "crates/ptds-cli/src/lib.rs": {
+    "sha256": "ec5e9d9ad0c09ba6afb6fb09d9da7a5adc1e131576cd5008e1de2fea1dd2d21d",
+    "bytes": 1321,
+    "mode": 420
+  },
+  "crates/ptds-cli/src/main.rs": {
+    "sha256": "32fb29b1e16ea9e68ccf4bebf0be033f651c767a0c187b0ccdbceed1e61a88de",
+    "bytes": 4491,
+    "mode": 420
+  },
+  "crates/ptds-cli/src/ocr.rs": {
+    "sha256": "e11f52c5b22113ce2096072e71e5181ebf9b519a9b8fc5fdfd57fbeb12440eb9",
+    "bytes": 15713,
+    "mode": 420
+  },
+  "crates/ptds-cli/src/oura.rs": {
+    "sha256": "65a3dc647f0658208372cdf6b7c6e43330ffaf4b5ed9216a706cbff3d5528481",
+    "bytes": 30017,
+    "mode": 420
+  },
+  "crates/ptds-cli/src/oura_assets.rs": {
+    "sha256": "55ad89c8142b9da9d8bac13abb86af40112ad34e0a7ca2cb3bce1dbccb5c9350",
+    "bytes": 9664,
+    "mode": 420
+  },
+  "crates/ptds-cli/src/oura_browser.rs": {
+    "sha256": "fee28a14525b3b6b01a49da552a0426e6d1ff92e806d5b2f87c378c87229da48",
+    "bytes": 5345,
+    "mode": 420
+  },
+  "crates/ptds-cli/src/oura_callback.rs": {
+    "sha256": "6494694dda7f76b331230d77d8152d531fb25ee1ee2fa2b892044a9a3d134361",
+    "bytes": 20566,
+    "mode": 420
+  },
+  "crates/ptds-cli/src/oura_credentials.rs": {
+    "sha256": "021ee605358c0ac88eb8f79cb79123f59a50b7da051dd75813e8d9178fcc3030",
+    "bytes": 25238,
+    "mode": 420
+  },
+  "crates/ptds-cli/src/oura_flow.rs": {
+    "sha256": "eb1d0e1b12b58eb0050a2b86860b9a88b89784589cc874cf0f74f4c6e6316e8b",
+    "bytes": 19554,
+    "mode": 420
+  },
+  "crates/ptds-cli/src/oura_http.rs": {
+    "sha256": "172b34fe25e37036591ef199b448a3e9127ec1ae8e1e968587dbbd62f842b4e6",
+    "bytes": 5745,
+    "mode": 420
+  },
+  "crates/ptds-cli/src/oura_live_http.rs": {
+    "sha256": "f8a28d266c3780cc7ab8a43a7a067948f75f8933f14d8c84628b3c69f11b532b",
+    "bytes": 11532,
+    "mode": 420
+  },
+  "crates/ptds-cli/src/oura_o3_host.rs": {
+    "sha256": "4e7f6201633a7468bacd89566f9106a3515118527322dc7c8ae696a02a91fe29",
+    "bytes": 44141,
+    "mode": 420
+  },
+  "crates/ptds-cli/src/oura_real_host.rs": {
+    "sha256": "ba3dcaba84b7433af2b1e4cb5659df0301452c525d29d5aaba8733ef6aa54877",
+    "bytes": 362,
+    "mode": 420
+  },
+  "crates/ptds-cli/src/oura_secure_input.rs": {
+    "sha256": "172d40b5d5981345ea2b65811422e9033cbfe842c678eb391c498b580fd1325d",
+    "bytes": 1264,
+    "mode": 420
+  },
+  "crates/ptds-cli/src/replay.rs": {
+    "sha256": "b6d47a3be581b856cae5992a952802d9f83fddb2146d1e99954996f82a8c39f9",
+    "bytes": 9543,
+    "mode": 420
+  },
+  "crates/ptds-cli/src/terminal.rs": {
+    "sha256": "3e024932036135c9162a57b86ad663b2760b30d4a3115e40f4f01024b9383a02",
+    "bytes": 6193,
+    "mode": 420
+  },
+  "crates/ptds-cli/tests/cases/device_history.rs": {
+    "sha256": "1ef8575a1d7b77a3e39a6642357bdf720fb2fa1d26f2a79e5f02755fe545ba98",
+    "bytes": 4923,
+    "mode": 420
+  },
+  "crates/ptds-cli/tests/connect_flow.rs": {
+    "sha256": "475c0bcc30cfdd5418bb2dfef4dc84f03281e2f156c3f3c990a2e409b3c3c485",
+    "bytes": 213350,
+    "mode": 420
+  },
+  "crates/ptds-cli/tests/connect_platform.rs": {
+    "sha256": "77085eb9f782a73f963619938799ec39cbd187db023d3e8debe01ca15ce6360c",
+    "bytes": 1221,
+    "mode": 420
+  },
+  "crates/ptds-cli/tests/connect_release.rs": {
+    "sha256": "97bee1c58512e05de59ba9813b4c4c07bb43b6394220604ada49df63208db286",
+    "bytes": 13878,
+    "mode": 420
+  },
+  "crates/ptds-cli/tests/inventory_capacity.rs": {
+    "sha256": "9a50a3096274c3d96275f789a9c442ddeb1663dea54fea19097f55e64b14b775",
+    "bytes": 7766,
+    "mode": 420
+  },
+  "crates/ptds-cli/tests/journey.rs": {
+    "sha256": "a18ee4842e1bd86849b2f07623d1fc3e3072ea97061deb19f3addbfc6fbf1aba",
+    "bytes": 701,
+    "mode": 420
+  },
+  "crates/ptds-cli/tests/process_contract.rs": {
+    "sha256": "7021c0b52437f01de3fb5d330451fd119df7e47d4ee6ef9d884b97476fdbe62f",
+    "bytes": 1079,
+    "mode": 420
+  },
+  "crates/ptds-cli/tests/r02_ocr_protocol.rs": {
+    "sha256": "16b5f3e4544825ee87d9753926ec41ee8136129b262f33d5975140ef5315c985",
+    "bytes": 2184,
+    "mode": 420
+  },
+  "crates/ptds-cli/tests/r02_oura_journey.rs": {
+    "sha256": "1b96e2b9fa54d1e66bb25d15298f973dbe87b0cb13080dbee3d06cded1aabfa9",
+    "bytes": 99934,
+    "mode": 420
+  },
+  "crates/ptds-cli/tests/r02_oura_o3_flow.rs": {
+    "sha256": "32e421ed2de5183c05e63441d66216cb75936d5fdd13fb5624e668ffdac4c04f",
+    "bytes": 20151,
+    "mode": 420
+  },
+  "crates/ptds-cli/tests/r02_oura_o3_http.rs": {
+    "sha256": "d4daa45d6981eef33c0a87ce7160b3bdb2db2d29b290ed52c7922ba8091676a9",
+    "bytes": 6016,
+    "mode": 420
+  },
+  "crates/ptds-cli/tests/r02_oura_real_flow.rs": {
+    "sha256": "8aaa7b46eb9da9c9d2a6960f619ebc9e71c4c40a78e13313fabaf119d5f92aad",
+    "bytes": 17332,
+    "mode": 420
+  },
+  "crates/ptds-cli/tests/r02_oura_transport.rs": {
+    "sha256": "636b0d2c14142e2cad5d0836781a580c2550869bbb073cdf9aaf79a3342adc18",
+    "bytes": 46042,
+    "mode": 420
+  },
+  "crates/ptds-cli/tests/r02_replay_control.rs": {
+    "sha256": "588f05861c163b10cab2a2e4c6bec0190a982b41fe6b1a7f3ee572dfae4c6db0",
+    "bytes": 1219,
+    "mode": 420
+  },
+  "crates/ptds-cli/tests/report_portability.rs": {
+    "sha256": "b454ec9d4c413213c644ac8eab12d548873117e6e5e21040ae2ef4ee7c66796f",
+    "bytes": 9426,
+    "mode": 420
+  },
+  "crates/ptds-cli/tests/whoop_broker_flow.rs": {
+    "sha256": "b4ffb1bf28fb4489b910ae75db78991d9100dbe6ccb95abfae6826416335b54d",
+    "bytes": 35330,
+    "mode": 420
+  },
+  "crates/ptds-core/Cargo.toml": {
+    "sha256": "7ee67156d284c56a481fa4a747ac917ea845cae6d0a4e357e4e2b66b55cda225",
+    "bytes": 134,
+    "mode": 420
+  },
+  "crates/ptds-core/src/confirmation.rs": {
+    "sha256": "cc20abffb2d16c372d5227083c6ce353f75f8df2efbd688449b1c199f30e654d",
+    "bytes": 3118,
+    "mode": 420
+  },
+  "crates/ptds-core/src/grant.rs": {
+    "sha256": "d63853c6c6c31b7037ff74aa82cabc3737e9e46843d47797459c0f609f9dd700",
+    "bytes": 7934,
+    "mode": 420
+  },
+  "crates/ptds-core/src/lib.rs": {
+    "sha256": "0bac6ff9228e2348fb3fc8644de44876e9b5536afbc3f086896c40cf6a00414e",
+    "bytes": 1426,
+    "mode": 420
+  },
+  "crates/ptds-core/src/model.rs": {
+    "sha256": "f5049cc645e911d48e6bcf4d9f85fb22709545158e53a5576b56f13528e12a1f",
+    "bytes": 2269,
+    "mode": 420
+  },
+  "crates/ptds-core/src/numeric.rs": {
+    "sha256": "ec24fe963b23e26a02dd155533ab2adfe04446215ae472a5bbebca60fad802f7",
+    "bytes": 3611,
+    "mode": 420
+  },
+  "crates/ptds-core/src/selection.rs": {
+    "sha256": "f8005b01e4c387dd519a1d68f4ae5210c1090e31b3639adba72fd480222ad2d8",
+    "bytes": 2088,
+    "mode": 420
+  },
+  "crates/ptds-core/tests/contract.rs": {
+    "sha256": "3a97dfe868931cbd45103edfe8857eb09e479d74f89e1da6fa6aff568f46cad3",
+    "bytes": 8803,
+    "mode": 420
+  },
+  "crates/ptds-core/tests/r02_grant_contract.rs": {
+    "sha256": "3cf4ec55020a7492440407fe05d7282eaf3e7b3f41d7ded88a7153c2417332f3",
+    "bytes": 5407,
+    "mode": 420
+  },
+  "crates/ptds-desktop/Cargo.toml": {
+    "sha256": "13872e0b81336c548a2d9f03981ddd7796817ec34fde35744d217c23ba0040f6",
+    "bytes": 1155,
+    "mode": 420
+  },
+  "crates/ptds-desktop/build.rs": {
+    "sha256": "7abd4ffd3a36e1fce8c5346667306ae46222d2b097a20f5e596dac9513be067d",
+    "bytes": 6678,
+    "mode": 420
+  },
+  "crates/ptds-desktop/capabilities/main.json": {
+    "sha256": "ba4444d052598ec721590086fc3e38ec24368ba038c34c0b5c5c3580ca8a4b11",
+    "bytes": 107,
+    "mode": 420
+  },
+  "crates/ptds-desktop/icons/connect.png": {
+    "sha256": "a7ae73080531e2e9219133d8b47a68cf6a7cd4adb6f5d9a5b9201b5f0bf14d74",
+    "bytes": 105,
+    "mode": 420
+  },
+  "crates/ptds-desktop/native/SomaExercise.swift": {
+    "sha256": "5eb18986f4b99f953f9dcf968f469fd04d6ee483ec259e6822e4d7d0b31c8e46",
+    "bytes": 1880,
+    "mode": 420
+  },
+  "crates/ptds-desktop/native/SomaReading.swift": {
+    "sha256": "9e0bbc4f3f0af08586446d4c3727e44633c4d51eab94148decb0f81f0db38ec8",
+    "bytes": 2098,
+    "mode": 420
+  },
+  "crates/ptds-desktop/src/commands.rs": {
+    "sha256": "c53c33e7260a77a3c59f67081bd97e243f4f05274ba677aebc2a45b59b86fc42",
+    "bytes": 113096,
+    "mode": 420
+  },
+  "crates/ptds-desktop/src/commands/assets.rs": {
+    "sha256": "13a28cee43f1194454b4a6c92d88e9e8ab2a3dfcab9fd1fc60978efc4e4c1fcb",
+    "bytes": 4529,
+    "mode": 420
+  },
+  "crates/ptds-desktop/src/commands/catalog.rs": {
+    "sha256": "a494d81ce956d5b1d176aaca2cf8dac91a9166d90f9129ea5c1b5c1fc1787a94",
+    "bytes": 16654,
+    "mode": 420
+  },
+  "crates/ptds-desktop/src/commands/catalog_files.rs": {
+    "sha256": "70499b0f82b3234e40c187cb2a8a6c3dd10d5f75308b80b8a903b69fefcbbd9b",
+    "bytes": 10932,
+    "mode": 420
+  },
+  "crates/ptds-desktop/src/commands/catalog_panel.m": {
+    "sha256": "c7d8cc53d129aabfab57c5cdbb0b9062a65bcf8236c970283097489438094084",
+    "bytes": 2126,
+    "mode": 420
+  },
+  "crates/ptds-desktop/src/commands/connection.rs": {
+    "sha256": "0754b7b93861632d1df6cecb3b5d3e538925c066430bfb695aa94ae0d7533163",
+    "bytes": 4505,
+    "mode": 420
+  },
+  "crates/ptds-desktop/src/commands/device_sources.rs": {
+    "sha256": "62e12b5c55844f9e7cb11ea470d688616d3749d9ab5d8e320cbdaa3fa4e753c2",
+    "bytes": 16057,
+    "mode": 420
+  },
+  "crates/ptds-desktop/src/commands/eight_sleep.rs": {
+    "sha256": "1b86e2d8c9981c27cc3ffb01c252793f2b45165ff55ded858eb283c84c79e967",
+    "bytes": 23343,
+    "mode": 420
+  },
+  "crates/ptds-desktop/src/commands/eight_sleep/personal_account.rs": {
+    "sha256": "377dee1a00502200dafbc917f546cd5734f22b8522be6d3b2f61dbb604ae5073",
+    "bytes": 45932,
+    "mode": 420
+  },
+  "crates/ptds-desktop/src/commands/eight_sleep/rehearsal.rs": {
+    "sha256": "91067cfddb6921b7917e4f3fba24fabee2d96f9b3838ee4031f1acfc7180839d",
+    "bytes": 6718,
+    "mode": 420
+  },
+  "crates/ptds-desktop/src/commands/garmin_personal.rs": {
+    "sha256": "b4b570cee0b1edce9abd215a05972cdaec261ddbaa3d7f60dd8ec62ccacab5ed",
+    "bytes": 16009,
+    "mode": 420
+  },
+  "crates/ptds-desktop/src/commands/medical_adoption.rs": {
+    "sha256": "9a4c3f2664b38c76ff3f69971bb97e117b0b2df70512b0e8d871bdcf2ada8c7d",
+    "bytes": 4781,
+    "mode": 420
+  },
+  "crates/ptds-desktop/src/commands/medical_preview.rs": {
+    "sha256": "f273dc20409c4a741b9ec4a2d4133aaadf356960eb5a7f3a00d6b4ea6217ed1f",
+    "bytes": 17080,
+    "mode": 420
+  },
+  "crates/ptds-desktop/src/commands/report_page.m": {
+    "sha256": "0458ab49498ff900c5aa5cc2f9a34493dc85fd94408a8380fa7deb1d1084dcf5",
+    "bytes": 4978,
+    "mode": 420
+  },
+  "crates/ptds-desktop/src/commands/reports.rs": {
+    "sha256": "8b3d13cb9bb1a984b03cdeab6cf79c6ff7befe75405a5e5cf259b6db41c8c96e",
+    "bytes": 18101,
+    "mode": 420
+  },
+  "crates/ptds-desktop/src/commands/soma_bridge.rs": {
+    "sha256": "a458e99bed1a2717484a792c7150819746a6577d38e66486a1a94e5d70c85cf7",
+    "bytes": 11371,
+    "mode": 420
+  },
+  "crates/ptds-desktop/src/commands/whoop_local.rs": {
+    "sha256": "c95707715d1f7625c642221253cb857a828f6345d6d7606cb0013e0160c79871",
+    "bytes": 16475,
+    "mode": 420
+  },
+  "crates/ptds-desktop/src/config_install.rs": {
+    "sha256": "c18bb6be6049164d2716ed23650326ec369e074404b5fc62637cd9f4c114edd1",
+    "bytes": 15547,
+    "mode": 420
+  },
+  "crates/ptds-desktop/src/imports.rs": {
+    "sha256": "e89d8687fe6b9e51f5fe74dca4c5964247b371ad412b0ae615e2cdaa9d23ae50",
+    "bytes": 17542,
+    "mode": 420
+  },
+  "crates/ptds-desktop/src/imports/original.rs": {
+    "sha256": "9e78945841817cf393d18d941a6fa23bc5fb542fd5251ae5be75208438867af5",
+    "bytes": 3201,
+    "mode": 420
+  },
+  "crates/ptds-desktop/src/imports/work.rs": {
+    "sha256": "2c5a9a44fe7492ee1cbf4c88a32fda78d5f7c8884b9445550bfeefe50d44a4b7",
+    "bytes": 3586,
+    "mode": 420
+  },
+  "crates/ptds-desktop/src/joint.rs": {
+    "sha256": "8ea8dd2ec80ca3714106a0c2a40ec5cbd78f657f1a10b96c7634ca1c869f9aae",
+    "bytes": 4331,
+    "mode": 420
+  },
+  "crates/ptds-desktop/src/main.rs": {
+    "sha256": "b8c1b53ec37b88236331e68da0ecfc06022cc954a20b41e027ea24aed70d9133",
+    "bytes": 10284,
+    "mode": 420
+  },
+  "crates/ptds-desktop/src/personal_node.rs": {
+    "sha256": "445ad84ef5a9cf69e2c70a97151fd7288afc2375ce32dde07bf02b7f89b4c0af",
+    "bytes": 5087,
+    "mode": 420
+  },
+  "crates/ptds-desktop/src/platform.rs": {
+    "sha256": "46c5a1bcd19bfcaf14f7b5efb29594d2359796a566bdfc90656464b135576f9f",
+    "bytes": 21646,
+    "mode": 420
+  },
+  "crates/ptds-desktop/src/region_places.json": {
+    "sha256": "9e960d5b842f1c3963ce51fd02071fac69c475d1fbadb26660b9a6e875220a9f",
+    "bytes": 2335,
+    "mode": 420
+  },
+  "crates/ptds-desktop/src/regions.rs": {
+    "sha256": "df59377e294718bc587197e92125831f7347e6477bf16bc629068ace56d79113",
+    "bytes": 5588,
+    "mode": 420
+  },
+  "crates/ptds-desktop/src/review.rs": {
+    "sha256": "5c4fa0c0e30e9a553d4c7398a7bcc93b5fe033658cbf63a117432fe812124b7f",
+    "bytes": 6712,
+    "mode": 420
+  },
+  "crates/ptds-desktop/src/secure_input.rs": {
+    "sha256": "9cd0ac122eaffab19b1ad787cdede726256f1000e0c786ee4856b5ab08800784",
+    "bytes": 13460,
+    "mode": 420
+  },
+  "crates/ptds-desktop/src/sync.rs": {
+    "sha256": "1b42a4234c01be0c053cacf43d7ed518225063086b25e0232eead0f630834be5",
+    "bytes": 28919,
+    "mode": 420
+  },
+  "crates/ptds-desktop/src/sync/analysis.rs": {
+    "sha256": "ac9664f6ece37e3739055655fcecf9bbc7f129c0e5027bbb45ba849266ea6848",
+    "bytes": 3526,
+    "mode": 420
+  },
+  "crates/ptds-desktop/src/sync/renewal.rs": {
+    "sha256": "249f0f081fa5cc6f2a22a661b239e5754c29e4418edd59eb092664e2b312c059",
+    "bytes": 7367,
+    "mode": 420
+  },
+  "crates/ptds-desktop/tauri.conf.json": {
+    "sha256": "0f5ec4f7b38ed99f5281b15a27c58ed1fbe2e8e79c97cc2e26ba8b627ba6ddd4",
+    "bytes": 694,
+    "mode": 420
+  },
+  "crates/ptds-desktop/tauri.production.conf.json": {
+    "sha256": "869201848b9a777c1ea05f7bdc55625260ef0b0d5925bbddda80b1a77fe5f712",
+    "bytes": 94,
+    "mode": 420
+  },
+  "crates/ptds-desktop/tests/production_install.rs": {
+    "sha256": "51a875752dc1a86a847f5ac7abaa55a9ca8de6b41c6f8f0db9e4487067a47bba",
+    "bytes": 12910,
+    "mode": 420
+  },
+  "crates/ptds-medical-contract/Cargo.toml": {
+    "sha256": "bd20e308f985543cd5cff9933de7e7e5b2c7a2f87da99638b92013bcf1a2eac7",
+    "bytes": 227,
+    "mode": 420
+  },
+  "crates/ptds-medical-contract/src/canonical.rs": {
+    "sha256": "2433537ecfb5cf52ab10f6bcba95a69f135a402fe2b8681fd6e02440481c0f02",
+    "bytes": 5538,
+    "mode": 420
+  },
+  "crates/ptds-medical-contract/src/lib.rs": {
+    "sha256": "83e63429cb9d0becb28a371258da71b59beecc01fa3d9953734976fee2883f03",
+    "bytes": 1347,
+    "mode": 420
+  },
+  "crates/ptds-medical-contract/src/preview.rs": {
+    "sha256": "8634a364950ef33a1a086408eef9eb02b8cc7177c2924cbd5d2fb40e640f44bb",
+    "bytes": 11554,
+    "mode": 420
+  },
+  "crates/ptds-medical-contract/src/value.rs": {
+    "sha256": "7dd15f57a205a5e36d3e45ac4813f755f238a5178d43b82c66e4119fa5b758f7",
+    "bytes": 5329,
+    "mode": 420
+  },
+  "crates/ptds-medical-contract/tests/fixtures/BOUNDARY_CASES.json": {
+    "sha256": "077afee279104513dc04a7007912eeb886331fd4cd06332e250d98a450b8d18a",
+    "bytes": 1215,
+    "mode": 420
+  },
+  "crates/ptds-medical-contract/tests/fixtures/P0_VALUE.schema.json": {
+    "sha256": "319d11e7ca0018555eb0046a48f4c00b0b5cffd6da820d9db1cf18f5e949a5fb",
+    "bytes": 10351,
+    "mode": 420
+  },
+  "crates/ptds-medical-contract/tests/fixtures/PREVIEW_REQUEST.json": {
+    "sha256": "225689bd3c823b33bc07d70018a734ce540ad1bd822a7ff45460e582b784e432",
+    "bytes": 2906,
+    "mode": 420
+  },
+  "crates/ptds-medical-contract/tests/fixtures/SYNTHETIC_RESOURCE_SET.json": {
+    "sha256": "4431d8de2e7a8af2ebd463281130a5153647e74b2fb91456188a2f3529acca38",
+    "bytes": 138,
+    "mode": 420
+  },
+  "crates/ptds-medical-contract/tests/preview_contract.rs": {
+    "sha256": "e62d3fbb344f516ae036cd5c6254a0cf43a008ad8d071dd1bfde523502a51c21",
+    "bytes": 2042,
+    "mode": 420
+  },
+  "crates/ptds-medical-contract/tests/value_contract.rs": {
+    "sha256": "fdfd3a2ba7072a3c99cfa1fddec51cd4e2f93177a5456e30c16ee0b0ea92f169",
+    "bytes": 1993,
+    "mode": 420
+  },
+  "crates/ptds-medical-normalization/Cargo.toml": {
+    "sha256": "e26670972eb9c0838b31b67af9e7e99b94e110ba0e5d797d086ab7738dc90f0e",
+    "bytes": 297,
+    "mode": 420
+  },
+  "crates/ptds-medical-normalization/resources/licenses/LOINC_short_license.txt": {
+    "sha256": "11d7f9b6086a9e649118177bf41666ecda13fee08c53ffad094a09cec6a7df68",
+    "bytes": 340,
+    "mode": 420
+  },
+  "crates/ptds-medical-normalization/resources/licenses/UCUM-2.2-LICENSE.md": {
+    "sha256": "b7989c84c68b7a80d42aad28cfdd824d756c2f70f26eaf1347d2e49f7838bbdf",
+    "bytes": 14158,
+    "mode": 420
+  },
+  "crates/ptds-medical-normalization/resources/licenses/license.txt": {
+    "sha256": "05eb5069f8352b0513fe8c911d8a432e8ddc2d09f999b6f153617f2afd16ad85",
+    "bytes": 25709,
+    "mode": 420
+  },
+  "crates/ptds-medical-normalization/resources/p0-terminology-r02.json": {
+    "sha256": "f28347cd3b11ea45aca33769769766301da8e95947e0cc08f72de527b5446e0f",
+    "bytes": 68020,
+    "mode": 420
+  },
+  "crates/ptds-medical-normalization/resources/p0-terminology-r03.json": {
+    "sha256": "46f87701685599d4d048d8cd0c6b03ebb1bbcc53553b8c903037dd36b25c9ce3",
+    "bytes": 68597,
+    "mode": 420
+  },
+  "crates/ptds-medical-normalization/resources/resource-basis-v1.json": {
+    "sha256": "e0588f6a1059567afaa5fe8e0718e202df8bba4f85765c4f441cb335fceadd20",
+    "bytes": 616,
+    "mode": 420
+  },
+  "crates/ptds-medical-normalization/resources/restricted-units-v1.json": {
+    "sha256": "cd49a6f43f4303f42eec575e3bf918dc6df046ce08ea598a74ab99a366238e5e",
+    "bytes": 4932,
+    "mode": 420
+  },
+  "crates/ptds-medical-normalization/resources/restricted-units-v2.json": {
+    "sha256": "64b062f202df8ecca054209d578152f902f7f91f1fc6dc00f3295e56ad79cc63",
+    "bytes": 5325,
+    "mode": 420
+  },
+  "crates/ptds-medical-normalization/resources/synthetic-catalog-v1.json": {
+    "sha256": "0330d394ecf861e3cca433964a897d3acd285f686916f9b5243ae413ba49f8d3",
+    "bytes": 10289,
+    "mode": 420
+  },
+  "crates/ptds-medical-normalization/src/catalog.rs": {
+    "sha256": "e5b85c7401a73e984870d839393cb27b8a448b686fae024ff262f429236797a6",
+    "bytes": 5514,
+    "mode": 420
+  },
+  "crates/ptds-medical-normalization/src/lib.rs": {
+    "sha256": "46fe99b009617ac1a06db8e3d3a93f7158b99c180b5de919b26828b1567cbc55",
+    "bytes": 2890,
+    "mode": 420
+  },
+  "crates/ptds-medical-normalization/src/matching.rs": {
+    "sha256": "99c64b9bf98d7b4656d5bdd3dba3c9eee8d033a775d38d29648cd2294494275a",
+    "bytes": 17361,
+    "mode": 420
+  },
+  "crates/ptds-medical-normalization/src/number.rs": {
+    "sha256": "4357e895e1a7d2b4aca78ee16869103789cc8471c466a8bcdb75eead6c78ebef",
+    "bytes": 5496,
+    "mode": 420
+  },
+  "crates/ptds-medical-normalization/src/time.rs": {
+    "sha256": "d3ce3aefc8553b5db45ce0addecc74cd1b5ae3ce94908947e49bdac0de59d0c4",
+    "bytes": 3149,
+    "mode": 420
+  },
+  "crates/ptds-medical-normalization/tests/boundaries.rs": {
+    "sha256": "950db163c59f835982d145f9da7a6984c7bbf55f9cab71cff2da76bdefb6f2f6",
+    "bytes": 2110,
+    "mode": 420
+  },
+  "crates/ptds-medical-normalization/tests/common/mod.rs": {
+    "sha256": "56241358f484620b12d0b4d7fdf4c3aaf2930a8f45d1b3af450e474c39b7f9c1",
+    "bytes": 859,
+    "mode": 420
+  },
+  "crates/ptds-medical-normalization/tests/fixtures/inventory-oracle.json": {
+    "sha256": "a19009ba5410b8decf38d151f6abcce21b71622b1b7cdce77d7f366130996b94",
+    "bytes": 4438,
+    "mode": 420
+  },
+  "crates/ptds-medical-normalization/tests/fixtures/manual-expectations.json": {
+    "sha256": "077afee279104513dc04a7007912eeb886331fd4cd06332e250d98a450b8d18a",
+    "bytes": 1215,
+    "mode": 420
+  },
+  "crates/ptds-medical-normalization/tests/fixtures/resource-set-r02.json": {
+    "sha256": "59eba7232929e14d729aecace23222bf5de18a100b589076ed5ddfe701105319",
+    "bytes": 510,
+    "mode": 420
+  },
+  "crates/ptds-medical-normalization/tests/fixtures/resource-set.json": {
+    "sha256": "554fe294862f9dcbf9ea683f8fd2ccf617d807b5f3383c71be18c67b7fdf853c",
+    "bytes": 510,
+    "mode": 420
+  },
+  "crates/ptds-medical-normalization/tests/fixtures/reviewed-report.json": {
+    "sha256": "d5d055ea2f6c893b38d60f4bf65c01b5c2b42c5695a981e375e6e4a4536237c1",
+    "bytes": 3516,
+    "mode": 420
+  },
+  "crates/ptds-medical-normalization/tests/limits_and_identity.rs": {
+    "sha256": "6b368f8cb369d2e06547fc39081458dc95ae6adad25cf725341f915fbe58d276",
+    "bytes": 10884,
+    "mode": 420
+  },
+  "crates/ptds-medical-normalization/tests/measure.rs": {
+    "sha256": "00ae3b74e4d2b74cd4f24f67edbf256c98ef18cdb6f02e239c407a974adbc3f8",
+    "bytes": 2690,
+    "mode": 420
+  },
+  "crates/ptds-medical-normalization/tests/numeric.rs": {
+    "sha256": "c18ae3c24c1843989440af59e8260b84f6a616261c1f440a013d1759e9684355",
+    "bytes": 4029,
+    "mode": 420
+  },
+  "crates/ptds-medical-normalization/tests/semantics.rs": {
+    "sha256": "c798a3317474f055b9dbd10614b1148058bfa03c58b6e82fd50b9019a5a52635",
+    "bytes": 23186,
+    "mode": 420
+  },
+  "crates/ptds-medical-rules/Cargo.toml": {
+    "sha256": "6de559fe5acab55d28c8f232bb7673285d28824d187b014524ab776850b2dabf",
+    "bytes": 274,
+    "mode": 420
+  },
+  "crates/ptds-medical-rules/resources/sjia-rulepack-0.1.json": {
+    "sha256": "326437fd6c0cb65ca522421a8fb6070dfa27a9f3322663342fa38e8659668d45",
+    "bytes": 4195,
+    "mode": 420
+  },
+  "crates/ptds-medical-rules/src/lib.rs": {
+    "sha256": "14ec16d63ca9432d000a28cd4a3f60f05d2d189a5279a23c27210d46f59235a3",
+    "bytes": 18622,
+    "mode": 420
+  },
+  "crates/ptds-medical-rules/tests/clinical_days.rs": {
+    "sha256": "fd48872a73579c89c044bad55e9f1495a0e63834cc923db66da44872e6c69eae",
+    "bytes": 7164,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/Cargo.toml": {
+    "sha256": "e28c513a9070c02989c127d4bb6e73e9febb3ec3e87b9f8bb5a9e47e2ab68b64",
+    "bytes": 1463,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/src/backup.rs": {
+    "sha256": "96a80719fb6d95d22ba400883b128235126e89df35492f576cdc543da5c48fd5",
+    "bytes": 16460,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/src/batches.rs": {
+    "sha256": "18ae7e8e7c5586bb78a02a7e02aeb1e7b9ff9be53a1e3d66ef0d60c3ef96d4ef",
+    "bytes": 27880,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/src/catalog.rs": {
+    "sha256": "69a7c4eef37d360492248e7ae4b5c83b9b6beb52ac731ad5b13e607c36333134",
+    "bytes": 29616,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/src/catalog/delivery.rs": {
+    "sha256": "36dc8ce28e26e343ae5998229a6bc34344cafed11896a659956d2a374221209b",
+    "bytes": 4625,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/src/catalog/device_saves.rs": {
+    "sha256": "9f8762e8515aa9d3e0ff66bca5a169585fe719d9f1c00aae7c2510cba337bd41",
+    "bytes": 5672,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/src/catalog/manual.rs": {
+    "sha256": "4fbc858ed2af30fe57556480d064683d020272a494bfde01dd5df53201a24797",
+    "bytes": 6182,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/src/catalog/reports.rs": {
+    "sha256": "997798b4fa38501ac5f216ef1c4f0441522b99729097b4181e651cc1655ed1ae",
+    "bytes": 15175,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/src/catalog/source_fields.rs": {
+    "sha256": "d634d32e13e10adc417259f04882a17adbbda512ba5079157816613c07b86ff8",
+    "bytes": 5903,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/src/commit.rs": {
+    "sha256": "c5218e0a1683c15f1fdf5fb023132a783a611b9b1b11abb3bfea15cfcb27814e",
+    "bytes": 16404,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/src/day_receipts.rs": {
+    "sha256": "70077b0b0165a1c7e38fe9a44a7bf651fece3379729bc224243e7d81d6289495",
+    "bytes": 14279,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/src/device_delivery.rs": {
+    "sha256": "345cb7b9c4566724206d21e19d480aa05094e65a3d63baa42461f5b4c71b3c5e",
+    "bytes": 11276,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/src/eight_sleep.rs": {
+    "sha256": "3e0c2e6f6273e7e78728ae2cd6f0848c4b28e6a3aad82d040e1a6ad43fd13ae8",
+    "bytes": 32008,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/src/eight_sleep/coverage.rs": {
+    "sha256": "8efe21cace156d1d7eacb5e4a3aa762ba143aac0f328f9f6b293a5bb426e8779",
+    "bytes": 3585,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/src/eight_source_docs.rs": {
+    "sha256": "1d87e0c0ab83dd0454e80ee1283dce735d554e81d2d0ba3999fcebfa71414f55",
+    "bytes": 4048,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/src/encryption.rs": {
+    "sha256": "b078afdc910805fe4a830c493c70c760f3766d052655545c9040334b96df3250",
+    "bytes": 2778,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/src/export.rs": {
+    "sha256": "79ad869e23303e4ec4d02acdde991452bce4c24559af126df520278724bea631",
+    "bytes": 2692,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/src/file_schema.rs": {
+    "sha256": "542c0b921964d1b0b52f22c4d51a1dba7be8db316dffc5b7c95801e66d84a081",
+    "bytes": 9076,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/src/garmin_personal.rs": {
+    "sha256": "50d9edc7dac72e763a89f0310f5cf89b28b56e3ecd9051399b361bfc3362a662",
+    "bytes": 25454,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/src/garmin_personal/history.rs": {
+    "sha256": "3399a22b704cd3404b9c0af35e00991fd1c95ec3adfd1b62e9edb2c9afe96499",
+    "bytes": 7632,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/src/garmin_review.rs": {
+    "sha256": "704ca699f1f81a3f67d0ac3a459a5dcafc31631e85908f071b3e7ed0d8b0aadb",
+    "bytes": 19589,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/src/garmin_review.sql": {
+    "sha256": "90572fb8473252809e5fb9c3b57f11def6e9b650163532c542cd6c3504969347",
+    "bytes": 1412,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/src/garmin_review/verify.rs": {
+    "sha256": "cda29d3bfc5f53118b9f94b8ddc3252913d61dab86f02c302b6afbeb0daab8c1",
+    "bytes": 8100,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/src/grants.rs": {
+    "sha256": "c9b9dcffc55443674e69aa292c39727550dd30f51d77871d7c0ec4a31e852f18",
+    "bytes": 23109,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/src/lib.rs": {
+    "sha256": "7f99fcd148efd2eeb184041c8bb857f471b8f9d4e06a1ea570e571d7debe092e",
+    "bytes": 19720,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/src/local_whoop.rs": {
+    "sha256": "0f93efadcac45603c641b4e4298aa5f05b5e51d1bf25eb81f9db10e5e61f6e49",
+    "bytes": 14467,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/src/maintenance.rs": {
+    "sha256": "d6654c51157509fa9449596b2d57ef30423945883f476840c348c639af8281b4",
+    "bytes": 3739,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/src/medical_observations.rs": {
+    "sha256": "f71d79db48c6bf4fb6bdb1f3a882c15153d388b78b98e415bb0aab60f773e4be",
+    "bytes": 9768,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/src/medical_runs.rs": {
+    "sha256": "9202763e39229d82703c33ed1d16946ffcacac0ee0299d9cd4863476a8d73efe",
+    "bytes": 16809,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/src/medical_schema.rs": {
+    "sha256": "6ca7981dce17a4ba8127bfc0d110f637c0d51423dae5707b1fdf7f98e86ce05a",
+    "bytes": 2836,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/src/personal_comparison.rs": {
+    "sha256": "051c4ebae69b2f253b2b9bff6a7acb879eb1947d22e1ea4f704915967cabf4a5",
+    "bytes": 6834,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/src/provider_erasure.rs": {
+    "sha256": "b687a5794f23f1db120de6b0d1aeb3a9f442940dc3cfc8d95e283a02f30d06c7",
+    "bytes": 52620,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/src/provider_ingest.rs": {
+    "sha256": "e8bcec31e03716b8c311921d9c8f4cb918efa035342131d75127842ee53fa8c1",
+    "bytes": 41245,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/src/provider_ingest/commit.rs": {
+    "sha256": "b31413ec62420ff432576052fe104ceecd8c4a6d4693a7fafb972c42bd80eda4",
+    "bytes": 13982,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/src/provider_ingest/connection.rs": {
+    "sha256": "1bcdf8ec35845dfc8abd7db6e2950c87f40d06adb6bd34b9c35597beaf13faf7",
+    "bytes": 27544,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/src/provider_ingest/health.rs": {
+    "sha256": "7a57387c8db40883866ea5dc8b558994c98aa9dc891592ce0af5516b4352a109",
+    "bytes": 20309,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/src/provider_ingest/receipts.rs": {
+    "sha256": "8fe847cdbfa935c680fb268034167fb3ab8141f5157dfd4273da73b3ca8b279b",
+    "bytes": 42523,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/src/provider_standing.rs": {
+    "sha256": "bacada572f80acc0347cfad576940bc94b0c2ff0fb8076fa2403cd4d0eab8531",
+    "bytes": 36597,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/src/provider_standing/history.rs": {
+    "sha256": "93f62ce4183096be81742eba7db50007abf578dabec7a74f19d87665b5347dc1",
+    "bytes": 7667,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/src/query.rs": {
+    "sha256": "45a6b87889ec59f279cd6220f26c18c94a79d7286d2b1be626b8d6459230d845",
+    "bytes": 52538,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/src/query/device_catalog.rs": {
+    "sha256": "24e1f0ea324dcb81c8bcd74ca2ab1097b320925fb0aa9dddb0b8a69a5ece98cd",
+    "bytes": 7785,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/src/query/history.rs": {
+    "sha256": "b79319086f9cf26962831befebc17e9653c5054c67d824d202be05b956938870",
+    "bytes": 10570,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/src/query/trends.rs": {
+    "sha256": "fd240375bb1c9eb048a82d0a920ae768a64d1909893ea7fd611354f5d761f2ca",
+    "bytes": 18351,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/src/recovery.rs": {
+    "sha256": "0aeaf323907633fbc12b5869d63f0e8475201739043d9a22138d2068fb4bfe09",
+    "bytes": 52648,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/src/retirement.rs": {
+    "sha256": "a65d209abd197796a66827c500ebf37050261530a1e467ea162df841eecc680b",
+    "bytes": 33795,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/src/schema_v1.sql": {
+    "sha256": "5bdc2afbbdf878e4a588d4552c2744e3260623edc705a357c14896e0229967fa",
+    "bytes": 3709,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/src/schema_v10.sql": {
+    "sha256": "52a9a3a483b4486f755109a188f5685e93d7683084b672bc371461ac6fe26728",
+    "bytes": 1585,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/src/schema_v11.sql": {
+    "sha256": "5dcb4848d9c6a66336ba927bbb973a3163c874fe5b6eccb68448ac660ca2315b",
+    "bytes": 2775,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/src/schema_v12.sql": {
+    "sha256": "462f8e27f68443991c28574741acf8c2cfb87692c7e1cca8fe6c94b7b3b2c95e",
+    "bytes": 1588,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/src/schema_v13.sql": {
+    "sha256": "8f2c984ab5b9132d63c2b4fb546b1bb1d725f3d921a7cbd3b04d5ef260764ff0",
+    "bytes": 6773,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/src/schema_v2.sql": {
+    "sha256": "da0c90192162c0ed589e7ea89a02a74e7eca96acd890d2854f3ac2e04ca82514",
+    "bytes": 6865,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/src/schema_v3.sql": {
+    "sha256": "0a8fac19098b5750630712c1bd1a5fe019d4161b51a81d4c7c2f99ddec2dd786",
+    "bytes": 10241,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/src/schema_v4.sql": {
+    "sha256": "19d102f9cf0b96894d00cf3b1d5f1ae608900c52b98f5c111c8d0f311caf5f6a",
+    "bytes": 13142,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/src/schema_v5.sql": {
+    "sha256": "ee6f3fdd8e4b92cd7e316ddabd7951f7e43486a02085956b84b8e159e603c78d",
+    "bytes": 13795,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/src/schema_v6.sql": {
+    "sha256": "2c83a3156c9b6096a85b41e66ad1b65bbeca03295912bd74b9c97af1b3156fb4",
+    "bytes": 14377,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/src/schema_v7.sql": {
+    "sha256": "d4ff40b8ae8e4c0c34fb3f819a9a6a2a33b9263fe2d6832044d838f69d7f4fc7",
+    "bytes": 16381,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/src/schema_v8.sql": {
+    "sha256": "1a5c9ada3e58b2fb86d6f670d17eb05efeb3f35c44fdd53c204cbef489d0a9e9",
+    "bytes": 16381,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/src/schema_v9.sql": {
+    "sha256": "0d2a7a8d71f6d4c8579cca7c2c3e3f92c809b2a4016735119942b749126f348a",
+    "bytes": 4628,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/src/scope.rs": {
+    "sha256": "c0a439412000453c32bccb093bd1d2757ac4e002dfa596c24cb76bf63cf54b1f",
+    "bytes": 7769,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/src/standing_metrics.rs": {
+    "sha256": "138f7721f1bf8dcec0e342195861d18d40f31adeef42ed9295a1fda717bd7583",
+    "bytes": 10838,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/src/whoop_migration.sql": {
+    "sha256": "cf878a6681e1cd02a4c2e8165ffc0e29461602196d87fc44bad895aafcc987e2",
+    "bytes": 589,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/tests/cases/device_calendar_display.rs": {
+    "sha256": "f6a6ad5838165e763470d5743d24a774e17153cd8caf547e421fc97562e5dd8c",
+    "bytes": 6679,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/tests/cases/eight_personal.rs": {
+    "sha256": "72055ff35fd35a5c8e5e1ef1ccb4de237c3a43da906c9c939f97a815abfdd411",
+    "bytes": 19346,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/tests/cases/eight_sleep.rs": {
+    "sha256": "769b7122a8ffcbd7521e03de43ca8e43b62b0e0a9dbd6e2082d9d2ca54804c60",
+    "bytes": 10181,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/tests/cases/garmin_personal.rs": {
+    "sha256": "15dc06222b76bd398cd642a415efaf7decea77a070d29c27a65c685387b60d6f",
+    "bytes": 15918,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/tests/cases/garmin_summary_review.rs": {
+    "sha256": "86f1363edc63fa115ee61722c7c2dc6941ddad8fc6442d4a0d91571e9616aee9",
+    "bytes": 14739,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/tests/cases/manual_card_order.rs": {
+    "sha256": "27ea0d16fabd19ab42cbaa1f5bf33b45f320453b684c645c2f0fd571779ef4ba",
+    "bytes": 4298,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/tests/cases/personal_consolidation.rs": {
+    "sha256": "d04ec60cfc590911eb96a732397772b48536f01bded939a9aa090824bedcdee3",
+    "bytes": 6082,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/tests/connect_storage.rs": {
+    "sha256": "b68526353e439e74e59347fcb66ce9b32ead9b698a13b3075e3ce01b144812e1",
+    "bytes": 88478,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/tests/device_delivery.rs": {
+    "sha256": "14ce693ff5705cf53d90b603370eff04c98b909ad89f8ea45741b6e9ab3afef5",
+    "bytes": 8538,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/tests/medical_p0_adoption.rs": {
+    "sha256": "36399a7a441f9326bcd09089d1d9e560614e774b31fa09b7742cca176c2a08ab",
+    "bytes": 8742,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/tests/medical_p0_run.rs": {
+    "sha256": "6e016adb328e7fd1a91c247e56c0c0bbbe2bc0264c1f1fa3f8d649940e9f4a9c",
+    "bytes": 11510,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/tests/r02_batch_contract.rs": {
+    "sha256": "3fa2115d0e3072b56ba138d68cede61966ffa56981522a2a400b7c9670306a71",
+    "bytes": 45060,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/tests/r02_oura_o3_restore.rs": {
+    "sha256": "9b3dc699401d3320f68a4b104af64d851d1ea2bdd89fc0d155f6c3a5e3de2644",
+    "bytes": 18606,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/tests/r02_oura_o3_storage.rs": {
+    "sha256": "9ae91e978f1cd660e60fccbc7b0834855cbc1f8369a9fe50c9047c0317c92de4",
+    "bytes": 17026,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/tests/r02_oura_real_storage.rs": {
+    "sha256": "e20a8624e24041bc8c8cd7ccfb17fca617c56c115645278b5b5038e1faf980b3",
+    "bytes": 16846,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/tests/r02_oura_security.rs": {
+    "sha256": "aeb60f0849aa0717748ae6530f0437dc3d39579a12010c733362d67545a846f1",
+    "bytes": 8421,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/tests/r02_oura_storage.rs": {
+    "sha256": "7ae6cf90689ff6f9efc3e1b722a58ce5848b0fa0cefe0b118514ceb49b9e7e88",
+    "bytes": 25214,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/tests/r02_storage_contract.rs": {
+    "sha256": "c9423514a119e0a0904b88fed5b13935110fab370eddb9b7981057fc19f382ad",
+    "bytes": 25902,
+    "mode": 420
+  },
+  "crates/ptds-sqlite/tests/storage_contract.rs": {
+    "sha256": "a1c5096908eb35c6db4bf496dfdfce0a63822e0d3c869ea9731472be28a1babc",
+    "bytes": 34143,
+    "mode": 420
+  },
+  "desktop/index.html": {
+    "sha256": "2ed90b32cf3902987471d00bf53786048a0589986974c544241888d303d655fc",
+    "bytes": 1685,
+    "mode": 420
+  },
+  "desktop/src/analysis_cards.ts": {
+    "sha256": "7443ce2664d1199a77385f0d54e75de9c61cafaedb4019f5cd48bc17183abb92",
+    "bytes": 14621,
+    "mode": 420
+  },
+  "desktop/src/assets.ts": {
+    "sha256": "c4925ab2444874f989f5c1cfcaaffd75bb178053a3c828cfeb42c1f75e07f7a0",
+    "bytes": 7924,
+    "mode": 420
+  },
+  "desktop/src/catalog_common.ts": {
+    "sha256": "f37a52d467de36c16c85f361e9dba20750e23c29098aa8ff59d1fcf10cd58ff9",
+    "bytes": 22877,
+    "mode": 420
+  },
+  "desktop/src/catalog_delivery.ts": {
+    "sha256": "fbf16dd3d689f72a70e210dfcade57ad7be819495f78cb769f9110917fd41ee3",
+    "bytes": 4746,
+    "mode": 420
+  },
+  "desktop/src/catalog_files.ts": {
+    "sha256": "ce7b38c289ab3635824ab72f61e1dd42f275b59a3b9a60a83ec1bdc2349bc003",
+    "bytes": 17196,
+    "mode": 420
+  },
+  "desktop/src/catalog_table.ts": {
+    "sha256": "0e6399dccfe7a02339d3a20674c351525b6449b4be4c14f84931e40afacd43b4",
+    "bytes": 4187,
+    "mode": 420
+  },
+  "desktop/src/catalog_ui.ts": {
+    "sha256": "fb2f2cd7ca10f4cc4bba62d907a341399d801997628dfbd9cb6be9754c4f78ac",
+    "bytes": 48208,
+    "mode": 420
+  },
+  "desktop/src/confirmations.ts": {
+    "sha256": "bb016aff8152d04fb29c5feb603537d308a04cef2ecc1e5e2ac25e68b455f86a",
+    "bytes": 20358,
+    "mode": 420
+  },
+  "desktop/src/connect.ts": {
+    "sha256": "9e83a006cd3008d1838fb4956fe4bf208d74c36aeff39f1652f85d9800872f04",
+    "bytes": 16413,
+    "mode": 420
+  },
+  "desktop/src/connection_info.ts": {
+    "sha256": "71da4da4ea8d9d29e1f9be4c8834437f315184c83ba52c5db96755ad83167431",
+    "bytes": 4214,
+    "mode": 420
+  },
+  "desktop/src/contract.ts": {
+    "sha256": "5f02964f8aa2560b2e5da26c23c758e405c28094b2450ed27d920ae3a793853c",
+    "bytes": 11621,
+    "mode": 420
+  },
+  "desktop/src/day_receipts.ts": {
+    "sha256": "4cfc9f832b882b2203d5389b0a8481c26cdf0d590bca6a832ff33cda6e6e2dd6",
+    "bytes": 3667,
+    "mode": 420
+  },
+  "desktop/src/device_fields.ts": {
+    "sha256": "cc514c78aa356a5e32f59f41ba5a323e39db7dbaceb2718d11914381831bc04f",
+    "bytes": 16844,
+    "mode": 420
+  },
+  "desktop/src/device_inventory.ts": {
+    "sha256": "730c2120e205f5ff0bded3ef20dc89b4c0d8ebeb0eeb526884cd7b4d621e75b0",
+    "bytes": 4385,
+    "mode": 420
+  },
+  "desktop/src/device_picker.ts": {
+    "sha256": "c96401eecdd2d4caef86743ba588003252bf497ccf3f3b739d59c47b7598ad35",
+    "bytes": 4792,
+    "mode": 420
+  },
+  "desktop/src/device_readings.ts": {
+    "sha256": "20d21b3171015dab0b457940d09ed19145ad7ca0fe5187144c5b856927da86f3",
+    "bytes": 2401,
+    "mode": 420
+  },
+  "desktop/src/device_regions.ts": {
+    "sha256": "0c5a360e777a3864258c0cc946ac1ce482f8c4da8cac6ad6a1d00b97d5ba922b",
+    "bytes": 7799,
+    "mode": 420
+  },
+  "desktop/src/device_saves.ts": {
+    "sha256": "9050777a03e837a6027a68042b18cc161d1deb39b03387fe7635baf140de958d",
+    "bytes": 3588,
+    "mode": 420
+  },
+  "desktop/src/device_sections.ts": {
+    "sha256": "b0abce4889d63871d8e7fe322881d4d65ee7620cbc4a0d854d1c7e3e722539cb",
+    "bytes": 976,
+    "mode": 420
+  },
+  "desktop/src/device_setup.ts": {
+    "sha256": "61000a0481e8578474c227e337d1c938bdf34d5da740a09fd70b588f5395f984",
+    "bytes": 12010,
+    "mode": 420
+  },
+  "desktop/src/eight_sleep.ts": {
+    "sha256": "711839af8aec7ecd27896be63aaa60c8e3f9ebb48f2d3f87f62224103aa76a97",
+    "bytes": 24248,
+    "mode": 420
+  },
+  "desktop/src/eight_sleep_catalog.ts": {
+    "sha256": "001924e59dba68e3a8deebb7413171b863837bd1a3894949af0afce2cbea3b32",
+    "bytes": 1317,
+    "mode": 420
+  },
+  "desktop/src/garmin_personal.ts": {
+    "sha256": "98b27b67c5b51240099e3b952d1b11d509decc2767d61c695a5daf3a0e5b1023",
+    "bytes": 8384,
+    "mode": 420
+  },
+  "desktop/src/history_start.ts": {
+    "sha256": "a97f8b744bc452d02435da00dd5385bb4c919e911763a55ffbf7424c03b28328",
+    "bytes": 2063,
+    "mode": 420
+  },
+  "desktop/src/i18n.ts": {
+    "sha256": "63a7eeb7757a1b8b430ecaea9767b7dcc6257a3103df797bdede5eef91b1603a",
+    "bytes": 3528,
+    "mode": 420
+  },
+  "desktop/src/imports.ts": {
+    "sha256": "f5035cfa64e270ff63cc8db60da609a37961ba81401ef20c82654f43c2af13eb",
+    "bytes": 7771,
+    "mode": 420
+  },
+  "desktop/src/interface_mode.ts": {
+    "sha256": "b922b3a9dc6fcd376dfafdd069f0ff7da2787a06ee5a5f0087956e6bd483178b",
+    "bytes": 1436,
+    "mode": 420
+  },
+  "desktop/src/joint_acceptance.ts": {
+    "sha256": "2993ce24fb0b03ad2f0cbd82658bccd281bc43f0b5c1d9792eb69ac157e769d6",
+    "bytes": 6682,
+    "mode": 420
+  },
+  "desktop/src/main.ts": {
+    "sha256": "c76339f35500ff857813bf4e6e77c2be616aac9e370f72f5f5e8d7507490b6f2",
+    "bytes": 734,
+    "mode": 420
+  },
+  "desktop/src/manual_form.ts": {
+    "sha256": "c15e1f7468329eb8fbd758e50a0a78e1819dc804c2ccb25dc76210b5bd8c48d2",
+    "bytes": 8276,
+    "mode": 420
+  },
+  "desktop/src/manual_time.ts": {
+    "sha256": "fc6918279735014143ca5bc6da6db50ce4ddd5743931ba121a5fe2d4eebc85ad",
+    "bytes": 2873,
+    "mode": 420
+  },
+  "desktop/src/measurement_display.ts": {
+    "sha256": "1b4b1b0eeb43e059df6fd54f5f71cb2a8e915d18b326fddad1bf7af965b6b151",
+    "bytes": 1822,
+    "mode": 420
+  },
+  "desktop/src/medical_adoption.ts": {
+    "sha256": "4eab7851d339f238b252ab8524a10bd0738a48472c58dadb509718e55f7d79e3",
+    "bytes": 2355,
+    "mode": 420
+  },
+  "desktop/src/medical_preview.ts": {
+    "sha256": "bb371efcfa056e2151d779fe174b7c37f1272d85fb67f0d7f09a4a461e17ac24",
+    "bytes": 9286,
+    "mode": 420
+  },
+  "desktop/src/medical_results.ts": {
+    "sha256": "a0c572951bf126258ff337c00a39714ebc817e253776d2dcb694d5e79091764e",
+    "bytes": 3320,
+    "mode": 420
+  },
+  "desktop/src/messages.json": {
+    "sha256": "65de71f02945d8a9542779bff5e14bb0d4a52fab4179ba7d63aade7b7dd38d97",
+    "bytes": 94445,
+    "mode": 420
+  },
+  "desktop/src/observation-domains.json": {
+    "sha256": "2b144760982f60721e5f8a12486f17a5c3ff32548ce2c879e4f669f9ad00b7d9",
+    "bytes": 4591,
+    "mode": 420
+  },
+  "desktop/src/observation_domain.ts": {
+    "sha256": "ec90cbac91f13843edc134d079b0dc01262aa60156f694996b9c13cd7587e170",
+    "bytes": 2834,
+    "mode": 420
+  },
+  "desktop/src/personal_comparison.ts": {
+    "sha256": "c950013dac57288f5eaf9332552ada8f94c9b0303e31a721b56106ecde358a86",
+    "bytes": 3544,
+    "mode": 420
+  },
+  "desktop/src/receipt_labels.ts": {
+    "sha256": "c3f78f1a36bfd03b511fb8c62a950a3c52a18d28d9901d44d45846c155705a38",
+    "bytes": 974,
+    "mode": 420
+  },
+  "desktop/src/receipt_view.ts": {
+    "sha256": "f338e9d35e216579523fa92279987168325553a7a3dfe565bd567c867ac21f0c",
+    "bytes": 11632,
+    "mode": 420
+  },
+  "desktop/src/report_mark.ts": {
+    "sha256": "554bd68b0012ba47e8c3aa4946f34a43e10eb627decfe3a3b97d192f8c86e09d",
+    "bytes": 2169,
+    "mode": 420
+  },
+  "desktop/src/report_progress.ts": {
+    "sha256": "24f44f883e5abf4885aff1b8d08f693bf8cd4618c4e1482b7b5ab2167b4e3bc1",
+    "bytes": 2758,
+    "mode": 420
+  },
+  "desktop/src/report_view.ts": {
+    "sha256": "137b402223c5fd615a457c27394cf31814e08877e2dc92d675d3c208301f3153",
+    "bytes": 22012,
+    "mode": 420
+  },
+  "desktop/src/retained_field.ts": {
+    "sha256": "fec3cebb2c45c0909d2f5faa14664e1915915739bfe7cca95fa1f85282e70490",
+    "bytes": 1218,
+    "mode": 420
+  },
+  "desktop/src/source_dictionary_data.ts": {
+    "sha256": "f373d2a50772acffe29440dcdc108d27a55a636874526dc332fe703f845dbda5",
+    "bytes": 96231,
+    "mode": 420
+  },
+  "desktop/src/source_dictionary_view.ts": {
+    "sha256": "8dcfd31e66cebd3c83d86b8443de72a19c432fb2595ebd09935dd917d8a555c3",
+    "bytes": 10037,
+    "mode": 420
+  },
+  "desktop/src/source_readiness.ts": {
+    "sha256": "6c4f3b1e936cf71f43f1a2ab2912fddeb487b55fe6042ce120b6ac510e642941",
+    "bytes": 1660,
+    "mode": 420
+  },
+  "desktop/src/source_status.ts": {
+    "sha256": "cfdab894873e4276bb38656636725524c51f3ab08e9afca3b90f7dbf3c3c9ec8",
+    "bytes": 5022,
+    "mode": 420
+  },
+  "desktop/src/sources.ts": {
+    "sha256": "d3e1b880f54b546c5967748baae2a42d5f30d634a62bdc8298519c61d7462a5e",
+    "bytes": 16020,
+    "mode": 420
+  },
+  "desktop/src/sources_ui.ts": {
+    "sha256": "441c2e4935f9672d85cf29ef5c9a4da24ddd4763b2a94af23e2bc26ac6cbf9de",
+    "bytes": 26973,
+    "mode": 420
+  },
+  "desktop/src/styles.css": {
+    "sha256": "eb21522d0338e45b57fe92c97cb2ac0fffc2f3c31f197bfef3c1e552bfff7d68",
+    "bytes": 22394,
+    "mode": 420
+  },
+  "desktop/src/sync_feedback.ts": {
+    "sha256": "47a24bdda06f5f5c2cf4da755c773392a3e74a64087ccb8c0580a8b4f7220f32",
+    "bytes": 3087,
+    "mode": 420
+  },
+  "desktop/src/theme.ts": {
+    "sha256": "5dfa2f160306f0bfd4e10c1565af4aac8eadb77a0a60e490303c02a4bdcf4ef4",
+    "bytes": 2598,
+    "mode": 420
+  },
+  "desktop/src/trends.ts": {
+    "sha256": "bd348317ae79ef64c42b3a2124202d13fc1237b5237e211f52ca45b3985ccab6",
+    "bytes": 3572,
+    "mode": 420
+  },
+  "desktop/src/whoop_config.ts": {
+    "sha256": "ca214b40e34d890735e374f986966fc5272d29b94266c6c5f4b8a5687f80f1fd",
+    "bytes": 10204,
+    "mode": 420
+  },
+  "desktop/tsconfig.json": {
+    "sha256": "5a7944f97142818e52a813b4b0c26fcdf4d2d571e281c7b73471f108f0a1fcf2",
+    "bytes": 344,
+    "mode": 420
+  },
+  "report-worker/heic_reader.py": {
+    "sha256": "6a214b43f3f96596f20a256ccb510b6f159bbb52c6c0a02bdda121cb4edc7399",
+    "bytes": 2407,
+    "mode": 420
+  },
+  "report-worker/paddle_worker.py": {
+    "sha256": "3940577ddc39270d1bb77fd8388945b5d312963451bf56d39c08c5641ffb95e4",
+    "bytes": 1443,
+    "mode": 420
+  },
+  "report-worker/report_fields.py": {
+    "sha256": "16ba0a354e1e016af2561739b03cd5436c7a82f3f36a434b2cda9e66c25aa14d",
+    "bytes": 12232,
+    "mode": 420
+  },
+  "report-worker/report_marks.py": {
+    "sha256": "dec08985211499fb673af9b45aa653f7822019c38a4bfceabe12fe5b4e723e17",
+    "bytes": 2341,
+    "mode": 420
+  },
+  "report-worker/report_optics.py": {
+    "sha256": "5f0c960b0cb2b8293ce4385d65e5daad245e224af7002724f1e725e07d0b117e",
+    "bytes": 2252,
+    "mode": 420
+  },
+  "report-worker/report_units.py": {
+    "sha256": "8a7494b47accfcb3e005ea84b461a00d749994cc51b22d6c8b578e8a54a4f936",
+    "bytes": 2956,
+    "mode": 420
+  },
+  "report-worker/report_worker.py": {
+    "sha256": "b72eda28174236378230eed85f305e45bd4e5715e489a936bad1381b14227eb4",
+    "bytes": 12861,
+    "mode": 420
+  },
+  "resources/connect/app-profile-v1.schema.json": {
+    "sha256": "ccdc59b6d4327ac51d507d2549135fa2439cb2943ddc8deb9c21bbe8a973e2d5",
+    "bytes": 6576,
+    "mode": 420
+  },
+  "resources/connect/app-profile-v2.schema.json": {
+    "sha256": "d598215dd71bb069d5c76e52d7fbaf9b77c70c6e4cc0199069101457a2458674",
+    "bytes": 3697,
+    "mode": 420
+  },
+  "resources/connect/asset-policy-v3.json": {
+    "sha256": "af9f4e715e5a44eebb6dd2279e17f4d351ad19fe489958cf9dc0a8334fd60170",
+    "bytes": 244,
+    "mode": 420
+  },
+  "resources/connect/eight-personal-profile.json": {
+    "sha256": "f62e2bfcac0475dd0df3ec8e03125e087b84e9d39a8fc818ad7a98d21d612aa1",
+    "bytes": 66,
+    "mode": 420
+  },
+  "resources/connect/production-profile-template-v2.json": {
+    "sha256": "daa94d1079f58e1b784481535fcc140c29062fab297c8e6762740cacf85c801b",
+    "bytes": 1221,
+    "mode": 420
+  },
+  "resources/connect/production-profile-template-v3.json": {
+    "sha256": "9583d76c5622e5800e29fa7c6ca49704b371e4f765d796e2a929f622d60c9c36",
+    "bytes": 1391,
+    "mode": 420
+  },
+  "resources/connect/production-profile-template-v4.json": {
+    "sha256": "7cff9e502af73d8d2a0e46e25ee60e77aeba16e7ab092551e73cdd0e2a41a382",
+    "bytes": 1621,
+    "mode": 420
+  },
+  "resources/connect/production-route-policy.json": {
+    "sha256": "bf905fbe2c8a3e097ac24fd1b71892ace42e184058437e9fc23fa1d2164d4ba5",
+    "bytes": 1155,
+    "mode": 420
+  },
+  "resources/connect/providers-v1.json": {
+    "sha256": "bc565743ecd96f734271eb09e273ed16f69548380eebbdb6dea5d5f87d5e4325",
+    "bytes": 683,
+    "mode": 420
+  },
+  "resources/connect/release-profile-v1.json": {
+    "sha256": "49f9a9411799fcc419675d285e75292658b8d1c94c74eae5477115a55ec6905f",
+    "bytes": 1216,
+    "mode": 420
+  },
+  "resources/connect/release-profile-v2.schema.json": {
+    "sha256": "a9fffea15b0877682213d4773a12fa7980458ea6b65cb5e770a0877f59d136ef",
+    "bytes": 1528,
+    "mode": 420
+  },
+  "resources/connect/release-profile-v3.schema.json": {
+    "sha256": "e2c21bff64a442448d95a14143394919dfbf0c22b198e777ae91d287a8cfc6ce",
+    "bytes": 3805,
+    "mode": 420
+  },
+  "resources/duration-seconds-v1.json": {
+    "sha256": "16c037ef734a7f9b571634f25016287808770b5268f2af8d8a45a202695b6b47",
+    "bytes": 371,
+    "mode": 420
+  },
+  "resources/example-dictionary-v1.json": {
+    "sha256": "aa66541ef045020ae7e6a2987d13692020a74c4c1dea715d01e75377d4b169ac",
+    "bytes": 226,
+    "mode": 420
+  },
+  "resources/gb18030-ranges-v1.bin": {
+    "sha256": "6f79a5ac1455bc29001e5701ee5f0ce8d031571101e040c9e9506717188c98fd",
+    "bytes": 2484,
+    "mode": 420
+  },
+  "resources/gb18030-two-byte-v1.bin": {
+    "sha256": "cff484d927cec111601f21cd1eefb5ccd0ae5d7b18efc3572d5d9d5c126d1296",
+    "bytes": 95760,
+    "mode": 420
+  },
+  "resources/length-meters-v1.json": {
+    "sha256": "abfd975b65c1f8cfa23efb31fd83e8967cab36fab57bda61abe68bb57c96742d",
+    "bytes": 363,
+    "mode": 420
+  },
+  "resources/oura-admission-policy-v1.json": {
+    "sha256": "b32cdb9d120d0c6562b308544701b0c27e0abc79293bd6526ffe86556bb4bbee",
+    "bytes": 711,
+    "mode": 420
+  },
+  "resources/oura-admission-policy-v2.json": {
+    "sha256": "b87ff78fd5245d43070df9d4203675db4b7d9eab52f3816a644b93fd5ff58527",
+    "bytes": 1158,
+    "mode": 420
+  },
+  "resources/oura-first-fields-v1.json": {
+    "sha256": "48cba2386d16d8fafe5214119826e9f963c4f6acfb1872ce605ea5985b9a3e99",
+    "bytes": 809,
+    "mode": 420
+  },
+  "resources/r01-policy-v1.json": {
+    "sha256": "0f75b99394e6a1af599f3b0fe20259559e840d1c81780c12f23e05d210cc9c9e",
+    "bytes": 756,
+    "mode": 420
+  },
+  "resources/schema/json-package-v1.json": {
+    "sha256": "f6abdea30422f5247aa79189b38866db8d3e26f96bf568469af406d9ffeb68bf",
+    "bytes": 1715,
+    "mode": 420
+  },
+  "resources/schema/json-package-v2.json": {
+    "sha256": "ec0578f128b1ed9de023511a3bfdd64445afa6e587d3f5bd6684218de99b1f5e",
+    "bytes": 1479,
+    "mode": 420
+  },
+  "resources/schema/json-package-v3.json": {
+    "sha256": "76222c76d40e9d21fa3e614b3883952dd8cbfd68f57e0d57dc7a49b87675f3eb",
+    "bytes": 1629,
+    "mode": 420
+  },
+  "resources/schema/json-package-v4.json": {
+    "sha256": "1b7e3dae0dfca695ff84a992692ebbadf43fb080e5494c188617a1b0a036c649",
+    "bytes": 1639,
+    "mode": 420
+  },
+  "resources/schema/json-package-v5.json": {
+    "sha256": "652f0d61f9991c0de6d2db83b5289dcf33fb100ab385e825278a34b7c1075cd9",
+    "bytes": 2710,
+    "mode": 420
+  },
+  "resources/schema/json-package-v7.json": {
+    "sha256": "680512cd01d6b044fcc33e618fbb80513c7183fd7fd8da24c5707f99a018a747",
+    "bytes": 3240,
+    "mode": 420
+  },
+  "resources/schema/json-package-v8.json": {
+    "sha256": "6b6560b8834fee70ed701942178e11507a91d47e14b74e52bfb54754736369a2",
+    "bytes": 3240,
+    "mode": 420
+  },
+  "rust-toolchain.toml": {
+    "sha256": "4c3923e59e89753f9635eb1dc2d61ed99d30156850d35f685b63193ec42f3db6",
+    "bytes": 157,
+    "mode": 420
+  },
+  "tests/fixtures/connect/oura-health-7d-v1.json": {
+    "sha256": "363bdcef646e1cbb9399d6882bc0ecacd55e63e98b555926cb723b90dd87e884",
+    "bytes": 5442,
+    "mode": 420
+  },
+  "tests/fixtures/connect/oura.json": {
+    "sha256": "de15a065483ea39827a15c6f55dc6978d68d2c5acbe0855c2ef483616717af6d",
+    "bytes": 548,
+    "mode": 420
+  },
+  "tests/fixtures/connect/provider-apps.json": {
+    "sha256": "30e17641f572e124c8ab90f3a9869e389f82b28d9a40af53c34b899fc830e535",
+    "bytes": 1194,
+    "mode": 420
+  },
+  "tests/fixtures/connect/release-v3.json": {
+    "sha256": "accff142a883083cc2177cea1d0108fbab00acc360106ccc76c21ea4baf2c6dc",
+    "bytes": 1682,
+    "mode": 420
+  },
+  "tests/fixtures/connect/release-v4.json": {
+    "sha256": "cef494b612e8664562e6afa702f35dc065fccb513811d10ccf752f5014bade6c",
+    "bytes": 1955,
+    "mode": 420
+  },
+  "tests/fixtures/connect/standing-dual-synthetic-v1.json": {
+    "sha256": "c476ffc0bde2e2d02a46a329c97c232702ab6535ca1c7723ea1157768a44dda5",
+    "bytes": 1709,
+    "mode": 420
+  },
+  "tests/fixtures/connect/standing-synthetic-v1.json": {
+    "sha256": "4bc9032770895421e03d905d56dbdadb7f75c2520c57bb8d3de4de76eda4ed9c",
+    "bytes": 934,
+    "mode": 420
+  },
+  "tests/fixtures/connect/whoop-broker-sleep.rs": {
+    "sha256": "a052e6c12d4d0744b437f7e72e35635165033916e54248b1b3ef1b4d24ec7ac8",
+    "bytes": 4934,
+    "mode": 420
+  },
+  "tests/fixtures/connect/whoop.json": {
+    "sha256": "4dddc2ecca2e097cd5e6fdaee6f1b88510a5e99d396c60d71ebc28861b9214aa",
+    "bytes": 375,
+    "mode": 420
+  },
+  "tests/fixtures/r01/expected-journey.json": {
+    "sha256": "8a936f45612bf165e558c00213829d96271a00854abdb05cf07f0652d524fdb0",
+    "bytes": 481,
+    "mode": 420
+  },
+  "tests/fixtures/r01/negative-vectors.json": {
+    "sha256": "5dd7d020b8c470e8a336f6824ad34b42852044651b31834b340acf2019aba990",
+    "bytes": 451,
+    "mode": 420
+  },
+  "tests/fixtures/r01/numeric-vectors.json": {
+    "sha256": "a46cd8cdbfcac3233665ac2c617baa46e8268c7a9ecb2b5dc86c261bb8810729",
+    "bytes": 450,
+    "mode": 420
+  },
+  "tests/fixtures/r01/positions.csv": {
+    "sha256": "cbc2a1256a7944731bd07b91877e1dc3c1171c83cd800bed8d753872666c4d10",
+    "bytes": 270,
+    "mode": 420
+  },
+  "tests/fixtures/r01/source-notes.md": {
+    "sha256": "92d1b06759f12c47dd839980b2fa212c67f88c0fea475ff24cca7fcad3dbf9b8",
+    "bytes": 213,
+    "mode": 420
+  },
+  "tests/fixtures/r01/valid-duration.csv": {
+    "sha256": "1a7584c62ef8a4cf3d258b60e24cb98adede612fed55d13f99f3568b328c95c5",
+    "bytes": 187,
+    "mode": 420
+  },
+  "tests/fixtures/r01/valid-length.csv": {
+    "sha256": "f982f0ce862a423eca07df6f093d4c31290f58e504b88cf1b07412efe46b33ae",
+    "bytes": 196,
+    "mode": 420
+  },
+  "tests/fixtures/r02/oura-o3.json": {
+    "sha256": "e1b1668c7884e9d5bd08d1927f4c5ce545ca3fe9f9cb98504e7243a8791bda5a",
+    "bytes": 925,
+    "mode": 420
+  },
+  "tests/fixtures/r02/oura-provider.json": {
+    "sha256": "f095b6055136aac3adbcd29fee8e446b035cdd77e1d4776d4018a96e4a7268c9",
+    "bytes": 841,
+    "mode": 420
+  },
+  "tests/fixtures/r02/report-corpus.json": {
+    "sha256": "c24c9bc7e80b2277649f6f49bffa055dd357bf74e847272fe1e2642fbb8ae6fb",
+    "bytes": 20496,
+    "mode": 420
+  },
+  "tests/fixtures/r02/report-development.json": {
+    "sha256": "d3f554b077a89100a64f3538b392a6540ed2b6283d13c547894421e75f511248",
+    "bytes": 2737,
+    "mode": 420
+  },
+  "tests/fixtures/r02/report-template.json": {
+    "sha256": "d2f876e201b4d8db239a0a70a9e000cf2be1905cd551f77a90d8d38c9bc4ec3c",
+    "bytes": 2428,
+    "mode": 420
+  },
+  "tests/fixtures/r02/synthetic-events.json": {
+    "sha256": "d12e9c1a595f438187b0d64346fff4670ab8778e5b87d802389455feae880104",
+    "bytes": 640,
+    "mode": 420
+  },
+  "tests/fixtures/report/artificial.json": {
+    "sha256": "2d6327c48290f60beb43e021223d17b321b6c5b6dce50ec82fc60b4fe8f51624",
+    "bytes": 7309,
+    "mode": 420
+  },
+  "tests/fixtures/report/artificial.pdf": {
+    "sha256": "e8280f93ee2694ed559ed79667e45bf2684cb681a69990175dbfd41cc456da8e",
+    "bytes": 1876,
+    "mode": 420
+  }
+}

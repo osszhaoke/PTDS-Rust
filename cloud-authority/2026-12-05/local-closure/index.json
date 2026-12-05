@@ -1,0 +1,314 @@
+{
+  "task": "R04/CLOUD-CLOSURE/2026-12-05",
+  "as_of": "2026-12-05T20:54:43.074674+07:00",
+  "reviewed_candidate": "7466c18bf3794a6e33c2908a8835bc076c551688",
+  "current_source": "6c9c3a3a2c1308838f227267553da109beca9653",
+  "members": [
+    {
+      "edition": "0272",
+      "path": "crates/ptds-app/src/eight_sleep/compat.rs",
+      "bytes": 25234,
+      "historical_sha256": "623be5e103e4d47261d0401636ab665ae0b4acdad7e44ea67e48c7eea4422490",
+      "source_relative": "personal-node-release-0272-r01/candidate01/source/crates/ptds-app/src/eight_sleep/compat.rs",
+      "current_commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+      "current_blob": "a37294a6aa30fb0fc6395e05d764d1469c7fb82a",
+      "current_sha256": "b68cc3a7e35727a125efa44b98aab505507271cd14b43f8e465c51248428bde7",
+      "current_consumer_evidence": [
+        "crates/ptds-app/src/eight_sleep.rs"
+      ],
+      "comparison": "DIFFERENT_BYTES",
+      "historical_consumer": "Historical edition build from this frozen module",
+      "current_scope": "Current source tree uses its own module at this path; historical binary reproduction and feature equivalence unverified.",
+      "private_custody": "Original preserved locally; exact historical-body private archive review pending. Prior 12-file approval covers other bodies."
+    },
+    {
+      "edition": "0272",
+      "path": "crates/ptds-cli/src/eight_sleep/personal/http.rs",
+      "bytes": 21325,
+      "historical_sha256": "9648e718004b890b34a6bc405ea32e00a6a2edcfd6206f9134f6c17965fe2373",
+      "source_relative": "personal-node-release-0272-r01/candidate01/source/crates/ptds-cli/src/eight_sleep/personal/http.rs",
+      "current_commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+      "current_blob": "8408fb1459e150fa2759b27b49fe5930d417938a",
+      "current_sha256": "85e8672baf51ab21e14c46fbcba91c5957e1140cc2ce84327ddddcc786aeaf68",
+      "current_consumer_evidence": [
+        "crates/ptds-cli/src/eight_sleep/personal.rs"
+      ],
+      "comparison": "DIFFERENT_BYTES",
+      "historical_consumer": "Historical edition build from this frozen module",
+      "current_scope": "Current source tree uses its own module at this path; historical binary reproduction and feature equivalence unverified.",
+      "private_custody": "Original preserved locally; exact historical-body private archive review pending. Prior 12-file approval covers other bodies."
+    },
+    {
+      "edition": "0272",
+      "path": "crates/ptds-desktop/src/commands/eight_sleep.rs",
+      "bytes": 23058,
+      "historical_sha256": "19bd10b624f560c7f93f004eac7b3f096684a67d435e9b646f2a72a5498326fa",
+      "source_relative": "personal-node-release-0272-r01/candidate01/source/crates/ptds-desktop/src/commands/eight_sleep.rs",
+      "current_commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+      "current_blob": "9ce1a8b6764e28757b58ca7385c3fd76c4ecd21a",
+      "current_sha256": "1b86e2d8c9981c27cc3ffb01c252793f2b45165ff55ded858eb283c84c79e967",
+      "current_consumer_evidence": [
+        "crates/ptds-desktop/src/commands.rs"
+      ],
+      "comparison": "DIFFERENT_BYTES",
+      "historical_consumer": "Historical edition build from this frozen module",
+      "current_scope": "Current source tree uses its own module at this path; historical binary reproduction and feature equivalence unverified.",
+      "private_custody": "Original preserved locally; exact historical-body private archive review pending. Prior 12-file approval covers other bodies."
+    },
+    {
+      "edition": "0272",
+      "path": "crates/ptds-desktop/src/commands/eight_sleep/personal_account.rs",
+      "bytes": 45907,
+      "historical_sha256": "a11b6b3ec09eb1b43eebc8a8ff3ddf598fc1eb1238f0c3f4ff2520e53fb7e734",
+      "source_relative": "personal-node-release-0272-r01/candidate01/source/crates/ptds-desktop/src/commands/eight_sleep/personal_account.rs",
+      "current_commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+      "current_blob": "e7d0f24423da85268eb24c1a8038a9534e27d29a",
+      "current_sha256": "377dee1a00502200dafbc917f546cd5734f22b8522be6d3b2f61dbb604ae5073",
+      "current_consumer_evidence": [
+        "crates/ptds-desktop/src/commands/eight_sleep.rs"
+      ],
+      "comparison": "DIFFERENT_BYTES",
+      "historical_consumer": "Historical edition build from this frozen module",
+      "current_scope": "Current source tree uses its own module at this path; historical binary reproduction and feature equivalence unverified.",
+      "private_custody": "Original preserved locally; exact historical-body private archive review pending. Prior 12-file approval covers other bodies."
+    },
+    {
+      "edition": "0272",
+      "path": "crates/ptds-desktop/src/commands/medical_adoption.rs",
+      "bytes": 4875,
+      "historical_sha256": "f2a887cab099e1c48ce8dd180ea970646121703c85feb5cdf75e14eb9d483133",
+      "source_relative": "personal-node-release-0272-r01/candidate01/source/crates/ptds-desktop/src/commands/medical_adoption.rs",
+      "current_commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+      "current_blob": "c10d5f465b6afaab9a88607c5b35e74af560e6d7",
+      "current_sha256": "9a4c3f2664b38c76ff3f69971bb97e117b0b2df70512b0e8d871bdcf2ada8c7d",
+      "current_consumer_evidence": [
+        "crates/ptds-desktop/src/commands.rs"
+      ],
+      "comparison": "DIFFERENT_BYTES",
+      "historical_consumer": "Historical edition build from this frozen module",
+      "current_scope": "Current source tree uses its own module at this path; historical binary reproduction and feature equivalence unverified.",
+      "private_custody": "Original preserved locally; exact historical-body private archive review pending. Prior 12-file approval covers other bodies."
+    },
+    {
+      "edition": "0272",
+      "path": "crates/ptds-desktop/src/commands/medical_preview.rs",
+      "bytes": 15080,
+      "historical_sha256": "0a0d31f5403f7dd0fa85d75fa755ceb44fb0300d0ffed26f15889e51a5dadc8b",
+      "source_relative": "personal-node-release-0272-r01/candidate01/source/crates/ptds-desktop/src/commands/medical_preview.rs",
+      "current_commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+      "current_blob": "fcd2f08c9b56a18141a492be10f7122842dd06c4",
+      "current_sha256": "f273dc20409c4a741b9ec4a2d4133aaadf356960eb5a7f3a00d6b4ea6217ed1f",
+      "current_consumer_evidence": [
+        "crates/ptds-desktop/src/commands.rs"
+      ],
+      "comparison": "DIFFERENT_BYTES",
+      "historical_consumer": "Historical edition build from this frozen module",
+      "current_scope": "Current source tree uses its own module at this path; historical binary reproduction and feature equivalence unverified.",
+      "private_custody": "Original preserved locally; exact historical-body private archive review pending. Prior 12-file approval covers other bodies."
+    },
+    {
+      "edition": "0272",
+      "path": "crates/ptds-medical-normalization/src/catalog.rs",
+      "bytes": 5514,
+      "historical_sha256": "5a7ff9ffcefaf92e19c46aa656a3df432d086415fa1f0ef071138dea98996ced",
+      "source_relative": "personal-node-release-0272-r01/candidate01/source/crates/ptds-medical-normalization/src/catalog.rs",
+      "current_commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+      "current_blob": "a7425190d0c380e91dbcf53606fee5153d395e16",
+      "current_sha256": "e5b85c7401a73e984870d839393cb27b8a448b686fae024ff262f429236797a6",
+      "current_consumer_evidence": [
+        "crates/ptds-medical-normalization/src/lib.rs"
+      ],
+      "comparison": "DIFFERENT_BYTES",
+      "historical_consumer": "Historical edition build from this frozen module",
+      "current_scope": "Current source tree uses its own module at this path; historical binary reproduction and feature equivalence unverified.",
+      "private_custody": "Original preserved locally; exact historical-body private archive review pending. Prior 12-file approval covers other bodies."
+    },
+    {
+      "edition": "0272",
+      "path": "crates/ptds-medical-normalization/tests/fixtures/reviewed-report.json",
+      "bytes": 3516,
+      "historical_sha256": "4387ccbdcdbd5c641801c38c7c492d115d9a0efc58baedbcea58823adabf8478",
+      "source_relative": "personal-node-release-0272-r01/candidate01/source/crates/ptds-medical-normalization/tests/fixtures/reviewed-report.json",
+      "current_commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+      "current_blob": "7cbc0f669bfd0549c7177303768c536ec31a09a6",
+      "current_sha256": "d5d055ea2f6c893b38d60f4bf65c01b5c2b42c5695a981e375e6e4a4536237c1",
+      "current_consumer_evidence": [
+        "crates/ptds-medical-normalization/tests/common/mod.rs"
+      ],
+      "comparison": "DIFFERENT_BYTES",
+      "historical_consumer": "Cargo historical integration test or its fixture",
+      "current_scope": "Current source tree uses its own module at this path; historical binary reproduction and feature equivalence unverified.",
+      "private_custody": "Fixture provenance and data boundary require exact review"
+    },
+    {
+      "edition": "0272",
+      "path": "crates/ptds-medical-normalization/tests/limits_and_identity.rs",
+      "bytes": 10874,
+      "historical_sha256": "b406ace32a387b5e83a72fa0562952ee7ac9f9d5676116d095db60a56730e39d",
+      "source_relative": "personal-node-release-0272-r01/candidate01/source/crates/ptds-medical-normalization/tests/limits_and_identity.rs",
+      "current_commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+      "current_blob": "9a1448879fc5d9be6fc4371e201c9333828de34f",
+      "current_sha256": "6b368f8cb369d2e06547fc39081458dc95ae6adad25cf725341f915fbe58d276",
+      "current_consumer_evidence": [
+        "Cargo integration-test discovery: crates/ptds-medical-normalization/tests/limits_and_identity.rs"
+      ],
+      "comparison": "DIFFERENT_BYTES",
+      "historical_consumer": "Cargo historical integration test or its fixture",
+      "current_scope": "Current source tree uses its own module at this path; historical binary reproduction and feature equivalence unverified.",
+      "private_custody": "Original preserved locally; exact historical-body private archive review pending. Prior 12-file approval covers other bodies."
+    },
+    {
+      "edition": "0272",
+      "path": "crates/ptds-medical-normalization/tests/semantics.rs",
+      "bytes": 15815,
+      "historical_sha256": "3cc57ff27027e40e6d2164e7d2913eb0b942dcc552284bdc6ad88295902598cd",
+      "source_relative": "personal-node-release-0272-r01/candidate01/source/crates/ptds-medical-normalization/tests/semantics.rs",
+      "current_commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+      "current_blob": "24b02a765d41c703f04087ed353a676476351d2d",
+      "current_sha256": "c798a3317474f055b9dbd10614b1148058bfa03c58b6e82fd50b9019a5a52635",
+      "current_consumer_evidence": [
+        "Cargo integration-test discovery: crates/ptds-medical-normalization/tests/semantics.rs"
+      ],
+      "comparison": "DIFFERENT_BYTES",
+      "historical_consumer": "Cargo historical integration test or its fixture",
+      "current_scope": "Current source tree uses its own module at this path; historical binary reproduction and feature equivalence unverified.",
+      "private_custody": "Original preserved locally; exact historical-body private archive review pending. Prior 12-file approval covers other bodies."
+    },
+    {
+      "edition": "0272",
+      "path": "crates/ptds-sqlite/src/eight_sleep.rs",
+      "bytes": 31674,
+      "historical_sha256": "93d243d00948e87b3850b9a14007884f75eebfe85c8ab75f5934a82171dc08a8",
+      "source_relative": "personal-node-release-0272-r01/candidate01/source/crates/ptds-sqlite/src/eight_sleep.rs",
+      "current_commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+      "current_blob": "3ec85b958b29f6bfaaf24e4f649d77b6acca5e9a",
+      "current_sha256": "3e0c2e6f6273e7e78728ae2cd6f0848c4b28e6a3aad82d040e1a6ad43fd13ae8",
+      "current_consumer_evidence": [
+        "crates/ptds-sqlite/src/lib.rs",
+        "crates/ptds-sqlite/tests/connect_storage.rs"
+      ],
+      "comparison": "DIFFERENT_BYTES",
+      "historical_consumer": "Historical edition build from this frozen module",
+      "current_scope": "Current source tree uses its own module at this path; historical binary reproduction and feature equivalence unverified.",
+      "private_custody": "Original preserved locally; exact historical-body private archive review pending. Prior 12-file approval covers other bodies."
+    },
+    {
+      "edition": "0272",
+      "path": "desktop/src/medical_preview.ts",
+      "bytes": 9039,
+      "historical_sha256": "2cb3cad71960b86663fef0dbaed4ebc3e7ef117d701139069696d9b505e440e0",
+      "source_relative": "personal-node-release-0272-r01/candidate01/source/desktop/src/medical_preview.ts",
+      "current_commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+      "current_blob": "51cb0f6a73eeae263864df813bca0b8846fa34ba",
+      "current_sha256": "bb371efcfa056e2151d779fe174b7c37f1272d85fb67f0d7f09a4a461e17ac24",
+      "current_consumer_evidence": [
+        "desktop/src/report_view.ts"
+      ],
+      "comparison": "DIFFERENT_BYTES",
+      "historical_consumer": "Historical edition build from this frozen module",
+      "current_scope": "Current source tree uses its own module at this path; historical binary reproduction and feature equivalence unverified.",
+      "private_custody": "Original preserved locally; exact historical-body private archive review pending. Prior 12-file approval covers other bodies."
+    },
+    {
+      "edition": "C02",
+      "path": "crates/ptds-desktop/src/commands/medical_adoption.rs",
+      "bytes": 4875,
+      "historical_sha256": "f2a887cab099e1c48ce8dd180ea970646121703c85feb5cdf75e14eb9d483133",
+      "source_relative": "r04-product-cloud-20261201-r01/candidate02-condition-guard/source/crates/ptds-desktop/src/commands/medical_adoption.rs",
+      "current_commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+      "current_blob": "c10d5f465b6afaab9a88607c5b35e74af560e6d7",
+      "current_sha256": "9a4c3f2664b38c76ff3f69971bb97e117b0b2df70512b0e8d871bdcf2ada8c7d",
+      "current_consumer_evidence": [
+        "crates/ptds-desktop/src/commands.rs"
+      ],
+      "comparison": "DIFFERENT_BYTES",
+      "historical_consumer": "Historical edition build from this frozen module",
+      "current_scope": "Current source tree uses its own module at this path; historical binary reproduction and feature equivalence unverified.",
+      "private_custody": "Original preserved locally; exact historical-body private archive review pending. Prior 12-file approval covers other bodies."
+    },
+    {
+      "edition": "C02",
+      "path": "crates/ptds-desktop/src/commands/medical_preview.rs",
+      "bytes": 16193,
+      "historical_sha256": "e90a66d5d9b3c628d3fe7542bf42db4c4f1aaf9e98686d90997ae9eaed5a77e7",
+      "source_relative": "r04-product-cloud-20261201-r01/candidate02-condition-guard/source/crates/ptds-desktop/src/commands/medical_preview.rs",
+      "current_commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+      "current_blob": "fcd2f08c9b56a18141a492be10f7122842dd06c4",
+      "current_sha256": "f273dc20409c4a741b9ec4a2d4133aaadf356960eb5a7f3a00d6b4ea6217ed1f",
+      "current_consumer_evidence": [
+        "crates/ptds-desktop/src/commands.rs"
+      ],
+      "comparison": "DIFFERENT_BYTES",
+      "historical_consumer": "Historical edition build from this frozen module",
+      "current_scope": "Current source tree uses its own module at this path; historical binary reproduction and feature equivalence unverified.",
+      "private_custody": "Original preserved locally; exact historical-body private archive review pending. Prior 12-file approval covers other bodies."
+    },
+    {
+      "edition": "C02",
+      "path": "desktop/src/medical_preview.ts",
+      "bytes": 9039,
+      "historical_sha256": "2cb3cad71960b86663fef0dbaed4ebc3e7ef117d701139069696d9b505e440e0",
+      "source_relative": "r04-product-cloud-20261201-r01/candidate02-condition-guard/source/desktop/src/medical_preview.ts",
+      "current_commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+      "current_blob": "51cb0f6a73eeae263864df813bca0b8846fa34ba",
+      "current_sha256": "bb371efcfa056e2151d779fe174b7c37f1272d85fb67f0d7f09a4a461e17ac24",
+      "current_consumer_evidence": [
+        "desktop/src/report_view.ts"
+      ],
+      "comparison": "DIFFERENT_BYTES",
+      "historical_consumer": "Historical edition build from this frozen module",
+      "current_scope": "Current source tree uses its own module at this path; historical binary reproduction and feature equivalence unverified.",
+      "private_custody": "Original preserved locally; exact historical-body private archive review pending. Prior 12-file approval covers other bodies."
+    },
+    {
+      "edition": "0263.3",
+      "path": "crates/ptds-desktop/src/commands/reports.rs",
+      "bytes": 11416,
+      "historical_sha256": "0be2499547cfcf971ab2614159c6e5d3e80b9a1edd81a4ad0ea4827efc9abd78",
+      "source_relative": "report-ocr-0263-r03/runtime/source10/crates/ptds-desktop/src/commands/reports.rs",
+      "current_commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+      "current_blob": "14727bc7e6a04f774bad23302288f85351cc1756",
+      "current_sha256": "ce041b6fdb4f902d2e5563263cbb63e9f5177f83e51de3c65463247ef7fe7fe8",
+      "current_consumer_evidence": [
+        "crates/ptds-desktop/src/commands.rs"
+      ],
+      "comparison": "DIFFERENT_BYTES",
+      "historical_consumer": "Historical edition build from this frozen module",
+      "current_scope": "Current source tree uses its own module at this path; historical binary reproduction and feature equivalence unverified.",
+      "private_custody": "Original preserved locally; exact historical-body private archive review pending. Prior 12-file approval covers other bodies."
+    },
+    {
+      "edition": "0264",
+      "path": "crates/ptds-sqlite/src/recovery.rs",
+      "bytes": 50551,
+      "historical_sha256": "64a7f92fa4badbe62d09c32ef07877ea6de7400807d414c879868fd2201c4af6",
+      "source_relative": "report-ocr-0264-r01/runtime/source-review04/crates/ptds-sqlite/src/recovery.rs",
+      "current_commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+      "current_blob": "f61451a1b09c148b2d0a0c86527e55c65e0abee9",
+      "current_sha256": "0aeaf323907633fbc12b5869d63f0e8475201739043d9a22138d2068fb4bfe09",
+      "current_consumer_evidence": [
+        "crates/ptds-sqlite/src/lib.rs",
+        "crates/ptds-sqlite/tests/connect_storage.rs",
+        "crates/ptds-sqlite/tests/r02_oura_real_storage.rs"
+      ],
+      "comparison": "DIFFERENT_BYTES",
+      "historical_consumer": "Historical edition build from this frozen module",
+      "current_scope": "Current source tree uses its own module at this path; historical binary reproduction and feature equivalence unverified.",
+      "private_custody": "Original preserved locally; exact historical-body private archive review pending. Prior 12-file approval covers other bodies."
+    }
+  ],
+  "C03_manifest": {
+    "path": "cloud-authority/2026-12-05/local-closure/C03-SOURCE_MEMBERS.json",
+    "sha256": "9dfca14524b9aa547f49f798633f43ada29623ef15d3fe978e5318280f1fcdc9",
+    "members": 418,
+    "bytes": 70691,
+    "consumer": "CW01 and Auditor for exact historical C03 membership; not a current runtime input."
+  },
+  "rollback30016": {
+    "status": "HOLD_EXACT_ZIP_TRANSFER",
+    "consumer": "APP160 selected local fallback; Operations holds TSF exact ZIP.",
+    "sha256": "f1a1a08a1345c629916a322539b8dcd1180703a14ddd1f20cdab37c3efcf1609",
+    "open": "Local Rust: establish redistribution and notices for exact bundle, trace 4 CSV and 1 PDF fixture, 10 key-material and 2 access-key pattern matches and 3 account-path members. Auditor: exact disposition. Pattern matches alone do not establish live secrets.",
+    "uploaded_bytes": 0
+  }
+}
