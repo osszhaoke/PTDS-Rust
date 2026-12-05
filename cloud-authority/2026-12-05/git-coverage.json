@@ -1,0 +1,288 @@
+{
+  "time": "2026-12-05T12:07:10.440731+07:00",
+  "scope": "All advertised branches, tags, releases and listed PR heads in the named private repo. A separate root is preserved as a distinct history. Local-only assets require a named source from their custodian.",
+  "comparison_basis": "e2ed27c7e272e77e5e8c3fc4bed2609ba0c0eb68",
+  "branches": [
+    {
+      "branch": "candidate/0.3.0-preview.1",
+      "head": "e2ed27c7e272e77e5e8c3fc4bed2609ba0c0eb68",
+      "common_base": "e2ed27c7e272e77e5e8c3fc4bed2609ba0c0eb68",
+      "only_candidate_commits": 0,
+      "only_side_commits": 0,
+      "paths_after_common_base_or_orphan_tree": 0,
+      "top_components": []
+    },
+    {
+      "branch": "codex/cw01-07h-health7-basis",
+      "head": "53c112b82d57a0fc99771dcbd57a6a4debc55a5c",
+      "common_base": "aab4e4d75cc4ed5fdf6c3332772120f204aab2e2",
+      "only_candidate_commits": 11,
+      "only_side_commits": 1,
+      "paths_after_common_base_or_orphan_tree": 2,
+      "top_components": [
+        "crates"
+      ]
+    },
+    {
+      "branch": "codex/cw01-08h-internal-source-export",
+      "head": "782ba1d6010cb70e22b5f5d483458867f42da2ef",
+      "common_base": null,
+      "only_candidate_commits": 52,
+      "only_side_commits": 1,
+      "paths_after_common_base_or_orphan_tree": 3,
+      "top_components": [
+        "CW01_08H_EXPORT_MANIFEST.json",
+        "CW01_08H_INTERNAL_EXPORT_INDEX.json",
+        "PTDS-08H-e23a2d174671-source.tar.gz"
+      ]
+    },
+    {
+      "branch": "codex/cw01-08h-review-index",
+      "head": "2033890091afdb3da34169bf01e94918956952a8",
+      "common_base": null,
+      "only_candidate_commits": 52,
+      "only_side_commits": 1,
+      "paths_after_common_base_or_orphan_tree": 1,
+      "top_components": [
+        "CW01_08H_PRIVATE_REVIEW_INDEX.json"
+      ]
+    },
+    {
+      "branch": "codex/cw01-08h-source-prep",
+      "head": "e23a2d174671fd1dcb64555b3ecfdcb338f564f3",
+      "common_base": "aab4e4d75cc4ed5fdf6c3332772120f204aab2e2",
+      "only_candidate_commits": 11,
+      "only_side_commits": 2,
+      "paths_after_common_base_or_orphan_tree": 6,
+      "top_components": [
+        "crates",
+        "docs"
+      ]
+    },
+    {
+      "branch": "codex/cw01-convergence-r02-ocr-evidence",
+      "head": "b76f42909f827bdb1026bec331890e9796bb177d",
+      "common_base": null,
+      "only_candidate_commits": 52,
+      "only_side_commits": 11,
+      "paths_after_common_base_or_orphan_tree": 67,
+      "top_components": [
+        "CW01_OCR_30017_HANDOFF.md",
+        "CW01_OCR_30017_WORKER_PROBE.json",
+        "CW01_PR7_VERIFY.py",
+        "CW01_PR7_VISION_LINKAGE.json",
+        "CW01_R02_OCR_INTEGRATION.json",
+        "CW01_R02_OCR_LINUX.png",
+        "CW01_R02_OCR_REPLAY.zip",
+        "CW01_R02_OCR_UI_EVIDENCE.json",
+        "cloud-authority",
+        "engineering",
+        "source-export"
+      ]
+    },
+    {
+      "branch": "codex/cw01-r02-experimental-ocr",
+      "head": "3d50099032f35622196a3f0100fd79d226e984d0",
+      "common_base": "3d50099032f35622196a3f0100fd79d226e984d0",
+      "only_candidate_commits": 10,
+      "only_side_commits": 0,
+      "paths_after_common_base_or_orphan_tree": 0,
+      "top_components": []
+    },
+    {
+      "branch": "codex/cw01-r02-linux-desktop-cfg",
+      "head": "ff689e11cea431b3414a3738c6b98454e4cfc03a",
+      "common_base": "ff689e11cea431b3414a3738c6b98454e4cfc03a",
+      "only_candidate_commits": 3,
+      "only_side_commits": 0,
+      "paths_after_common_base_or_orphan_tree": 0,
+      "top_components": []
+    },
+    {
+      "branch": "codex/cw01-r04-cloud-authority-20261205",
+      "head": "37db5ecc2b3ff83de55859204bcbe7fdb9ffc3f8",
+      "common_base": "e2ed27c7e272e77e5e8c3fc4bed2609ba0c0eb68",
+      "only_candidate_commits": 0,
+      "only_side_commits": 1,
+      "paths_after_common_base_or_orphan_tree": 6,
+      "top_components": [
+        "AGENTS.md",
+        "README.md",
+        "docs"
+      ]
+    },
+    {
+      "branch": "codex/cw01-r04-default-navigation-20261205",
+      "head": "1d2f1e097a697a8d11f86568df753b84b2d77d81",
+      "common_base": "c6b0daab3d538f6722a761429e2d164445282aaf",
+      "only_candidate_commits": 51,
+      "only_side_commits": 1,
+      "paths_after_common_base_or_orphan_tree": 1,
+      "top_components": [
+        "README.md"
+      ]
+    },
+    {
+      "branch": "codex/local-30017-managed-seed-r01",
+      "head": "c49e155448162112ff195d528ae91814e3b5687b",
+      "common_base": "c49e155448162112ff195d528ae91814e3b5687b",
+      "only_candidate_commits": 1,
+      "only_side_commits": 0,
+      "paths_after_common_base_or_orphan_tree": 0,
+      "top_components": []
+    },
+    {
+      "branch": "codex/preview-030-bundled-csv",
+      "head": "bccb0dbf60a4e6a8579cf4e199d282c6b5a264d5",
+      "common_base": "bccb0dbf60a4e6a8579cf4e199d282c6b5a264d5",
+      "only_candidate_commits": 21,
+      "only_side_commits": 0,
+      "paths_after_common_base_or_orphan_tree": 0,
+      "top_components": []
+    },
+    {
+      "branch": "codex/preview-030-mac-r01",
+      "head": "6d20cbbc4675251fa70a070558e437cf3d1b04c5",
+      "common_base": "6d20cbbc4675251fa70a070558e437cf3d1b04c5",
+      "only_candidate_commits": 8,
+      "only_side_commits": 0,
+      "paths_after_common_base_or_orphan_tree": 0,
+      "top_components": []
+    },
+    {
+      "branch": "codex/preview-030-package-active-resources",
+      "head": "2b075a9f3fd285f0734619cee8e1bc9dde556f67",
+      "common_base": "2b075a9f3fd285f0734619cee8e1bc9dde556f67",
+      "only_candidate_commits": 12,
+      "only_side_commits": 0,
+      "paths_after_common_base_or_orphan_tree": 0,
+      "top_components": []
+    },
+    {
+      "branch": "codex/preview-030-report-import-hold",
+      "head": "bafa6145bba5d68a5e02b85c564e0cdf1c44ba97",
+      "common_base": "bafa6145bba5d68a5e02b85c564e0cdf1c44ba97",
+      "only_candidate_commits": 17,
+      "only_side_commits": 0,
+      "paths_after_common_base_or_orphan_tree": 0,
+      "top_components": []
+    },
+    {
+      "branch": "migration/b2plus-20261203",
+      "head": "c6b0daab3d538f6722a761429e2d164445282aaf",
+      "common_base": "c6b0daab3d538f6722a761429e2d164445282aaf",
+      "only_candidate_commits": 51,
+      "only_side_commits": 0,
+      "paths_after_common_base_or_orphan_tree": 0,
+      "top_components": []
+    },
+    {
+      "branch": "validation/cw01-d20-20261203-c6b0daab",
+      "head": "dc02b47f13bcfdc65a15ad6425b31c25c13c894a",
+      "common_base": "c6b0daab3d538f6722a761429e2d164445282aaf",
+      "only_candidate_commits": 51,
+      "only_side_commits": 2,
+      "paths_after_common_base_or_orphan_tree": 1,
+      "top_components": [
+        "verification"
+      ]
+    }
+  ],
+  "tags": [],
+  "private_release_assets": [
+    {
+      "release": 468379126,
+      "draft": true,
+      "assets": [
+        {
+          "id": 829136165,
+          "name": "PTDS-0.3.0-preview.1-macOS-arm64.zip",
+          "size": 43168878,
+          "digest": "sha256:2c280746e88e6ccbebbd313157814bb275a7debd1ed9f7b0fd185e76bcf0ccfc"
+        }
+      ]
+    }
+  ],
+  "pulls": [
+    {
+      "number": 11,
+      "head": "1d2f1e097a697a8d11f86568df753b84b2d77d81",
+      "state": "open",
+      "merged_at": null,
+      "local_object_verified": true
+    },
+    {
+      "number": 10,
+      "head": "37db5ecc2b3ff83de55859204bcbe7fdb9ffc3f8",
+      "state": "open",
+      "merged_at": null,
+      "local_object_verified": true
+    },
+    {
+      "number": 9,
+      "head": "c49e155448162112ff195d528ae91814e3b5687b",
+      "state": "closed",
+      "merged_at": "2026-12-05T04:52:04Z",
+      "local_object_verified": true
+    },
+    {
+      "number": 8,
+      "head": "ff689e11cea431b3414a3738c6b98454e4cfc03a",
+      "state": "closed",
+      "merged_at": "2026-12-04T07:45:47Z",
+      "local_object_verified": true
+    },
+    {
+      "number": 7,
+      "head": "6d20cbbc4675251fa70a070558e437cf3d1b04c5",
+      "state": "closed",
+      "merged_at": "2026-12-04T02:54:27Z",
+      "local_object_verified": true
+    },
+    {
+      "number": 6,
+      "head": "06e0807049f42c02659266eb74af4f75b0f1aa8b",
+      "state": "closed",
+      "merged_at": "2026-12-04T02:38:51Z",
+      "local_object_verified": true
+    },
+    {
+      "number": 5,
+      "head": "3d50099032f35622196a3f0100fd79d226e984d0",
+      "state": "closed",
+      "merged_at": "2026-12-04T02:36:30Z",
+      "local_object_verified": true
+    },
+    {
+      "number": 4,
+      "head": "2b075a9f3fd285f0734619cee8e1bc9dde556f67",
+      "state": "closed",
+      "merged_at": "2026-12-03T21:15:09Z",
+      "local_object_verified": true
+    },
+    {
+      "number": 3,
+      "head": "bafa6145bba5d68a5e02b85c564e0cdf1c44ba97",
+      "state": "closed",
+      "merged_at": "2026-12-03T20:35:17Z",
+      "local_object_verified": true
+    },
+    {
+      "number": 2,
+      "head": "bccb0dbf60a4e6a8579cf4e199d282c6b5a264d5",
+      "state": "closed",
+      "merged_at": "2026-12-03T20:34:56Z",
+      "local_object_verified": true
+    },
+    {
+      "number": 1,
+      "head": "aa6d7d2ba8b5089198423584669bafc96e09ae37",
+      "state": "closed",
+      "merged_at": "2026-12-03T18:58:51Z",
+      "local_object_verified": true
+    }
+  ],
+  "shallow": false,
+  "reachable_commits": 71,
+  "fsck_exit": 0
+}

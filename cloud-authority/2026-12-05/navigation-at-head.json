@@ -1,0 +1,299 @@
+{
+  "head": "37db5ecc2b3ff83de55859204bcbe7fdb9ffc3f8",
+  "working_index_tree": "0a3be314b05a5fc7d2bef9933734cd9d73996303",
+  "original_agents_links": 21,
+  "original_missing": [
+    ".ai-context/ACTIVE_TASK.json",
+    ".ai-context/DECISIONS.md",
+    ".ai-context/PROJECT_STATE.md",
+    "docs/handoff/WRITER_GOVERNANCE_PROMPT.md",
+    "delivery/r02-m1-oura-end-to-end-20261115-r01/RELEASE3_CONTINUATION_20261115.md",
+    ".ai-context/AGENT_REGISTRY.md",
+    ".ai-context/TASK_HANDOFF.md",
+    "CORE_CONTRACT.md",
+    ".ai-context/OPEN_QUESTIONS.md",
+    "tests/test-plan.json",
+    ".agents/skills/ptds-connect-source/SKILL.md"
+  ],
+  "current_agents_links": 21,
+  "markdown_files": [
+    "ACCEPTANCE_MATRIX.md",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "CONSTITUTION.md",
+    "README.md",
+    "THIRD_PARTY_NOTICES.md",
+    "docs/governance/ENGINEERING.md",
+    "docs/governance/LEGACY_INHERITANCE.md",
+    "docs/governance/OWNER_CLOUD_AUTHORITY_22H_ADDENDUM_20261205.md",
+    "docs/governance/QUALITY_TOOLS.md",
+    "docs/governance/REPORTING.md",
+    "docs/governance/TASK_PROFILE.md",
+    "docs/handoff/CW01-STOCK-ARCHITECTURE.md",
+    "docs/handoff/cloud-recovery.md",
+    "docs/handoff/mac-seed-30017.md",
+    "docs/operations/CONNECT_PRODUCTION.md",
+    "docs/preview-quickstart.md",
+    "reference/local/.agents/skills/ptds-connect-source/SKILL.md",
+    "reference/local/.agents/skills/ptds-connect-source/assets/new-source-card.md",
+    "reference/local/.agents/skills/ptds-connect-source/references/adapter-evidence.md",
+    "reference/local/.agents/skills/ptds-connect-source/references/connector-contract.md",
+    "reference/local/.agents/skills/ptds-connect-source/references/device-entry.md",
+    "reference/local/.agents/skills/ptds-connect-source/references/garmin-configuration.md",
+    "reference/local/.agents/skills/ptds-connect-source/references/provider-examples.md",
+    "reference/local/.agents/skills/ptds-connect-source/references/real-api.md",
+    "reference/local/.agents/skills/ptds-connect-source/references/replay.md",
+    "reference/local/.agents/skills/ptds-connect-source/references/source-capability.md",
+    "reference/local/.agents/skills/ptds-connect-source/references/source-states.md",
+    "reference/local/CONSTITUTION.md",
+    "reference/local/CORE_CONTRACT.md",
+    "reference/local/docs/governance/ENGINEERING.md",
+    "reference/local/docs/governance/REPORTING.md",
+    "reference/local/docs/governance/TASK_PROFILE.md",
+    "reference/local/docs/handoff/WRITER_GOVERNANCE_PROMPT.md"
+  ],
+  "relative_links_checked": 121,
+  "private_blob_targets": [
+    "a313bce3265dc07c8edc4e274972480dfc22d540:engineering/ocr/c1df2baf9dbb/desktop-unit-tests.log",
+    "a313bce3265dc07c8edc4e274972480dfc22d540:engineering/ocr/c1df2baf9dbb/index.json",
+    "a313bce3265dc07c8edc4e274972480dfc22d540:source-export/c1df2baf9dbb/index.json",
+    "b76f42909f827bdb1026bec331890e9796bb177d:cloud-authority/2026-12-05/commands.json",
+    "b76f42909f827bdb1026bec331890e9796bb177d:cloud-authority/2026-12-05/core-registry.json",
+    "b76f42909f827bdb1026bec331890e9796bb177d:cloud-authority/2026-12-05/index.json",
+    "b76f42909f827bdb1026bec331890e9796bb177d:cloud-authority/2026-12-05/isolated-restore.log",
+    "b76f42909f827bdb1026bec331890e9796bb177d:cloud-authority/2026-12-05/public-tools.json"
+  ],
+  "external_urls": [
+    "https://api.github.com/repos/osszhaoke/PTDS-Rust/releases/assets/829136165",
+    "https://auth-api.8slp.net/.well-known/oauth-authorization-server",
+    "https://cloud.ouraring.com/v2/docs",
+    "https://connect.garmin.cn/app/settings/personalApiToken",
+    "https://developer.garmin.com/gc-developer-program/enterprise/health-api/",
+    "https://developer.garmin.com/gc-developer-program/overview/",
+    "https://developer.garmin.com/gc-developer-program/personal/swagger-docs/",
+    "https://developer.whoop.com/api/",
+    "https://developer.whoop.com/docs/developing/oauth/",
+    "https://developer.whoop.com/docs/developing/user-data/cycle/",
+    "https://developer.whoop.com/docs/developing/user-data/sleep/",
+    "https://github.com/garmin/connect-personal-api-python/blob/958ef5883ba3b74f1b27a5c00dafc4e96351e723/src/garmin_personal_api/auth.py",
+    "https://github.com/osszhaoke/PTDS-Rust/blob/a313bce3265dc07c8edc4e274972480dfc22d540/engineering/ocr/c1df2baf9dbb/desktop-unit-tests.log",
+    "https://github.com/osszhaoke/PTDS-Rust/blob/a313bce3265dc07c8edc4e274972480dfc22d540/engineering/ocr/c1df2baf9dbb/index.json",
+    "https://github.com/osszhaoke/PTDS-Rust/blob/a313bce3265dc07c8edc4e274972480dfc22d540/source-export/c1df2baf9dbb/index.json",
+    "https://github.com/osszhaoke/PTDS-Rust/blob/b76f42909f827bdb1026bec331890e9796bb177d/cloud-authority/2026-12-05/commands.json",
+    "https://github.com/osszhaoke/PTDS-Rust/blob/b76f42909f827bdb1026bec331890e9796bb177d/cloud-authority/2026-12-05/core-registry.json",
+    "https://github.com/osszhaoke/PTDS-Rust/blob/b76f42909f827bdb1026bec331890e9796bb177d/cloud-authority/2026-12-05/index.json",
+    "https://github.com/osszhaoke/PTDS-Rust/blob/b76f42909f827bdb1026bec331890e9796bb177d/cloud-authority/2026-12-05/isolated-restore.log",
+    "https://github.com/osszhaoke/PTDS-Rust/blob/b76f42909f827bdb1026bec331890e9796bb177d/cloud-authority/2026-12-05/public-tools.json",
+    "https://github.com/osszhaoke/PTDS-Rust/pull/9",
+    "https://github.com/osszhaoke/PTDS-Rust/tree/candidate/0.3.0-preview.1",
+    "https://public-api.8slp.net/.well-known/oauth-protected-resource/mcp",
+    "https://public-api.8slp.net/connectors",
+    "https://static.rust-lang.org/dist/channel-rust-1.99.1.toml",
+    "https://support.garmin.com/zh-CN/?faq=96tQDOurKa5XYlXZVr0ZL6",
+    "https://www.garmin.cn/zh-CN/account/",
+    "https://www.garmin.cn/zh-CN/forms/GarminConnectDeveloperAccess-China/",
+    "https://www.garmin.com/en-US/forms/StarterGarminConnectDeveloperAccess/"
+  ],
+  "archive_mirrors": [
+    "reference/local/CORE_CONTRACT.md",
+    "reference/local/docs/handoff/WRITER_GOVERNANCE_PROMPT.md"
+  ],
+  "historical_targets": [
+    [
+      "reference/local/docs/handoff/WRITER_GOVERNANCE_PROMPT.md",
+      "../../delivery/r02-m1-oura-end-to-end-20261115-r01/writer-standing-instruction-20261120-r01/OWNER_DIRECTIVE.md",
+      "Local / 000-PTDS-Rust.04 / delivery/r02-m1-oura-end-to-end-20261115-r01/writer-standing-instruction-20261120-r01/OWNER_DIRECTIVE.md"
+    ],
+    [
+      "reference/local/docs/handoff/WRITER_GOVERNANCE_PROMPT.md",
+      "../../.ai-context/TASK_HANDOFF.md",
+      "Local / 000-PTDS-Rust.04 / .ai-context/TASK_HANDOFF.md"
+    ],
+    [
+      "reference/local/docs/handoff/WRITER_GOVERNANCE_PROMPT.md",
+      "/Users/osszhaoke/Downloads/PTDS-Rust-Auditor/RESUME.md",
+      "Original Auditor / RESUME.md"
+    ],
+    [
+      "reference/local/docs/handoff/WRITER_GOVERNANCE_PROMPT.md",
+      "/Users/osszhaoke/Downloads/PTDS-Rust-Auditor/20261120-takeover-r01/AUDITOR_CONSTITUTION.md",
+      "Original Auditor / 20261120-takeover-r01/AUDITOR_CONSTITUTION.md"
+    ],
+    [
+      "reference/local/docs/handoff/WRITER_GOVERNANCE_PROMPT.md",
+      "/Users/osszhaoke/Downloads/PTDS-Rust-Auditor/20261120-takeover-r01/TAKEOVER_RECEIPT.json",
+      "Original Auditor / 20261120-takeover-r01/TAKEOVER_RECEIPT.json"
+    ],
+    [
+      "reference/local/docs/handoff/WRITER_GOVERNANCE_PROMPT.md",
+      "/Users/osszhaoke/Downloads/PTDS-Rust-Auditor/20261120-takeover-r01/AUDIT_REPORT.md",
+      "Original Auditor / 20261120-takeover-r01/AUDIT_REPORT.md"
+    ],
+    [
+      "reference/local/docs/handoff/WRITER_GOVERNANCE_PROMPT.md",
+      "../../delivery/r02-m1-oura-end-to-end-20261115-r01/auditor-takeover-0217-reception-20261120-r01/CHECKPOINT.json",
+      "Local / 000-PTDS-Rust.04 / delivery/r02-m1-oura-end-to-end-20261115-r01/auditor-takeover-0217-reception-20261120-r01/CHECKPOINT.json"
+    ],
+    [
+      "reference/local/docs/handoff/WRITER_GOVERNANCE_PROMPT.md",
+      "../../delivery/r02-m1-oura-end-to-end-20261115-r01/report-ocr-0263-r03/SCOPE.json",
+      "Local / 000-PTDS-Rust.04 / delivery/r02-m1-oura-end-to-end-20261115-r01/report-ocr-0263-r03/SCOPE.json"
+    ],
+    [
+      "reference/local/CORE_CONTRACT.md",
+      "docs/decisions/R01_IMPLEMENTATION_PROPOSAL.md",
+      "Local / 000-PTDS-Rust.04 / docs/decisions/R01_IMPLEMENTATION_PROPOSAL.md"
+    ],
+    [
+      "reference/local/CORE_CONTRACT.md",
+      "ACCEPTANCE_MATRIX.md",
+      "Local / 000-PTDS-Rust.04 / ACCEPTANCE_MATRIX.md"
+    ],
+    [
+      "reference/local/CORE_CONTRACT.md",
+      "tests/acceptance-cases.json",
+      "Local / 000-PTDS-Rust.04 / tests/acceptance-cases.json"
+    ],
+    [
+      "reference/local/CORE_CONTRACT.md",
+      ".ai-context/OPEN_QUESTIONS.md",
+      "Local / 000-PTDS-Rust.04 / .ai-context/OPEN_QUESTIONS.md"
+    ],
+    [
+      "reference/local/CORE_CONTRACT.md",
+      "docs/contracts/R02_OURA_CONTRACT.md",
+      "Local / 000-PTDS-Rust.04 / docs/contracts/R02_OURA_CONTRACT.md"
+    ],
+    [
+      "reference/local/.agents/skills/ptds-connect-source/references/provider-examples.md",
+      "../../../../delivery/r02-m1-oura-end-to-end-20261115-r01/owner-oura-20261117-r01/acceptance-024-20261117-r01/OWNER_START.md",
+      "Local / 000-PTDS-Rust.04 / delivery/r02-m1-oura-end-to-end-20261115-r01/owner-oura-20261117-r01/acceptance-024-20261117-r01/OWNER_START.md"
+    ],
+    [
+      "reference/local/.agents/skills/ptds-connect-source/references/provider-examples.md",
+      "../../../../delivery/r02-m1-oura-end-to-end-20261115-r01/writer-standing-instruction-20261120-r01/CHECKPOINT.json",
+      "Local / 000-PTDS-Rust.04 / delivery/r02-m1-oura-end-to-end-20261115-r01/writer-standing-instruction-20261120-r01/CHECKPOINT.json"
+    ],
+    [
+      "reference/local/.agents/skills/ptds-connect-source/references/provider-examples.md",
+      "../../../../delivery/r02-m1-oura-end-to-end-20261115-r01/writer-standing-instruction-20261120-r01/EVIDENCE_INDEX.json",
+      "Local / 000-PTDS-Rust.04 / delivery/r02-m1-oura-end-to-end-20261115-r01/writer-standing-instruction-20261120-r01/EVIDENCE_INDEX.json"
+    ],
+    [
+      "reference/local/.agents/skills/ptds-connect-source/references/provider-examples.md",
+      "../../../../delivery/r02-m1-oura-end-to-end-20261115-r01/four-brand-rehearsal-resume-20261122-r01/independent-review/REVIEW_RECEIPT.json",
+      "Local / 000-PTDS-Rust.04 / delivery/r02-m1-oura-end-to-end-20261115-r01/four-brand-rehearsal-resume-20261122-r01/independent-review/REVIEW_RECEIPT.json"
+    ],
+    [
+      "reference/local/.agents/skills/ptds-connect-source/references/provider-examples.md",
+      "../../../../delivery/r02-m1-oura-end-to-end-20261115-r01/whoop-secure-input-0257-r01/independent-review/REVIEW_RECEIPT.json",
+      "Local / 000-PTDS-Rust.04 / delivery/r02-m1-oura-end-to-end-20261115-r01/whoop-secure-input-0257-r01/independent-review/REVIEW_RECEIPT.json"
+    ],
+    [
+      "reference/local/.agents/skills/ptds-connect-source/references/provider-examples.md",
+      "../../../../delivery/r02-m1-oura-end-to-end-20261115-r01/whoop-secure-input-0257-r01/independent-review/signed-r01/REVIEW_RECEIPT.json",
+      "Local / 000-PTDS-Rust.04 / delivery/r02-m1-oura-end-to-end-20261115-r01/whoop-secure-input-0257-r01/independent-review/signed-r01/REVIEW_RECEIPT.json"
+    ],
+    [
+      "reference/local/.agents/skills/ptds-connect-source/references/provider-examples.md",
+      "../../../../delivery/r02-m1-oura-end-to-end-20261115-r01/garmin-summary-correction-20261123-r01/independent-review/REVIEW_RECEIPT.json",
+      "Local / 000-PTDS-Rust.04 / delivery/r02-m1-oura-end-to-end-20261115-r01/garmin-summary-correction-20261123-r01/independent-review/REVIEW_RECEIPT.json"
+    ],
+    [
+      "reference/local/.agents/skills/ptds-connect-source/references/provider-examples.md",
+      "../../../../delivery/r02-m1-oura-end-to-end-20261115-r01/garmin-cn-personal-0265-r01/inputs/GARMIN_PERSONAL_API.json",
+      "Local / 000-PTDS-Rust.04 / delivery/r02-m1-oura-end-to-end-20261115-r01/garmin-cn-personal-0265-r01/inputs/GARMIN_PERSONAL_API.json"
+    ],
+    [
+      "reference/local/.agents/skills/ptds-connect-source/references/real-api.md",
+      "../../../../delivery/r02-m1-oura-end-to-end-20261115-r01/whoop-configuration-page-0256-r01/independent-review/REVIEW_RECEIPT.json",
+      "Local / 000-PTDS-Rust.04 / delivery/r02-m1-oura-end-to-end-20261115-r01/whoop-configuration-page-0256-r01/independent-review/REVIEW_RECEIPT.json"
+    ],
+    [
+      "reference/local/.agents/skills/ptds-connect-source/references/real-api.md",
+      "../../../../delivery/r02-m1-oura-end-to-end-20261115-r01/whoop-secret-real-api-method-20261123-r01/DIAGNOSIS.md",
+      "Local / 000-PTDS-Rust.04 / delivery/r02-m1-oura-end-to-end-20261115-r01/whoop-secret-real-api-method-20261123-r01/DIAGNOSIS.md"
+    ],
+    [
+      "reference/local/.agents/skills/ptds-connect-source/references/real-api.md",
+      "../../../../delivery/r02-m1-oura-end-to-end-20261115-r01/owner-oura-20261117-r01/acceptance-024-20261117-r01/OWNER_START.md",
+      "Local / 000-PTDS-Rust.04 / delivery/r02-m1-oura-end-to-end-20261115-r01/owner-oura-20261117-r01/acceptance-024-20261117-r01/OWNER_START.md"
+    ],
+    [
+      "reference/local/.agents/skills/ptds-connect-source/references/real-api.md",
+      "../../../../delivery/r02-m1-oura-end-to-end-20261115-r01/writer-standing-instruction-20261120-r01/CHECKPOINT.json",
+      "Local / 000-PTDS-Rust.04 / delivery/r02-m1-oura-end-to-end-20261115-r01/writer-standing-instruction-20261120-r01/CHECKPOINT.json"
+    ],
+    [
+      "reference/local/.agents/skills/ptds-connect-source/references/real-api.md",
+      "../../../../delivery/r02-m1-oura-end-to-end-20261115-r01/writer-standing-instruction-20261120-r01/EVIDENCE_INDEX.json",
+      "Local / 000-PTDS-Rust.04 / delivery/r02-m1-oura-end-to-end-20261115-r01/writer-standing-instruction-20261120-r01/EVIDENCE_INDEX.json"
+    ],
+    [
+      "reference/local/.agents/skills/ptds-connect-source/references/real-api.md",
+      "../../../../delivery/r02-m1-oura-end-to-end-20261115-r01/owner-oura-20261117-r01/acceptance-024-20261117-r01/owner-events/0001-moi-published-and-reopened.json",
+      "Local / 000-PTDS-Rust.04 / delivery/r02-m1-oura-end-to-end-20261115-r01/owner-oura-20261117-r01/acceptance-024-20261117-r01/owner-events/0001-moi-published-and-reopened.json"
+    ],
+    [
+      "reference/local/.agents/skills/ptds-connect-source/references/real-api.md",
+      "../../../../delivery/r02-m1-oura-end-to-end-20261115-r01/device-display-access-0268-r02/owner-feedback/eight-sleep-registration-r01/接入修订方案.md",
+      "Local / 000-PTDS-Rust.04 / delivery/r02-m1-oura-end-to-end-20261115-r01/device-display-access-0268-r02/owner-feedback/eight-sleep-registration-r01/接入修订方案.md"
+    ],
+    [
+      "reference/local/.agents/skills/ptds-connect-source/references/real-api.md",
+      "../../../../delivery/r02-m1-oura-end-to-end-20261115-r01/device-display-access-0268-r02/owner-feedback/eight-sleep-registration-r01/report.json",
+      "Local / 000-PTDS-Rust.04 / delivery/r02-m1-oura-end-to-end-20261115-r01/device-display-access-0268-r02/owner-feedback/eight-sleep-registration-r01/report.json"
+    ],
+    [
+      "reference/local/.agents/skills/ptds-connect-source/references/real-api.md",
+      "../../../../delivery/r02-m1-oura-end-to-end-20261115-r01/device-display-access-0268-r02/handoff/Eight%20Sleep%20本机接入交接.md",
+      "Local / 000-PTDS-Rust.04 / delivery/r02-m1-oura-end-to-end-20261115-r01/device-display-access-0268-r02/handoff/Eight Sleep 本机接入交接.md"
+    ],
+    [
+      "reference/local/.agents/skills/ptds-connect-source/references/real-api.md",
+      "../../../../delivery/r02-m1-oura-end-to-end-20261115-r01/device-report-display-0268-r03/SCOPE.md",
+      "Local / 000-PTDS-Rust.04 / delivery/r02-m1-oura-end-to-end-20261115-r01/device-report-display-0268-r03/SCOPE.md"
+    ],
+    [
+      "reference/local/.agents/skills/ptds-connect-source/references/real-api.md",
+      "../../../../delivery/r02-m1-oura-end-to-end-20261115-r01/device-report-display-0268-r03/evidence/suite05/scan-regression.json",
+      "Local / 000-PTDS-Rust.04 / delivery/r02-m1-oura-end-to-end-20261115-r01/device-report-display-0268-r03/evidence/suite05/scan-regression.json"
+    ],
+    [
+      "reference/local/.agents/skills/ptds-connect-source/references/real-api.md",
+      "../../../../delivery/r02-m1-oura-end-to-end-20261115-r01/device-report-display-0268-r03/evidence/proof05/scan-window.json",
+      "Local / 000-PTDS-Rust.04 / delivery/r02-m1-oura-end-to-end-20261115-r01/device-report-display-0268-r03/evidence/proof05/scan-window.json"
+    ],
+    [
+      "reference/local/.agents/skills/ptds-connect-source/references/adapter-evidence.md",
+      "../../../../delivery/r02-m1-oura-end-to-end-20261115-r01/whoop-native-return-r01/HANDOFF.md",
+      "Local / 000-PTDS-Rust.04 / delivery/r02-m1-oura-end-to-end-20261115-r01/whoop-native-return-r01/HANDOFF.md"
+    ],
+    [
+      "reference/local/.agents/skills/ptds-connect-source/references/adapter-evidence.md",
+      "../../../../delivery/r02-m1-oura-end-to-end-20261115-r01/whoop-local-standing-r01/handoff/EVIDENCE_INDEX.md",
+      "Local / 000-PTDS-Rust.04 / delivery/r02-m1-oura-end-to-end-20261115-r01/whoop-local-standing-r01/handoff/EVIDENCE_INDEX.md"
+    ],
+    [
+      "reference/local/.agents/skills/ptds-connect-source/references/adapter-evidence.md",
+      "../../../../delivery/r02-m1-oura-end-to-end-20261115-r01/four-brand-device-entry-20261121-r01/handoff/AUDITOR_HANDOFF.md",
+      "Local / 000-PTDS-Rust.04 / delivery/r02-m1-oura-end-to-end-20261115-r01/four-brand-device-entry-20261121-r01/handoff/AUDITOR_HANDOFF.md"
+    ],
+    [
+      "reference/local/.agents/skills/ptds-connect-source/references/adapter-evidence.md",
+      "../../../../delivery/r02-m1-oura-end-to-end-20261115-r01/whoop-local-supplement-r01/handoff/AUDITOR_HANDOFF.md",
+      "Local / 000-PTDS-Rust.04 / delivery/r02-m1-oura-end-to-end-20261115-r01/whoop-local-supplement-r01/handoff/AUDITOR_HANDOFF.md"
+    ],
+    [
+      "reference/local/docs/governance/ENGINEERING.md",
+      "LEGACY_INHERITANCE.md",
+      "Original Local relative path; current Git copy: docs/governance/LEGACY_INHERITANCE.md"
+    ],
+    [
+      "reference/local/docs/governance/ENGINEERING.md",
+      "QUALITY_TOOLS.md",
+      "Original Local relative path; current Git copy: docs/governance/QUALITY_TOOLS.md"
+    ]
+  ],
+  "errors": []
+}

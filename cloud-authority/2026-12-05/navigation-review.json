@@ -1,0 +1,87 @@
+{
+  "task": "R04/CLOUD-AUTHORITY-22H/2026-12-05",
+  "recorded": "2026-12-05T12:12:57+07:00",
+  "author": "CW01 / 6b0d6150-1f70-83ee-bffb-5072106030bb",
+  "scope": "Writer checks on frozen PR heads before integration. Product and Release receipts at pinned evidence commit. Independent findings and final live navigation have their own scope.",
+  "candidate_pr": {
+    "number": 10,
+    "head": "37db5ecc2b3ff83de55859204bcbe7fdb9ffc3f8",
+    "tree": "0a3be314b05a5fc7d2bef9933734cd9d73996303",
+    "base": "e2ed27c7e272e77e5e8c3fc4bed2609ba0c0eb68"
+  },
+  "default_pr": {
+    "number": 11,
+    "head": "1d2f1e097a697a8d11f86568df753b84b2d77d81",
+    "tree": "b9870bcbfeb41ad1c6efa53d117376520aff98bc",
+    "base": "c6b0daab3d538f6722a761429e2d164445282aaf"
+  },
+  "current_product": {
+    "commit": "e2ed27c7e272e77e5e8c3fc4bed2609ba0c0eb68",
+    "tree": "4382c92e09263cc0f06fd28221ad7b9d5271ff2a",
+    "evidence": "b76f42909f827bdb1026bec331890e9796bb177d"
+  },
+  "link_results": {
+    "agents": 21,
+    "original_missing": 11,
+    "relative": 121,
+    "historical_with_custody": 39,
+    "unexplained": 0,
+    "service_files": 20,
+    "service_default_links": 8
+  },
+  "branch_inventory": {
+    "time": "2026-12-05T12:07:10.440731+07:00",
+    "branches": 17,
+    "tags": 0,
+    "pr_heads": 11,
+    "reachable_commits": 71,
+    "is_shallow": false,
+    "fsck_exit": 0
+  },
+  "recovered_export": {
+    "commit": "c1df2baf9dbbe8dba489c3c95b4b45f103b75474",
+    "tree": "2fba99ba1ac5741676c17ff90b16ec712809eeb6",
+    "immutable_evidence": "a313bce3265dc07c8edc4e274972480dfc22d540",
+    "files": 457,
+    "bytes": 5877760,
+    "sha256": "111c600c1753b67eb344c5b6748adf04277ed69236f769f7fec5db5213064038",
+    "exit": 0
+  },
+  "reviewers": {
+    "navigation": "original Directory",
+    "independent": "original Auditor",
+    "central_register": "original Inspector"
+  },
+  "files": [
+    {
+      "path": "navigation-at-head.json",
+      "bytes": 18428,
+      "sha256": "d60cba15f12cf874b37e85302e9849a08ef61dbc5aeb00c39cbafc97cdb3b55a"
+    },
+    {
+      "path": "service-pr-heads.json",
+      "bytes": 6461,
+      "sha256": "9b92ddd2ee8404a648c8f798301d55d05ba2ed40237b824439751c6b44e4a21d"
+    },
+    {
+      "path": "git-coverage.json",
+      "bytes": 9190,
+      "sha256": "6e67e20b5533637c788351684940e43195c19ca5e46e7243c694337cfd6df192"
+    },
+    {
+      "path": "historical-export-recovery.json",
+      "bytes": 310,
+      "sha256": "b1947c81b54d3d2faceb06037fb514600a61e101bc0bbed8d734788f522f440b"
+    },
+    {
+      "path": "verify-navigation.py",
+      "bytes": 4980,
+      "sha256": "59e379364328778f63d2273850764948d70cd4d03331284808901353afb71bf9"
+    },
+    {
+      "path": "service-navigation.py",
+      "bytes": 3422,
+      "sha256": "196c293a45d9be797b7033204aede58cda456d620518e611a1133c6560b046f4"
+    }
+  ]
+}
