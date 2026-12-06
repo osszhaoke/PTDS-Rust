@@ -1,0 +1,205 @@
+{
+  "classification": "CW01 author verification; independent recovery has a separate message/receipt.",
+  "measured_at": "2026-12-06T20:21:02+07:00",
+  "candidate": "0.3.0-preview.1",
+  "source": {
+    "method": "new shallow blob-filtered remote recovery using positive sparse paths and object identities",
+    "entries": 67,
+    "files": 277,
+    "bytes": 3443637,
+    "source_commit": "ec78bc31b1acdab3187983313ad6ab37c5e0a384",
+    "source_tree": "afbb9262181e645b698adb52da5ca21a45616771",
+    "explicit_existing_journey_inputs": [
+      "crates/ptds-cli/tests/r02_oura_journey.rs",
+      "tests/fixtures/r02/o3_scope.rs",
+      "tests/fixtures/r02/oura-provider.json",
+      "tests/fixtures/connect/oura.json",
+      "tests/fixtures/connect/provider-apps.json",
+      "resources/connect/production-profile-template-v2.json",
+      "tests/fixtures/connect/release-v3.json"
+    ],
+    "explicit_existing_journey_bytes": 105597,
+    "inherited_cli_path_modules": [
+      "crates/ptds-cli/src/files.rs",
+      "crates/ptds-cli/src/oura.rs",
+      "crates/ptds-cli/src/oura_credentials.rs",
+      "crates/ptds-cli/src/oura_http.rs",
+      "crates/ptds-cli/src/terminal.rs"
+    ],
+    "inherited_v4": "resources/connect/production-profile-template-v4.json",
+    "mapped_checkout_exit": 0
+  },
+  "previous_A": {
+    "delivery": "764da72567740a7e0785f6f32760a34ebf4ed9f8",
+    "source": "6c9c3a3a2c1308838f227267553da109beca9653",
+    "inputs_file": "cloud-authority/2026-12-06/current-inputs/inputs.json",
+    "inputs_sha256": "cc1786903d4cdae0c369a0ef220f32c64c4299c0209e2ef0c1f37f19bda0f290",
+    "audited_files": 267,
+    "audited_bytes": 3335398
+  },
+  "pr14": {
+    "candidate": "6f4a97f1e6e077411e4befc1891185a5fcc58bf0",
+    "tree": "77b41af06be9151e125d7b64c4ad324ae40ee5fe",
+    "updated": "desktop/tests/connect.test.ts",
+    "added": [
+      "desktop/tests/connect-display.test.ts",
+      "desktop/tests/fake-element.ts"
+    ]
+  },
+  "pr15": {
+    "parents": [
+      "6f4a97f1e6e077411e4befc1891185a5fcc58bf0",
+      "b120eec9ca3532a5c47b17d4826c324ef664798e"
+    ],
+    "sha": "ec78bc31b1acdab3187983313ad6ab37c5e0a384",
+    "tree": "afbb9262181e645b698adb52da5ca21a45616771"
+  },
+  "loader": {
+    "commit": "b120eec9ca3532a5c47b17d4826c324ef664798e",
+    "path": "desktop/tests/load-service.mjs",
+    "git_blob": "438688c6895b277a33b1afdaff18eafb45eb3ac9",
+    "bytes": 174,
+    "sha256": "2b436d0e960f5e5ff1f3f0d26617b37c25d82a7724f8efa1e28cda52622594f5"
+  },
+  "tools": {
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+    "rust_distribution": [
+      {
+        "name": "rustc-1.99.1-x86_64-unknown-linux-gnu.tar.xz",
+        "bytes": 84098960,
+        "sha256": "2ff05ff9c08a90861e7f6e4065b40a8b87463b4576186fd613871c3e37f2091f",
+        "official": "https://static.rust-lang.org/dist/2026-10-15/rustc-1.99.1-x86_64-unknown-linux-gnu.tar.xz"
+      },
+      {
+        "name": "cargo-1.99.1-x86_64-unknown-linux-gnu.tar.xz",
+        "bytes": 10954816,
+        "sha256": "53f3521949404d595efb06a55c12c5658d4ed1c75566f33d3d514eaebe70bd8a",
+        "official": "https://static.rust-lang.org/dist/2026-10-15/cargo-1.99.1-x86_64-unknown-linux-gnu.tar.xz"
+      },
+      {
+        "name": "rust-std-1.99.1-x86_64-unknown-linux-gnu.tar.xz",
+        "bytes": 31563228,
+        "sha256": "109b074225bf5b9ea3820890876bfdf4ed161adbfaf94b2b4b5984c85ee5d958",
+        "official": "https://static.rust-lang.org/dist/2026-10-15/rust-std-1.99.1-x86_64-unknown-linux-gnu.tar.xz"
+      }
+    ],
+    "rust_manifest_sha256": "fb152be80975c194aa5fc684b2aec3a6e14e2b855efe2faa4e5f8ae6e590f463",
+    "cmake_wheel": {
+      "version": "3.31.6",
+      "file": "cmake-3.31.6-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/59/e8/096984b89133681533650b9078c5ed1c5c9b534e869b5487f22d4de1935c/cmake-3.31.6-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "1c8b05df0602365da91ee6a3336fe57525b137706c4ab5675498f662ae1dbcec",
+      "bytes": 27800904
+    },
+    "node": "v24.22.3",
+    "npm": "11.19.1",
+    "typescript": {
+      "url": "https://registry.npmjs.org/typescript/-/typescript-5.9.3.tgz",
+      "bytes": 4377468,
+      "sha256": "10e108c9cf7d5f2879053dff18515fb405abf2ccef63eaaf017d9c571687a1d3",
+      "integrity": "sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw==",
+      "license": "Apache-2.0"
+    },
+    "typescript_version": "5.9.3",
+    "system_openssl": "3.5.7"
+  },
+  "cargo": {
+    "workspace_locked_registry_packages": 512,
+    "target": "x86_64-unknown-linux-gnu",
+    "feature": "ptds-cli/live-oura",
+    "locked_graph": 169,
+    "compiled_external_packages": 169,
+    "additional_to_A": 72,
+    "outside_graph_seeded": 9,
+    "verified_archives": 178,
+    "total_verified_archive_bytes": 31527360,
+    "with_only_graph_archives": {
+      "exit": 101,
+      "first_missing": "cfg_aliases 0.2.2",
+      "stage": "Cargo offline download before compilation"
+    },
+    "features_observed": [
+      "ptds-cli/live-oura",
+      "rusqlite/bundled-sqlcipher",
+      "libsqlite3-sys/bundled-sqlcipher"
+    ]
+  },
+  "fresh_run": {
+    "isolation": "Bubblewrap unshare-all, new empty target, cleared environment, read-only source, no host home, external network or native platform resource",
+    "script": "run-isolated.sh",
+    "exit": 0,
+    "rust_test": "m1::saved_inputs_query_cancel_duplicate_export_restore_reopen_and_next_window",
+    "passed": 1,
+    "failed": 0,
+    "filtered": 25,
+    "dto": {
+      "bytes": 11630,
+      "sha256": "17c7b5eb9ac007d217176d1fe7e0b7a6ac51b23ff4bcebf3c9ea9405a0b1afd6"
+    },
+    "independent_of_previous_author_dto": true,
+    "first_author_run_same_tree_dto": {
+      "bytes": 11630,
+      "sha256": "17c7b5eb9ac007d217176d1fe7e0b7a6ac51b23ff4bcebf3c9ea9405a0b1afd6"
+    },
+    "components": {
+      "zh_CN": {
+        "host_locale": "zh_CN.UTF-8",
+        "full_suite_product_language": "zh",
+        "full_exit": 0,
+        "full_pass_markers": [
+          "FRONTEND_COMPONENT_PASS",
+          "M1_FRONTEND_PASS",
+          "M1_RECEIPT_TIME_PASS",
+          "M1_SERVICE_TO_SHARED_FRONTEND_PASS",
+          "HEALTH7_FRONTEND_PASS"
+        ],
+        "full_log_sha256": "81023a803f08a15db8b706d12e4fb295a6b63aa33a9e384bbbcfca65342b7f22",
+        "display_language": "zh",
+        "display_exit": 0,
+        "display_stdout": "zh 结果未知，请回查原请求 1 时 0 分 2026-11-12"
+      },
+      "en_US": {
+        "host_locale": "en_US.UTF-8",
+        "full_suite_product_language": "zh",
+        "full_exit": 0,
+        "full_pass_markers": [
+          "FRONTEND_COMPONENT_PASS",
+          "M1_FRONTEND_PASS",
+          "M1_RECEIPT_TIME_PASS",
+          "M1_SERVICE_TO_SHARED_FRONTEND_PASS",
+          "HEALTH7_FRONTEND_PASS"
+        ],
+        "full_log_sha256": "81023a803f08a15db8b706d12e4fb295a6b63aa33a9e384bbbcfca65342b7f22",
+        "display_language": "en",
+        "display_exit": 0,
+        "display_stdout": "en Outcome unknown. Look up the original request. 1 h 0 min 2026-11-12"
+      }
+    },
+    "negative_controls": {
+      "no-import": {
+        "exit": 1,
+        "reason": "service journey must provide exact persisted DTOs"
+      },
+      "missing-loader": {
+        "exit": 1,
+        "reason": "ERR_MODULE_NOT_FOUND"
+      },
+      "missing-dto": {
+        "exit": 1,
+        "reason": "ENOENT"
+      }
+    },
+    "rust_warnings": [
+      "ptds-cli bin: 3 dead-code warnings",
+      "journey test target: 5 dead-code warnings"
+    ]
+  },
+  "not_run": [
+    "native Linux GUI/WebView",
+    "macOS packaging/signing on this Linux host",
+    "Windows/Android",
+    "personal data",
+    "TSF-3516 inputs"
+  ]
+}
