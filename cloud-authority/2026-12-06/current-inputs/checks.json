@@ -1,0 +1,124 @@
+{
+  "measured_at": "2026-12-06T13:13:41+07:00",
+  "source_commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+  "source_tree": "7cd0b38bbc59a7b49ad68eea21cbea0f903ce0a3",
+  "source_checkout": {
+    "method": "fresh shallow, blob-filtered Git checkout; pinned commit and sparse positive paths",
+    "git_entries": 57,
+    "files": 267,
+    "bytes": 3335398,
+    "exit": 0
+  },
+  "rust": {
+    "rustc": "1.99.1 (58cf8f9c3 2026-10-13)",
+    "cargo": "1.99.1 (5f94df478 2026-08-27)",
+    "target": "x86_64-unknown-linux-gnu",
+    "locked_external_packages": 512,
+    "target_graph_external_packages": 97,
+    "original_archives": 98,
+    "archive_bytes": 23869855,
+    "cached_beyond_printed_graph": [
+      "time-macros-0.2.27.crate"
+    ],
+    "registry_source": "official crates.io sparse, fresh Cargo home; each archive checked against the candidate lock and the earlier registry receipt",
+    "online_and_offline_normalized_tree_match": true,
+    "normalized_tree_sha256": "d00b393931cb5d119e8202ebc9453bb66704c66c36737e7ddcf12dfe873d87f9",
+    "offline_resolver_exit": 0,
+    "store_features": [
+      "rusqlite/backup",
+      "rusqlite/bundled-sqlcipher",
+      "libsqlite3-sys/bundled-sqlcipher"
+    ]
+  },
+  "linux_cli": {
+    "status": "PASS",
+    "isolation": "new target, network namespace without host network; candidate projection read-only; no Mac, TSF or inherited Cargo home",
+    "features": [
+      "ptds-cli/storage"
+    ],
+    "build_exit": 0,
+    "synthetic_input": {
+      "path": "examples/preview-steps.csv",
+      "bytes": 104,
+      "sha256": "c78ea8356e922be0285fe17367a7ca20d486addc21bac36d20f095c8f6b07d8e"
+    },
+    "outside_compiled_synthetic_root": {
+      "exit": 2,
+      "stderr": "PATH_NOT_ADMITTED"
+    },
+    "inside_compiled_synthetic_root": {
+      "exit": 0,
+      "stdout": {
+        "nature": "SYNTHETIC",
+        "records": "2",
+        "status": "VALID"
+      },
+      "stdout_sha256": "293028e0b8c8fd5683bb204a0b653a0812efcfe75c9e30e5aaa38d2ef2047773"
+    },
+    "observed_input_correction": {
+      "first_sparse_build_exit": 101,
+      "missing_input": "resources/oura-first-fields-v1.json",
+      "also_explicitly_bound": [
+        "resources/connect/eight-personal-profile.json",
+        "resources/connect/production-profile-template-v4.json"
+      ]
+    }
+  },
+  "frontend": {
+    "node": "24.22.3",
+    "npm": "11.19.1",
+    "typescript": "5.9.3",
+    "npm_archive": {
+      "url": "https://registry.npmjs.org/typescript/-/typescript-5.9.3.tgz",
+      "bytes": 4377468,
+      "sha256": "10e108c9cf7d5f2879053dff18515fb405abf2ccef63eaaf017d9c571687a1d3",
+      "integrity": "sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw=="
+    },
+    "cold_install_build_exit": 0,
+    "offline_install_build_exit": 0,
+    "independent_build_directories": 2,
+    "dist": {
+      "files": 58,
+      "bytes": 723280,
+      "sha256": "31d9ee7c9e3230a4b00c7ae0142fa59ecdd5c64b41cb7b943720f02fbbf55fb5",
+      "scheme": "SHA-256 of UTF-8 rows ordered lexically by relative path: lowercase SHA-256, two spaces, POSIX relative path, LF"
+    },
+    "existing_component_suite": {
+      "source": "desktop/tests/connect.test.ts",
+      "english_environment_exit": 1,
+      "english_first_failure": "unknown status must not imply success",
+      "chinese_environment_exit": 1,
+      "chinese_first_failure": "vendor day used when admitted observed_date is empty",
+      "expected_fragment": "3600 s · 2026-11-12",
+      "observed_fragment": "1 时 0 分 · 2026-11-12",
+      "native_gui": "NOT_RUN"
+    }
+  },
+  "codec": {
+    "generator": "tools/generate_codec.py",
+    "python": "3.12.14",
+    "regeneration_exit": 0,
+    "tables_equal_to_git": {
+      "gb18030-two-byte-v1.bin": {
+        "bytes": 95760,
+        "sha256": "cff484d927cec111601f21cd1eefb5ccd0ae5d7b18efc3572d5d9d5c126d1296"
+      },
+      "gb18030-ranges-v1.bin": {
+        "bytes": 2484,
+        "sha256": "6f79a5ac1455bc29001e5701ee5f0ce8d031571101e040c9e9506717188c98fd"
+      }
+    }
+  },
+  "prior_linux_suite": {
+    "status": "EVIDENCE_REUSED",
+    "source": "e2ed27c7e272e77e5e8c3fc4bed2609ba0c0eb68",
+    "linux_run_json_sha256": "a6ef0712f7dbc22a3f7e9a020af30906c0dcfa9f1e8ff7ca627f364bf142ccbb",
+    "covered": "22 prior command records plus the separate exact wrong-key/identity recovery test; six documentation-only changes to current source"
+  },
+  "this_batch_platform_runs": {
+    "macOS_native_GUI_and_signing": "NOT_RUN",
+    "Linux_native_desktop": "NOT_RUN",
+    "Windows": "NOT_RUN",
+    "Android": "NOT_RUN"
+  }
+}

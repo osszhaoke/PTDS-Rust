@@ -1,0 +1,493 @@
+{
+  "schema": 1,
+  "repository": "https://github.com/osszhaoke/PTDS-Rust.git",
+  "repository_id": 1478084999,
+  "candidate": "candidate/0.3.0-preview.1",
+  "commit": "6c9c3a3a2c1308838f227267553da109beca9653",
+  "tree": "7cd0b38bbc59a7b49ad68eea21cbea0f903ce0a3",
+  "workspace_members": [
+    "crates/ptds-core",
+    "crates/ptds-app",
+    "crates/ptds-cli",
+    "crates/ptds-sqlite",
+    "crates/ptds-desktop",
+    "crates/ptds-auth-service",
+    "crates/ptds-medical-contract",
+    "crates/ptds-medical-normalization",
+    "crates/ptds-medical-rules"
+  ],
+  "cargo_packages": [
+    "ptds-core",
+    "ptds-app",
+    "ptds-cli",
+    "ptds-sqlite",
+    "ptds-medical-contract",
+    "ptds-medical-normalization",
+    "ptds-medical-rules"
+  ],
+  "cargo_target": "x86_64-unknown-linux-gnu",
+  "features": [
+    "ptds-cli/storage"
+  ],
+  "cargo_registry_packages_in_cross_platform_lock": 512,
+  "source_inputs": [
+    {
+      "path": "Cargo.lock",
+      "kind": "blob",
+      "mode": "100644",
+      "git_oid": "80be331d9d4da942f31e96e13847f18d7d3cb140",
+      "bytes": 134034,
+      "sha256": "17d7b0aba44869bcae58b38c64ab20d6be9144e54e61c52397c5c559af8aa8b2"
+    },
+    {
+      "path": "Cargo.toml",
+      "kind": "blob",
+      "mode": "100644",
+      "git_oid": "f756b85d9116db822328e868c02706803177c209",
+      "bytes": 394,
+      "sha256": "1d9c99078cbcd7ceed5d1e81677d50cacf0b66f63fdee3571ced2ba703a88d44"
+    },
+    {
+      "path": "LICENSE",
+      "kind": "blob",
+      "mode": "100644",
+      "git_oid": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "NOTICE",
+      "kind": "blob",
+      "mode": "100644",
+      "git_oid": "6e46704c6d5281090faeef7c1109af9cd846f5bd",
+      "bytes": 247,
+      "sha256": "17c55ff5db0d69702263994278d43b8fef3d846322c56748e07eb906e473ef85"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "kind": "blob",
+      "mode": "100644",
+      "git_oid": "e482b192651df369035982767a02e0f44acb1595",
+      "bytes": 2544,
+      "sha256": "0cca6a93f2935874c5a5c73a1a9b27ca6eda50438ac0d13497b2b752d994a4bc"
+    },
+    {
+      "path": "adapters/ocr/selected-engine.json",
+      "kind": "blob",
+      "mode": "100644",
+      "git_oid": "d7395f87b5fdb50b470cd388b996376c14559305",
+      "bytes": 19652,
+      "sha256": "7e724328fe838600541da78de3f5aaf418c5891dba12fc14026bd6b5dc620b57"
+    },
+    {
+      "path": "crates/ptds-app/Cargo.toml",
+      "kind": "blob",
+      "mode": "100644",
+      "git_oid": "7dfc60759c71b234a4ed207e7589773f5bfba004",
+      "bytes": 1127,
+      "sha256": "922255bc9dfa73181780d0318a96a07c7e0369461eaa823eadfca571b3e409ad"
+    },
+    {
+      "path": "crates/ptds-app/src",
+      "kind": "tree",
+      "mode": "040000",
+      "git_oid": "39dc64c2678442e1746fe3fa0019fa2e7c663320"
+    },
+    {
+      "path": "crates/ptds-auth-service/Cargo.toml",
+      "kind": "blob",
+      "mode": "100644",
+      "git_oid": "3c332f89024db26213666908f3c778724d40610b",
+      "bytes": 981,
+      "sha256": "76d538e6b38cf276d62d2d6a9ae6889baa1750c316fa63a9092fcb52eca9da78"
+    },
+    {
+      "path": "crates/ptds-auth-service/src/lib.rs",
+      "kind": "blob",
+      "mode": "100644",
+      "git_oid": "5dfd9b4e774c9e730ff029f88dc54e3bb1be08af",
+      "bytes": 9655,
+      "sha256": "021fc6df155d25a11955d9c7eb3904821866dfa123006fab093ad1648f5c6f8f"
+    },
+    {
+      "path": "crates/ptds-auth-service/src/main.rs",
+      "kind": "blob",
+      "mode": "100644",
+      "git_oid": "58eb499644fd75897abdef94dd29b617b9dd6cde",
+      "bytes": 3484,
+      "sha256": "ce30e89b9d6305e2b4fb4e2d501bd2565b604a4ee04fdc63b273a904811ce329"
+    },
+    {
+      "path": "crates/ptds-cli/Cargo.toml",
+      "kind": "blob",
+      "mode": "100644",
+      "git_oid": "965435be1fe6ea98b1d9c2953cae909f6d64d3cc",
+      "bytes": 2335,
+      "sha256": "5e34e66d0f00bfcb039f8b6b1db42c561d436106c48ed87f5f0e5540aa6923ce"
+    },
+    {
+      "path": "crates/ptds-cli/src",
+      "kind": "tree",
+      "mode": "040000",
+      "git_oid": "dbbc26c7db3692663daf8419476e9d754986ce85"
+    },
+    {
+      "path": "crates/ptds-core/Cargo.toml",
+      "kind": "blob",
+      "mode": "100644",
+      "git_oid": "124e5e6ce0702468d87e866cad98b76b9818a536",
+      "bytes": 159,
+      "sha256": "bfde1434e088fda1aacdb29fc4e9b074e850cd8ff1a2bb65233d28ad3056ab55"
+    },
+    {
+      "path": "crates/ptds-core/src",
+      "kind": "tree",
+      "mode": "040000",
+      "git_oid": "bc1b201bf9b84c4527b77207540c98a8f3c05a6f"
+    },
+    {
+      "path": "crates/ptds-desktop/Cargo.toml",
+      "kind": "blob",
+      "mode": "100644",
+      "git_oid": "57aba0c300085f0116127c9fa812a634e08ffc4e",
+      "bytes": 1218,
+      "sha256": "fb07a7d3073eb2cb44ad3b34afab06a54c11b24b9deb133af00b2b4fa0866bd2"
+    },
+    {
+      "path": "crates/ptds-desktop/build.rs",
+      "kind": "blob",
+      "mode": "100644",
+      "git_oid": "0cfbcf9abda594857ca27ddff6d6a4eb2cb828a5",
+      "bytes": 7315,
+      "sha256": "18b493a5296d5a65c839a8b4c548273163698472f1a8b3d4163bffa9cbd35118"
+    },
+    {
+      "path": "crates/ptds-desktop/src/main.rs",
+      "kind": "blob",
+      "mode": "100644",
+      "git_oid": "decac6f99ef3382b633536faf8aab39f4fb191b2",
+      "bytes": 10460,
+      "sha256": "df404de93a4e9976bcd3a45b76cba0727cd17af3214c9e1f1ffbc9500a874a73"
+    },
+    {
+      "path": "crates/ptds-medical-contract/Cargo.toml",
+      "kind": "blob",
+      "mode": "100644",
+      "git_oid": "08cc04f45875d47e4e501d2503a040a5d3421cb2",
+      "bytes": 227,
+      "sha256": "bd20e308f985543cd5cff9933de7e7e5b2c7a2f87da99638b92013bcf1a2eac7"
+    },
+    {
+      "path": "crates/ptds-medical-contract/src",
+      "kind": "tree",
+      "mode": "040000",
+      "git_oid": "8fb63242c98421956fc9f708d6cf9a8a83d4ee95"
+    },
+    {
+      "path": "crates/ptds-medical-normalization/Cargo.toml",
+      "kind": "blob",
+      "mode": "100644",
+      "git_oid": "a4d665d2ecb491a232cea7e7d3f149d05503872d",
+      "bytes": 297,
+      "sha256": "e26670972eb9c0838b31b67af9e7e99b94e110ba0e5d797d086ab7738dc90f0e"
+    },
+    {
+      "path": "crates/ptds-medical-normalization/resources",
+      "kind": "tree",
+      "mode": "040000",
+      "git_oid": "4c0103964ddd78b9adf1e7dfb4ae74e1adc381df"
+    },
+    {
+      "path": "crates/ptds-medical-normalization/src",
+      "kind": "tree",
+      "mode": "040000",
+      "git_oid": "d49b9df94630ff4b1ad7f8eae52a01836e296c1c"
+    },
+    {
+      "path": "crates/ptds-medical-rules/Cargo.toml",
+      "kind": "blob",
+      "mode": "100644",
+      "git_oid": "392ce900198d9feadcd327c70eb5067ac23e9d26",
+      "bytes": 297,
+      "sha256": "bf77a5203ad9ce3753c09a2ee3c8a93fc32a37c801e304c36c0b2d039e55f280"
+    },
+    {
+      "path": "crates/ptds-medical-rules/resources",
+      "kind": "tree",
+      "mode": "040000",
+      "git_oid": "3bb42ba270db319d4caa2dfa180031f74c01f986"
+    },
+    {
+      "path": "crates/ptds-medical-rules/src",
+      "kind": "tree",
+      "mode": "040000",
+      "git_oid": "fd79a74b0365031d39f873180ea1b72eb07f591e"
+    },
+    {
+      "path": "crates/ptds-sqlite/Cargo.toml",
+      "kind": "blob",
+      "mode": "100644",
+      "git_oid": "3c7fdfab70f00f56c580abc74f361cd8b14a17d8",
+      "bytes": 1557,
+      "sha256": "faf0c4ad455134374c61579c32362b034e3f9fd6f7eb246040b19b8fda7dfa25"
+    },
+    {
+      "path": "crates/ptds-sqlite/src",
+      "kind": "tree",
+      "mode": "040000",
+      "git_oid": "8a6b5467b9227ddd8ed18c8d5632f3a136d052df"
+    },
+    {
+      "path": "crates/ptds-sqlite/tests/medical_p0_adoption.rs",
+      "kind": "blob",
+      "mode": "100644",
+      "git_oid": "154626be131cde9cea45c35b4cacfcb77ff6f7dc",
+      "bytes": 8742,
+      "sha256": "36399a7a441f9326bcd09089d1d9e560614e774b31fa09b7742cca176c2a08ab"
+    },
+    {
+      "path": "crates/ptds-sqlite/tests/r02_oura_security.rs",
+      "kind": "blob",
+      "mode": "100644",
+      "git_oid": "887517078855a384239d6215c848d1f573d235cd",
+      "bytes": 8131,
+      "sha256": "3d1b0f46b07c1dbb8137c4abbbc789444a81f1730aade30773d5f85d6de3c7c0"
+    },
+    {
+      "path": "desktop/index.html",
+      "kind": "blob",
+      "mode": "100644",
+      "git_oid": "2c0c5075c91dcee3e779d34389296056be902ad3",
+      "bytes": 1694,
+      "sha256": "51f44b4fbbc90c04d22ab89dbcbfc1ae94dbde7ad8a88061e03547ad886c1607"
+    },
+    {
+      "path": "desktop/package-lock.json",
+      "kind": "blob",
+      "mode": "100644",
+      "git_oid": "b2c6aa0cb87a03841c67248a934ee6a67c650dc6",
+      "bytes": 743,
+      "sha256": "853630b88e7e20d5a2efc09ac03fc786eddf56d09bea895fd67df471cd84de69"
+    },
+    {
+      "path": "desktop/package.json",
+      "kind": "blob",
+      "mode": "100644",
+      "git_oid": "3cae0e77fd8ab778c3ee39f04b989077c5978f10",
+      "bytes": 263,
+      "sha256": "2c1d85820984c4544c082ad5bec9d3e9f8a5a2a7eba931f6950eb530f28a1eeb"
+    },
+    {
+      "path": "desktop/src",
+      "kind": "tree",
+      "mode": "040000",
+      "git_oid": "3266f9a718055798dc729ba780138b827a81c51b"
+    },
+    {
+      "path": "desktop/tests/connect.test.ts",
+      "kind": "blob",
+      "mode": "100644",
+      "git_oid": "a421a939566faf0d215064f777ce0bae35c58965",
+      "bytes": 32400,
+      "sha256": "a492316b82cfe16c061f4569eff0b1e888525c790db4918c83d72b6d127229d7"
+    },
+    {
+      "path": "desktop/tsconfig.json",
+      "kind": "blob",
+      "mode": "100644",
+      "git_oid": "0f4c95859c0d0e759e38344813420f5ad9a440a9",
+      "bytes": 294,
+      "sha256": "c39a9e4b0fcad57e1ffcec39d2a9d1d01a93ccafe034dd7a14687bd07492cd18"
+    },
+    {
+      "path": "docs/handoff/mac-seed-30017-members.json",
+      "kind": "blob",
+      "mode": "100644",
+      "git_oid": "f4efd4d8790026b55d03d351f2e605306d521233",
+      "bytes": 384,
+      "sha256": "f9243751139a044bb40f235b4c670616bd8a626f7b994afd6c5c790ce8a44e40"
+    },
+    {
+      "path": "examples/preview-steps.csv",
+      "kind": "blob",
+      "mode": "100644",
+      "git_oid": "5025bc2f381654fb3760933244986e1afb905be8",
+      "bytes": 104,
+      "sha256": "c78ea8356e922be0285fe17367a7ca20d486addc21bac36d20f095c8f6b07d8e"
+    },
+    {
+      "path": "licenses/OURA_ADAPTER_NOTICES.md",
+      "kind": "blob",
+      "mode": "100644",
+      "git_oid": "3588c05f7787bd735b847af57f03bfccf254f99a",
+      "bytes": 10459,
+      "sha256": "5cf6d50bc88fc99b072e02328b82eb8a458d39e5bb507c192fe3c774450be878"
+    },
+    {
+      "path": "reference/licenses/Python-PSF-LICENSE.txt",
+      "kind": "blob",
+      "mode": "100644",
+      "git_oid": "20cf39097c68baa17cc566b64e76d34ebf034044",
+      "bytes": 13804,
+      "sha256": "b0e25a78cffb43f4d92de8b61ccfa1f1f98ecbc22330b54b5251e7b6ba010231"
+    },
+    {
+      "path": "resources/connect/eight-personal-profile.json",
+      "kind": "blob",
+      "mode": "100644",
+      "git_oid": "361f121c2835944201c82db00d775a009f9185cc",
+      "bytes": 66,
+      "sha256": "f62e2bfcac0475dd0df3ec8e03125e087b84e9d39a8fc818ad7a98d21d612aa1"
+    },
+    {
+      "path": "resources/connect/production-profile-template-v4.json",
+      "kind": "blob",
+      "mode": "100644",
+      "git_oid": "fe2f8ef910d25b1bdf4642dd8a0a70062c6208a5",
+      "bytes": 1621,
+      "sha256": "7cff9e502af73d8d2a0e46e25ee60e77aeba16e7ab092551e73cdd0e2a41a382"
+    },
+    {
+      "path": "resources/duration-seconds-v1.json",
+      "kind": "blob",
+      "mode": "100644",
+      "git_oid": "68761bb7eff9cebbced7bb737a2d80ae0faa324a",
+      "bytes": 371,
+      "sha256": "16c037ef734a7f9b571634f25016287808770b5268f2af8d8a45a202695b6b47"
+    },
+    {
+      "path": "resources/gb18030-ranges-v1.bin",
+      "kind": "blob",
+      "mode": "100644",
+      "git_oid": "beec9a2350873574d5804e4aa3074b89e7fdd641",
+      "bytes": 2484,
+      "sha256": "6f79a5ac1455bc29001e5701ee5f0ce8d031571101e040c9e9506717188c98fd"
+    },
+    {
+      "path": "resources/gb18030-two-byte-v1.bin",
+      "kind": "blob",
+      "mode": "100644",
+      "git_oid": "c748fe75403d5573e5200d5a0fd64c4593356995",
+      "bytes": 95760,
+      "sha256": "cff484d927cec111601f21cd1eefb5ccd0ae5d7b18efc3572d5d9d5c126d1296"
+    },
+    {
+      "path": "resources/length-meters-v1.json",
+      "kind": "blob",
+      "mode": "100644",
+      "git_oid": "0bdf3dc4e32e70614f54c80c6ca92a4f059dcd21",
+      "bytes": 363,
+      "sha256": "abfd975b65c1f8cfa23efb31fd83e8967cab36fab57bda61abe68bb57c96742d"
+    },
+    {
+      "path": "resources/oura-first-fields-v1.json",
+      "kind": "blob",
+      "mode": "100644",
+      "git_oid": "7b0e85bc34fc28d3b22a6ec2e4277893241edf63",
+      "bytes": 809,
+      "sha256": "48cba2386d16d8fafe5214119826e9f963c4f6acfb1872ce605ea5985b9a3e99"
+    },
+    {
+      "path": "rust-toolchain.toml",
+      "kind": "blob",
+      "mode": "100644",
+      "git_oid": "58eef2ccd48f957feeada49b17ad1e3fd667bf8c",
+      "bytes": 86,
+      "sha256": "d13306be0ecda81ce779baa290ffb417380d525928477f16200884b5169cca33"
+    },
+    {
+      "path": "tests/fixtures/connect/oura-health-7d-v1.json",
+      "kind": "blob",
+      "mode": "100644",
+      "git_oid": "8ba63e6c9b5717e29682969ebc876a76e5367df2",
+      "bytes": 5442,
+      "sha256": "363bdcef646e1cbb9399d6882bc0ecacd55e63e98b555926cb723b90dd87e884"
+    },
+    {
+      "path": "tools/accept_linux.py",
+      "kind": "blob",
+      "mode": "100644",
+      "git_oid": "15c123c376f1bf3f2d32fb2126b8e661c447dd1a",
+      "bytes": 7858,
+      "sha256": "aa01447ff2c61e8a72b1ba6b529ec3c8bf756cb01fec517166d6074c8785a616"
+    },
+    {
+      "path": "tools/build-preview-macos-30017.py",
+      "kind": "blob",
+      "mode": "100644",
+      "git_oid": "1db6244f6aa244e3b9e3b07a671b63d3159098d8",
+      "bytes": 3389,
+      "sha256": "227d09c84fa2f37f4a875fe42649ee90066b315ed62734b9113364af7b3ea86c"
+    },
+    {
+      "path": "tools/build-preview-macos.py",
+      "kind": "blob",
+      "mode": "100644",
+      "git_oid": "3a640365271dc8d12a8bea780980d634697a4daa",
+      "bytes": 26890,
+      "sha256": "f9b267633c5ae2e605b590eea698d8fbad1688f3cca803d27bac9c49be25352d"
+    },
+    {
+      "path": "tools/collect-cargo-notices.py",
+      "kind": "blob",
+      "mode": "100644",
+      "git_oid": "1533cf8dec2c72b5978f936b51e95a4d0c0e004a",
+      "bytes": 4349,
+      "sha256": "087a132026e6d617c7f054ae2c1c478fdcd48c5f3f5c61d9be7c5f05a770be49"
+    },
+    {
+      "path": "tools/generate_codec.py",
+      "kind": "blob",
+      "mode": "100644",
+      "git_oid": "64f5068a158d04dd8b514e335d2a7509b4ec2e45",
+      "bytes": 1092,
+      "sha256": "6bef8e4bb7df47d482781cdf62cc0cb0de71a675a81c723697c7e09ef8153867"
+    },
+    {
+      "path": "verification/cipher_keys.rs",
+      "kind": "blob",
+      "mode": "100644",
+      "git_oid": "fbb9f4c6ad0ad12d4040c54da3d33dc2c9f71fa1",
+      "bytes": 1405,
+      "sha256": "aff1017f0ebba3d7f35777f5a32e783bcba2c49af8b06c80d986b09f2b1a81d7"
+    },
+    {
+      "path": "verification/report_host_gate.rs",
+      "kind": "blob",
+      "mode": "100644",
+      "git_oid": "2b81c9f17bf2fc661ae25d3f38cd7da6759c8c85",
+      "bytes": 3409,
+      "sha256": "008b78a7704bd04c11ef541ed1828a78f51742ad3cb3d46a43936f560a0e582f"
+    },
+    {
+      "path": "verification/w1_test.rs",
+      "kind": "blob",
+      "mode": "100644",
+      "git_oid": "79d58b4390f0533cebaf176ecebc276b91c31eb1",
+      "bytes": 30999,
+      "sha256": "386ed6f6df09744f746a4bfbb84e700fad85a926b068c8c51826bf9a534bd86a"
+    }
+  ],
+  "public_dependency_receipts": {
+    "commit": "b76f42909f827bdb1026bec331890e9796bb177d",
+    "files": {
+      "core-registry.json": "45e44c269dd852086fcc026121b37ce8e0c8f4bad664cad70c04eb9ad7445b90",
+      "public-tools.json": "13f3e86dd05b4acee19875682644f5b55d9617affe0e7263301a842e86134522"
+    },
+    "directory": "cloud-authority/2026-12-05"
+  },
+  "linux_evidence_reused": {
+    "source_commit": "e2ed27c7e272e77e5e8c3fc4bed2609ba0c0eb68",
+    "source_tree": "4382c92e09263cc0f06fd28221ad7b9d5271ff2a",
+    "candidate_changed_paths": [
+      "AGENTS.md",
+      "README.md",
+      "docs/governance/LEGACY_INHERITANCE.md",
+      "docs/governance/OWNER_CLOUD_AUTHORITY_22H_ADDENDUM_20261205.md",
+      "docs/handoff/CW01-STOCK-ARCHITECTURE.md",
+      "docs/handoff/cloud-recovery.md"
+    ],
+    "evidence_commit": "b76f42909f827bdb1026bec331890e9796bb177d",
+    "evidence_path": "cloud-authority/2026-12-05/linux-run.json"
+  }
+}
