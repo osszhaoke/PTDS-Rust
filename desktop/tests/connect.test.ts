@@ -1,16 +1,6 @@
-import {Connect} from '../src/connect.js';
-import {Snapshot,labels} from '../src/contract.js';
+import type {Snapshot} from '../src/contract.js';
+import {Element} from './fake-element.js';
 function assert(v:unknown,message:string):asserts v{if(!v)throw new Error(message)}
-class Element {
- textContent='';className='';value='';type='';id='';tag='';hidden=false;open=false;
- attributes:Record<string,string>={};setAttribute(k:string,v:string){this.attributes[k]=v};focus(){(document as unknown as {activeElement:unknown}).activeElement=this};onkeydown:((e:{key:string,shiftKey:boolean,preventDefault:()=>void})=>void)|null=null;children:Element[]=[];disabled=false;dataset:Record<string,string>={};onclick:(()=>unknown)|null=null;
- showModal(){this.open=true}
- close(){this.open=false}
- reportValidity(){return this.type!=='date'||/^\d{4}-\d{2}-\d{2}$/.test(this.value)}
- replaceChildren(...v:Element[]){this.children=v}append(...v:Element[]){this.children.push(...v)}
- querySelector(selector:string):Element|null{return this.children.find(x=>x.tag===selector||selector==='#'+x.id||selector==='[data-provider="'+x.dataset.provider+'"]')??null}
- querySelectorAll(selector:string):Element[]{return this.children.flatMap(c=>[(selector==='details[open]'?c.tag==='details'&&c.open:selector==='details'?c.tag==='details':selector==='button'?c.tag==='button':selector==='input,button'?['input','button'].includes(c.tag):false)?c:null,...c.querySelectorAll(selector)]).filter((x):x is Element=>x!==null)}
-}
 const buttons=['SAVE','CHECK','CANCEL','QUERY','AUTHORIZE','HISTORY_PREVIOUS','HISTORY_NEXT'].map(action=>{const b=new Element();b.dataset.action=action;return b});
 const body=new Element();body.dataset.page='data';const cards=new Element();
 const dualPanel=new Element(),legacyPanel=new Element();let showDual=false;
@@ -19,11 +9,14 @@ const standingPanel=new Element(),standingHistory=new Element(),standingStatus=n
 standingHistory.id='standing-history';standingStatus.id='standing-status';standingPanel.append(standingHistory,standingStatus);
 let showStanding=false;
 const descendants=(e:Element):Element[]=>e.children.flatMap(c=>[c,...descendants(c)]);
-(globalThis as unknown as {document:unknown}).document={body,createElement:(tag:string)=>{const e=new Element();e.tag=tag;return e},querySelector:(s:string)=>showDual&&s==='#device-picker'?picker:showStanding&&s==='#standing-panel'?standingPanel:s==='#analysis-cards'?cards:showDual&&s==='#direct-providers'?dualPanel:showDual&&s==='#single-provider'?legacyPanel:null,querySelectorAll:(s:string)=>{
+(globalThis as unknown as {document:unknown}).document={documentElement:{dataset:{uiLanguage:'zh'}},body,createElement:(tag:string)=>{const e=new Element();e.tag=tag;return e},querySelector:(s:string)=>showDual&&s==='#device-picker'?picker:showStanding&&s==='#standing-panel'?standingPanel:s==='#analysis-cards'?cards:showDual&&s==='#direct-providers'?dualPanel:showDual&&s==='#single-provider'?legacyPanel:null,querySelectorAll:(s:string)=>{
  const all=[...buttons,...descendants(cards),...descendants(dualPanel)];if(s==='[data-action]')return all.filter(b=>b.dataset.action);
  if(s==='[data-boundary]')return all.filter(b=>b.dataset.boundary);
  if(s.includes('HISTORY_PREVIOUS'))return buttons.filter(b=>b.dataset.action.startsWith('HISTORY_'));return [];
 }};
+// This journey checks Chinese copy. Initialize the WebView preference before loading its catalog.
+const {Connect} = await import('../src/connect.js');
+const {labels} = await import('../src/contract.js');
 let snapshot:Snapshot={state:{state:'DELIVERY_UNKNOWN',allowed_actions:['QUERY','CANCEL']},review:null,error:null};const calls:Array<{command:string,args?:Record<string,unknown>}>=[];
 const api={async invoke<T>(command:string,args?:Record<string,unknown>):Promise<T>{calls.push({command,args});return snapshot as T}};
 const status=new Element(),review=new Element(),results=new Element(),operation=new Element();const connect=new Connect(api,status as unknown as HTMLElement,review as unknown as HTMLElement,results as unknown as HTMLElement,operation as unknown as HTMLElement);
@@ -106,7 +99,7 @@ assert(operation.children.some(e=>e.textContent.includes('/synthetic/backups/one
 const sleep={...row('2'),row:{metric_id:'SLEEP.PERIOD_DURATION',value_state:'EXACT',canonical_value:'3600',unit:'s',nature:'SYNTHETIC',observed_date:'',observed_at:'',location:{location:{vendor_day:'2026-11-12',bedtime_start:'2026-11-12T00:00:00+00:00',bedtime_end:'2026-11-12T01:00:00+00:00'}}}};
 snapshot={state:{state:'COMMITTED',observations:{'SLEEP.PERIOD_DURATION':{...page,rows:[sleep],offset:'0',end:true}},allowed_actions:['QUERY']},review:null,error:null};await connect.poll();
 assert(descendants(cards).some(e=>e.textContent.includes('2026-11-12T00:00:00+00:00 至 2026-11-12T01:00:00+00:00')),'actual saved sleep locator period displayed');
-assert(descendants(cards).some(e=>e.textContent.includes('3600 s · 2026-11-12')),'vendor day used when admitted observed_date is empty');
+assert(descendants(cards).some(e=>e.textContent.includes('1 时 0 分 · 2026-11-12')),'vendor day used when admitted observed_date is empty');
 console.log('M1_RECEIPT_TIME_PASS: complete receipt, exact window, stable nodes, secret field exclusion, backup target, saved vendor time');
 
 const serviceSnapshot=(globalThis as unknown as {__PTDS_M1_SERVICE_SNAPSHOT?:Snapshot}).__PTDS_M1_SERVICE_SNAPSHOT;
@@ -118,7 +111,7 @@ assert(descendants(results).some(e=>e.textContent.includes('ACTIVITY.STEPS')),'s
 assert(descendants(results).some(e=>e.tag==='details'),'shared data consumer exposes persisted details');
 body.dataset.page='analysis';serviceConnect.enterPage('analysis');await serviceConnect.poll();
 assert(descendants(cards).some(e=>e.textContent.includes('每日步数'))&&descendants(cards).some(e=>e.textContent.includes('1234 count · 2026-11-12')&&e.textContent.includes('SYNTHETIC')),'analysis consumes service current step DTO');
-assert(descendants(cards).some(e=>e.textContent.includes('逐段睡眠时长'))&&descendants(cards).some(e=>e.textContent.includes('3600 s · 2026-11-12')&&e.textContent.includes('SYNTHETIC')),'analysis consumes service current sleep DTO');
+assert(descendants(cards).some(e=>e.textContent.includes('逐段睡眠时长'))&&descendants(cards).some(e=>e.textContent.includes('1 时 0 分 · 2026-11-12')&&e.textContent.includes('SYNTHETIC')),'analysis consumes service current sleep DTO');
 console.log('M1_SERVICE_TO_SHARED_FRONTEND_PASS: same service-saved DTOs render in data and analysis consumers; fake DOM, not native proof');
 
 
