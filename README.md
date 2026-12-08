@@ -1,6 +1,6 @@
 # PTDS · 0.3.0-preview.1
 
-云端研发使用私仓的 `candidate/0.3.0-preview.1`。已签 Mac Build 30017 对应 `aab4e4d75cc4ed5fdf6c3332772120f204aab2e2`。工程状态、原授权与待验边界从同一入口核对。[现行架构与权限](docs/handoff/CW01-STOCK-ARCHITECTURE.md) · [输入与干净恢复](docs/handoff/cloud-recovery.md)
+Owner 已公开 `osszhaoke/PTDS-Rust`，云端研发使用 `candidate/0.3.0-preview.1`。在源码 `ec78bc31b1acdab3187983313ad6ab37c5e0a384` 上，CW01 从新建的合成 SQLCipher Store 取得 DTO，在中文、英文宿主下完成整个组件旅程（PASS）。Architect 独立恢复了 277 件工程文件。其独审环境访问官方依赖源返回 403，实收原包 0/178，独立生成新 DTO 及双宿主完整正例均为 NOT_RUN。已签 Mac Build 30017 的包内源码为 `aab4e4d75cc4ed5fdf6c3332772120f204aab2e2`。[固定 Linux 恢复配方 r02](https://github.com/osszhaoke/PTDS-Rust/blob/d65937594aac81b9130a8ff54427af84657b7078/cloud-authority/2026-12-06/current-inputs-r02/README.md) · [作者与独审回执](https://github.com/osszhaoke/PTDS-Rust/pull/11#issuecomment-7458375861) · [现行架构与权限](docs/handoff/CW01-STOCK-ARCHITECTURE.md) · [输入与干净恢复](docs/handoff/cloud-recovery.md)
 
 [Mac 离线样例与导出 / Mac sample and export guide](docs/preview-quickstart.md)
 
@@ -34,9 +34,9 @@ The second command validates the sample without saving it. Give the acceptance r
 
 When compiling the historical Oura integration suites, set `PTDS_R02_SYNTHETIC_PARENT` to the absolute path of the launcher's isolated fixture directory inside the test container. The build binds two children there. The legacy launcher uses `PTDS-Rust-R02-Oura-Synthetic-Run-01`. O3 accepts one preallocated child of `PTDS-Rust-R02-Oura-O3-Synthetic-Run-01`. Set `PTDS_O3_TEST_ROOT` to that child and create `spaces/`, `fixtures/`, `exports/` and `backups/` in it. Omitting the build binding disables both historical entry points. The ordinary Linux acceptance command above creates its own Connect test space.
 
-The frozen B1 OCR selection in `adapters/ocr/selected-engine.json` records the engine, corpus and file hashes. Paths in its historical selection are relative to the recorded source or synthetic fixture root. The provenance identifies the exact original manifest in private Git. The current CLI rejects B1 before opening a space. This record grants no worker or file access.
+The frozen B1 OCR selection in `adapters/ocr/selected-engine.json` records the engine, corpus and file hashes. Paths in its historical selection are relative to the recorded source or synthetic fixture root. The provenance identifies the historical engine selection by commit, path and Git blob. The public candidate tree also contains the corpus manifest at `tests/fixtures/r02/report-corpus.json`. Git archives omit the corpus manifest under its `export-ignore` rule. The current CLI rejects B1 before opening a space. This record grants no worker or file access.
 
-正式源码导出按此提交的 `.gitattributes` 选取文件。旧平台凭据测试、两套旧 macOS Oura 连接测试和冻结的 OCR 语料清单留在私有 Git 原址。它们的原始 blob 和导出去向可在本批核验回执中逐项比对。
+旧私有工程的三件平台测试和冻结的 OCR 语料清单，现均保存在公开候选树中。四件原始文件为 `crates/ptds-cli/tests/` 下的 `connect_platform.rs`、`r02_oura_o3_flow.rs`、`r02_oura_real_flow.rs`，以及 `tests/fixtures/r02/report-corpus.json`。这四个路径的 `export-ignore` 属性使 `git archive` 在生成归档时省略它们。原始 Git blob 可按准确提交与路径取回。[导出规则](.gitattributes)
 
 ## Mac 源码入口 · Build inputs for macOS
 
