@@ -34,9 +34,9 @@ The second command validates the sample without saving it. Give the acceptance r
 
 When compiling the historical Oura integration suites, set `PTDS_R02_SYNTHETIC_PARENT` to the absolute path of the launcher's isolated fixture directory inside the test container. The build binds two children there. The legacy launcher uses `PTDS-Rust-R02-Oura-Synthetic-Run-01`. O3 accepts one preallocated child of `PTDS-Rust-R02-Oura-O3-Synthetic-Run-01`. Set `PTDS_O3_TEST_ROOT` to that child and create `spaces/`, `fixtures/`, `exports/` and `backups/` in it. Omitting the build binding disables both historical entry points. The ordinary Linux acceptance command above creates its own Connect test space.
 
-The frozen B1 OCR selection in `adapters/ocr/selected-engine.json` records the engine, corpus and file hashes. Paths in its historical selection are relative to the recorded source or synthetic fixture root. The provenance identifies the exact original manifest in private Git. The current CLI rejects B1 before opening a space. This record grants no worker or file access.
+The frozen B1 OCR selection in `adapters/ocr/selected-engine.json` records the engine, corpus and file hashes. Paths in its historical selection are relative to the recorded source or synthetic fixture root. The provenance identifies the historical engine selection by commit, path and Git blob. The public candidate tree also contains the corpus manifest at `tests/fixtures/r02/report-corpus.json`. Git archives omit the corpus manifest under its `export-ignore` rule. The current CLI rejects B1 before opening a space. This record grants no worker or file access.
 
-正式源码导出按此提交的 `.gitattributes` 选取文件。旧平台凭据测试、两套旧 macOS Oura 连接测试和冻结的 OCR 语料清单留在私有 Git 原址。它们的原始 blob 和导出去向可在本批核验回执中逐项比对。
+旧私有工程的三件平台测试和冻结的 OCR 语料清单，现均保存在公开候选树中。四件原始文件为 `crates/ptds-cli/tests/` 下的 `connect_platform.rs`、`r02_oura_o3_flow.rs`、`r02_oura_real_flow.rs`，以及 `tests/fixtures/r02/report-corpus.json`。这四个路径的 `export-ignore` 属性使 `git archive` 在生成归档时省略它们。原始 Git blob 可按准确提交与路径取回。[导出规则](.gitattributes)
 
 ## Mac 源码入口 · Build inputs for macOS
 

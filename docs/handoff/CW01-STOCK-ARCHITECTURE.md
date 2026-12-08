@@ -43,6 +43,8 @@ D-070 原件的历史保管登记署名为 Local/Directory。现由 Ops 按原�
 
 ## 未完成与本地保留
 
-该历史 Linux 默认桌面的单测结果为 17/19，原失败分别涉及医学预览资源摘要和已签配置夹具。签名 30017 与后续 Vision 源码分开验收。后续包的签名、GUI、首次打开、保存、退出重开及输出由 Ops 按准确云端提交在 Mac 实机回证。Windows、Android 仍待平台验收。[默认桌面原日志](https://github.com/osszhaoke/PTDS-Rust/blob/a313bce3265dc07c8edc4e274972480dfc22d540/engineering/ocr/c1df2baf9dbb/desktop-unit-tests.log)
+在源码 `ec78bc31b1acdab3187983313ad6ab37c5e0a384` 上，CW01 以新建的 SQLCipher Store 生成合成 DTO，中文与英文宿主下的完整组件旅程均为 **PASS**。Architect 独立恢复了 277 件工程文件，独审实例访问官方依赖源返回 HTTP 403，原包实收 0/178。独立生成新 DTO 和双宿主完整正例均为 **NOT_RUN**，待该实例能取得锁定原包后按同一配方复验。[固定 r02 配方](https://github.com/osszhaoke/PTDS-Rust/blob/d65937594aac81b9130a8ff54427af84657b7078/cloud-authority/2026-12-06/current-inputs-r02/README.md) · [作者与独审回执](https://github.com/osszhaoke/PTDS-Rust/pull/11#issuecomment-7458375861)
+
+旧 Linux 默认桌面的单测结果为 17/19，原失败分别涉及医学预览资源摘要和已签配置夹具。签名 30017 与后续 Vision 源码分开验收。后续包的签名、GUI、首次打开、保存、退出重开及输出由 Ops 按准确云端提交在 Mac 实机回证。Windows、Android 仍待平台验收。[默认桌面原日志](https://github.com/osszhaoke/PTDS-Rust/blob/a313bce3265dc07c8edc4e274972480dfc22d540/engineering/ocr/c1df2baf9dbb/desktop-unit-tests.log)
 
 Mac 的平台 SDK、获准签名身份与合成实机区按实际用途保留。共享 `org.ptds.connect`、`PTDS`、`ptds` 的实际消费者及回退归属由 Ops 沿原账核实。0263/0264 的原始版次、C03 的历史签发、0272 回退及 OCR-8 的 `STOP_ATTACH_NO_REPLAY` 仍按各自原票保管。云端日常研发依赖与 12 月 5 日 22:00 的历史人工交回清单分别记证。具体路径、device/inode、例外及停写回交只取原资产账。[Mac 种子及回退边界](cloud-recovery.md#mac) · [Owner 交接条件](../governance/OWNER_CLOUD_AUTHORITY_22H_ADDENDUM_20261205.md)
