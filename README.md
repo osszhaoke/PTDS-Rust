@@ -1,6 +1,6 @@
 # PTDS · 0.3.0-preview.1
 
-云端研发使用私仓的 `candidate/0.3.0-preview.1`。已签 Mac Build 30017 对应 `aab4e4d75cc4ed5fdf6c3332772120f204aab2e2`。工程状态、原授权与待验边界从同一入口核对。[现行架构与权限](docs/handoff/CW01-STOCK-ARCHITECTURE.md) · [输入与干净恢复](docs/handoff/cloud-recovery.md)
+Owner 已公开 `osszhaoke/PTDS-Rust`，云端研发使用 `candidate/0.3.0-preview.1`。在源码 `ec78bc31b1acdab3187983313ad6ab37c5e0a384` 上，CW01 从新建的合成 SQLCipher Store 取得 DTO，在中文、英文宿主下完成整个组件旅程（PASS）。Architect 独立恢复了 277 件工程文件。其独审环境访问官方依赖源返回 403，实收原包 0/178，独立生成新 DTO 及双宿主完整正例均为 NOT_RUN。已签 Mac Build 30017 的包内源码为 `aab4e4d75cc4ed5fdf6c3332772120f204aab2e2`。[固定 Linux 恢复配方 r02](https://github.com/osszhaoke/PTDS-Rust/blob/d65937594aac81b9130a8ff54427af84657b7078/cloud-authority/2026-12-06/current-inputs-r02/README.md) · [作者与独审回执](https://github.com/osszhaoke/PTDS-Rust/pull/11#issuecomment-7458375861) · [现行架构与权限](docs/handoff/CW01-STOCK-ARCHITECTURE.md) · [输入与干净恢复](docs/handoff/cloud-recovery.md)
 
 [Mac 离线样例与导出 / Mac sample and export guide](docs/preview-quickstart.md)
 
