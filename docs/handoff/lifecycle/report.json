@@ -13,7 +13,7 @@
     "scope": "工程纪律、工作台、证据取回与首个同源 Mac 交付的前置条件。开放项按三目标的责任和下一动作登记。",
     "items": []
   },
-  "as_of": "2026-12-10T00:10:01+08:00",
+  "as_of": "2026-12-10T00:20:41+08:00",
   "base_commit": "795e1fc7895af93e748cbe5bb37dd8c8a28c0470",
   "provenance": {
     "authority_sha256": "be020bcf18abc1922d8f68a9ad0418da2eaf2200723b494e97de7da619c2b4a6",
@@ -86,13 +86,20 @@
     "members": 94,
     "private_verified": 94,
     "private_bytes": 1906391,
-    "verified_at": "2026-12-09T23:56:19+08:00",
+    "verified_at": "2026-12-10T00:20:41+08:00",
     "manifest_sha256": "a2bdaaaf9d7a836d3e47b3bfc6d9d492752becdb99853b73b749fcdfe971f807",
-    "cloud_private_retrieval": "尚未登记新的私域目的地。脱离原机及原介质的独立取回仍待验证。",
+    "cloud_private_retrieval": "Ops 已备好私域交接包并列出拟用目的地。仍缺持久对象标识及脱离原机和原介质的取回回执。",
     "required_product_source_additions": 0,
     "cold_rollback_build": 30016,
     "cold_rollback_zip_sha256": "f1a1a08a1345c629916a322539b8dcd1180703a14ddd1f20cdab37c3efcf1609",
-    "cold_rollback_status": "一个滚动冷回退职责；实际切换须按版本及保管资格核实。"
+    "cold_rollback_status": "一个滚动冷回退职责；实际切换须按版本及保管资格核实。",
+    "transfer_package": {
+      "bytes": 525052,
+      "members_with_manifest_and_note": 96,
+      "matched_payloads": 94,
+      "verified_at": "2026-12-10T00:20:41+08:00",
+      "persistent_object_receipt": null
+    }
   },
   "mac": {
     "state": "NOT_RUN",
@@ -101,6 +108,10 @@
     "candidate_workflows": 0,
     "repository_runner_inventory": "HTTP 403（只读查询）",
     "cloud_arch_capacity_signing": "尚无已核的独立云 Mac 同时满足 arm64、可用容量与批准的签名身份。",
-    "next": "Ops 提供现有受托云 Mac 的架构、Xcode/SDK、当次可用字节及签名路线证明。完成后按单一写集、固定源码和种子构建。必要时用受控本机窗口，原私钥留原保管域。"
+    "next": "Ops 提供现有受托云 Mac 的架构、Xcode/SDK、当次可用字节及签名路线证明。完成后按单一写集、固定源码和种子构建。必要时用受控本机窗口，原私钥留原保管域。",
+    "known_local_sdk": "macOS SDK 27.2",
+    "known_local_xcode": "27.2 (27B52)",
+    "known_local_os": "27.2.1",
+    "local_native_tools_observed_at": "2026-12-10T00:18:35+08:00"
   }
 }
