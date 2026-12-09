@@ -24,7 +24,7 @@ CW01 维护唯一候选，在准确 head 获独审准合后集成。Ops 负责�
 
 两个分支的公开状态均为未保护，各自有效规则数、必需检查数和两头的 check run 数均为 0。仓内工作流及历史运行数为 0，仓库未启用 Pages。两个提交的传统 CI 状态各无上报项。仓库返回的账号角色有 admin，当前集成读取详细保护、Actions 管理和外部 webhook 配置均返回 403。外部 CI 消费者及管理写入与回滚能力仍待具名管理人核实。[GitHub 默认分支权限](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-branches-in-your-repository/changing-the-default-branch)
 
-设置变更单独交原 Architect 审准确仓库、两 ref 与两头。获准时由有权执行者复核相同条件，只切换仓库默认字段，保留两条分支及原有守卫。随后核仓库设置、远端 HEAD、产品 README、工作台和既有链接。若须回滚，复核原迁移 ref 仍绑定上述提交，以同一管理入口恢复默认字段，再核远端 HEAD 和两个分支。头部变化或执行权限未证时，沿当前导航进入候选。[交付工作台](owner-workbench.md) · [D07 下一项工程工作](mac-arm64-build-options.md)
+北京时间 01:18，原 Architect 已接受上述准确技术目标，裁定当前执行者的实际切换为 **HOLD**。原具名设置管理员须在官方入口确认实际设置及回滚能力，并核实是否有依赖旧默认的 webhook 或外部消费者，只需回传结论和影响。随后沿同票刷新执行主体、两端准确头、保护和在途 PR。取得准确准入后，只切换仓库默认字段，保留两条分支及原有守卫。随后核仓库设置、远端 HEAD、产品 README、工作台和既有链接。若须回滚，复核原迁移 ref 仍绑定上述提交，以同一管理入口恢复默认字段，再核远端 HEAD 和两个分支。头部变化或执行权限未证时，沿当前导航进入候选。[交付工作台](owner-workbench.md) · [D07 下一项工程工作](mac-arm64-build-options.md)
 
 <a id="architecture"></a>
 

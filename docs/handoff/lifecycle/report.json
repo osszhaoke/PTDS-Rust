@@ -5,15 +5,15 @@
   "risk": "NORMAL",
   "current": "PR #19 已合入唯一候选。现用 Build 30017，暂无新 Owner 待验包。",
   "impact": "工作台已收 APP174 单独结账。D07 已定位源码差量、打包空间下限与既有资源的缺口。",
-  "recommendation": "优先复用原 Ops 受控原生窗口。默认入口切换先取准确独审并核实管理与回滚能力。",
-  "owner_action": "本期无需产品验收。涉及新的云资源费用或签名路线时，由原角色携同一张选项卡集中呈报。",
+  "recommendation": "继续沿候选研发。原具名管理员只需核实默认设置与回滚能力、外部消费者影响。D07 优先采用原 Ops 可控原生窗口。",
+  "owner_action": "无需重新批准默认分支目标或验收产品。如由 Owner 保管仓库设置，请只在既有官方入口核实设置能力和外部消费者影响。",
   "debt_summary": "待核独立云 Mac 的实测容量与合规签名路线、完整 Linux 独审封套离开原环境后的取回，以及默认设置的实际执行权限。",
   "tech_debt_check": {
     "status": "CHECKED",
     "scope": "工程纪律、工作台、证据取回与首个同源 Mac 交付的前置条件。开放项按三目标的责任和下一动作登记。",
     "items": []
   },
-  "as_of": "2026-12-10T01:16:25+08:00",
+  "as_of": "2026-12-10T01:18:17.977+08:00",
   "base_commit": "3c402c6314bf0e3cb0f0e6850b53251250913880",
   "provenance": {
     "authority_sha256": "be020bcf18abc1922d8f68a9ad0418da2eaf2200723b494e97de7da619c2b4a6",
@@ -76,7 +76,7 @@
   },
   "stage": {
     "product": "现用 Build 30017。后继桌面源码与签名种子已有准确差量和原生验收范围。[D07 资源选项卡](mac-arm64-build-options.md)",
-    "cloud": "PR #19 已合入唯一研发候选。迁移分支仍为仓库默认导航。默认设置的准入另行裁定。[默认入口与回滚](CW01-STOCK-ARCHITECTURE.md#default-entry)",
+    "cloud": "PR #19 已合入唯一研发候选。原 Architect 已接受切换目标，实际默认设置为 HOLD。当前仍从迁移分支导航。[裁定与回滚](CW01-STOCK-ARCHITECTURE.md#default-entry)",
     "space": "APP174 已单独退出 2,047 个成员，卷窗口 +175,390,720 B，独占净释放量未知。以下单列先前 B 验证槽。",
     "capacity_observed_at": "2026-12-10T01:11:24+08:00",
     "capacity_free_bytes": 68508368896,
@@ -162,7 +162,8 @@
       "swap_reserve_bytes": 3221225472,
       "cold_initial_reserve_bytes": 4294967296,
       "cold_peak_bytes": null
-    }
+    },
+    "next_work_item": "D07-NATIVE-01"
   },
   "continuation": "REVIEWER_OVERNIGHT_20261210_R01",
   "repo_default_preflight": {
@@ -190,7 +191,14 @@
     "integration_admin_read_http": 403,
     "webhooks_http": 403,
     "repository_settings_changed": false,
-    "status": "PREFLIGHT_ONLY"
+    "status": "TECHNICAL_TARGET_ACCEPTED_LIVE_SETTINGS_HOLD",
+    "exact_ruling": "HOLD_LIVE_DEFAULT_SWITCH_CURRENT_EXECUTOR",
+    "decision_at": "2026-12-10T01:18:17.977+08:00",
+    "decision_sha256": "52b0270ec1160dfa53476b55a3f42364e9a4819c638d497e8fcbe86615115d3a",
+    "missing_evidence": [
+      "既有具名设置管理员在官方入口的实际设置与回滚能力",
+      "依赖旧默认的外部 webhook 或其他消费者及影响"
+    ]
   },
   "independent_packet_custody": {
     "observed_at": "2026-12-10T01:15:07.223+08:00",
