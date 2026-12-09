@@ -4,11 +4,11 @@
 
 ## 唯一研发入口与权限
 
-Owner 已公开 `osszhaoke/PTDS-Rust`。`candidate/0.3.0-preview.1` 是唯一研发候选分支，默认分支 `migration/b2plus-20261203` 提供导航。每次开工先核候选 ref、commit/tree 和在途 PR。本轮文档沿用源码 `ec78bc31b1acdab3187983313ad6ab37c5e0a384` 与固定配方 r02 的验证范围。已签 Build 30017 的包内来源为 `aab4e4d75cc4ed5fdf6c3332772120f204aab2e2`。[候选分支](https://github.com/osszhaoke/PTDS-Rust/tree/candidate/0.3.0-preview.1) · [输入与恢复](cloud-recovery.md)
+Owner 已公开 `osszhaoke/PTDS-Rust`。日常研发沿唯一候选 `candidate/0.3.0-preview.1`，迁移分支提供导航。阶段开工先核候选 ref、commit/tree、默认入口及在途 PR。Build 30017 是当前过渡日常包，其包内来源为 `aab4e4d75cc4ed5fdf6c3332772120f204aab2e2`。正式采用、最近核到的安装和待验候选分别登记。[交付与验收](owner-workbench.md) · [阶段工程纪律](../governance/ENGINEERING.md#stage-close) · [云端恢复](cloud-recovery.md)
 
 12 月 5 日的历史核查从 `c1df2baf9dbbe8dba489c3c95b4b45f103b75474`、tree `2fba99ba1ac5741676c17ff90b16ec712809eeb6` 接续。PR #9 的种子入口已合入 `e2ed27c7e272e77e5e8c3fc4bed2609ba0c0eb68`，tree `4382c92e09263cc0f06fd28221ad7b9d5271ff2a`。[种子集成](https://github.com/osszhaoke/PTDS-Rust/pull/9)
 
-本次 `R04/CLOUD-STOCK-CONTINUE/2026-12-08/CLOUD-ALIGNMENT` 只对齐现行治理文档。12 月 5 日云端接任所依原决定为 `R04/CLOUD-AUTHORITY-22H/2026-12-05`。本仓所收决议正文 10,833 B，SHA-256 `ec6336e257660f5b28f270f5c5b9b3c8c9d3029d98e4f20cce6410f3d2dec00a`。它覆盖完成云端接任所必需的迁移、提交、合入和验证。独占写集、独审、准确保管和不可重放继续生效。D04 限只读容量元数据。真实个人库、凭据、签名私钥留在本机。[Owner 增补原文](../governance/OWNER_CLOUD_AUTHORITY_22H_ADDENDUM_20261205.md) · [宪章 P11](../../CONSTITUTION.md#p11) · [工程纪律](../governance/ENGINEERING.md)
+12 月 9 日生效的单实例决议沿原 R04 私票核原件，项目配置绑定其摘要、职责、事件及预算。12 月 8 日 PR #17 的文档对齐和 12 月 5 日的云端接任保留原验收范围。现行工作以准确授权和写集开工，精确 head 独审后合入。[项目配置](../governance/lifecycle-profile.json) · [12 月 5 日决定](../governance/OWNER_CLOUD_AUTHORITY_22H_ADDENDUM_20261205.md) · [工程纪律](../governance/ENGINEERING.md)
 
 <a id="roles"></a>
 
@@ -43,7 +43,7 @@ D-070 原件的历史保管登记署名为 Local/Directory。现由 Ops 按原�
 
 ## 未完成与本地保留
 
-在源码 `ec78bc31b1acdab3187983313ad6ab37c5e0a384` 上，CW01 以新建的 SQLCipher Store 生成合成 DTO，中文与英文宿主下的完整组件旅程均为 **PASS**。Architect 独立恢复了 277 件工程文件，独审实例访问官方依赖源返回 HTTP 403，原包实收 0/178。独立生成新 DTO 和双宿主完整正例均为 **NOT_RUN**，待该实例能取得锁定原包后按同一配方复验。[固定 r02 配方](https://github.com/osszhaoke/PTDS-Rust/blob/d65937594aac81b9130a8ff54427af84657b7078/cloud-authority/2026-12-06/current-inputs-r02/README.md) · [作者与独审回执](https://github.com/osszhaoke/PTDS-Rust/pull/11#issuecomment-7458375861)
+固定 Linux 范围已完成独立复现。原 Architect 于 12 月 9 日在空缓存中取得并逐包校验 178/178 个原包，在断网隔离环境用新 SQLCipher Store 生成 11,630 B DTO，中、英文宿主完整正例与六项预期拒绝均符合记录。此前 403、0/178 和相应 NOT_RUN 属于早期那次独审。该结果绑定源码 `ec78bc31b1acdab3187983313ad6ab37c5e0a384` 与配方 `d65937594aac81b9130a8ff54427af84657b7078`。[可取回的逐项实测](lifecycle/linux-r02-independent.json) · [恢复步骤及范围](cloud-recovery.md#linux-r02-independent)
 
 旧 Linux 默认桌面的单测结果为 17/19，原失败分别涉及医学预览资源摘要和已签配置夹具。签名 30017 与后续 Vision 源码分开验收。后续包的签名、GUI、首次打开、保存、退出重开及输出由 Ops 按准确云端提交在 Mac 实机回证。Windows、Android 仍待平台验收。[默认桌面原日志](https://github.com/osszhaoke/PTDS-Rust/blob/a313bce3265dc07c8edc4e274972480dfc22d540/engineering/ocr/c1df2baf9dbb/desktop-unit-tests.log)
 
