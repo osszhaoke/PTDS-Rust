@@ -16,6 +16,16 @@ CW01 维护唯一候选，在准确 head 获独审准合后集成。Ops 负责�
 
 12 月 5 日交接时，Local Rust 负责 Mac 构建、签名环境和实机取证，Directory 核入口与路径映射，Operations 保管实物并交回写集，原 Auditor 独立核对。Inspector 当日负责 22:00 唯一交件，随后由 Owner 按 Ops 停写交回且经核准的具名清单人工操作。原回执保留当时署名。[12 月 5 日职责、期限和资产条件](../governance/OWNER_CLOUD_AUTHORITY_22H_ADDENDUM_20261205.md)
 
+<a id="default-entry"></a>
+
+## 默认入口与回滚
+
+12 月 10 日北京时间 01:08 核对时，Git 的默认 HEAD 指向 `migration/b2plus-20261203`，提交 `97cbdc336c239da4654c7eabcc12d3385927a398`。唯一研发候选为 `candidate/0.3.0-preview.1`，此次目标头为 `3c402c6314bf0e3cb0f0e6850b53251250913880`。默认 README 已有通往日常候选、角色和恢复配方的固定入口。[原导航页](https://github.com/osszhaoke/PTDS-Rust/blob/97cbdc336c239da4654c7eabcc12d3385927a398/README.md)
+
+两个分支的公开状态均为未保护，各自有效规则数、必需检查数和两头的 check run 数均为 0。仓内工作流及历史运行数为 0，仓库未启用 Pages。两个提交的传统 CI 状态各无上报项。仓库返回的账号角色有 admin，当前集成读取详细保护、Actions 管理和外部 webhook 配置均返回 403。外部 CI 消费者及管理写入与回滚能力仍待具名管理人核实。[GitHub 默认分支权限](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-branches-in-your-repository/changing-the-default-branch)
+
+北京时间 01:18，原 Architect 已接受上述准确技术目标，裁定当前执行者的实际切换为 **HOLD**。原具名设置管理员须在官方入口确认实际设置及回滚能力，并核实是否有依赖旧默认的 webhook 或外部消费者，只需回传结论和影响。随后沿同票刷新执行主体、两端准确头、保护和在途 PR。取得准确准入后，只切换仓库默认字段，保留两条分支及原有守卫。随后核仓库设置、远端 HEAD、产品 README、工作台和既有链接。若须回滚，复核原迁移 ref 仍绑定上述提交，以同一管理入口恢复默认字段，再核远端 HEAD 和两个分支。头部变化或执行权限未证时，沿当前导航进入候选。[交付工作台](owner-workbench.md) · [D07 下一项工程工作](mac-arm64-build-options.md)
+
 <a id="architecture"></a>
 
 ## 模块、数据与实际能力
