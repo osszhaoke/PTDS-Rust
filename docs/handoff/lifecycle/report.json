@@ -7,13 +7,13 @@
   "impact": "云端可从固定来源和配方取回逐项工程证据。Linux 实测结论见本期独审记录。",
   "recommendation": "继续以现行候选研发，只在取得同源 Mac 包及必要验证后提交一个冻结待验对象。",
   "owner_action": "本阶段无需操作。现用包工程反馈可沿已认证的既有通道记录。",
-  "debt_summary": "独立云 Mac 的架构、容量及签名路径，历史原件脱离现有保管介质后的私域取回仍待实证。",
+  "debt_summary": "尚待核实独立云 Mac 的架构、容量和签名路线，以及原环境丢失后整个 Linux 独审封套的取回。G01 私域回读已有具名回执。",
   "tech_debt_check": {
     "status": "CHECKED",
     "scope": "工程纪律、工作台、证据取回与首个同源 Mac 交付的前置条件。开放项按三目标的责任和下一动作登记。",
     "items": []
   },
-  "as_of": "2026-12-10T00:25:49+08:00",
+  "as_of": "2026-12-10T00:34:12+08:00",
   "base_commit": "795e1fc7895af93e748cbe5bb37dd8c8a28c0470",
   "provenance": {
     "authority_sha256": "be020bcf18abc1922d8f68a9ad0418da2eaf2200723b494e97de7da619c2b4a6",
@@ -21,19 +21,19 @@
       {
         "name": "ASSET-CAPACITY.json",
         "sha256": "c83bde46654dd00f66bbcc4922effcf733082fa1f239c67946dd89520f96539f",
-        "read_at": "2026-12-10T00:25:49+08:00",
+        "read_at": "2026-12-10T00:34:12+08:00",
         "record": "单实例续作登记及其引用的既有对象"
       },
       {
         "name": "VERSION-COVERAGE.json",
         "sha256": "fefc08d8247b0697eeb496e1b19bf733829cb5e13dabc8223dad49a33b764912",
-        "read_at": "2026-12-10T00:25:49+08:00",
+        "read_at": "2026-12-10T00:34:12+08:00",
         "record": "单实例续作登记及其引用的既有对象"
       },
       {
         "name": "RELEASE-RECORD.json",
         "sha256": "64d40ae184e266c254593e5271b13583baec40d03cc9830d2a027acff65d396c",
-        "read_at": "2026-12-10T00:25:49+08:00",
+        "read_at": "2026-12-10T00:34:12+08:00",
         "record": "单实例续作登记及其引用的既有对象"
       }
     ],
@@ -96,7 +96,7 @@
     "private_bytes": 1906391,
     "verified_at": "2026-12-10T00:20:41+08:00",
     "manifest_sha256": "a2bdaaaf9d7a836d3e47b3bfc6d9d492752becdb99853b73b749fcdfe971f807",
-    "cloud_private_retrieval": "Ops 已备好私域交接包并列出拟用目的地。仍缺持久对象标识及脱离原机和原介质的取回回执。",
+    "cloud_private_retrieval": "原 Reviewer 已从具名私域对象回读 G01，原 Architect 据回执核对原包与取回摘要。该结论仅覆盖本组。",
     "required_product_source_additions": 0,
     "cold_rollback_build": 30016,
     "cold_rollback_zip_sha256": "f1a1a08a1345c629916a322539b8dcd1180703a14ddd1f20cdab37c3efcf1609",
@@ -106,7 +106,20 @@
       "members_with_manifest_and_note": 96,
       "matched_payloads": 94,
       "verified_at": "2026-12-10T00:20:41+08:00",
-      "persistent_object_receipt": null
+      "origin_embedded_destination_id_present": false
+    },
+    "private_readback": {
+      "scope": "SOURCE94 G01",
+      "status": "PRIVATE_CLOUD_SAVE_AND_READBACK_PASS",
+      "at": "2026-12-10T00:06:11.479546+08:00",
+      "retrieved_bytes": 525052,
+      "payload_count": 94,
+      "payload_bytes": 1906391,
+      "receipt_sha256": "fe0fc1979878f24ffd726d60edb538449bc953377fc42c51ea7ef4cc2472fabe",
+      "ledger_bindings": 3,
+      "source_exits": 0,
+      "custody_media_exits": 0,
+      "public_release": false
     }
   },
   "mac": {

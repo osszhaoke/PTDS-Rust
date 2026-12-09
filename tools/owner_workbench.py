@@ -246,9 +246,19 @@ def render(profile, report, proof, cases):
     lines += [f"- 验证槽独立后验 · {settlement['observed_at']} · SHA-256 `{settlement['independent_postcheck_sha256']}`"]
     lines += [f"- {s['name']} · 核读 {s['read_at']} · SHA-256 `{s['sha256']}`"
               for s in report["provenance"]["ledgers"]]
+    readback = history.get("private_readback")
+    custody = history["cloud_private_retrieval"]
+    if readback is not None:
+        require(readback["status"] == "PRIVATE_CLOUD_SAVE_AND_READBACK_PASS"
+                and hex_id(readback["receipt_sha256"], 64) and readback["ledger_bindings"] == 3
+                and readback["retrieved_bytes"] == history["transfer_package"]["bytes"]
+                and readback["payload_count"] == history["private_verified"]
+                and readback["payload_bytes"] == history["private_bytes"], "私域回读取证与原封套不匹配")
+        custody += (f" 取回 {readback['retrieved_bytes']:,} B，时间 {timestamp(readback['at'])}。"
+                    f"回执 SHA-256 `{readback['receipt_sha256']}`。")
     lines += ["", "</details>", "", "## 历史恢复", "",
               f"原保管域核回 {history['private_verified']}/{history['members']} 件历史原文，"
-              f"共 {history['private_bytes']:,} B（回执核至 {history['verified_at']}）。{history['cloud_private_retrieval']}"
+              f"共 {history['private_bytes']:,} B（回执核至 {history['verified_at']}）。{custody}"
               f" 当前必需源码补件为 {history['required_product_source_additions']} 件。", "",
               f"滚动冷回退职责指向 Build {history['cold_rollback_build']}。{history['cold_rollback_status']} "
               "[候选树、历史输入与 Mac 种子](cloud-recovery.md) · [阶段纪律](../governance/ENGINEERING.md#stage-close)", ""]

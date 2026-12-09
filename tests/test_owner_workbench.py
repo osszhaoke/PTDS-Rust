@@ -49,6 +49,19 @@ class TestWorkbench(unittest.TestCase):
         self.assertIn(board.binding(trial), output)
         self.assertIn("最近核到的安装包为 Build " + str(self.current["installed"]["build"]), output)
 
+    def test_origin_envelope_and_subsequent_private_readback_are_distinct(self):
+        data = copy.deepcopy(self.report)
+        history = data["history"]
+        readback = history["private_readback"]
+        self.assertFalse(history["transfer_package"]["origin_embedded_destination_id_present"])
+        self.assertIn(readback["receipt_sha256"], self.output)
+        self.assertIn(readback["at"], self.output)
+        self.assertEqual(readback["scope"], "SOURCE94 G01")
+        readback["retrieved_bytes"] -= 1
+        proof = board.read_json(ROOT / self.profile["sources"]["independent"])
+        with self.assertRaisesRegex(ValueError, "私域回读取证"):
+            board.render(self.profile, data, proof, [])
+
     def test_two_candidates_or_missing_bindings_are_rejected(self):
         for invalid in ([self.trial(31000), self.trial(31001)], dict(self.trial(31000), archive_sha256=""),
                         dict(self.trial(31000), recipe_path="../old"), dict(self.trial(31000), scope="")):
