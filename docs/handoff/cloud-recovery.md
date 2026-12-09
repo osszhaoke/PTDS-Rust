@@ -25,7 +25,7 @@ git cat-file blob fc8fb54f7f6812fc02bc523be1f83b0b6a76138b > linux-r02-independe
 printf '%s  %s\n' bd2a8fd656d2cc659dacf56144e87b9983e97655f1724292c1a2888f8cb82a25 linux-r02-independent.json | sha256sum -c -
 ```
 
-原 Architect 私票回执 SHA-256 为 `49a6f572adfeaff2c15cafd2144f77548dee41c0f56d47ae66ac8f6af35a384e`。原证据 ZIP 共 46 个成员、80,449 B，摘要 `4830dfe6399e8a5fa8a6e21c001e8d5b2ef9fb41082c392425511916f57ff011`。原私票保留完整封套的交接线索。原 ZIP 及摘要报告的持久对象仍待保管人给出可重取定位。公开 Git 已登记逐件实测摘录。Mac 签名、真实账号、真实数据及原生窗口分别按平台记录验收。
+原 Architect 私票回执 SHA-256 为 `49a6f572adfeaff2c15cafd2144f77548dee41c0f56d47ae66ac8f6af35a384e`。原证据 ZIP 共 46 个成员、80,449 B，摘要 `4830dfe6399e8a5fa8a6e21c001e8d5b2ef9fb41082c392425511916f57ff011`。原 Architect 在原环境重新取回此 ZIP 以及单独的 12,499 B 摘要报告，核对了 45 个清单成员及索引。摘要报告 SHA-256 为 `c5778f1129a721acd4ad953fe564cc59c65bef5b356177961dd2c85f3a0459d0`。原环境丢失后能否从持久保管取回整个封套仍待验证。公开 Git 保管上面的逐件实测摘录。Mac 签名、真实账号、真实数据及原生窗口分别按平台记录验收。
 
 ## 输入清单
 

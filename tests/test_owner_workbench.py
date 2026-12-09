@@ -1,5 +1,7 @@
 import copy
+import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -75,6 +77,21 @@ class TestWorkbench(unittest.TestCase):
         with self.assertRaises(ValueError):
             board.validate_transition(before, dict(after, feedback=[]))
 
+    def test_supersession_cannot_hide_a_successor_across_two_refreshes(self):
+        first, next_trial = self.trial(30028), self.trial(30029)
+        pending = dict(self.current, candidate=first)
+        withdrawn = dict(first, closed_as="withdrawn", closure_receipt_sha256="c"*64)
+        empty = dict(self.current, previous_candidates=[withdrawn])
+        board.validate_transition(pending, empty)
+        board.validate_transition(empty, dict(empty, candidate=next_trial))
+        orphan = dict(withdrawn, closed_as="superseded")
+        with self.assertRaisesRegex(ValueError, "具名后继"):
+            board.validate_transition(pending, dict(empty, previous_candidates=[orphan]))
+        linked = dict(self.current, previous_candidates=[orphan],
+                      candidate=dict(next_trial, replaces=board.binding(first)))
+        board.validate_transition(pending, linked)
+        board.validate_transition(linked, copy.deepcopy(linked))
+
     def test_adoption_requires_the_previously_frozen_object_and_owner_decision(self):
         a = self.trial(30028)
         with self.assertRaises(ValueError):
@@ -90,6 +107,10 @@ class TestWorkbench(unittest.TestCase):
                      at="2026-12-10T03:00:00+08:00", receipt_sha256="e"*64, summary="合成验收决定")
         accepted = dict(changed, owner_decisions=[event])
         board.validate_transition(old, accepted)
+        with self.assertRaisesRegex(ValueError, "认证私票"):
+            board.validate_transition(old, dict(changed, owner_decisions=[dict(event, channel="github_pr")]))
+        public = dict(self.current["feedback"][0], channel="github_pr")
+        board.validate_transition(old, dict(accepted, feedback=accepted["feedback"] + [public]))
         for error in (dict(closed, closed_as="withdrawn"), dict(closed, frozen_at=event["at"])):
             with self.subTest(closure=error), self.assertRaises(ValueError):
                 board.validate_transition(old, dict(accepted, previous_candidates=[error, prior]))
@@ -104,6 +125,40 @@ class TestWorkbench(unittest.TestCase):
         self.assertTrue(all(v["full_exit"] == 0 for v in proof["positive_by_host"].values()))
         self.assertEqual(len(proof["negative_by_host"]), 6)
         self.assertTrue(all(v["exit"] == v["expected_exit"] == 1 for v in proof["negative_by_host"].values()))
+
+    def test_nonpassing_linux_evidence_never_renders_as_full_pass(self):
+        sources = self.profile["sources"]
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for field in ("report", "independent", "acceptance"):
+                path = root / sources[field]
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes((ROOT / sources[field]).read_bytes())
+            proof_path, report_path = root / sources["independent"], root / sources["report"]
+            proof = board.read_json(proof_path)
+            self.assertIn("完整合成旅程均通过", board.view(root, self.profile)[0])
+            def use(evidence):
+                proof_path.write_text(json.dumps(evidence), encoding="utf-8")
+                report = board.read_json(report_path)
+                report["provenance"]["independent_view_sha256"] = board.digest(proof_path)
+                report_path.write_text(json.dumps(report), encoding="utf-8")
+                return board.view(root, self.profile)[0]
+            no_store = copy.deepcopy(proof)
+            no_store["sqlcipher"]["passed"] = 0
+            with self.assertRaisesRegex(ValueError, "SQLCipher"):
+                use(no_store)
+            no_host = copy.deepcopy(proof)
+            no_host["positive_by_host"]["en_US"]["full_exit"] = 1
+            with self.assertRaisesRegex(ValueError, "en_US"):
+                use(no_host)
+            for status in ("NOT_RUN", "FAIL", "BLOCKED"):
+                failed = copy.deepcopy(no_host)
+                failed["sqlcipher"]["passed"] = 0
+                failed["status"] = status
+                output = use(failed)
+                self.assertIn(f"**{status}**", output)
+                self.assertNotIn("完整合成旅程均通过", output)
+                self.assertNotIn("Linux 合成阶段已有独审 PASS", output)
 
 
 if __name__ == "__main__":

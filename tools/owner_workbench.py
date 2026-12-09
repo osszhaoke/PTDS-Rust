@@ -17,6 +17,7 @@ PROFILE = "docs/governance/lifecycle-profile.json"
 OUTPUT = "docs/handoff/owner-workbench.md"
 REPO = "https://github.com/osszhaoke/PTDS-Rust"
 FIELDS = ("version", "build", "source", "recipe_commit", "recipe_path", "archive_sha256", "scope")
+OWNER_DECISION_CHANNEL = "private_ticket"
 
 
 def read_json(path):
@@ -75,12 +76,19 @@ def validate_delivery(delivery):
                 "待验对象须有独立冻结回执及唯一绑定")
         timestamp(candidate["frozen_at"])
         seen.add(key)
+    successors = [item.get("replaces") for item in past]
+    if candidate is not None:
+        successors.append(candidate.get("replaces"))
+    for item in past:
+        if item["closed_as"] == "superseded" and item.get("freeze_receipt_sha256"):
+            require(successors.count(binding(item)) == 1, "已替换的冻结须有唯一具名后继")
     for group in ("feedback", "owner_decisions"):
         for event in delivery[group]:
             require(event["binding"] in seen, "反馈或决定没有对应的冻结对象")
             require(hex_id(event.get("receipt_sha256"), 64), "缺少已登记的实际回执")
             require(event.get("channel") in {"private_ticket", "github_pr"}, "未知登记通道")
             if group == "owner_decisions":
+                require(event["channel"] == OWNER_DECISION_CHANNEL, "Owner 决定须经配置的认证私票登记")
                 require(event.get("role") == "Owner" and event.get("kind") in
                         {"accepted", "withdrawn", "changes_requested"}, "Owner 决定须具名登记")
             else:
@@ -116,6 +124,9 @@ def validate_transition(previous, current):
     archived = closed[old_key]
     require(archived.get("freeze_receipt_sha256") == old["freeze_receipt_sha256"]
             and archived.get("frozen_at") == old["frozen_at"], "结项须保留原冻结时间和回执")
+    require(archived.get("replaces") == old.get("replaces"), "结项须保留前序冻结绑定")
+    if archived["closed_as"] == "superseded":
+        require(new is not None and new.get("replaces") == old_key, "替换结项时须同时登记具名后继")
     if adoption_changed:
         require(archived["closed_as"] == "adopted", "采用的候选须按采用结项")
     if new is not None and not adoption_changed:
@@ -146,9 +157,38 @@ def view(root, profile):
         timestamp(source["read_at"])
     require(tuple(profile["feedback"]["binding_fields"]) == FIELDS and profile["candidate_limit"] == 1,
             "冻结契约或单候选配置不匹配")
+    require(profile["feedback"]["owner_decision_channel"] == OWNER_DECISION_CHANNEL,
+            "Owner 决定通道与认证登记规则不符")
     require(len({c["id"] for c in cases}) == len(cases), "验收真源编号重复")
     validate_delivery(report["delivery"])
     return render(profile, report, proof, cases), report
+
+
+def linux_summary(proof):
+    label = f"Linux 独审于 {timestamp(proof['observed_at'])} 登记"
+    status = proof["status"]
+    if status in {"NOT_RUN", "FAIL", "BLOCKED"}:
+        return f"{label}为 **{status}**。本期没有固定范围的完整通过结论。"
+    require(status == "PASS_INDEPENDENT_FIXED_R02_LINUX_SYNTHETIC", "未知 Linux 独审状态")
+    store, hosts, controls = proof["sqlcipher"], proof["positive_by_host"], proof["negative_by_host"]
+    require(store["passed"] == 1 and store["failed"] == store["offline_exit"] == 0
+            and store["created_by_independent_store"] is True and store["dto_bytes"] > 0
+            and hex_id(store["dto_sha256"], 64), "Linux PASS 缺少独立 SQLCipher Store 或 DTO 实测")
+    for host in ("zh_CN", "en_US"):
+        result = hosts[host]
+        require(result["full_exit"] == result["display_exit"] == 0, f"Linux PASS 缺少 {host} 成功结果")
+        for case in ("missing-dto", "missing-loader", "no-import"):
+            rejection = controls[f"{host}/{case}"]
+            require(rejection["exit"] == rejection["expected_exit"] == 1, "Linux PASS 缺少预期拒绝结果")
+    registry = proof["registry"]
+    rows = registry["rows"]
+    require(len(rows) == registry["locked_archives"] == registry["compiled"] + registry["prefetched"]
+            and registry["compiled"] > 0 and len({(row[0], row[1]) for row in rows}) == len(rows)
+            and sum(row[2] for row in rows) == registry["verified_bytes"]
+            and all(row[4] == 0 and hex_id(row[3], 64) for row in rows),
+            "Linux PASS 缺少锁定原包检查")
+    return (f"{label}为 **PASS**。原包 {registry['locked_archives']} 个，实际编译 {registry['compiled']} 个。"
+            "独立新建 SQLCipher Store、生成 DTO，中文与英文宿主的完整合成旅程均通过。")
 
 
 def render(profile, report, proof, cases):
@@ -157,10 +197,12 @@ def render(profile, report, proof, cases):
     focus = candidate if candidate is not None else current
     kind = "待验候选" if candidate is not None else "现用包"
     key = binding(focus)
-    registry = proof["registry"]
     human_not_run = sum(c.get("human_acceptance") == "NOT_RUN" for c in cases)
     independent_not_run = sum(c.get("independent_reaudit") == "NOT_RUN" for c in cases)
     budget = profile["planning_gib"]
+    settlement = stage["settlement"]
+    attributed = settlement["attributed_release_bytes"]
+    attributed_text = "可归因的独占释放量未知" if attributed is None else f"可归因释放 {attributed:,} B"
     lines = ["# PTDS 交付与验收", "",
              f"只读工作台 · 本期核对 {timestamp(report['as_of'])}。内部提交经明确冻结后才进入 Owner 待验区。", "",
              "## 当前使用", "", f"**{d['adoption_policy']} · {current['version']} · Build {current['build']}**",
@@ -189,11 +231,10 @@ def render(profile, report, proof, cases):
               "| 目标 | 已核事实与下一步 |", "| --- | --- |",
               f"| 一个现用 App | {stage['product']} |",
               f"| 一条云端研发主线 | {stage['cloud']} |",
-              f"| 回收空间 | {stage['space']} Data 卷实测可用 {stage['capacity_free_bytes']:,} B"
+              f"| 回收空间 | {stage['space']} 成员 {settlement['members_removed']:,} 个，卷可用量区间变化 "
+              f"{settlement['window_delta_bytes']:+,} B。{attributed_text}。Data 卷实测可用 {stage['capacity_free_bytes']:,} B"
               f"（{stage['capacity_observed_at']}）。 |", "",
-              f"Linux 独审于 {proof['observed_at']} 完成。原包 {registry['locked_archives']} 个，"
-              f"实际编译 {registry['compiled']} 个。独立新建 SQLCipher Store、生成 DTO，"
-              "中英文宿主的完整合成旅程均通过。[实测及取回](cloud-recovery.md#linux-r02-independent)", "",
+              linux_summary(proof) + "[实测及取回](cloud-recovery.md#linux-r02-independent)", "",
               f"当前源码 Mac 成品 **{report['mac']['state']}**。{report['mac']['cloud_arch_capacity_signing']}", "",
               "<details><summary>阶段回执、验收真源与核验时间</summary>", ""]
     lines += [f"- {label}　{report[field]}" for field, label in REPORT_FIELDS]
@@ -202,6 +243,7 @@ def render(profile, report, proof, cases):
               "[验收用例](../../tests/acceptance-cases.json) · [阶段 report.json](lifecycle/report.json)", ""]
     lines += [f"- 规划目标为常驻 {budget['resident_target']} GiB、可用 {budget['free_target']} GiB。"
               f"原生窗口暂按 {budget['native_job_estimate']} GiB 估算，最低保留 {budget['minimum_free']} GiB。具体构建预算另核。"]
+    lines += [f"- 验证槽独立后验 · {settlement['observed_at']} · SHA-256 `{settlement['independent_postcheck_sha256']}`"]
     lines += [f"- {s['name']} · 核读 {s['read_at']} · SHA-256 `{s['sha256']}`"
               for s in report["provenance"]["ledgers"]]
     lines += ["", "</details>", "", "## 历史恢复", "",

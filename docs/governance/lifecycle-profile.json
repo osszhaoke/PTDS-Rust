@@ -52,7 +52,8 @@
       "recipe_path",
       "archive_sha256",
       "scope"
-    ]
+    ],
+    "owner_decision_channel": "private_ticket"
   },
   "planning_gib": {
     "resident_target": 5,
