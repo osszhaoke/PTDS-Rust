@@ -1,0 +1,110 @@
+import copy
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+import owner_workbench as board
+
+
+class TestWorkbench(unittest.TestCase):
+    def setUp(self):
+        self.profile = board.read_json(ROOT / board.PROFILE)
+        self.output, self.report = board.view(ROOT, self.profile)
+        self.live = self.report["delivery"]
+        self.current = dict(self.live, candidate=None, previous_candidates=[], owner_decisions=[])
+        self.current["feedback"] = [dict(kind="engineering_feedback", binding=board.binding(self.live["adopted"]),
+                                         at="2026-12-10T00:00:00+08:00", channel="private_ticket",
+                                         receipt_sha256="f"*64, summary="合成反馈")]
+
+    def trial(self, build):
+        candidate = dict(self.current["adopted"], build=build, archive_sha256=f"{build:064x}")
+        candidate.update(frozen_at="2026-12-10T01:00:00+08:00", freeze_receipt_sha256=f"{build+1:064x}")
+        return candidate
+
+    def test_read_only_snapshot_uses_real_sources(self):
+        self.assertEqual(self.output, (ROOT / board.OUTPUT).read_text())
+        headings = [x[3:] for x in self.output.splitlines() if x.startswith("## ")]
+        self.assertEqual(headings, ["当前使用", "唯一待验候选", "反馈与 Owner 决定", "阶段成果与三目标", "历史恢复"])
+        count = len(board.read_json(ROOT / self.profile["sources"]["acceptance"])["cases"])
+        self.assertIn(f"{count} 个不同编号", self.output)
+        self.assertIn(self.profile["feedback"]["public_discussion"] + "#issuecomment-new", self.output)
+        self.assertIn(board.binding(self.live["candidate"] or self.live["adopted"]), self.output)
+        if self.live["candidate"] is None:
+            self.assertIn("尚无可验对象", self.output)
+
+    def test_trial_feedback_is_bound_to_trial_and_not_adopted_package(self):
+        data = copy.deepcopy(self.report)
+        data["delivery"] = copy.deepcopy(self.current)
+        trial = self.trial(30028)
+        data["delivery"]["candidate"] = trial
+        board.validate_delivery(data["delivery"])
+        board.validate_transition(self.current, data["delivery"])
+        evidence = board.read_json(ROOT / self.profile["sources"]["independent"])
+        output = board.render(self.profile, data, evidence, [{"id": "synthetic"}])
+        self.assertIn("当前反馈对象为待验候选 Build 30028", output)
+        self.assertIn(board.binding(trial), output)
+        self.assertIn("最近核到的安装包为 Build " + str(self.current["installed"]["build"]), output)
+
+    def test_two_candidates_or_missing_bindings_are_rejected(self):
+        for invalid in ([self.trial(31000), self.trial(31001)], dict(self.trial(31000), archive_sha256=""),
+                        dict(self.trial(31000), recipe_path="../old"), dict(self.trial(31000), scope="")):
+            with self.subTest(invalid=type(invalid)), self.assertRaises(ValueError):
+                board.validate_delivery(dict(self.current, candidate=invalid))
+
+    def test_unknown_feedback_object_and_unreceipted_owner_decision_are_rejected(self):
+        event = dict(self.current["feedback"][0], binding="0"*64)
+        with self.assertRaises(ValueError):
+            board.validate_delivery(dict(self.current, feedback=[event]))
+        decision = dict(event, binding=board.binding(self.current["adopted"]), role="Owner", kind="accepted",
+                        receipt_sha256="")
+        with self.assertRaises(ValueError):
+            board.validate_delivery(dict(self.current, owner_decisions=[decision]))
+
+    def test_reviewed_candidate_cannot_be_silently_replaced(self):
+        a, b = self.trial(30028), self.trial(30029)
+        before = dict(self.current, candidate=a)
+        with self.assertRaises(ValueError):
+            board.validate_transition(before, dict(self.current, candidate=b))
+        with self.assertRaises(ValueError):
+            board.validate_transition(before, dict(self.current, candidate=dict(a, freeze_receipt_sha256="b"*64)))
+        archived = dict(a, closed_as="superseded", closure_receipt_sha256="c"*64)
+        after = dict(self.current, candidate=dict(b, replaces=board.binding(a)), previous_candidates=[archived])
+        board.validate_transition(before, after)
+        with self.assertRaises(ValueError):
+            board.validate_transition(before, dict(after, feedback=[]))
+
+    def test_adoption_requires_the_previously_frozen_object_and_owner_decision(self):
+        a = self.trial(30028)
+        with self.assertRaises(ValueError):
+            board.validate_transition(self.current, dict(self.current, adopted=a))
+        old = dict(self.current, candidate=a)
+        closed = dict(a, closed_as="adopted", closure_receipt_sha256="d"*64)
+        # Existing feedback for the previous adopted package remains addressable in release history.
+        prior = dict(self.current["adopted"], closed_as="superseded", closure_receipt_sha256="a"*64)
+        changed = dict(self.current, adopted=a, previous_candidates=[closed, prior])
+        with self.assertRaises(ValueError):
+            board.validate_transition(old, changed)
+        event = dict(kind="accepted", role="Owner", binding=board.binding(a), channel="private_ticket",
+                     at="2026-12-10T03:00:00+08:00", receipt_sha256="e"*64, summary="合成验收决定")
+        accepted = dict(changed, owner_decisions=[event])
+        board.validate_transition(old, accepted)
+        for error in (dict(closed, closed_as="withdrawn"), dict(closed, frozen_at=event["at"])):
+            with self.subTest(closure=error), self.assertRaises(ValueError):
+                board.validate_transition(old, dict(accepted, previous_candidates=[error, prior]))
+
+    def test_evidence_rows_retain_the_measured_denominator(self):
+        proof = board.read_json(ROOT / self.profile["sources"]["independent"])
+        rows = proof["registry"]["rows"]
+        self.assertEqual(len({(r[0], r[1]) for r in rows}), len(rows))
+        self.assertEqual(len(rows), proof["registry"]["locked_archives"])
+        self.assertEqual(sum(r[2] for r in rows), proof["registry"]["verified_bytes"])
+        self.assertTrue(all(r[4] == 0 for r in rows))
+        self.assertTrue(all(v["full_exit"] == 0 for v in proof["positive_by_host"].values()))
+        self.assertEqual(len(proof["negative_by_host"]), 6)
+        self.assertTrue(all(v["exit"] == v["expected_exit"] == 1 for v in proof["negative_by_host"].values()))
+
+
+if __name__ == "__main__":
+    unittest.main()

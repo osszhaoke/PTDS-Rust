@@ -1,0 +1,241 @@
+#!/usr/bin/env python3
+"""Render the read-only Owner view from the project report and frozen evidence."""
+import argparse
+import hashlib
+import json
+import re
+import subprocess
+import sys
+from datetime import datetime
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from governance import REPORT_FIELDS
+
+ROOT = Path(__file__).resolve().parents[1]
+PROFILE = "docs/governance/lifecycle-profile.json"
+OUTPUT = "docs/handoff/owner-workbench.md"
+REPO = "https://github.com/osszhaoke/PTDS-Rust"
+FIELDS = ("version", "build", "source", "recipe_commit", "recipe_path", "archive_sha256", "scope")
+
+
+def read_json(path):
+    return json.loads(path.read_bytes())
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def hex_id(value, size):
+    return isinstance(value, str) and re.fullmatch(r"[0-9a-f]{%d}" % size, value) is not None
+
+
+def timestamp(value):
+    require(isinstance(value, str) and datetime.fromisoformat(value).utcoffset() is not None,
+            "核验时间须包含时区")
+    return value
+
+
+def binding(item):
+    require(isinstance(item, dict), "每个交付位置只可登记一个对象")
+    require(all(item.get(k) for k in FIELDS), "冻结对象缺少版本、源码、配方、包摘要或验证范围")
+    require(type(item["build"]) is int and item["build"] > 0, "无效 build")
+    require(hex_id(item["source"], 40) and hex_id(item["recipe_commit"], 40)
+            and hex_id(item["archive_sha256"], 64), "版本绑定须用完整摘要")
+    path = item["recipe_path"]
+    require(re.fullmatch(r"[a-zA-Z0-9_./-]+", path) and not path.startswith("/")
+            and all(p not in ("", ".", "..") for p in path.split("/")), "配方须为仓内相对路径")
+    raw = json.dumps({k: item[k] for k in FIELDS}, sort_keys=True,
+                     ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    return hashlib.sha256(raw).hexdigest()
+
+
+def validate_delivery(delivery):
+    adopted = binding(delivery["adopted"])
+    candidate = delivery["candidate"]
+    past = delivery["previous_candidates"]
+    seen = {adopted}
+    previous = set()
+    for item in past:
+        key = binding(item)
+        require(key not in previous, "历史候选重复")
+        require(item.get("closed_as") in {"adopted", "withdrawn", "superseded"}
+                and hex_id(item.get("closure_receipt_sha256"), 64), "旧候选需要结项回执")
+        previous.add(key)
+    seen.update(previous)
+    if candidate is not None:
+        key = binding(candidate)
+        require(key not in seen and hex_id(candidate.get("freeze_receipt_sha256"), 64),
+                "待验对象须有独立冻结回执及唯一绑定")
+        timestamp(candidate["frozen_at"])
+        seen.add(key)
+    for group in ("feedback", "owner_decisions"):
+        for event in delivery[group]:
+            require(event["binding"] in seen, "反馈或决定没有对应的冻结对象")
+            require(hex_id(event.get("receipt_sha256"), 64), "缺少已登记的实际回执")
+            require(event.get("channel") in {"private_ticket", "github_pr"}, "未知登记通道")
+            if group == "owner_decisions":
+                require(event.get("role") == "Owner" and event.get("kind") in
+                        {"accepted", "withdrawn", "changes_requested"}, "Owner 决定须具名登记")
+            else:
+                require(event.get("kind") in {"engineering_feedback", "owner_feedback"}, "未知反馈类别")
+            timestamp(event["at"])
+    timestamp(delivery["installed"]["observed_at"])
+
+
+def validate_transition(previous, current):
+    """Keep a frozen candidate and its feedback attributable across a refresh."""
+    validate_delivery(previous)
+    validate_delivery(current)
+    for group in ("feedback", "owner_decisions"):
+        for event in previous[group]:
+            require(event in current[group], "原反馈或决定须保留原绑定")
+    for old_entry in previous["previous_candidates"]:
+        require(old_entry in current["previous_candidates"], "须保留已有冻结的结项归属")
+    old, new = previous["candidate"], current["candidate"]
+    adoption_changed = binding(previous["adopted"]) != binding(current["adopted"])
+    if adoption_changed:
+        require(old is not None and binding(old) == binding(current["adopted"])
+                and any(e["kind"] == "accepted" and e["binding"] == binding(old)
+                        for e in current["owner_decisions"]), "采用须由上次冻结的候选及其 Owner 决定支持")
+    if old is None:
+        return
+    old_key = binding(old)
+    if new is not None and binding(new) == old_key:
+        require(new["freeze_receipt_sha256"] == old["freeze_receipt_sha256"]
+                and new["frozen_at"] == old["frozen_at"], "不得覆盖已冻结回执")
+        return
+    closed = {binding(i): i for i in current["previous_candidates"]}
+    require(old_key in closed, "候选结束或替换须保留原对象和结项回执")
+    archived = closed[old_key]
+    require(archived.get("freeze_receipt_sha256") == old["freeze_receipt_sha256"]
+            and archived.get("frozen_at") == old["frozen_at"], "结项须保留原冻结时间和回执")
+    if adoption_changed:
+        require(archived["closed_as"] == "adopted", "采用的候选须按采用结项")
+    if new is not None and not adoption_changed:
+        require(new.get("replaces") == old_key and closed[old_key]["closed_as"] == "superseded",
+                "替换候选须明确前一绑定")
+        require(new["freeze_receipt_sha256"] != old["freeze_receipt_sha256"], "新对象须重新冻结")
+    if archived["closed_as"] == "adopted":
+        require(binding(current["adopted"]) == old_key and any(
+            e["binding"] == old_key and e["kind"] == "accepted" for e in current["owner_decisions"]),
+            "采用新版本须有匹配的 Owner 决定")
+
+
+def view(root, profile):
+    sources = profile["sources"]
+    report = read_json(root / sources["report"])
+    proof_path, cases_path = root / sources["independent"], root / sources["acceptance"]
+    proof = read_json(proof_path)
+    cases = read_json(cases_path)["cases"]
+    provenance = report["provenance"]
+    require(digest(proof_path) == provenance["independent_view_sha256"]
+            and digest(cases_path) == provenance["acceptance_cases_sha256"], "工程证据或用例真源已变化")
+    require(provenance["authority_sha256"] == profile["decision"]["sha256"],
+            "阶段报告与生效项目配置须绑定同一决定")
+    require(set(sources["ledgers"]) == {r["name"] for r in provenance["ledgers"]}
+            and len(provenance["ledgers"]) == len(sources["ledgers"]), "缺原三账来源")
+    for source in provenance["ledgers"]:
+        require(hex_id(source["sha256"], 64), "缺来源摘要")
+        timestamp(source["read_at"])
+    require(tuple(profile["feedback"]["binding_fields"]) == FIELDS and profile["candidate_limit"] == 1,
+            "冻结契约或单候选配置不匹配")
+    require(len({c["id"] for c in cases}) == len(cases), "验收真源编号重复")
+    validate_delivery(report["delivery"])
+    return render(profile, report, proof, cases), report
+
+
+def render(profile, report, proof, cases):
+    d, stage, history = report["delivery"], report["stage"], report["history"]
+    current, installed, candidate = d["adopted"], d["installed"], d["candidate"]
+    focus = candidate if candidate is not None else current
+    kind = "待验候选" if candidate is not None else "现用包"
+    key = binding(focus)
+    registry = proof["registry"]
+    human_not_run = sum(c.get("human_acceptance") == "NOT_RUN" for c in cases)
+    independent_not_run = sum(c.get("independent_reaudit") == "NOT_RUN" for c in cases)
+    budget = profile["planning_gib"]
+    lines = ["# PTDS 交付与验收", "",
+             f"只读工作台 · 本期核对 {timestamp(report['as_of'])}。内部提交经明确冻结后才进入 Owner 待验区。", "",
+             "## 当前使用", "", f"**{d['adoption_policy']} · {current['version']} · Build {current['build']}**",
+             "", f"最近核到的安装包为 Build {installed['build']}，包内来源 `{installed['source']}`。"
+             f"核验时间 {installed['observed_at']}。", "", "## 唯一待验候选", ""]
+    if candidate is None:
+        lines.append("**尚无可验对象。** 本期无需 Owner 验收或切换安装。")
+    else:
+        lines += [f"**{candidate['version']} · Build {candidate['build']}**，冻结于 {candidate['frozen_at']}。",
+                  "", f"验证范围为{candidate['scope']} 请按下方绑定反馈。"]
+    lines += ["", "## 反馈与 Owner 决定", "",
+              f"当前反馈对象为{kind} Build {focus['build']}，绑定键 `{key}`。",
+              "", "公开工程反馈可登录既有 PR 讨论区，填写绑定键、结果和可公开的复现条件。"
+              "涉及私有材料或 Owner 决定时，在原 R04 已认证私票填写同一绑定键，由 Inspector 把实际回执登记原账。"
+              f"[已有反馈通道]({profile['feedback']['public_discussion']}#issuecomment-new)",
+              "", "<details><summary>本次反馈对象和登记记录</summary>", "",
+              f"- 源码 [`{focus['source']}`]({REPO}/tree/{focus['source']})",
+              f"- 配方 [`{focus['recipe_path']}`]({REPO}/blob/{focus['recipe_commit']}/{focus['recipe_path']})",
+              f"- 包 SHA-256 `{focus['archive_sha256']}`", f"- 验证范围　{focus['scope']}", ""]
+    for e in d["feedback"] + d["owner_decisions"]:
+        label = "Owner 决定" if e in d["owner_decisions"] else "反馈"
+        lines += [f"- {e['at']} · {label} · {e['summary']} 绑定 `{e['binding']}`，回执 `{e['receipt_sha256']}`。"]
+    if not d["owner_decisions"]:
+        lines += ["- 本期尚无已登记的 Owner 决定。"]
+    lines += ["", "</details>", "", "## 阶段成果与三目标", "",
+              "| 目标 | 已核事实与下一步 |", "| --- | --- |",
+              f"| 一个现用 App | {stage['product']} |",
+              f"| 一条云端研发主线 | {stage['cloud']} |",
+              f"| 回收空间 | {stage['space']} Data 卷实测可用 {stage['capacity_free_bytes']:,} B"
+              f"（{stage['capacity_observed_at']}）。 |", "",
+              f"Linux 独审于 {proof['observed_at']} 完成。原包 {registry['locked_archives']} 个，"
+              f"实际编译 {registry['compiled']} 个。独立新建 SQLCipher Store、生成 DTO，"
+              "中英文宿主的完整合成旅程均通过。[实测及取回](cloud-recovery.md#linux-r02-independent)", "",
+              f"当前源码 Mac 成品 **{report['mac']['state']}**。{report['mac']['cloud_arch_capacity_signing']}", "",
+              "<details><summary>阶段回执、验收真源与核验时间</summary>", ""]
+    lines += [f"- {label}　{report[field]}" for field, label in REPORT_FIELDS]
+    lines += ["", f"机器验收真源共有 {len(cases)} 个不同编号。原字段 human_acceptance 为 NOT_RUN 的有 {human_not_run} 项，"
+              f"independent_reaudit 为 NOT_RUN 的有 {independent_not_run} 项。其他状态按具体用例及版本解释。"
+              "[验收用例](../../tests/acceptance-cases.json) · [阶段 report.json](lifecycle/report.json)", ""]
+    lines += [f"- 规划目标为常驻 {budget['resident_target']} GiB、可用 {budget['free_target']} GiB。"
+              f"原生窗口暂按 {budget['native_job_estimate']} GiB 估算，最低保留 {budget['minimum_free']} GiB。具体构建预算另核。"]
+    lines += [f"- {s['name']} · 核读 {s['read_at']} · SHA-256 `{s['sha256']}`"
+              for s in report["provenance"]["ledgers"]]
+    lines += ["", "</details>", "", "## 历史恢复", "",
+              f"原保管域核回 {history['private_verified']}/{history['members']} 件历史原文，"
+              f"共 {history['private_bytes']:,} B（回执核至 {history['verified_at']}）。{history['cloud_private_retrieval']}"
+              f" 当前必需源码补件为 {history['required_product_source_additions']} 件。", "",
+              f"滚动冷回退职责指向 Build {history['cold_rollback_build']}。{history['cold_rollback_status']} "
+              "[候选树、历史输入与 Mac 种子](cloud-recovery.md) · [阶段纪律](../governance/ENGINEERING.md#stage-close)", ""]
+    return "\n".join(lines)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    flags = parser.add_mutually_exclusive_group(required=True)
+    flags.add_argument("--check", action="store_true")
+    flags.add_argument("--write", action="store_true")
+    parser.add_argument("--base-ref", help="审读或更新既有冻结时，比较准确的上次提交")
+    args = parser.parse_args()
+    profile = read_json(ROOT / PROFILE)
+    output, report = view(ROOT, profile)
+    if args.base_ref:
+        require(hex_id(args.base_ref, 40), "基线须为完整提交")
+        old = subprocess.check_output(["git", "show", args.base_ref + ":" + profile["sources"]["report"]],
+                                      cwd=ROOT)
+        validate_transition(json.loads(old)["delivery"], report["delivery"])
+    target = ROOT / OUTPUT
+    if args.write:
+        target.write_text(output, encoding="utf-8")
+    else:
+        require(target.read_text(encoding="utf-8") == output, "工作台需从本期输入重新生成")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (ValueError, KeyError, TypeError, OSError, subprocess.CalledProcessError) as error:
+        raise SystemExit(str(error)) from error

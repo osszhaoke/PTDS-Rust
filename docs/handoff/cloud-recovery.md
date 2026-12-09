@@ -1,6 +1,6 @@
 # 云端输入与干净恢复
 
-Owner 已公开 `osszhaoke/PTDS-Rust`。恢复现行 Linux Store 到共享前端的旅程，使用源码 `ec78bc31b1acdab3187983313ad6ab37c5e0a384` 和交件 `d65937594aac81b9130a8ff54427af84657b7078` 的 r02 配方。本次仅更新治理文档，工程验证仍绑定这两个提交。[固定恢复配方与命令](https://github.com/osszhaoke/PTDS-Rust/blob/d65937594aac81b9130a8ff54427af84657b7078/cloud-authority/2026-12-06/current-inputs-r02/README.md) · [权威分支与职责](CW01-STOCK-ARCHITECTURE.md#roles)
+日常开发沿唯一产品候选。Linux Store 到共享前端旅程固定源码 `ec78bc31b1acdab3187983313ad6ab37c5e0a384`、配方交件 `d65937594aac81b9130a8ff54427af84657b7078`。本页分别登记作者实测、独立固定范围和平台交付。[固定恢复配方与命令](https://github.com/osszhaoke/PTDS-Rust/blob/d65937594aac81b9130a8ff54427af84657b7078/cloud-authority/2026-12-06/current-inputs-r02/README.md) · [交付与验收](owner-workbench.md)
 
 该源码提交的完整候选树在线保存 602 件、7,551,453 B。r02 从中选取 67 个清单入口，展开为本次旅程所需的 277 个工程文件、3,443,637 B。其余 325 件也在同一线上候选树中，可按原路径和 Git 对象定位。[完整候选树](https://github.com/osszhaoke/PTDS-Rust/tree/ec78bc31b1acdab3187983313ad6ab37c5e0a384) · [r02 工程输入清单](https://github.com/osszhaoke/PTDS-Rust/blob/d65937594aac81b9130a8ff54427af84657b7078/cloud-authority/2026-12-06/current-inputs-r02/inputs.json)
 
@@ -11,7 +11,21 @@ PR #17 合入时，候选 `af89adb18702fa98b3db2da44abb201f39dac812`（tree `502
 | 验证者 | 固定源码与配方上的实际结果 |
 | --- | --- |
 | CW01 作者 | 完整旅程 **PASS**。空构建目录断网编译 169 个外部包，另备 9 个锁内预取原包。新建 SQLCipher Store 经保存、查询、导出、恢复与重开，生成 11,630 B 合成 DTO。中文及英文宿主上的完整中文版组件套件均通过。[作者核验](https://github.com/osszhaoke/PTDS-Rust/blob/d65937594aac81b9130a8ff54427af84657b7078/cloud-authority/2026-12-06/current-inputs-r02/checks.json) |
-| Architect 独审 | 独立恢复全部 277 件，核对 178 个锁定版本与校验值，双语显示和三项拒绝对照通过。独审实例访问官方依赖源返回 HTTP 403，原包冷取 0/178，独立完整复现 **BLOCKED**。独立生成新 Store DTO 和双宿主完整正例均为 **NOT_RUN**。[具名独审分项回执](https://github.com/osszhaoke/PTDS-Rust/pull/11#issuecomment-7458375861) |
+| Architect 早期独审 | 独立恢复 277 件并核对锁记录，环境返回 403，原包 0/178。该次新 DTO、双宿主完整正例为 NOT_RUN。[当次回执](https://github.com/osszhaoke/PTDS-Rust/pull/11#issuecomment-7458375861) |
+| Architect · 12 月 9 日 | **PASS，限固定 Linux x86_64 合成旅程。** 空缓存校验 178 个原包（31,527,360 B），断网编译 169 个，另有 9 个预取包。新建、保存、查询、导出、恢复、重开 SQLCipher Store，生成独立 DTO。中文、英文宿主完整正例均退出 0，六个拒绝对照按预期退出 1。[逐件实证](lifecycle/linux-r02-independent.json) |
+
+<a id="linux-r02-independent"></a>
+
+## 取回 Linux 独审实证
+
+[可取回的工程摘录](lifecycle/linux-r02-independent.json) 包含固定源码与配方、178 行原包身份和检查退出码、SQLCipher 用例、独立 DTO 摘要、双宿主正反例与日志摘要。其 Git blob 为 `fc8fb54f7f6812fc02bc523be1f83b0b6a76138b`，文件 SHA-256 为 `bd2a8fd656d2cc659dacf56144e87b9983e97655f1724292c1a2888f8cb82a25`。用已含本版本的干净检出可直接核原字节。[固定 Git 对象](https://api.github.com/repos/osszhaoke/PTDS-Rust/git/blobs/fc8fb54f7f6812fc02bc523be1f83b0b6a76138b)
+
+```sh
+git cat-file blob fc8fb54f7f6812fc02bc523be1f83b0b6a76138b > linux-r02-independent.json
+printf '%s  %s\n' bd2a8fd656d2cc659dacf56144e87b9983e97655f1724292c1a2888f8cb82a25 linux-r02-independent.json | sha256sum -c -
+```
+
+原 Architect 私票回执 SHA-256 为 `49a6f572adfeaff2c15cafd2144f77548dee41c0f56d47ae66ac8f6af35a384e`。原证据 ZIP 共 46 个成员、80,449 B，摘要 `4830dfe6399e8a5fa8a6e21c001e8d5b2ef9fb41082c392425511916f57ff011`。原私票保留完整封套的交接线索。原 ZIP 及摘要报告的持久对象仍待保管人给出可重取定位。公开 Git 已登记逐件实测摘录。Mac 签名、真实账号、真实数据及原生窗口分别按平台记录验收。
 
 ## 输入清单
 
@@ -75,3 +89,11 @@ python3 tools/build-preview-macos-30017.py --seed-zip PTDS-30017.zip --seed-app 
 ```
 
 普通构建的资源消费者已可脱离旧 C03 App 的固定展开路径。C03 的历史签发、0263/0264 的原版本复演、0272 的独有差量和选定回退由 Ops 沿原三账核对，历史签发和独审保留 Local、Ops 和 Auditor 的原署名。现行交件由 Architect 独审并回避本人写项，Inspector 登记裁决。旧 warm 对双资源清单的独审反例为 `WARM_REFERENCE_MISMATCH`，回执 SHA-256 `e84b588f69d6e290573bcf9398f484967acb87fd6996f93640c17064348ffb94`。保留例外须给出消费者及解除条件，12 月 5 日 22:00 的历史人工交回以当日具名完整路径清单为准。
+
+### 当前源码到 Mac 包
+
+受管种子沿 Build 30017 的准确 ZIP、资源清单和打包器取得。原包的签名与来源保持原绑定。首次同源交付须对新源码、配方、包内来源及新包 SHA-256 立票，在 arm64 macOS 上核 Xcode/SDK、可用字节和当次峰值预算、获准签名身份及原生首开、保存、重开与输出，再形成唯一待验候选。按固定种子选择兼容签名身份，原私钥由原保管域控制。[种子与签名配方](mac-seed-30017.md) · [平台核查及阶段报告](lifecycle/report.json)
+
+目前可见本机原生入口为 arm64，候选仓的 Actions 工作流数为 0，查询自托管 runner 清单返回 403。尚未核到能在原机离线时同时满足架构、存储、签名和种子取回条件的既有云 Mac。原生窗口规划 20 GiB、保留线 10 GiB，实际打包采用配方的更严格下限。若先使用原机，须由 Ops 按准确提交、唯一写集、当次预算和结束条件交回。此路径保留本机平台依赖。
+
+下一项由 CW01 沿同一候选接续。取得上述受托原生窗口后，先绑定当时的源码、打包配方与种子，再核回产品保存、重开、输出和归档字节，交原 Architect 审准确对象。工作台只在实际冻结后登记新待验包。
