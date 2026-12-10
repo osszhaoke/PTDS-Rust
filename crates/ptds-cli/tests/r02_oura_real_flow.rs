@@ -1,4 +1,6 @@
 #![cfg(feature = "live-oura")]
+#[path = "../../../tests/fixtures/r02/o3_scope.rs"]
+mod o3_fixture;
 use ptds_app::{
     Error, Result,
     ports::{Clock, Ids, Review, ReviewKind},
@@ -6,8 +8,8 @@ use ptds_app::{
     provider_api::{Collection, PageRequest, Transport, Window},
 };
 use ptds_cli::oura_flow::Flow;
-use ptds_sqlite::{HostStorageScope, encryption::DataKey};
-use std::{cell::Cell, path::Path};
+use ptds_sqlite::encryption::DataKey;
+use std::cell::Cell;
 struct H(Cell<u64>);
 impl Ids for H {
     fn next(&self) -> Result<String> {
@@ -32,7 +34,12 @@ impl Review for Yes {
 struct Fixture;
 impl Transport for Fixture {
     fn page(&mut self, r: PageRequest<'_>, _: &dyn Fn() -> bool) -> Result<Vec<u8>> {
-        Ok(match r.collection {Collection::DailyActivity=>br#"{"data":[{"id":"self-authored-activity","day":"2026-11-12","steps":1234,"timestamp":"2026-11-12T12:00:00+00:00"}],"next_token":null}"#.to_vec(),Collection::Sleep=>br#"{"data":[{"id":"self-authored-sleep","day":"2026-11-12","total_sleep_duration":3600,"bedtime_start":"2026-11-12T00:00:00+00:00","bedtime_end":"2026-11-12T01:00:00+00:00","type":"long_sleep"}],"next_token":null}"#.to_vec()})
+        let payload: &[u8] = match r.collection {
+            Collection::DailyActivity => br#"{"data":[{"id":"self-authored-activity","day":"2026-11-12","steps":1234,"timestamp":"2026-11-12T12:00:00+00:00"}],"next_token":null}"#,
+            Collection::Sleep => br#"{"data":[{"id":"self-authored-sleep","day":"2026-11-12","total_sleep_duration":3600,"bedtime_start":"2026-11-12T00:00:00+00:00","bedtime_end":"2026-11-12T01:00:00+00:00","type":"long_sleep"}],"next_token":null}"#,
+            Collection::Cycle => return Err(Error::new("UNEXPECTED_FIXTURE_COLLECTION")),
+        };
+        Ok(payload.to_vec())
     }
 }
 fn window() -> Window {
@@ -45,10 +52,7 @@ fn window() -> Window {
 #[test]
 fn real_type_requires_check_then_separate_save_and_reopens() {
     let h = H(Cell::new(1));
-    let root = Path::new(
-        "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Oura-O3-Synthetic-Run-01/real-check-fix-20261113-r01",
-    );
-    let scope = HostStorageScope::o3_synthetic(root).unwrap();
+    let scope = o3_fixture::test_scope();
     let path = scope
         .target("spaces", &format!("real-flow-{}", std::process::id()))
         .unwrap();
@@ -256,7 +260,7 @@ fn real_type_requires_check_then_separate_save_and_reopens() {
     restored.close().unwrap();
     // This is only a task-owned synthetic artifact locator, no actual owner data.
     std::fs::write(
-        root.join("fixtures")
+        scope.root().join("fixtures")
             .join(format!("package-{}.json", std::process::id())),
         serde_json::to_vec(&serde_json::json!({"package":package,"publication":publication}))
             .unwrap(),
@@ -292,7 +296,7 @@ fn real_type_requires_check_then_separate_save_and_reopens() {
 #[test]
 fn forged_profile_does_not_enable_production() {
     let h = H(Cell::new(500));
-    let scope=HostStorageScope::o3_synthetic(Path::new("/Users/osszhaoke/Downloads/PTDS-Rust-R02-Oura-O3-Synthetic-Run-01/real-check-fix-20261113-r01")).unwrap();
+    let scope = o3_fixture::test_scope();
     let path = scope
         .target("spaces", &format!("denied-{}", std::process::id()))
         .unwrap();
@@ -329,7 +333,7 @@ fn failed_recheck_invalidates_old_check_and_cannot_save_partial_pages() {
         }
     }
     let h = H(Cell::new(800));
-    let scope=HostStorageScope::o3_synthetic(Path::new("/Users/osszhaoke/Downloads/PTDS-Rust-R02-Oura-O3-Synthetic-Run-01/real-check-fix-20261113-r01")).unwrap();
+    let scope = o3_fixture::test_scope();
     let path = scope
         .target("spaces", &format!("partial-{}", std::process::id()))
         .unwrap();
@@ -403,7 +407,7 @@ fn check_scope_expiry_and_generation_cannot_be_transplanted() {
     }
     let h = H(Cell::new(900));
     let clock = Time(Cell::new(1));
-    let scope=HostStorageScope::o3_synthetic(Path::new("/Users/osszhaoke/Downloads/PTDS-Rust-R02-Oura-O3-Synthetic-Run-01/real-check-fix-20261113-r01")).unwrap();
+    let scope = o3_fixture::test_scope();
     let path = scope
         .target("spaces", &format!("check-expiry-{}", std::process::id()))
         .unwrap();
@@ -445,10 +449,7 @@ fn check_scope_expiry_and_generation_cannot_be_transplanted() {
 #[test]
 fn discarded_post_commit_reply_recovers_original_request_after_reopen() {
     let h = H(Cell::new(1));
-    let root = Path::new(
-        "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Oura-O3-Synthetic-Run-01/real-check-fix-20261113-r01",
-    );
-    let scope = HostStorageScope::o3_synthetic(root).unwrap();
+    let scope = o3_fixture::test_scope();
     let path = scope
         .target("spaces", &format!("lost-reply-{}", std::process::id()))
         .unwrap();
@@ -514,10 +515,7 @@ fn discarded_post_commit_reply_recovers_original_request_after_reopen() {
 #[test]
 fn admitted_host_precheck_failure_clears_shared_capability_and_recovers() {
     let h = H(Cell::new(90000));
-    let root = Path::new(
-        "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Oura-O3-Synthetic-Run-01/real-check-fix-20261113-r01",
-    );
-    let scope = HostStorageScope::o3_synthetic(root).unwrap();
+    let scope = o3_fixture::test_scope();
     let path = scope
         .target("spaces", &format!("host-precheck-{}", std::process::id()))
         .unwrap();

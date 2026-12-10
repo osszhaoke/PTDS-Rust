@@ -36,6 +36,23 @@ class TestWorkbench(unittest.TestCase):
         if self.live["candidate"] is None:
             self.assertIn("尚无可验对象", self.output)
 
+    def test_retirement_coverage_does_not_grant_parent_clearance_or_count_exits(self):
+        retirement = dict(scope_count=3, disposition_rows=3, owner_confirmed_exits=0,
+                          parent_ready=False, summary="等待实际手工窗口。")
+        result = board.asset_progress({"retirement": retirement})
+        self.assertIn("覆盖 3/3 项", result)
+        self.assertIn("手工退出回执 0 项", result)
+        self.assertIn("尚未具备整体交回条件", result)
+        retirement["technical_disposition"] = dict(eligible_for_manual_list=2, exceptions=1)
+        self.assertIn("2 项具备列入人工清单的技术条件", board.asset_progress({"retirement": retirement}))
+        with self.assertRaisesRegex(ValueError, "独审分类"):
+            board.asset_progress({"retirement": dict(retirement, disposition_rows=2)})
+        with self.assertRaisesRegex(ValueError, "人工退役计数"):
+            board.asset_progress({"retirement": dict(retirement, disposition_rows=2, owner_confirmed_exits=3)})
+        legacy = dict(self.report["stage"])
+        legacy.pop("retirement", None)
+        self.assertIn("| 回收空间 |", board.asset_progress(legacy))
+
     def test_trial_feedback_is_bound_to_trial_and_not_adopted_package(self):
         data = copy.deepcopy(self.report)
         data["delivery"] = copy.deepcopy(self.current)
