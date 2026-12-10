@@ -14,7 +14,7 @@
     "items": [],
     "note": "原 Ops 负责原机窗口，原 Reviewer 负责 D05 收件，原设置保管人核默认入口依赖。"
   },
-  "as_of": "2026-12-10T09:40:53+08:00",
+  "as_of": "2026-12-10T09:53:24+08:00",
   "base_commit": "96620c150de72e4e45072def39040183af283263",
   "provenance": {
     "authority_sha256": "be020bcf18abc1922d8f68a9ad0418da2eaf2200723b494e97de7da619c2b4a6",
@@ -157,7 +157,7 @@
     "known_local_arch": "arm64",
     "candidate_workflows": 0,
     "repository_runner_inventory": "认证接口返回 HTTP 403，本仓可用的自托管 ARM64 runner 未核实。",
-    "cloud_arch_capacity_signing": "免费标准 ARM64 runner 的 14 GB SSD 低于 20 GiB 启动门槛。项目尚未核到具备容量、签名资格和零新增费用的独立云 Mac。",
+    "cloud_arch_capacity_signing": "免费标准 ARM64 runner 的 14 GB SSD 低于 20 GiB 启动门槛。已核完本工作区 2 个可运行云配置，目录未给出系统架构、可用磁盘、签名或费用资格，独立云 Mac 仍待实证。",
     "next": "原 Ops 在 D07-NATIVE-01 下绑定零新增费用的独占时段、新构建号、受管种子及原签名路线，再执行现行源码的签名、首次打开和合成保存、重开、输出。",
     "known_local_sdk": "macOS SDK 27.2",
     "known_local_xcode": "27.2 (27B52)",
@@ -191,6 +191,18 @@
       "available_bytes": 67637178368,
       "builds_started": 0,
       "receipt_sha256": "003ce35fa842a01c1a32f5a1a41d30f2cf9b3945344a1b16d039a4feb98e2e5e"
+    },
+    "cloud_environment_catalog": {
+      "read_at": "2026-12-10T09:51:38+08:00",
+      "runnable_configurations": 2,
+      "pagination_complete": true,
+      "verified_eligible_independent_macs": 0,
+      "unreported": [
+        "系统架构",
+        "可用磁盘",
+        "受托签名",
+        "增量费用"
+      ]
     }
   },
   "continuation": "REVIEWER_MORNING_20261210_R01",

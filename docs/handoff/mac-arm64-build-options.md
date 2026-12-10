@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | 已有原生 Mac，由原 Ops 托管 | arm64、macOS 27.2.1、Xcode 27.2（27B52）、SDK 27.2。09:34 原 Ops 实测 Data 可用 67,637,178,368 B，高于 20 GiB 启动门槛。该路线使用现有设备，新增费用 0。 | 原 Ops 尚无登记的独占时段，发布账尚未分配新构建号，原签名路线在本窗口的可用性待证。开工前重测目标卷并核冻结提交、受管种子和离线依赖。30017 继续使用，30016 承担唯一冷回退。 |
 | GitHub 公共仓库标准 arm64 runner | 官方规格为 Apple M1、3 核、7 GB 内存、14 GB SSD，标签含 `macos-15` 和 `macos-26`。标准 runner 在公共仓库的计算免费。 | 公布的磁盘规格低于当前打包器的 20 GiB 启动门槛。此仓未实跑 Mac 作业，也未取得合规同证书签名路线。大型 runner 对公共仓库也计费，本批费用为 0。[规格](https://docs.github.com/en/actions/reference/runners/github-hosted-runners) · [计费](https://docs.github.com/en/billing/concepts/product-billing/github-actions) |
-| 既有独立云 Mac 或已有 Apple 配额 | 09:35 本仓自托管 runner 的认证查询返回 403。已连接设备仅核到原生 Mac。Apple Developer Program 会员包含每月 25 个 Xcode Cloud 计算小时，本项目的既有权益与余量尚无回执。 | 独立云路线待原保管人交回同一资源的 ARM64 架构、可调度时段和磁盘实测，并确认增量费用为 0 及签名兼容性。Apple 的云托管分发证书须核签名用途、身份和当前打包器兼容性。既有私钥留在原保管域。[Xcode Cloud 配额](https://developer.apple.com/xcode-cloud/) · [云托管证书适用流程](https://developer.apple.com/help/account/certificates/cloud-managed-certificates/) |
+| 既有独立云 Mac 或已有 Apple 配额 | 09:35 本仓自托管 runner 的认证查询返回 403。已连接设备仅核到受控原机。09:51 核完本工作区 2 个可运行云配置，目录未列系统架构、可用磁盘、签名或费用资格。Apple Developer Program 会员包含每月 25 个 Xcode Cloud 计算小时，本项目的既有权益与余量尚无回执。 | 独立云路线待原保管人交回同一资源的 ARM64 架构、可调度时段和磁盘实测，并确认增量费用为 0 及签名兼容性。Apple 的云托管分发证书须核签名用途、身份和当前打包器兼容性。既有私钥留在原保管域。[Xcode Cloud 配额](https://developer.apple.com/xcode-cloud/) · [云托管证书适用流程](https://developer.apple.com/help/account/certificates/cloud-managed-certificates/) |
 
 ## 变更范围
 
