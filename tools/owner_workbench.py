@@ -191,6 +191,58 @@ def linux_summary(proof):
             "独立新建 SQLCipher Store、生成 DTO，中文与英文宿主的完整合成旅程均通过。")
 
 
+def asset_progress(stage):
+    if "retirement" in stage:
+        retirement = stage["retirement"]
+        total, covered, removed = (retirement[k] for k in ("scope_count", "disposition_rows", "owner_confirmed_exits"))
+        require(all(type(n) is int for n in (total, covered, removed))
+                and total > 0 and 0 <= removed <= covered <= total, "人工退役计数不一致")
+        require(type(retirement["parent_ready"]) is bool, "缺父工程人工交回状态")
+        parent = "父工程已具备人工交回条件" if retirement["parent_ready"] else "父工程尚未具备整体交回条件"
+        review = retirement.get("technical_disposition")
+        reviewed = ""
+        if review is not None:
+            eligible, exceptions = review["eligible_for_manual_list"], review["exceptions"]
+            require(all(type(n) is int and n >= 0 for n in (eligible, exceptions))
+                    and eligible + exceptions == covered, "独审分类与覆盖数不一致")
+            reviewed = f"独审确认 {eligible} 项具备列入人工清单的技术条件，具体消费者待证 {exceptions} 项。"
+        return (f"| 人工退役准备 | 处置表覆盖 {covered}/{total} 项，已收到 Owner 手工退出回执 {removed} 项。"
+                f"{reviewed}{parent}。{retirement['summary']} |")
+    settlement = stage["settlement"]
+    attributed = settlement["attributed_release_bytes"]
+    attributed_text = "可归因的独占释放量未知" if attributed is None else f"可归因释放 {attributed:,} B"
+    return (f"| 回收空间 | {stage['space']} 成员 {settlement['members_removed']:,} 个，卷可用量区间变化 "
+            f"{settlement['window_delta_bytes']:+,} B。{attributed_text}。Data 卷实测可用 {stage['capacity_free_bytes']:,} B"
+            f"（{stage['capacity_observed_at']}）。 |")
+
+
+def mac_package_summary(base, mac, candidate):
+    require(hex_id(base, 40), "Mac 成包视图缺少准确源码基线")
+    baseline = f"本期源码基线 `{base}`"
+    package = mac.get("signed_package")
+    if package is None:
+        require(mac["state"] != "PACKAGED", "PACKAGED 缺少具名签名包")
+        return f"{baseline} 未见同基线成包回执。Mac 成包状态 **{mac['state']}**。"
+
+    build, source = package["build"], package["source"]
+    require(type(build) is int and build > 0 and hex_id(source, 40)
+            and hex_id(package["archive_sha256"], 64), "签名包须绑定 Build、源码和包摘要")
+
+    def same_package(record):
+        return record is not None and all(
+            record.get(k) == package[k] for k in ("build", "source", "archive_sha256"))
+
+    review = mac.get("short_term_review")
+    if same_package(review) and review["status"] == "WITHDRAWN_BEFORE_OWNER_FREEZE":
+        qualification = "该件的待冻结资格已撤回。"
+    elif same_package(candidate):
+        qualification = "该件已冻结，进入 Owner 待验区。"
+    else:
+        qualification = "本期待验区未登记此件。"
+    receipt = "已有同基线成包回执" if base == source else "未见同基线成包回执"
+    return f"已签名的 Mac 包为 Build {build}，来源 `{source}`。{qualification}{baseline} {receipt}。"
+
+
 def render(profile, report, proof, cases):
     d, stage, history = report["delivery"], report["stage"], report["history"]
     current, installed, candidate = d["adopted"], d["installed"], d["candidate"]
@@ -201,8 +253,6 @@ def render(profile, report, proof, cases):
     independent_not_run = sum(c.get("independent_reaudit") == "NOT_RUN" for c in cases)
     budget = profile["planning_gib"]
     settlement = stage["settlement"]
-    attributed = settlement["attributed_release_bytes"]
-    attributed_text = "可归因的独占释放量未知" if attributed is None else f"可归因释放 {attributed:,} B"
     lines = ["# PTDS 交付与验收", "",
              f"只读工作台 · 本期核对 {timestamp(report['as_of'])}。内部提交经明确冻结后才进入 Owner 待验区。", "",
              "## 当前使用", "", f"**{d['adoption_policy']} · {current['version']} · Build {current['build']}**",
@@ -231,17 +281,18 @@ def render(profile, report, proof, cases):
               "| 目标 | 已核事实与下一步 |", "| --- | --- |",
               f"| 一个现用 App | {stage['product']} |",
               f"| 一条云端研发主线 | {stage['cloud']} |",
-              f"| 回收空间 | {stage['space']} 成员 {settlement['members_removed']:,} 个，卷可用量区间变化 "
-              f"{settlement['window_delta_bytes']:+,} B。{attributed_text}。Data 卷实测可用 {stage['capacity_free_bytes']:,} B"
-              f"（{stage['capacity_observed_at']}）。 |", "",
+              asset_progress(stage), "",
               linux_summary(proof) + "[实测及取回](cloud-recovery.md#linux-r02-independent)", "",
-              f"当前源码 Mac 成品 **{report['mac']['state']}**。{report['mac']['cloud_arch_capacity_signing']}", "",
+              mac_package_summary(report["base_commit"], report["mac"], candidate)
+              + report["mac"]["cloud_arch_capacity_signing"], "",
               "<details><summary>阶段回执、验收真源与核验时间</summary>", ""]
     lines += [f"- {label}　{report[field]}" for field, label in REPORT_FIELDS]
     lines += ["", f"机器验收真源共有 {len(cases)} 个不同编号。原字段 human_acceptance 为 NOT_RUN 的有 {human_not_run} 项，"
               f"independent_reaudit 为 NOT_RUN 的有 {independent_not_run} 项。其他状态按具体用例及版本解释。"
               "[验收用例](../../tests/acceptance-cases.json) · [阶段 report.json](lifecycle/report.json)", ""]
-    lines += [f"- 规划目标为常驻 {budget['resident_target']} GiB、可用 {budget['free_target']} GiB。"
+    planning = ("本轮以具名人工交接和控制状态核验结案，卷容量仅作附记。" if "retirement" in stage
+                else f"规划目标为常驻 {budget['resident_target']} GiB、可用 {budget['free_target']} GiB。")
+    lines += [f"- {planning}"
               f"原生窗口暂按 {budget['native_job_estimate']} GiB 估算，最低保留 {budget['minimum_free']} GiB。具体构建预算另核。"]
     lines += [f"- 验证槽独立后验 · {settlement['observed_at']} · SHA-256 `{settlement['independent_postcheck_sha256']}`"]
     lines += [f"- {s['name']} · 核读 {s['read_at']} · SHA-256 `{s['sha256']}`"

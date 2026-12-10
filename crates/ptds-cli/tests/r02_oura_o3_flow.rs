@@ -1,4 +1,6 @@
 #![cfg(feature = "live-oura")]
+#[path = "../../../tests/fixtures/r02/o3_scope.rs"]
+mod o3_fixture;
 use ptds_app::{
     Error, Result,
     ports::{Clock, Ids, Review, ReviewKind},
@@ -170,12 +172,9 @@ fn shared_flow_callback_http_permission_save_and_same_request() {
         oura_flow::{Flow, authorize, sync_authorized},
         oura_live_http::LiveWire,
     };
-    use ptds_sqlite::{HostStorageScope, encryption::DataKey};
+    use ptds_sqlite::encryption::DataKey;
     use std::io::Read;
-    let scope = HostStorageScope::o3_synthetic(std::path::Path::new(
-        "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Oura-O3-Synthetic-Run-01/real-implement-20261113-r01",
-    ))
-    .unwrap();
+    let scope = o3_fixture::test_scope();
     let path = scope
         .target("spaces", &format!("oauth-flow-{}", std::process::id()))
         .unwrap();
@@ -218,7 +217,14 @@ fn shared_flow_callback_http_permission_save_and_same_request() {
                 assert!(header.len() < 8192);
             }
             let h = String::from_utf8(header).unwrap();
-            assert!(h.to_lowercase().contains("user-agent: ptds/0.7.0"));
+            let user_agents: Vec<_> = h
+                .lines()
+                .filter_map(|line| {
+                    let (name, value) = line.split_once(':')?;
+                    name.eq_ignore_ascii_case("user-agent").then(|| value.trim())
+                })
+                .collect();
+            assert_eq!(user_agents, [ptds_cli::oura_http::USER_AGENT]);
             let len = h
                 .lines()
                 .find_map(|l| {
@@ -376,13 +382,7 @@ fn connected_idle_callback_cancels_and_releases_owned_socket() {
 }
 
 fn fix_scope(label: &str) -> (ptds_sqlite::HostStorageScope, std::path::PathBuf) {
-    let root = std::path::Path::new(
-        "/Users/osszhaoke/Downloads/PTDS-Rust-R02-Oura-O3-Synthetic-Run-01/real-implement-20261113-r01",
-    );
-    for p in ["spaces", "backups", "exports"] {
-        std::fs::create_dir_all(root.join(p)).unwrap();
-    }
-    let scope = ptds_sqlite::HostStorageScope::o3_synthetic(root).unwrap();
+    let scope = o3_fixture::test_scope();
     let target = scope
         .target(
             "spaces",
