@@ -53,6 +53,40 @@ class TestWorkbench(unittest.TestCase):
         legacy.pop("retirement", None)
         self.assertIn("| 回收空间 |", board.asset_progress(legacy))
 
+    def test_mac_package_records_its_source_and_exact_freeze(self):
+        report = copy.deepcopy(self.report)
+        proof = board.read_json(ROOT / self.profile["sources"]["independent"])
+        trial = self.trial(31001)
+        package = {k: trial[k] for k in ("build", "source", "archive_sha256")}
+        report["mac"].update(state="PACKAGED", signed_package=package,
+                             short_term_review=dict(package, status="WITHDRAWN_BEFORE_OWNER_FREEZE"))
+        report["delivery"]["candidate"] = None
+        report["base_commit"] = "f" * 40
+
+        def output():
+            return board.render(self.profile, report, proof, [])
+
+        separate = output()
+        self.assertIn(f"Build {trial['build']}，来源 `{trial['source']}`", separate)
+        self.assertIn(f"本期源码基线 `{report['base_commit']}` 未见同基线成包回执", separate)
+        self.assertIn("该件的待冻结资格已撤回", separate)
+        report["base_commit"] = trial["source"]
+        self.assertIn(f"本期源码基线 `{trial['source']}` 已有同基线成包回执", output())
+
+        report["mac"]["short_term_review"]["archive_sha256"] = "e" * 64
+        self.assertIn("本期待验区未登记此件", output())
+        report["delivery"]["candidate"] = dict(trial, source="d" * 40)
+        self.assertIn("本期待验区未登记此件", output())
+        report["delivery"]["candidate"] = trial
+        self.assertIn("该件已冻结，进入 Owner 待验区", output())
+
+        del report["mac"]["signed_package"]
+        report["mac"]["state"] = "NOT_RUN"
+        self.assertIn("Mac 成包状态 **NOT_RUN**", output())
+        report["mac"]["state"] = "PACKAGED"
+        with self.assertRaisesRegex(ValueError, "缺少具名签名包"):
+            output()
+
     def test_trial_feedback_is_bound_to_trial_and_not_adopted_package(self):
         data = copy.deepcopy(self.report)
         data["delivery"] = copy.deepcopy(self.current)

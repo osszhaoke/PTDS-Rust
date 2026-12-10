@@ -216,6 +216,33 @@ def asset_progress(stage):
             f"（{stage['capacity_observed_at']}）。 |")
 
 
+def mac_package_summary(base, mac, candidate):
+    require(hex_id(base, 40), "Mac 成包视图缺少准确源码基线")
+    baseline = f"本期源码基线 `{base}`"
+    package = mac.get("signed_package")
+    if package is None:
+        require(mac["state"] != "PACKAGED", "PACKAGED 缺少具名签名包")
+        return f"{baseline} 未见同基线成包回执。Mac 成包状态 **{mac['state']}**。"
+
+    build, source = package["build"], package["source"]
+    require(type(build) is int and build > 0 and hex_id(source, 40)
+            and hex_id(package["archive_sha256"], 64), "签名包须绑定 Build、源码和包摘要")
+
+    def same_package(record):
+        return record is not None and all(
+            record.get(k) == package[k] for k in ("build", "source", "archive_sha256"))
+
+    review = mac.get("short_term_review")
+    if same_package(review) and review["status"] == "WITHDRAWN_BEFORE_OWNER_FREEZE":
+        qualification = "该件的待冻结资格已撤回。"
+    elif same_package(candidate):
+        qualification = "该件已冻结，进入 Owner 待验区。"
+    else:
+        qualification = "本期待验区未登记此件。"
+    receipt = "已有同基线成包回执" if base == source else "未见同基线成包回执"
+    return f"已签名的 Mac 包为 Build {build}，来源 `{source}`。{qualification}{baseline} {receipt}。"
+
+
 def render(profile, report, proof, cases):
     d, stage, history = report["delivery"], report["stage"], report["history"]
     current, installed, candidate = d["adopted"], d["installed"], d["candidate"]
@@ -256,7 +283,8 @@ def render(profile, report, proof, cases):
               f"| 一条云端研发主线 | {stage['cloud']} |",
               asset_progress(stage), "",
               linux_summary(proof) + "[实测及取回](cloud-recovery.md#linux-r02-independent)", "",
-              f"当前源码 Mac 成品 **{report['mac']['state']}**。{report['mac']['cloud_arch_capacity_signing']}", "",
+              mac_package_summary(report["base_commit"], report["mac"], candidate)
+              + report["mac"]["cloud_arch_capacity_signing"], "",
               "<details><summary>阶段回执、验收真源与核验时间</summary>", ""]
     lines += [f"- {label}　{report[field]}" for field, label in REPORT_FIELDS]
     lines += ["", f"机器验收真源共有 {len(cases)} 个不同编号。原字段 human_acceptance 为 NOT_RUN 的有 {human_not_run} 项，"

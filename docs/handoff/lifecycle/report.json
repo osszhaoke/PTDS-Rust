@@ -14,31 +14,31 @@
     "items": [],
     "note": "定向 Linux 合成复用已验依赖。专用平台保险库测试、重新打包及真实个人资料均不在本次运行范围。父根清理受原 Ops 停写、控制状态迁出和 Owner 手工窗口约束。"
   },
-  "as_of": "2026-12-10T16:25:23.748396+08:00",
+  "as_of": "2026-12-10T16:40:28.600704+08:00",
   "base_commit": "b909afa71b7f5159eaaf53c1343086a15710cd4d",
   "provenance": {
     "authority_sha256": "be020bcf18abc1922d8f68a9ad0418da2eaf2200723b494e97de7da619c2b4a6",
     "ledgers": [
       {
         "name": "ASSET-CAPACITY.json",
-        "sha256": "c1aa4d1d54c54c3ee61a3854a9731d7627d3288f33fb9c63cd8352bf2e81ec16",
-        "read_at": "2026-12-10T16:23:08.062568+08:00",
+        "sha256": "287ad8f00dad6d45ac33d40c70906ccf875f60f1d5a15a69a0e3013a5ef7cab7",
+        "read_at": "2026-12-10T16:40:28.600704+08:00",
         "record": "CW01 核读原账人工退役登记、覆盖数和实退数",
-        "bytes": 721674
+        "bytes": 722335
       },
       {
         "name": "VERSION-COVERAGE.json",
-        "sha256": "b7b815cd106d431cfd53c1e9d710007c829b677d5c447063f02f1853af85b1c3",
-        "read_at": "2026-12-10T16:23:08.062568+08:00",
+        "sha256": "3feddffc97d5fd2ad8d38734fd55254af4c7fcd99858dd22b39df94156dacd13",
+        "read_at": "2026-12-10T16:40:28.600704+08:00",
         "record": "CW01 核读原账人工退役登记、覆盖数和实退数",
-        "bytes": 213478
+        "bytes": 214139
       },
       {
         "name": "RELEASE-RECORD.json",
-        "sha256": "7a279c98286e5fe19b34b3c86de4645bed7d1aea97e85f3d0e20036e4f13482d",
-        "read_at": "2026-12-10T16:23:08.062568+08:00",
+        "sha256": "70df1bf9cab1937e414b09986d3d50246d116e50f54aff37206cabae7e20ab49",
+        "read_at": "2026-12-10T16:40:28.600704+08:00",
         "record": "CW01 核读原账人工退役登记、覆盖数和实退数",
-        "bytes": 92495
+        "bytes": 93156
       }
     ],
     "prior_writer_report_sha256": "430a79e712a791694588c837a5821f3eb98de75e178a5b7f67632b4eb8d6c7cf",
@@ -156,7 +156,7 @@
       "attributed_release_bytes": null
     },
     "retirement": {
-      "observed_at": "2026-12-10T16:23:08.062568+08:00",
+      "observed_at": "2026-12-10T16:40:28.600704+08:00",
       "scope_count": 213,
       "disposition_rows": 213,
       "owner_confirmed_exits": 0,
@@ -177,13 +177,15 @@
         "INPUT_MEMBER_REVIEW": 7,
         "PROTECTION_INTERSECTION": 12
       },
-      "summary": "原 Ops 的停写与人工窗口另核。203 项在旧主工程，10 项在其他登记位置。原已缺 19 项及 30016、30017、30019 单列。",
+      "summary": "原 Ops 已登记人工清单，窗口尚未开启。203 项在旧主工程，10 项在其他登记位置。原已缺 19 项及 30016、30017、30019 单列。",
       "technical_disposition": {
-        "at": "2026-12-10T16:22:44.446+08:00",
-        "eligible_for_manual_list": 210,
-        "exceptions": 3,
+        "at": "2026-12-10T16:28:30.587+08:00",
+        "eligible_for_manual_list": 211,
+        "exceptions": 2,
         "manual_window_confirmed": false,
-        "independent_sha256": "3fbb76d656959f76ca371a4b9f44a1bee1f269fa7a4d5a48a0fe1a9b7124897b"
+        "independent_sha256": "95ff28734e27fb936a54d014ec6c8171a3b2db368b2303436803d077825a9ed8",
+        "initial_review_sha256": "3fbb76d656959f76ca371a4b9f44a1bee1f269fa7a4d5a48a0fe1a9b7124897b",
+        "ops_list_sha256": "970f82741d95c68b8332e589871d69f20e4beca473aaf55ab4e12a82949e31cf"
       },
       "engineering_consumer_readback_sha256": "88a4707370f0b27c286abba2082fd1fa6211f51ab96b74478239f73054fdc38b"
     }
