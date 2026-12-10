@@ -82,7 +82,7 @@
     "owner_decisions": []
   },
   "stage": {
-    "product": "原 Ops 已回读过渡 Build 30017 与唯一冷回退 30016 的保管关系。D07 原机可用空间达到启动门槛，执行时段、新构建号及当窗签名仍待绑定。[D07 资源选项卡](mac-arm64-build-options.md)",
+    "product": "现用 APP161／Build 30017。原机 APP160／Build 30016 是当前唯一人工热回退。原 ZIP 与属性图已保管，冷回退待独立取回和具名承接。D07 尚缺独占时段、新构建号及当窗签名。[D07 资源选项卡](mac-arm64-build-options.md)",
     "cloud": "PR #20 已合入 `96620c15`。仓库管理员角色已核，实际设置入口和旧默认的仓外消费者待证，切换 HOLD。固定 Linux 独审通过，两件原始证据共 92,948 B 已提供原生入口，收件方持久版本与异环境取回待证。[合入记录](https://github.com/osszhaoke/PTDS-Rust/pull/20) · [入口与回滚](CW01-STOCK-ARCHITECTURE.md#default-entry)",
     "space": "TARGET118 第 0 行已独审退出 1 件，卷可用量窗口为 −1,069,056 B，归因未知。其余 117 行仍待准入。APP174 单独退出 2,047 件，卷窗口 +175,390,720 B。下列为 APP159 B 验证槽。",
     "capacity_observed_at": "2026-12-10T09:34:44.310325+08:00",
@@ -127,7 +127,7 @@
     "required_product_source_additions": 0,
     "cold_rollback_build": 30016,
     "cold_rollback_zip_sha256": "f1a1a08a1345c629916a322539b8dcd1180703a14ddd1f20cdab37c3efcf1609",
-    "cold_rollback_status": "一个滚动冷回退职责；实际切换须按版本及保管资格核实。",
+    "cold_rollback_status": "当前人工回退沿原机 APP160 热包。原 ZIP 与属性图已保管，须经独立取回及具名承接才能移交冷回退职责，热包继续保留。",
     "transfer_package": {
       "bytes": 525052,
       "members_with_manifest_and_note": 96,
