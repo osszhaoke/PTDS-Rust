@@ -3,43 +3,50 @@
   "task_id": "R04/CLOUD-STOCK-CONTINUE/2026-12-09/SINGLE-INSTANCE-LIFECYCLE-R01",
   "role": "writer",
   "risk": "NORMAL",
-  "current": "PR #19 已合入唯一候选。现用 Build 30017，暂无新 Owner 待验包。",
-  "impact": "工作台已收 APP174 单独结账。D07 已定位源码差量、打包空间下限与既有资源的缺口。",
-  "recommendation": "继续沿候选研发。原具名管理员只需核实默认设置与回滚能力、外部消费者影响。D07 优先采用原 Ops 可控原生窗口。",
-  "owner_action": "无需重新批准默认分支目标或验收产品。如由 Owner 保管仓库设置，请只在既有官方入口核实设置能力和外部消费者影响。",
-  "debt_summary": "待核独立云 Mac 的实测容量与合规签名路线、完整 Linux 独审封套离开原环境后的取回，以及默认设置的实际执行权限。",
+  "current": "PR #20 已合入唯一候选。现用 Build 30017，Owner 待验包为 0 个。",
+  "impact": "09:00 原盘点已核入第 0 行的单项退出。Linux 独审两件证据已给出原生文件入口，收件方持久版本及异环境取回待证。",
+  "recommendation": "沿 D07-NATIVE-01 使用原 Ops 的零新增费用路线。先在发布账分配新构建号，再绑定独占时段、冻结源码和原签名路线。",
+  "owner_action": "本期无需验收产品。默认入口继续 HOLD，由既有设置保管人在原票确认切换与回滚能力，以及依赖旧默认分支的仓外消费者。",
+  "debt_summary": "设置保管与仓外消费者、D05 收件方持久版本、D07 原机执行窗口和当窗签名均未核实。现行源码的 Mac 成品与冷建峰值待测。",
   "tech_debt_check": {
     "status": "CHECKED",
-    "scope": "工程纪律、工作台、证据取回与首个同源 Mac 交付的前置条件。开放项按三目标的责任和下一动作登记。",
-    "items": []
+    "scope": "核读原三账、09:00 原盘点、原生窗口回执和两件 Linux 独审证据的交接状态，复核官方仓库设置可见范围。",
+    "items": [],
+    "note": "原 Ops 负责原机窗口，原 Reviewer 负责 D05 收件，原设置保管人核默认入口依赖。"
   },
-  "as_of": "2026-12-10T01:18:17.977+08:00",
-  "base_commit": "3c402c6314bf0e3cb0f0e6850b53251250913880",
+  "as_of": "2026-12-10T09:53:24+08:00",
+  "base_commit": "96620c150de72e4e45072def39040183af283263",
   "provenance": {
     "authority_sha256": "be020bcf18abc1922d8f68a9ad0418da2eaf2200723b494e97de7da619c2b4a6",
     "ledgers": [
       {
         "name": "ASSET-CAPACITY.json",
-        "sha256": "848600a57dbf98a76a871c03114f62e998e70c5076744bb59b8ed3b12fd9b713",
-        "read_at": "2026-12-10T01:11:24+08:00",
-        "record": "原三账后续结算及原已受核的 G01 取回"
+        "sha256": "872951890c4b2662789ec3d7520e1946db18a0c4fdebe4b5a66691146130830e",
+        "read_at": "2026-12-10T09:35:08+08:00",
+        "record": "09:00 原盘点引用，CW01 晨间逐件复核原账字节"
       },
       {
         "name": "VERSION-COVERAGE.json",
-        "sha256": "035b4ddf2e7eb6624c8014c239be35acdcf4cd79c4018b7bdbafba94545457e9",
-        "read_at": "2026-12-10T01:11:24+08:00",
-        "record": "原三账后续结算及原已受核的 G01 取回"
+        "sha256": "358d8956007fd470d82fe91971de89cde414a1438a1445bb85b93fccbaeb6b0a",
+        "read_at": "2026-12-10T09:35:08+08:00",
+        "record": "09:00 原盘点引用，CW01 晨间逐件复核原账字节"
       },
       {
         "name": "RELEASE-RECORD.json",
-        "sha256": "14327df2eed0a4a5508222686d2d07666d626c17dff142e406ea517cc7181fba",
-        "read_at": "2026-12-10T01:11:24+08:00",
-        "record": "原三账后续结算及原已受核的 G01 取回"
+        "sha256": "c51d1f64d500c9f76b9f4e47756c10dfe8202bd31ed60eb9b7d5d626e7825ff1",
+        "read_at": "2026-12-10T09:35:08+08:00",
+        "record": "09:00 原盘点引用，CW01 晨间逐件复核原账字节"
       }
     ],
-    "prior_writer_report_sha256": "28a6b3071c73d01444381199a3af99a36a4778ce24a8154716fcf2a13d8a15ce",
+    "prior_writer_report_sha256": "16e3855f55dd87236de12d4abc59e5bf8bf5423d0a3b80f6803f2c6160b254f2",
     "acceptance_cases_sha256": "6849e8e146803477881d79ed4f459ef78003ae2633b3dd26ba4e026c4dbce205",
-    "independent_view_sha256": "bd2a8fd656d2cc659dacf56144e87b9983e97655f1724292c1a2888f8cb82a25"
+    "independent_view_sha256": "bd2a8fd656d2cc659dacf56144e87b9983e97655f1724292c1a2888f8cb82a25",
+    "morning_checkpoint": {
+      "observed_at": "2026-12-10T09:00:00+08:00",
+      "capacity_free_bytes": 67801407488,
+      "short_of_100_gib_bytes": 39572774912,
+      "attributed_release_bytes": null
+    }
   },
   "delivery": {
     "adopted": {
@@ -75,11 +82,11 @@
     "owner_decisions": []
   },
   "stage": {
-    "product": "现用 Build 30017。后继桌面源码与签名种子已有准确差量和原生验收范围。[D07 资源选项卡](mac-arm64-build-options.md)",
-    "cloud": "PR #19 已合入唯一研发候选。原 Architect 已接受切换目标，实际默认设置为 HOLD。当前仍从迁移分支导航。[裁定与回滚](CW01-STOCK-ARCHITECTURE.md#default-entry)",
-    "space": "APP174 已单独退出 2,047 个成员，卷窗口 +175,390,720 B，独占净释放量未知。以下单列先前 B 验证槽。",
-    "capacity_observed_at": "2026-12-10T01:11:24+08:00",
-    "capacity_free_bytes": 68508368896,
+    "product": "现用 APP161／Build 30017。原机 APP160／Build 30016 是当前唯一人工热回退。原 ZIP 与属性图已保管，冷回退待独立取回和具名承接。D07 尚缺独占时段、新构建号及当窗签名。[D07 资源选项卡](mac-arm64-build-options.md)",
+    "cloud": "PR #20 已合入 `96620c15`。仓库管理员角色已核，实际设置入口和旧默认的仓外消费者待证，切换 HOLD。固定 Linux 独审通过，两件原始证据共 92,948 B 已提供原生入口，收件方持久版本与异环境取回待证。[合入记录](https://github.com/osszhaoke/PTDS-Rust/pull/20) · [入口与回滚](CW01-STOCK-ARCHITECTURE.md#default-entry)",
+    "space": "TARGET118 第 0 行已独审退出 1 件，卷可用量窗口为 −1,069,056 B，归因未知。其余 117 行仍待准入。APP174 单独退出 2,047 件，卷窗口 +175,390,720 B。下列为 APP159 B 验证槽。",
+    "capacity_observed_at": "2026-12-10T09:34:44.310325+08:00",
+    "capacity_free_bytes": 67637178368,
     "attributed_release_bytes": null,
     "settlement": {
       "members_removed": 19662,
@@ -98,6 +105,16 @@
       "settlement_verified_at": "2026-12-10T00:36:18.201+08:00",
       "postcheck_sha256": "3ea602e7e37c0dc8295201f33c3745803a5a00b2f947e92b71729ffa7529ca8f",
       "settlement_readback_sha256": "2feeb533dba85440fed41be7a7b0643ea32e81d3525a26769a82a15385e45248"
+    },
+    "target118_row0": {
+      "observed_at": "2026-12-10T07:36:35.319+08:00",
+      "actual_source_files_exited": 1,
+      "other_rows": 117,
+      "other_rows_authorized": false,
+      "window_delta_bytes": -1069056,
+      "named_object_allocation_difference_bytes": 12288,
+      "attributed_release_bytes": null,
+      "independent_postcheck_sha256": "22072d44b156c78162abd56113e568ea739347dbe4cf95e3c24e95714ca57baf"
     }
   },
   "history": {
@@ -110,7 +127,7 @@
     "required_product_source_additions": 0,
     "cold_rollback_build": 30016,
     "cold_rollback_zip_sha256": "f1a1a08a1345c629916a322539b8dcd1180703a14ddd1f20cdab37c3efcf1609",
-    "cold_rollback_status": "一个滚动冷回退职责；实际切换须按版本及保管资格核实。",
+    "cold_rollback_status": "当前人工回退沿原机 APP160 热包。原 ZIP 与属性图已保管，须经独立取回及具名承接才能移交冷回退职责，热包继续保留。",
     "transfer_package": {
       "bytes": 525052,
       "members_with_manifest_and_note": 96,
@@ -136,12 +153,12 @@
   },
   "mac": {
     "state": "NOT_RUN",
-    "checked_at": "2026-12-10T01:11:24+08:00",
+    "checked_at": "2026-12-10T01:35:45.497018+00:00",
     "known_local_arch": "arm64",
     "candidate_workflows": 0,
-    "repository_runner_inventory": "HTTP 403（只读查询）",
-    "cloud_arch_capacity_signing": "标准公共 ARM64 runner 的公布磁盘为 14 GB，打包器启动须至少 20 GiB。其他既有云 Mac 的可用容量和签名路线待核。",
-    "next": "原 Ops 先确认现有受控原生窗口、预算与种子签名路线。下一项是固定同一源码完成原生签名打包及首次打开、合成保存、重开、输出。",
+    "repository_runner_inventory": "认证接口返回 HTTP 403，本仓可用的自托管 ARM64 runner 未核实。",
+    "cloud_arch_capacity_signing": "免费标准 ARM64 runner 的 14 GB SSD 低于 20 GiB 启动门槛。已核完本工作区 2 个可运行云配置，目录未给出系统架构、可用磁盘、签名或费用资格，独立云 Mac 仍待实证。",
+    "next": "原 Ops 在 D07-NATIVE-01 下绑定零新增费用的独占时段、新构建号、受管种子及原签名路线，再执行现行源码的签名、首次打开和合成保存、重开、输出。",
     "known_local_sdk": "macOS SDK 27.2",
     "known_local_xcode": "27.2 (27B52)",
     "known_local_os": "27.2.1",
@@ -149,10 +166,10 @@
     "resource_card": "docs/handoff/mac-arm64-build-options.md",
     "seed_source": "aab4e4d75cc4ed5fdf6c3332772120f204aab2e2",
     "source_comparison": {
-      "commit": "3c402c6314bf0e3cb0f0e6850b53251250913880",
+      "commit": "96620c150de72e4e45072def39040183af283263",
       "old_files": 588,
-      "new_files": 608,
-      "added": 20,
+      "new_files": 609,
+      "added": 21,
       "modified": 18,
       "deleted": 0
     },
@@ -163,15 +180,38 @@
       "cold_initial_reserve_bytes": 4294967296,
       "cold_peak_bytes": null
     },
-    "next_work_item": "D07-NATIVE-01"
+    "next_work_item": "D07-NATIVE-01",
+    "local_window": {
+      "observed_at": "2026-12-10T09:34:44.310325+08:00",
+      "scope": "原 Ops 预接",
+      "registered": false,
+      "new_build_number": null,
+      "signing": "UNCONFIRMED_FOR_THIS_WINDOW",
+      "additional_cost": 0,
+      "available_bytes": 67637178368,
+      "builds_started": 0,
+      "receipt_sha256": "003ce35fa842a01c1a32f5a1a41d30f2cf9b3945344a1b16d039a4feb98e2e5e"
+    },
+    "cloud_environment_catalog": {
+      "read_at": "2026-12-10T09:51:38+08:00",
+      "runnable_configurations": 2,
+      "pagination_complete": true,
+      "verified_eligible_independent_macs": 0,
+      "unreported": [
+        "系统架构",
+        "可用磁盘",
+        "受托签名",
+        "增量费用"
+      ]
+    }
   },
-  "continuation": "REVIEWER_OVERNIGHT_20261210_R01",
+  "continuation": "REVIEWER_MORNING_20261210_R01",
   "repo_default_preflight": {
-    "at": "2026-12-09T17:08:39+00:00",
+    "at": "2026-12-10T01:35:45.497018+00:00",
     "current_ref": "migration/b2plus-20261203",
     "current_head": "97cbdc336c239da4654c7eabcc12d3385927a398",
     "proposed_ref": "candidate/0.3.0-preview.1",
-    "proposed_head": "3c402c6314bf0e3cb0f0e6850b53251250913880",
+    "proposed_head": "96620c150de72e4e45072def39040183af283263",
     "effective_rule_count": [
       0,
       0
@@ -196,14 +236,31 @@
     "decision_at": "2026-12-10T01:18:17.977+08:00",
     "decision_sha256": "52b0270ec1160dfa53476b55a3f42364e9a4819c638d497e8fcbe86615115d3a",
     "missing_evidence": [
-      "既有具名设置管理员在官方入口的实际设置与回滚能力",
-      "依赖旧默认的外部 webhook 或其他消费者及影响"
-    ]
+      "具名保管人在官方设置入口执行切换与回滚的能力",
+      "依赖旧默认的仓外消费者及影响，含不可见的 webhook"
+    ],
+    "prior_technical_target_head": "3c402c6314bf0e3cb0f0e6850b53251250913880",
+    "check_runs": [
+      0,
+      0
+    ],
+    "commit_statuses": [
+      0,
+      0
+    ],
+    "settings_custodian_verified": false,
+    "authenticated_settings_ui_verified": false,
+    "external_consumer_impact": "UNKNOWN"
   },
   "independent_packet_custody": {
-    "observed_at": "2026-12-10T01:15:07.223+08:00",
-    "status": "PLAN_READY_ORIGIN_VERIFIED_CROSS_ENVIRONMENT_NOT_RUN",
+    "observed_at": "2026-12-10T09:38:01.578+08:00",
+    "status": "ORIGINATING_CHAT_HANDOFF_OFFERED__RECEIVER_VERSION_UNVERIFIED",
     "public_view_retrievable": true,
-    "full_zip_members": 46
+    "full_zip_members": 46,
+    "package_and_summary_files": 2,
+    "total_bytes": 92948,
+    "private_durable_receiver_version": null,
+    "cross_environment_readback": "NOT_RUN",
+    "origin_handoff_sha256": "63eb75359fec67e358d7b193ed5adbe3456504dab7b952cb39c81f29a76ec1fe"
   }
 }
