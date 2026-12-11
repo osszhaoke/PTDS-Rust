@@ -5,6 +5,11 @@
 
 本工程按[宪法 P11](CONSTITUTION.md#p11)核对实例和主体。恢复须从当前清单追到实际执行源码、发布资源及当次回执。个人试点及失败登记只在原范围有效。
 
+
+## 经验入口 · Before planning
+
+首次接手或恢复时，在仓库根执行 `python3 -IB tools/experience.py plan`。先看 11 个问题，已知任务加 `--topic connector` 或 `--path 路径`，把适用编号和反例带入测试计划。改动后按实际差量重算，交付按[经验核对](docs/governance/EXPERIENCE.md)检验独立回执。仅有索引须说明范围，漏项、未分类或未验证不得报通过。历史经验不授予写入、测试、发布或个人数据访问权。
+
 ## 首次加载与轻量恢复
 
 恢复历史写集时，Writer 从[存档的长期指令入口](reference/local/docs/handoff/WRITER_GOVERNANCE_PROMPT.md)追到原授权、原文与 Auditor 路由。云端新批次先核上方具名决定和实际分支。
