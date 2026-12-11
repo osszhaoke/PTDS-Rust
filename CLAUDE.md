@@ -9,3 +9,5 @@
 若工具未解析 @ 导入，直接读取根 AGENTS.md。文件存在或文档已更新不证明当前会话已热加载；恢复时记录实际读取版本。
 
 新开、恢复及交付时均按[正式汇报正文规则](docs/governance/REPORTING.md)核查实际发给 Owner 的内容；开发治理只引用 ENGINEERING.md，不在自动记忆中另立平行规则。规则文件不是执行权限沙箱。
+
+进入或恢复时按 AGENTS.md 执行 `python3 -IB tools/experience.py plan`。
