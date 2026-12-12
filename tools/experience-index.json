@@ -1,8 +1,270 @@
 {
-  "library": "urn:ptds:experience",
-  "version": "2.0.0",
-  "archive_sha256": "c878d0750b70721da2c9b703714cdcc4f350d912ef288abe72d8631be3ecd955",
-  "knowledge_sha256": "676f561d506b7271dfc2f2cd2402b36ae989510683e017ed43511486d67cf9ce",
+  "archive_sha256": "c6f24d59f2be76412c4e62e16da8c8b19da669accc3bed03b4b4a018809c2081",
+  "capabilities": {
+    "day_outcomes": {
+      "aliases": [],
+      "cases": [
+        "PN271-C04-DAY",
+        "O3A11"
+      ],
+      "paths": [
+        "crates/ptds-sqlite/src/day_receipts.rs",
+        "desktop/src/day_receipts.ts",
+        "desktop/src/receipt_labels.ts",
+        "desktop/src/receipt_view.ts",
+        "crates/ptds-app/src/provider_api.rs"
+      ],
+      "rules": [
+        "K05.R03",
+        "K05.R01"
+      ],
+      "symbols": [
+        "VENDOR_EMPTY",
+        "day_sync_receipt",
+        "CompleteWindow",
+        "VENDOR_INCOMPLETE",
+        "day_provider_attempt",
+        "day_receipts"
+      ],
+      "topics": [
+        "connector",
+        "retry"
+      ]
+    },
+    "snapshot_publish": {
+      "aliases": [],
+      "cases": [
+        "A17"
+      ],
+      "paths": [
+        "crates/ptds-app/src/compute.rs",
+        "crates/ptds-sqlite/src/query.rs"
+      ],
+      "rules": [
+        "K03.R02"
+      ],
+      "symbols": [
+        "current_projection",
+        "snapshot.data_revision",
+        "run.input_digest",
+        "definitions_digest"
+      ],
+      "topics": [
+        "compute"
+      ]
+    },
+    "stop_access": {
+      "aliases": [
+        "desktop/src/human_runtime.ts"
+      ],
+      "cases": [
+        "CP11"
+      ],
+      "paths": [
+        "desktop/src/connect.ts",
+        "desktop/src/contract.ts",
+        "crates/ptds-cli/src/connect_service/standing.rs",
+        "crates/ptds-sqlite/src/provider_standing.rs"
+      ],
+      "rules": [
+        "K07.R01"
+      ],
+      "symbols": [
+        "standing_stopped",
+        "standing_current",
+        "permission_unavailable",
+        "stop_access",
+        "revoke",
+        "authority_epoch",
+        "stop_sync",
+        "cancel_sync"
+      ],
+      "topics": [
+        "access"
+      ]
+    }
+  },
+  "consumers": {
+    "crates/ptds-app/src/canonical.rs": [
+      "ingest",
+      "retry"
+    ],
+    "crates/ptds-app/src/commands.rs": [
+      "access",
+      "database",
+      "retry"
+    ],
+    "crates/ptds-app/src/definitions.rs": [
+      "terminology",
+      "compute"
+    ],
+    "crates/ptds-app/src/host_contract.rs": [
+      "access",
+      "delivery"
+    ],
+    "crates/ptds-app/src/lib.rs": [
+      "build",
+      "access"
+    ],
+    "crates/ptds-app/src/ports.rs": [
+      "connector",
+      "database"
+    ],
+    "crates/ptds-app/src/synthetic_events.rs": [
+      "ingest"
+    ],
+    "crates/ptds-app/src/table_encoding.rs": [
+      "ingest"
+    ],
+    "crates/ptds-app/src/time_profile.rs": [
+      "compute",
+      "ingest"
+    ],
+    "crates/ptds-cli/src/files.rs": [
+      "ingest",
+      "archive"
+    ],
+    "crates/ptds-cli/src/framing.rs": [
+      "control",
+      "retry"
+    ],
+    "crates/ptds-cli/src/host.rs": [
+      "access",
+      "database"
+    ],
+    "crates/ptds-cli/src/lease.rs": [
+      "access",
+      "control"
+    ],
+    "crates/ptds-cli/src/lib.rs": [
+      "build",
+      "connector"
+    ],
+    "crates/ptds-cli/src/main.rs": [
+      "build",
+      "access"
+    ],
+    "crates/ptds-cli/src/terminal.rs": [
+      "control",
+      "delivery"
+    ],
+    "crates/ptds-core/src/model.rs": [
+      "compute",
+      "terminology",
+      "ingest"
+    ],
+    "crates/ptds-sqlite/src/catalog.rs": [
+      "database"
+    ],
+    "crates/ptds-sqlite/src/commit.rs": [
+      "database"
+    ],
+    "crates/ptds-sqlite/src/encryption.rs": [
+      "database"
+    ],
+    "crates/ptds-sqlite/src/file_schema.rs": [
+      "database"
+    ],
+    "crates/ptds-sqlite/src/lib.rs": [
+      "database"
+    ],
+    "crates/ptds-sqlite/src/provider_ingest/commit.rs": [
+      "connector",
+      "access"
+    ],
+    "crates/ptds-sqlite/src/query.rs": [
+      "database"
+    ],
+    "crates/ptds-sqlite/src/query/history.rs": [
+      "database"
+    ],
+    "crates/ptds-sqlite/src/recovery.rs": [
+      "database"
+    ],
+    "crates/ptds-sqlite/src/schema_v1.sql": [
+      "database"
+    ],
+    "crates/ptds-sqlite/src/schema_v10.sql": [
+      "database"
+    ],
+    "crates/ptds-sqlite/src/schema_v11.sql": [
+      "database"
+    ],
+    "crates/ptds-sqlite/src/schema_v12.sql": [
+      "database"
+    ],
+    "crates/ptds-sqlite/src/schema_v13.sql": [
+      "database"
+    ],
+    "crates/ptds-sqlite/src/schema_v2.sql": [
+      "database"
+    ],
+    "crates/ptds-sqlite/src/schema_v3.sql": [
+      "database"
+    ],
+    "crates/ptds-sqlite/src/schema_v4.sql": [
+      "database"
+    ],
+    "crates/ptds-sqlite/src/schema_v5.sql": [
+      "database"
+    ],
+    "crates/ptds-sqlite/src/schema_v6.sql": [
+      "database"
+    ],
+    "crates/ptds-sqlite/src/schema_v7.sql": [
+      "database"
+    ],
+    "crates/ptds-sqlite/src/schema_v8.sql": [
+      "database"
+    ],
+    "crates/ptds-sqlite/src/schema_v9.sql": [
+      "database"
+    ],
+    "desktop/src/assets.ts": [
+      "ui"
+    ],
+    "desktop/src/catalog_common.ts": [
+      "ui"
+    ],
+    "desktop/src/catalog_files.ts": [
+      "ui"
+    ],
+    "desktop/src/catalog_table.ts": [
+      "ui"
+    ],
+    "desktop/src/catalog_ui.ts": [
+      "ui"
+    ],
+    "desktop/src/contract.ts": [
+      "connector",
+      "ui",
+      "ingest"
+    ],
+    "desktop/src/history_start.ts": [
+      "ui"
+    ],
+    "desktop/src/i18n.ts": [
+      "ui"
+    ],
+    "desktop/src/interface_mode.ts": [
+      "ui"
+    ],
+    "desktop/src/main.ts": [
+      "ui"
+    ],
+    "desktop/src/measurement_display.ts": [
+      "ui"
+    ],
+    "desktop/src/observation_domain.ts": [
+      "ui"
+    ],
+    "desktop/src/retained_field.ts": [
+      "ui"
+    ],
+    "desktop/src/theme.ts": [
+      "ui"
+    ]
+  },
   "groups": {
     "G01": "恢复与迁出 · 迁出后能否独立恢复？",
     "G02": "隐私与退出 · 原件是否可以退出？",
@@ -16,351 +278,483 @@
     "G10": "授权生命周期 · 当前行动是否获准？",
     "G11": "验收可靠性 · 证据是否足以验收？"
   },
+  "knowledge_sha256": "bf767b1c014ac76a6ce4d588ec88fe30acf515f5463b1d7fd0d16eb81a048962",
+  "library": "urn:ptds:experience",
+  "mapping_version": "1.1.0",
   "rules": {
     "K01.R01": {
-      "group": "G01",
-      "level": "conditional",
-      "check": "K01.T04",
       "cases": [
         "A21",
         "CP14"
       ],
-      "goal": "缺件、错版本和同名错包必须被拒绝"
+      "check": "K01.T04",
+      "goal": "缺件、错版本和同名错包必须被拒绝",
+      "group": "G01",
+      "level": "conditional"
     },
     "K01.R02": {
-      "group": "G01",
-      "level": "conditional",
-      "check": "K01.T02",
       "cases": [
         "CP01",
         "PN-B"
       ],
-      "goal": "分别证明恢复、启动和回退的范围"
+      "check": "K01.T02",
+      "goal": "分别证明恢复、启动和回退的范围",
+      "group": "G01",
+      "level": "conditional"
     },
     "K02.R01": {
-      "group": "G02",
-      "level": "conditional",
-      "check": "K02.T04",
       "cases": [
         "A20",
         "O3A21"
       ],
-      "goal": "退出前分离仍有职责的对象"
+      "check": "K02.T04",
+      "goal": "退出前分离仍有职责的对象",
+      "group": "G02",
+      "level": "conditional"
     },
     "K02.R02": {
-      "group": "G02",
-      "level": "mandatory",
-      "check": "K02.T01",
       "cases": [
         "A19",
         "A24"
       ],
-      "goal": "检查日志、夹具及外发字段的边界"
+      "check": "K02.T01",
+      "goal": "检查日志、夹具及外发字段的边界",
+      "group": "G02",
+      "level": "mandatory"
     },
     "K02.R03": {
-      "group": "G02",
-      "level": "advisory",
-      "check": "K02.T06",
       "cases": [
         "O3A19"
       ],
-      "goal": "临时副本和容量变化分账"
+      "check": "K02.T06",
+      "goal": "临时副本和容量变化分账",
+      "group": "G02",
+      "level": "advisory"
     },
     "K03.R01": {
-      "group": "G03",
-      "level": "conditional",
-      "check": "K03.T02",
       "cases": [
         "A23"
       ],
-      "goal": "同负载核对总耗时与结果"
+      "check": "K03.T02",
+      "goal": "同负载核对总耗时与结果",
+      "group": "G03",
+      "level": "conditional"
     },
     "K03.R02": {
-      "group": "G04",
-      "level": "conditional",
-      "check": "K03.T02",
       "cases": [
         "A17"
       ],
-      "goal": "提交前再次核对输入快照"
+      "check": "K03.T04",
+      "goal": "发布前复核完整选择集合、输入版本及当前许可",
+      "group": "G04",
+      "level": "conditional"
     },
     "K04.R01": {
-      "group": "G05",
-      "level": "mandatory",
-      "check": "K04.T02",
       "cases": [
         "A10"
       ],
-      "goal": "同号异内容冲突不可覆盖"
+      "check": "K04.T02",
+      "goal": "同号异内容冲突不可覆盖",
+      "group": "G05",
+      "level": "mandatory"
     },
     "K04.R02": {
-      "group": "G05",
-      "level": "mandatory",
-      "check": "K04.T01",
       "cases": [
         "A09",
         "CP07"
       ],
-      "goal": "回执丢失时先回查原请求"
+      "check": "K04.T01",
+      "goal": "回执丢失时先回查原请求",
+      "group": "G05",
+      "level": "mandatory"
     },
     "K04.R03": {
-      "group": "G06",
-      "level": "conditional",
-      "check": "K04.T02",
       "cases": [
         "A04",
         "A03"
       ],
-      "goal": "区分重试和再次主动导入"
+      "check": "K04.T02",
+      "goal": "区分重试和再次主动导入",
+      "group": "G06",
+      "level": "conditional"
     },
     "K04.R04": {
-      "group": "G07",
-      "level": "conditional",
-      "check": "K04.T04",
       "cases": [
         "O3A18"
       ],
-      "goal": "按身份核对去向和原分母"
+      "check": "K04.T04",
+      "goal": "按身份核对去向和原分母",
+      "group": "G07",
+      "level": "conditional"
     },
     "K05.R01": {
-      "group": "G04",
-      "level": "mandatory",
-      "check": "K05.T01",
       "cases": [
         "CP11",
         "O3A11",
         "CP08"
       ],
-      "goal": "撤权、断页或连接变更时拒绝迟到提交"
+      "check": "K05.T01",
+      "goal": "撤权、断页或连接变更时拒绝迟到提交",
+      "group": "G04",
+      "level": "mandatory"
     },
     "K05.R02": {
-      "group": "G06",
-      "level": "conditional",
-      "check": "K05.T02",
       "cases": [
         "A03",
         "O3A13"
       ],
-      "goal": "区分缺失、空窗、同值和新修订"
+      "check": "K05.T02",
+      "goal": "区分缺失、空窗、同值和新修订",
+      "group": "G06",
+      "level": "conditional"
     },
     "K05.R03": {
-      "group": "G04",
-      "level": "conditional",
-      "check": "K05.T03",
       "cases": [
+        "PN271-C04-DAY",
         "CP08"
       ],
-      "goal": "隔离单源故障并保留上次完整窗"
+      "check": "K05.T05",
+      "goal": "逐日区分已核空窗、无回执和失败，保留上次完整结果",
+      "group": "G04",
+      "level": "conditional"
     },
     "K05.R04": {
-      "group": "G08",
-      "level": "advisory",
-      "check": "K05.T04",
       "cases": [
         "CP07"
       ],
-      "goal": "逐层核对采样、收到、保存、展示"
+      "check": "K05.T04",
+      "goal": "逐层核对采样、收到、保存、展示",
+      "group": "G08",
+      "level": "advisory"
     },
     "K06.R01": {
-      "group": "G09",
-      "level": "mandatory",
-      "check": "K06.T01",
       "cases": [
         "A02",
         "A06"
       ],
-      "goal": "核对原始位置、版本及派生关系"
+      "check": "K06.T01",
+      "goal": "核对原始位置、版本及派生关系",
+      "group": "G09",
+      "level": "mandatory"
     },
     "K06.R02": {
-      "group": "G09",
-      "level": "mandatory",
-      "check": "K06.T03",
       "cases": [
         "A16",
         "A18"
       ],
-      "goal": "量纲、方法、时间和缺失语义对齐"
+      "check": "K06.T03",
+      "goal": "量纲、方法、时间和缺失语义对齐",
+      "group": "G09",
+      "level": "mandatory"
     },
     "K06.R03": {
-      "group": "G09",
-      "level": "mandatory",
-      "check": "K06.T01",
       "cases": [
         "A15",
         "DAD02"
       ],
-      "goal": "数值和来源修订必须同时正确"
+      "check": "K06.T01",
+      "goal": "数值和来源修订必须同时正确",
+      "group": "G09",
+      "level": "mandatory"
     },
     "K06.R04": {
-      "group": "G09",
-      "level": "mandatory",
-      "check": "K06.T04",
       "cases": [
         "JOINT-270-OCR-FIELDS",
         "R2683REPORT"
       ],
-      "goal": "逐步验证识别、更正、确认及回读"
+      "check": "K06.T04",
+      "goal": "逐步验证识别、更正、确认及回读",
+      "group": "G09",
+      "level": "mandatory"
     },
     "K06.R05": {
-      "group": "G06",
-      "level": "mandatory",
-      "check": "K06.T05",
       "cases": [
         "A04",
         "DAD02"
       ],
-      "goal": "按事件身份选取有效修订"
+      "check": "K06.T05",
+      "goal": "按事件身份选取有效修订",
+      "group": "G06",
+      "level": "mandatory"
     },
     "K07.R01": {
-      "group": "G10",
-      "level": "mandatory",
-      "check": "K07.T02",
       "cases": [
         "CP11",
         "PN271-C05-WHOOP"
       ],
-      "goal": "停止后不提交迟到结果"
+      "check": "K07.T02",
+      "goal": "停止后不提交迟到结果",
+      "group": "G10",
+      "level": "mandatory"
     },
     "K07.R02": {
-      "group": "G10",
-      "level": "conditional",
-      "check": "K07.T01",
       "cases": [
         "A13"
       ],
-      "goal": "正常重启只续用仍有效的持续授权"
+      "check": "K07.T01",
+      "goal": "正常重启只续用仍有效的持续授权",
+      "group": "G10",
+      "level": "conditional"
     },
     "K07.R03": {
-      "group": "G10",
-      "level": "mandatory",
-      "check": "K07.T03",
       "cases": [
         "A14",
         "O3A16"
       ],
-      "goal": "迁移或恢复时不恢复旧权限"
+      "check": "K07.T03",
+      "goal": "迁移或恢复时不恢复旧权限",
+      "group": "G10",
+      "level": "mandatory"
     },
     "K07.R04": {
-      "group": "G10",
-      "level": "mandatory",
-      "check": "K07.T06",
       "cases": [
         "A08",
         "CP06"
       ],
-      "goal": "实质编辑使既有确认失效"
+      "check": "K07.T06",
+      "goal": "实质编辑使既有确认失效",
+      "group": "G10",
+      "level": "mandatory"
     },
     "K08.R01": {
-      "group": "G01",
-      "level": "mandatory",
-      "check": "K08.T02",
       "cases": [
         "A22",
         "CP14"
       ],
-      "goal": "导出后独立检查关系及恢复完整性"
+      "check": "K08.T02",
+      "goal": "导出后独立检查关系及恢复完整性",
+      "group": "G01",
+      "level": "mandatory"
     },
     "K08.R02": {
-      "group": "G10",
-      "level": "conditional",
-      "check": "K08.T03",
       "cases": [
         "A22"
       ],
-      "goal": "分别验证可读导出、恢复和访问权"
+      "check": "K08.T03",
+      "goal": "分别验证可读导出、恢复和访问权",
+      "group": "G10",
+      "level": "conditional"
     },
     "K09.R01": {
-      "group": "G08",
-      "level": "advisory",
-      "check": "K09.T07",
       "cases": [
         "A27",
         "PN-E"
       ],
-      "goal": "分清入队、接收与实际完成"
+      "check": "K09.T07",
+      "goal": "分清入队、接收与实际完成",
+      "group": "G08",
+      "level": "advisory"
     },
     "K09.R02": {
-      "group": "G11",
-      "level": "mandatory",
-      "check": "K09.T01",
       "cases": [
         "A27"
       ],
-      "goal": "零用例、候选不符或业务失败不能通过"
+      "check": "K09.T01",
+      "goal": "零用例、候选不符或业务失败不能通过",
+      "group": "G11",
+      "level": "mandatory"
     },
     "K09.R03": {
-      "group": "G03",
-      "level": "advisory",
-      "check": "K09.T13",
       "cases": [
         "PUI04",
         "PUI06"
       ],
-      "goal": "先检验探针、入口与初始状态"
+      "check": "K09.T13",
+      "goal": "先检验探针、入口与初始状态",
+      "group": "G03",
+      "level": "advisory"
     },
     "K09.R04": {
-      "group": "G11",
-      "level": "conditional",
-      "check": "K09.T04",
       "cases": [
         "A27"
       ],
-      "goal": "使用独立依据校验本次实际读取的版本"
+      "check": "K09.T04",
+      "goal": "使用独立依据校验本次实际读取的版本",
+      "group": "G11",
+      "level": "conditional"
     },
     "K09.R05": {
-      "group": "G07",
-      "level": "conditional",
-      "check": "K09.T06",
       "cases": [
         "A27",
         "O3A17"
       ],
-      "goal": "缺成员或基线时不采信汇总通过数"
+      "check": "K09.T06",
+      "goal": "缺成员或基线时不采信汇总通过数",
+      "group": "G07",
+      "level": "conditional"
     },
     "K09.R06": {
-      "group": "G11",
-      "level": "conditional",
-      "check": "K09.T08",
       "cases": [
         "CP24"
       ],
-      "goal": "只计算被预定断言识别的故障"
+      "check": "K09.T08",
+      "goal": "只计算被预定断言识别的故障",
+      "group": "G11",
+      "level": "conditional"
     },
     "K09.R07": {
-      "group": "G08",
-      "level": "advisory",
-      "check": "K09.T10",
       "cases": [
         "PN-E"
       ],
-      "goal": "接任或停用后验证实际触发路径"
+      "check": "K09.T10",
+      "goal": "接任或停用后验证实际触发路径",
+      "group": "G08",
+      "level": "advisory"
     },
     "K10.R01": {
-      "group": "G05",
-      "level": "mandatory",
-      "check": "K10.T01",
       "cases": [
         "L02"
       ],
-      "goal": "发布报错仍要核对接收方的实际效果"
+      "check": "K10.T01",
+      "goal": "发布报错仍要核对接收方的实际效果",
+      "group": "G05",
+      "level": "mandatory"
     },
     "K10.R02": {
-      "group": "G05",
-      "level": "conditional",
-      "check": "K10.T02",
       "cases": [
         "A09"
       ],
-      "goal": "残留或未知时先暂停重发"
+      "check": "K10.T02",
+      "goal": "残留或未知时先暂停重发",
+      "group": "G05",
+      "level": "conditional"
     },
     "K10.R03": {
-      "group": "G08",
-      "level": "advisory",
-      "check": "K10.T03",
       "cases": [
         "CP16"
       ],
-      "goal": "区分接收、显示、确认、清除和撤权"
+      "check": "K10.T03",
+      "goal": "区分接收、显示、确认、清除和撤权",
+      "group": "G08",
+      "level": "advisory"
     }
-  }
+  },
+  "schema_version": 1,
+  "tool_version": "1.1.0",
+  "topics": {
+    "access": [
+      "K02.R02",
+      "K07.R01",
+      "K07.R02",
+      "K07.R03",
+      "K07.R04",
+      "K09.R01"
+    ],
+    "archive": [
+      "K01.R01",
+      "K01.R02",
+      "K02.R01",
+      "K02.R02",
+      "K07.R03",
+      "K08.R01",
+      "K08.R02"
+    ],
+    "build": [
+      "K01.R01",
+      "K01.R02",
+      "K09.R04",
+      "K09.R05"
+    ],
+    "compute": [
+      "K03.R01",
+      "K03.R02",
+      "K06.R01",
+      "K06.R02",
+      "K06.R03",
+      "K06.R05"
+    ],
+    "connector": [
+      "K04.R01",
+      "K04.R02",
+      "K04.R03",
+      "K05.R01",
+      "K05.R02",
+      "K05.R03",
+      "K05.R04",
+      "K06.R05",
+      "K07.R01",
+      "K07.R02",
+      "K07.R03",
+      "K07.R04"
+    ],
+    "control": [
+      "K04.R04",
+      "K09.R01",
+      "K09.R04",
+      "K09.R05",
+      "K09.R07"
+    ],
+    "database": [
+      "K01.R01",
+      "K03.R02",
+      "K04.R01",
+      "K04.R04",
+      "K06.R01",
+      "K07.R03",
+      "K08.R01"
+    ],
+    "delivery": [
+      "K03.R02",
+      "K04.R02",
+      "K05.R04",
+      "K09.R01",
+      "K10.R01",
+      "K10.R02",
+      "K10.R03"
+    ],
+    "erase": [
+      "K02.R01",
+      "K02.R03",
+      "K04.R02",
+      "K04.R04",
+      "K07.R01",
+      "K07.R03"
+    ],
+    "ingest": [
+      "K04.R01",
+      "K04.R02",
+      "K04.R03",
+      "K05.R01",
+      "K05.R02",
+      "K06.R01",
+      "K06.R05"
+    ],
+    "ocr": [
+      "K06.R01",
+      "K06.R02",
+      "K06.R03",
+      "K06.R04",
+      "K07.R04"
+    ],
+    "performance": [
+      "K03.R01",
+      "K03.R02",
+      "K09.R03"
+    ],
+    "retry": [
+      "K04.R01",
+      "K04.R02",
+      "K04.R03",
+      "K10.R02"
+    ],
+    "terminology": [
+      "K06.R01",
+      "K06.R02",
+      "K06.R03",
+      "K06.R04"
+    ],
+    "test": [
+      "K09.R02",
+      "K09.R03",
+      "K09.R04",
+      "K09.R06"
+    ],
+    "ui": [
+      "K06.R03",
+      "K07.R04",
+      "K09.R03",
+      "K10.R03"
+    ]
+  },
+  "version": "2.1.0"
 }

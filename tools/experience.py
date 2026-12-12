@@ -13,30 +13,13 @@ from io import BytesIO
 ROOT = Path(__file__).resolve().parents[1]
 INDEX = 'tools/experience-index.json'
 MATRIX = 'tests/acceptance-cases.json'
-POLICY = {'AGENTS.md', 'CLAUDE.md', INDEX, 'tools/experience.py',
+LOCK = 'tools/experience-lock.json'
+TOOL = '1.1.0'
+LIBRARY = 'urn:ptds:experience'
+POLICY = {LOCK, 'AGENTS.md', 'CLAUDE.md', INDEX, 'tools/experience.py',
           'tests/test_experience.py', 'docs/governance/EXPERIENCE.md', 'tools/governance.py',
           'docs/governance/ENGINEERING.md', '.github/workflows/experience.yml'}
-INDEX_PIN = '30f6de7ebf4220c19528a9fb0e77c0b43e4a90fda5055ed8911e49b21d5e40fb'
-ARCHIVE = 'c878d0750b70721da2c9b703714cdcc4f350d912ef288abe72d8631be3ecd955'
-# Explicit risk codes. Include selected consumer risks, do not infer intent from prose.
-TOPICS = {
-    'connector': '04.01 04.02 04.03 05.01 05.02 05.03 05.04 06.05 07.01 07.02 07.03 07.04',
-    'ingest': '04.01 04.02 04.03 05.01 05.02 06.01 06.05',
-    'retry': '04.01 04.02 04.03 10.02',
-    'access': '02.02 07.01 07.02 07.03 07.04 09.01',
-    'ocr': '06.01 06.02 06.03 06.04 07.04',
-    'compute': '03.01 03.02 06.01 06.02 06.03 06.05',
-    'terminology': '06.01 06.02 06.03 06.04',
-    'database': '01.01 03.02 04.01 04.04 06.01 07.03 08.01',
-    'archive': '01.01 01.02 02.01 02.02 07.03 08.01 08.02',
-    'erase': '02.01 02.03 04.02 04.04 07.01 07.03',
-    'delivery': '03.02 04.02 05.04 09.01 10.01 10.02 10.03',
-    'ui': '06.03 07.04 09.03 10.03',
-    'performance': '03.01 03.02 09.03',
-    'build': '01.01 01.02 09.04 09.05',
-    'control': '04.04 09.01 09.04 09.05 09.07',
-    'test': '09.02 09.03 09.04 09.06',
-}
+# Path heuristics are additive. Exact paths, consumers, capability targets and topics are data.
 ROUTES = {
     'connector': r'connector|connect|oura|whoop|garmin|eight.sleep|provider|standing|sync|device',
     'ingest': r'imports?|ingest|csv|mapped.table|workbook|source|batches|manual',
@@ -54,28 +37,6 @@ ROUTES = {
     'build': r'cargo\.|toolchain|build|package|\.lock$|dependency|\.github/workflows/',
     'control': r'governance|handoff|lifecycle|workflow|scheduler|observer|controller|admission',
     'test': r'(^|/)(tests?|fixtures?)/|[._-]tests?\.|acceptance|quality|probe',
-}
-# Known direct consumers of shared fields. Extra tags can only widen a plan.
-CONSUMERS = {
-    'crates/ptds-app/src/canonical.rs': ('ingest','retry'),
-    'crates/ptds-app/src/definitions.rs': ('terminology','compute'),
-    'crates/ptds-app/src/host_contract.rs': ('access','delivery'),
-    'crates/ptds-app/src/lib.rs': ('build','access'),
-    'crates/ptds-app/src/synthetic_events.rs': ('ingest',),
-    'crates/ptds-app/src/table_encoding.rs': ('ingest',),
-    'crates/ptds-cli/src/files.rs': ('ingest','archive'),
-    'crates/ptds-cli/src/framing.rs': ('control','retry'),
-    'crates/ptds-cli/src/terminal.rs': ('control','delivery'),
-    'crates/ptds-cli/src/host.rs': ('access','database'),
-    'crates/ptds-cli/src/lease.rs': ('access','control'),
-    'crates/ptds-cli/src/lib.rs': ('build','connector'),
-    'crates/ptds-cli/src/main.rs': ('build','access'),
-    'crates/ptds-app/src/ports.rs': ('connector', 'database'),
-    'crates/ptds-app/src/commands.rs': ('access', 'database', 'retry'),
-    'crates/ptds-app/src/time_profile.rs': ('compute', 'ingest'),
-    'desktop/src/contract.ts': ('connector', 'ui', 'ingest'),
-    'crates/ptds-core/src/model.rs': ('compute', 'terminology', 'ingest'),
-    'crates/ptds-sqlite/src/provider_ingest/commit.rs': ('connector', 'access'),
 }
 SYMBOLS = {
     'access': r'grant|revoke|oauth|token|permission|consent|authorize',
@@ -132,56 +93,112 @@ def paths_for(base, head):
             names(git('diff', *opts, '--cached', base, '--')) |
             names(git('ls-files', '--others', '--exclude-standard', '-z')))
 
-def changed_symbols(base, head):
+def changed_symbols(base, head, index):
     # Read only changed lines of tracked code. Never emit source lines or command arguments.
     args = [base] + ([head] if head else [])
     raw = git('diff', '-U0', '--no-ext-diff', '--no-textconv', '--no-renames', *args,
               '--', '*.rs', '*.sql', '*.ts', '*.tsx', '*.js', '*.swift')
     edited = '\n'.join(v[1:].lower() for v in raw.decode('utf-8', 'replace').splitlines()
                        if v[:1] in ('+', '-') and not v.startswith(('+++', '---')))
-    return sorted(k for k, expr in SYMBOLS.items() if re.search(expr, edited))
+    tags = sorted(k for k, expr in SYMBOLS.items() if re.search(expr, edited))
+    capabilities = sorted(k for k, cap in index['capabilities'].items()
+                          if any(token.lower() in edited for token in cap['symbols']))
+    return tags, capabilities
 
-def match(path):
-    require(path and '..' not in PurePosixPath(path).parts and not path.startswith(('/', '-'))
+def check_path(path):
+    require(path and path != '.' and str(PurePosixPath(path)) == path
+            and '..' not in PurePosixPath(path).parts and not path.startswith(('/', '-'))
             and '\\' not in path and all(ord(c) >= 32 for c in path), 'unsafe path')
-    if path in POLICY:
-        return {'control', 'test'}, False
-    low = path.lower()
-    if low.endswith(('.md', '.rst')) and (low.startswith('docs/') or '/' not in low):
-        return set(), False
-    hits = {tag for tag, expr in ROUTES.items() if re.search(expr, low)}
-    hits.update(CONSUMERS.get(path, ()))
-    if low.startswith('crates/ptds-core/'):
-        hits.add('compute')
-    if low.startswith('tools/') and low.endswith('.py'):
-        hits.add('control')
-    return hits, not hits
+
+
+def references(values, allowed=None):
+    require(isinstance(values, list) and values and len(values) == len(set(values))
+            and all(isinstance(x, str) and x.strip() for x in values), 'invalid reference list')
+    if allowed is not None:
+        require(set(values) <= set(allowed), 'dangling reference')
+
+
+def read_index():
+    # These files are generated together. Trust in the pair comes from the reviewed
+    # Git revision or externally authenticated adapter, never from a self-reported hash.
+    lock = parse(file_bytes(ROOT / LOCK))
+    encoded = file_bytes(ROOT / INDEX)
+    require(sha(encoded) == lock['index_sha256'], 'projection drift')
+    idx = parse(encoded)
+    fields = {'library','version','schema_version','tool_version','mapping_version',
+              'archive_sha256','knowledge_sha256'}
+    require(set(lock) == fields | {'index_sha256','groups','rules'}
+            and set(idx) == fields | {'groups','rules','topics','capabilities','consumers'}
+            and all(idx[k] == lock[k] for k in fields), 'binding drift')
+    require(idx['library'] == LIBRARY and idx['tool_version'] == TOOL
+            and type(idx['schema_version']) is int and idx['schema_version'] == 1
+            and re.fullmatch(r'2\.\d+\.\d+', idx['version'])
+            and re.fullmatch(r'1\.\d+\.\d+', idx['mapping_version'])
+            and all(re.fullmatch('[0-9a-f]{64}', idx[k]) for k in
+                    ('archive_sha256','knowledge_sha256')), 'incompatible release')
+    require(all(idx[k] and type(lock[k]) is int and len(idx[k]) == lock[k]
+                for k in ('groups','rules')), 'catalog coverage')
+    return idx
+
+
+def __getattr__(key):
+    if key == 'TOPICS':  # Existing adapters use this list to build their CLI.
+        return read_index()['topics']
+    raise AttributeError(key)
+
+
+def validate_mapping(index, lookup):
+    topics, rules = index['topics'], index['rules']
+    require(index['capabilities'] and set(ROUTES) <= topics.keys()
+            and rules['K09.R02']['level'] == 'mandatory', 'missing core coverage')
+    for ids in topics.values():
+        references(ids, rules)
+    require({r for ids in topics.values() for r in ids} == set(rules), 'orphan rule')
+    require(set(index['groups']) == {x['group'] for x in rules.values()}, 'orphan group')
+    for r,v in rules.items():
+        references(v['cases'], lookup)
+        require(set(v) == {'group','level','goal','cases','check'}
+                and re.fullmatch(r'K[0-9]{2,}\.R[0-9]{2,}', r)
+                and v['level'] in ('mandatory','conditional','advisory')
+                and isinstance(v['goal'], str) and v['goal'].strip()
+                and re.fullmatch(r.split('.')[0]+r'\.T[0-9]{2,}', v['check']), 'invalid mapping')
+    for path, labels in index['consumers'].items():
+        check_path(path)
+        references(labels, topics)
+    controls = {}
+    for name,cap in index['capabilities'].items():
+        require(set(cap) == {'paths','aliases','topics','symbols','rules','cases'}, 'capability shape')
+        references(cap['paths'] + cap['aliases'])
+        for path in cap['paths'] + cap['aliases']:
+            check_path(path)
+        references(cap['topics'], topics)
+        references(cap['symbols'])
+        references(cap['rules'], {r for tag in cap['topics'] for r in topics[tag]})
+        references(cap['cases'], lookup)
+        require(len(cap['rules']) == len(cap['cases']), 'capability target count')
+        for r,c in zip(cap['rules'], cap['cases']):
+            require(c in rules[r]['cases'] and rules[r]['level'] != 'advisory'
+                    and controls.setdefault(r,c) == c, 'incompatible capability target')
+
 
 def catalog(matrix, kb=None):
-    encoded = file_bytes(ROOT / INDEX)
-    require(sha(encoded)==INDEX_PIN, 'projection drift')
-    index = parse(encoded)
-    require(index['archive_sha256'] == ARCHIVE and index['version']=='2.0.0', 'pin drift')
-    require(len(index['groups'])==11 and len(index['rules'])==36, 'catalog coverage')
+    index = read_index()
     cases = parse(matrix)['cases']
     lookup = {c['id']: c for c in cases}
-    require(len(lookup)==len(cases), 'duplicate matrix ID')
-    routed = {'K'+r.replace('.', '.R') for codes in TOPICS.values() for r in codes.split()}
-    require(routed == set(index['rules']), 'orphan or missing rule')
-    for r, v in index['rules'].items():
-        require(v['cases'] and all(i in lookup for i in v['cases']), 'missing acceptance case for '+r)
-        require(v['group'] in index['groups'] and v['level'] in ('mandatory','conditional','advisory')
-                and v['goal'] and v['check'].startswith(r[:3]+'.T'), 'invalid mapping')
+    require(len(lookup) == len(cases), 'duplicate matrix ID')
+    validate_mapping(index, lookup)
     book = None
     if kb:
         raw = file_bytes(Path(kb))
-        require(sha(raw)==ARCHIVE,'wrong KB package')
+        require(sha(raw) == index['archive_sha256'], 'wrong KB package')
         with ZipFile(BytesIO(raw)) as z:
+            require(len(z.namelist()) == len(set(z.namelist())), 'duplicate member')
             data = z.read('knowledge.json')
-        require(sha(data)==index['knowledge_sha256'], 'wrong KB source')
+        require(sha(data) == index['knowledge_sha256'], 'wrong KB source')
         book = parse(data)
-        require(book['release_id']==index['version'] and book['library_id']==index['library']
-                and set(book['branches'])==routed, 'wrong KB binding')
+        require(book['release_id'] == index['version'] and book['library_id'] == index['library']
+                and type(book['schema_version']) is int and book['schema_version'] == index['schema_version']
+                and set(index['rules']) <= set(book['branches']), 'wrong KB binding')
         for r, v in index['rules'].items():
             require(index['groups'][v['group']].endswith(book['groups'][v['group']]['question']+'？')
                     and r in book['groups'][v['group']]['conditions'] and
@@ -189,36 +206,99 @@ def catalog(matrix, kb=None):
                     v['check'] in book['checks'], 'incompatible KB mapping')
     return index, lookup, book
 
-def route(paths, topics=(), symbols=()):
-    reasons, unknown = {}, []
-    for path in sorted(paths):
-        hits, unclassified = match(path)
+
+def path_capabilities(path, index):
+    return {k for k,cap in index['capabilities'].items()
+            if path in cap['paths'] or path in cap['aliases']}
+
+
+def match(path, index=None):
+    check_path(path)
+    index = index or read_index()
+    if path in POLICY:
+        return {'control', 'test'}, False
+    low = path.lower()
+    hits = set(index['consumers'].get(path, ()))
+    for cap in path_capabilities(path,index):
+        hits.update(index['capabilities'][cap]['topics'])
+    if not hits and (low.endswith(('.md', '.rst')) or low in ('license','notice')):
+        return set(), False
+    declared = bool(hits)
+    hits.update(tag for tag, expr in ROUTES.items() if re.search(expr, low))
+    if low.startswith('crates/ptds-core/'):
+        hits.add('compute')
+    if low.startswith('tools/') and low.endswith('.py'):
+        hits.add('control')
+    # A generic UI or storage directory is not a business classification for new files.
+    generic = (not declared and low.endswith(('.ts','.tsx','.js','.rs','.sql'))
+               and (low.startswith('desktop/src/') and hits == {'ui'}
+                    or low.startswith('crates/ptds-sqlite/src/') and hits == {'database'}))
+    return hits, not hits or generic
+
+
+def classify(paths, topics, symbols, index, capabilities=(), symbol_caps=()):
+    reasons, unknown, origins = {}, [], {}
+    for path in sorted(set(paths)):
+        hits, unclassified = match(path, index)
         if unclassified:
             unknown.append(path)
         for t in hits:
             reasons.setdefault(t, []).append(path)
+        for cap in path_capabilities(path,index):
+            origins.setdefault(cap, []).append(path)
+    for source, labels in [('declared', capabilities), ('changed_symbol', symbol_caps)]:
+        for name in sorted(set(labels)):
+            require(name in index['capabilities'], 'unknown capability')
+            origins.setdefault(name, []).append(source)
+    for name in sorted(origins):
+        for topic in index['capabilities'][name]['topics']:
+            reasons.setdefault(topic, []).append('capability/' + name)
     for source, tags in [('declared', topics), ('changed_symbol', symbols)]:
-        for t in set(tags):
-            require(t in TOPICS, 'unknown topic')
+        for t in sorted(set(tags)):
+            require(t in index['topics'], 'unknown topic')
             reasons.setdefault(t, []).append(source)
-    ids = {'K'+r.replace('.', '.R') for t in reasons for r in TOPICS[t].split()}
+    ids = {r for t in reasons for r in index['topics'][t]}
     if reasons or unknown:
         ids.add('K09.R02')
-    return sorted(ids), reasons, unknown
+    return sorted(ids), reasons, unknown, origins
 
-def plan(base, head, paths, topics, symbols, idx, cases, matrix):
-    ids, reasons, unknown = route(paths, topics, symbols)
+
+def route(paths, topics=(), symbols=(), capabilities=()):
+    return classify(paths, topics, symbols, read_index(), capabilities)[:3]
+
+
+def registered_paths(index):
+    return set(index['consumers']) | {p for cap in index['capabilities'].values() for p in cap['paths']}
+
+
+def audit_paths(index, tracked):
+    missing = sorted(registered_paths(index) - set(tracked))
+    require(not missing, 'missing registered path: ' + ', '.join(missing))
+    return dict(status='REFERENCES_VALID', paths=len(registered_paths(index)),
+                version=index['version'], authorization=False, product_accepted=False)
+
+
+def plan(base, head, paths, topics, symbols, idx, cases, matrix, capabilities=(), symbol_caps=()):
+    ids, reasons, unknown, origins = classify(paths, topics, symbols, idx, capabilities, symbol_caps)
+    controls = {}
+    for name in sorted(origins):
+        cap = idx['capabilities'][name]
+        controls.update(zip(cap['rules'],cap['cases']))
     rules = {i:idx['rules'][i] for i in ids}
     needed = {i:v for i,v in rules.items() if v['level']!='advisory'}
-    payload = dict(version=idx['version'], archive_sha256=ARCHIVE, base=base, head=head,
-                   index_sha256=sha(canonical(idx)), matrix_sha256=sha(matrix),
-                   tool_sha256=sha(file_bytes(Path(__file__))), paths=sorted(paths),
-                   reasons=reasons, unmapped=unknown, rules=rules)
+    payload = dict(version=idx['version'], archive_sha256=idx['archive_sha256'], base=base, head=head,
+                   schema_version=idx['schema_version'], tool_version=TOOL,
+                   mapping_version=idx['mapping_version'], knowledge_sha256=idx['knowledge_sha256'],
+                   index_sha256=sha(file_bytes(ROOT / INDEX)), matrix_sha256=sha(matrix),
+                   tool_sha256=sha(file_bytes(Path(__file__))), paths=sorted(set(paths)),
+                   capabilities=origins, target_cases=controls, reasons=reasons, unmapped=unknown, rules=rules)
     return dict(payload, plan_sha256=sha(canonical(payload)), required=sorted(needed),
                 cases={x:cases[x]['title'] for x in sorted({c for v in rules.values() for c in v['cases']})},
-                directory=idx['groups'], available_topics=sorted(TOPICS),
+                directory=idx['groups'], available_topics=sorted(idx['topics']),
+                available_capabilities=sorted(idx['capabilities']),
                 next_step='CLASSIFY' if unknown else 'VERIFY' if needed else 'READ',
                 authorization=False, product_accepted=False)
+
 
 def assess(p, data, pin):
     require(p['head'] and not p['unmapped'], 'new path needs an explicit mapping')
@@ -237,6 +317,9 @@ def observations(p, rows):
     for rid,row in rows.items():
         rule = p['rules'][rid]
         require(row['check']==rule['check'] and row['case'] in rule['cases'], 'wrong check or case '+rid)
+        if rid in p['target_cases']:
+            require(row['case'] == p['target_cases'][rid] and row['disposition'] == 'tested',
+                    'missing capability assertion '+rid)
         if row.get('disposition')=='not_applicable':
             require(rule['level']=='conditional' and isinstance(row['reason'],str)
                     and len(row['reason'].strip())>=12, 'invalid exception '+rid)
@@ -271,11 +354,16 @@ def run(args):
     matrix = file_bytes(ROOT / MATRIX)
     idx,cases,book = catalog(matrix, args.kb)
     require(not args.require_full or book, 'full KB required but unavailable')
-    if args.action=='get':
+    if args.action=='audit':
+        require(not args.id and not args.path and not args.topic and not args.capability, 'audit scope is fixed')
+        out = audit_paths(idx, names(git('ls-files','-z')))
+    elif args.action=='get':
         key = args.id or ''
-        require(key in idx['rules'] or key in idx['groups'], 'use qualified rule or G01-G11')
+        require(key in idx['rules'] or key in idx['groups'], 'use a qualified rule or group')
         rules = {r:v for r,v in idx['rules'].items() if r==key or v['group']==key}
-        out = dict(version=idx['version'], rules=rules, authorization=False,
+        out = dict(version=idx['version'], rules=rules, authorization=False, product_accepted=False,
+                   mapping_version=idx['mapping_version'], tool_version=TOOL,
+                   schema_version=idx['schema_version'], knowledge_sha256=idx['knowledge_sha256'],
                    checks={i:{k:cases[i][k] for k in ('title','positive','negative')}
                            for i in sorted({i for v in rules.values() for i in v['cases']})})
     else:
@@ -292,13 +380,15 @@ def run(args):
             require(head == revision('HEAD'), 'checkout does not match target head')
             require(not paths_for(head,None), 'review requires a clean checkout')
             for n in POLICY:
-                if n.startswith('.github/'):
-                    continue
                 require(file_bytes(ROOT / n)==git('show',head+':'+n),'policy file drift')
             require(git('show',head+':'+MATRIX)==matrix, 'matrix differs from inspected head')
         changed = paths_for(base,head)
         paths = set(args.path) | changed
-        out = plan(base,head,paths,args.topic,changed_symbols(base,head),idx,cases,matrix)
+        if head:
+            moved = (registered_paths(idx) & paths) - names(git('ls-tree','-r','--name-only','-z',head))
+            require(not moved, 'registered path removed, update the mapping')
+        symbols, symbol_caps = changed_symbols(base,head,idx)
+        out = plan(base,head,paths,args.topic,symbols,idx,cases,matrix,args.capability,symbol_caps)
         if args.action=='verify':
             require(changed and out['required'], 'no verifiable scope')
             require(args.evidence and args.trusted_sha256, 'independent evidence and digest required')
@@ -312,16 +402,17 @@ def run(args):
                             'check':book['checks'][v['check']],
                             'examples':[i for i,c in book['examples'].items() if c['rule']==k]}
                          for k,v in out['rules'].items()}
-    if args.head and args.action=='verify':
+    if args.head and args.action in ('plan','verify'):
         require(revision('HEAD')==head and not paths_for(head,None),'checkout changed during review')
     return out
 
 def main():
     cli=argparse.ArgumentParser(description=__doc__)
-    cli.add_argument('action',choices=['plan','get','verify'])
+    cli.add_argument('action',choices=['plan','get','verify','audit'])
     cli.add_argument('id',nargs='?')
     cli.add_argument('--path',action='append',default=[])
-    cli.add_argument('--topic',action='append',default=[],choices=sorted(TOPICS))
+    cli.add_argument('--topic',action='append',default=[])
+    cli.add_argument('--capability',action='append',default=[])
     for opt in ('base','head','kb','evidence','trusted-sha256'):
         cli.add_argument('--'+opt)
     cli.add_argument('--require-full',action='store_true')
