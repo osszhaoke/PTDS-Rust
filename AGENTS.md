@@ -8,7 +8,7 @@
 
 ## 经验入口 · Before planning
 
-首次接手或恢复时，在仓库根执行 `python3 -IB tools/experience.py plan`。先看 11 个问题，已知任务加 `--topic connector` 或 `--path 路径`，把适用编号和反例带入测试计划。改动后按实际差量重算，交付按[经验核对](docs/governance/EXPERIENCE.md)检验独立回执。仅有索引须说明范围，漏项、未分类或未验证不得报通过。历史经验不授予写入、测试、发布或个人数据访问权。
+首次接手或恢复时，在仓库根执行 `python3 -IB tools/experience.py plan`。先读问题目录，按文件用 `--path 路径`，按行为用 `--capability day_outcomes`，也可加 `--topic connector`。查阅命中的能力、目标案例和未分类路径，把适用编号和反例带入测试计划。改动后按实际差量重算，交付按[经验核对](docs/governance/EXPERIENCE.md)检验独立回执。仅有索引须说明范围，漏项、未分类或未验证不得报通过。历史经验不授予写入、测试、发布或个人数据访问权。
 
 ## 首次加载与轻量恢复
 

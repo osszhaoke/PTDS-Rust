@@ -10,4 +10,4 @@
 
 新开、恢复及交付时均按[正式汇报正文规则](docs/governance/REPORTING.md)核查实际发给 Owner 的内容；开发治理只引用 ENGINEERING.md，不在自动记忆中另立平行规则。规则文件不是执行权限沙箱。
 
-进入或恢复时按 AGENTS.md 执行 `python3 -IB tools/experience.py plan`。
+进入或恢复时按 AGENTS.md 执行 `python3 -IB tools/experience.py plan`。按路径或 `--capability snapshot_publish` 核对业务条件，提交前重算实际变更。未分类路径和证据缺口见[工程经验](docs/governance/EXPERIENCE.md)。

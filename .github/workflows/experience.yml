@@ -1,0 +1,32 @@
+name: Engineering experience
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, edited]
+permissions:
+  contents: read
+jobs:
+  public-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Check the public matrix and registered paths
+        run: |
+          python3 -IB tools/governance.py matrix --check
+          python3 -IB tools/experience.py audit
+      - name: Run isolated synthetic checks
+        run: python3 -IB tests/test_experience.py
+      - name: Classify the exact proposed changes
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = "$HEAD"
+          python3 -IB tools/experience.py plan --base "$BASE" --head "$HEAD"
