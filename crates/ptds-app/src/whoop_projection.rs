@@ -36,7 +36,7 @@ struct LocalPage {
 }
 
 #[derive(Default)]
-pub(crate) struct Availability { pub pending: bool, pub unscorable: bool }
+pub(crate) struct Availability { pub pending: bool, pub unscorable: bool, pub sleep_ids: SleepIds }
 impl Availability {
     pub fn empty_code(&self) -> &'static str {
         if self.pending { "WHOOP_WAITING_FOR_SCORED_SLEEP" }
@@ -75,6 +75,7 @@ pub(crate) fn project(raw: &[u8], collection: Collection, owner: &mut Option<i64
                         deep_ms:m.total_slow_wave_sleep_time_milli,rem_ms:m.total_rem_sleep_time_milli,in_bed_ms:m.total_in_bed_time_milli}
                 });
                 let event=s.into_event(owner)?;
+                status.sleep_ids.observe(&event.measurement)?;
                 match event.measurement {
                     Measurement::Sleep{score:SleepScore::Pending,..} => status.pending=true,
                     Measurement::Sleep{score:SleepScore::Unscorable,..} => status.unscorable=true,

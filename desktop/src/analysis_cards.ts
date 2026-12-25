@@ -1,3 +1,4 @@
+import {deviceComparison,type ComparisonState} from './device_comparison.js';
 import {sleepValue,sourceName} from './measurement_display.js';
 import {formatDay,localToday} from './manual_time.js';
 import {developerMode} from './interface_mode.js';
@@ -5,7 +6,7 @@ import {markMetric,metricDomain,deviceSeriesKey,domainLabel,type Domain} from '.
 import {button,card,dom,english,metric,t,unit,type Cards} from './catalog_common.js';
 
 interface Mark {exact?:string;id?:string;slot:number; value:number; open:()=>Promise<void>; caption:string}
-export type ObservationLink = Pick<Cards['trend']['points'][number], 'id'|'revision'|'day'|'metric'|'unit'> & {original_request?:string};
+export type ObservationLink = Pick<Cards['trend']['points'][number], 'id'|'revision'|'day'|'metric'|'unit'> & {original_request?:string;trace?:import('./comparison_source.js').Trace};
 export type ManualLink = Cards['manual'][number];
 
 export function observationLabel(metricId:string,state:string,value:string|null,unitCode:string){
@@ -34,6 +35,8 @@ export function longestIndex(items:{value:string;id:string}[]):number{
 }
 export type DeviceRange = 7|14|30;
 export interface ChartControls {
+  comparisonState?:ComparisonState;
+  fixture?:{selected:boolean;change:(day?:string)=>Promise<void>};
   span:DeviceRange;offset:number;choose:(n:DeviceRange)=>void;turn:(offset:number)=>void;retry:()=>void;receipts?:(brand:string,origin:string,metric:string,day:string,plotted:boolean,zero:boolean)=>void;
 }
 function rangeControl(c:ChartControls){
@@ -111,8 +114,42 @@ function dateCell(day:string,full=false){
   const date=dom('time',full?day:day.slice(5));date.dateTime=day;date.title=day;cell.append(date);return cell;
 }
 
+export function pairEvidenceNotice(){
+  const notice=dom('p',t('本人、用途、日期或原记录证据不足，无法横评。',
+    'No comparison. Check subject, purpose, dates and source evidence.'),'cmp-none');
+  notice.tabIndex=-1;notice.setAttribute('role','status');
+  return notice;
+}
+
 export function analysisCards(parent:HTMLElement,data:Cards,manual:(record:ManualLink)=>Promise<void>,point:(record:ObservationLink)=>Promise<void>,controls?:ChartControls){
   const heading=dom('h2',t('分析','Analysis')),list=dom('div',undefined,'cards');parent.replaceChildren(heading,list);
+  const view=data.device_comparison;
+  const fixture=controls?.fixture,day=data.device_comparison_fixture_day;
+  if(fixture&&day&&/^\d{4}-\d{2}-\d{2}$/.test(day)){
+    const jump=button(fixture.selected?(data.sleep_sample?t('回到今天 · 原号卡','Back to receipts'):t('回到今天','Back to today')):
+      t('查看合成样本 · 截至 ','Synthetic fixture · through ')+day,()=>fixture.change(fixture.selected?undefined:day),'cmp-jump');
+    heading.append(jump);
+  }
+  if(data.device_comparison_unavailable==='PAIR_EVIDENCE'){
+    heading.after(pairEvidenceNotice());return;
+  }
+  if(view?.mode==='ENGINEERING_SYNTHETIC'&&view.panels.length&&view.panels.every(p=>p.rows.length)){
+    const comparison=deviceComparison(view,point,controls?.comparisonState);
+    const choices=comparison.querySelector('.cmp-choices');
+    if(controls&&choices?.childElementCount&&!data.device_comparison_fixture_span){
+      const group=dom('div',undefined,'cmp-header-controls');
+      choices.replaceWith(group);
+      group.append(rangeControl(controls),choices);
+    }
+    heading.after(comparison);
+    if(data.device_series?.length){
+      comparison.after(dom('h3',t('单源记录 · 按各自来源独立展示','Source records · separate from the paired comparison'),'cmp-ordinary'));
+    }
+    if(view.left_source==='OURA_EXPORT')return;
+  }else if(data.device_comparison_unavailable){
+    heading.after(dom('p',t('未取齐横评输入。可缩短日期范围后再试。','Incomplete comparison. Try a shorter range.')));
+  }
+  if(data.sleep_sample)return;
   const standardPoints=data.trend?.points??[],days=data.trend?.days??[];
   const points=standardPoints;
   const groups=new Map<string,typeof points>();
@@ -136,7 +173,7 @@ export function analysisCards(parent:HTMLElement,data:Cards,manual:(record:Manua
       const side=p.origin.split(':').at(-1);
       box.append(dom('small',domainLabel(domain)+' · '+(domain==='environment'?t('卧室','Bedroom'):side==='left'?t('左侧','Left side'):side==='right'?t('右侧','Right side'):t('床侧待核对','Bed side unconfirmed'))));
     }
-    if(w && controls && !list.querySelector('#device-chart-range')){
+    if(w && controls && !parent.querySelector('#device-chart-range')){
       const range=dom('div',undefined,'chart-period');range.append(rangeControl(controls),dom('span',formatDay(days[0],english)+' – '+formatDay(days[days.length-1],english)));box.append(range);
     }else if(windows.size)box.append(dom('p',period(days)));
     if(w?.overflow){
@@ -147,15 +184,21 @@ export function analysisCards(parent:HTMLElement,data:Cards,manual:(record:Manua
     box.append(dom('small',sourceName(p.kind)+' · '+displayUnit+(p.metric==='SLEEP.PERIOD_DURATION'?' · '+t('每日最长睡眠段','Longest sleep episode per day'):'')));
     const marks:Mark[]=[],cells:HTMLElement[]=[];
     for(const [i,day] of days.entries()){
-      const cell=dateCell(day),values=rows.filter(r=>r.day===day);
+      const cell=dateCell(day);
+      const garmin=p.kind==='GARMIN_PERSONAL_API'&&p.metric==='ACTIVITY.STEPS'
+        ?view?.panels.find(panel=>panel.right==='GARMIN')?.rows.find(row=>row.day===day)?.b:undefined;
+      const withheld=garmin?.receipts.some(r=>r.origin===p.origin&&r.outcome!=='SAVED'&&r.outcome!=='UNCHANGED');
+      const values=withheld?[]:rows.filter(r=>r.day===day);
+      const unavailable=withheld?t('本批步数不可用','Steps unavailable in this batch'):
+        p.kind==='WHOOP_API'&&p.metric==='SLEEP.PERIOD_DURATION'?t('暂无可用睡眠投影','No usable sleep projection'):t('本机暂无该日记录','No local record');
       const brands:Record<string,string>={OURA_API:'OURA',WHOOP_API:'WHOOP',GARMIN_PERSONAL_API:'GARMIN'};
       const receipt=controls?.receipts,brand=brands[p.kind];
       if(receipt && brand && ['ACTIVITY.STEPS','SLEEP.PERIOD_DURATION'].includes(p.metric)){
-        const label=values.length?t('同步回执','Sync receipts'):t('本机暂无该日记录','No local record');
+        const label=values.length?t('同步回执','Sync receipts'):unavailable;
         const zero=values.some(v=>v.state==='EXACT' && v.value!==null && Number(v.value)===0);
         const link=button(label,()=>receipt(brand,p.origin,p.metric,day,values.length>0,zero),'data-point');
         link.setAttribute('aria-label',[brand,day,title,label].join(' · '));cell.append(link);
-      }else if(!values.length)cell.append(dom('span',t('本机暂无该日记录','No local record'),'muted'));
+      }else if(!values.length)cell.append(dom('span',unavailable,'muted'));
       if(!cycle&&p.metric==='ACTIVITY.STEPS'&&new Set(values.filter(v=>v.state==='EXACT').map(v=>v.value)).size>1)cell.append(dom('span',developerMode()?t('数值冲突','Conflicting values'):t('此项暂不可用','Unavailable')));
       for(const v of values){
         const text=observationLabel(v.metric,v.state,v.value,v.unit);

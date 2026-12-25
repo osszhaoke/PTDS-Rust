@@ -15,6 +15,11 @@ mod review;
 mod secure_input;
 use tauri::Manager;
 fn main() {
+    #[cfg(feature="offline-sleep-rehearsal")]
+    if let Err(e)=platform::rehearsal::entry() {
+        eprintln!("{}",e.code);
+        std::process::exit(2);
+    }
     #[cfg(all(feature="owner-acceptance",feature="engineering"))]
     if let Err(e)=joint::prepare_sample() { eprintln!("{}",e.code);std::process::exit(2); }
     #[cfg(feature="engineering")]
@@ -59,13 +64,33 @@ fn main() {
         return;
     }
     println!("CONNECT_PID {}", std::process::id());
-    tauri::Builder::default()
+    let context=native_context();
+    #[cfg(feature="offline-sleep-rehearsal")]
+    {
+        let id=&context.config().identifier;
+        let version=context.package_info().version.to_string();
+        let name=&context.package_info().name;
+        if id!="local.ptds.connect.synthetic" || version!=env!("CARGO_PKG_VERSION")
+            || name!="PTDS Offline Sleep Rehearsal" {
+            eprintln!("OFFLINE_IDENTITY_MISMATCH");
+            std::process::exit(2);
+        }
+        eprintln!("OFFLINE_IDENTITY {id} {version} {name} assets={}",env!("PTDS_BOUND_ASSETS_SHA256"));
+    }
+    let builder=tauri::Builder::default()
         .append_invoke_initialization_script(concat!(";Object.defineProperty(globalThis,'__PTDS_DOMAINS__',{value:",
             include_str!("../../../desktop/src/observation-domains.json"), ",writable:false,configurable:false});"))
         .append_invoke_initialization_script(concat!(";Object.defineProperty(globalThis,'__PTDS_MESSAGES__',{value:",
             include_str!("../../../desktop/src/messages.json"), ",writable:false,configurable:false});"))
-        .manage(commands::Host::start())
-        .invoke_handler(tauri::generate_handler![
+        .manage(commands::Host::start());
+    let builder=if cfg!(feature="offline-sleep-rehearsal") {
+        builder.invoke_handler(tauri::generate_handler![
+            commands::connect_state, commands::connect_action, commands::connect_review,
+            ui_language, ui_mode, ui_theme, joint::joint_mode,
+            commands::catalog_quit, commands::normal_exit
+        ])
+    } else {
+        builder.invoke_handler(tauri::generate_handler![
             commands::connect_state,
             commands::connect_action,
             commands::connect_review,
@@ -85,7 +110,8 @@ fn main() {
             commands::open_bluetooth_settings,
             commands::normal_exit
         ])
-        .on_window_event(|window, event| {
+    };
+    builder.on_window_event(|window, event| {
             if let tauri::WindowEvent::CloseRequested { api, .. } = event {
                 api.prevent_close();
                 let c = window.state::<commands::Host>();
@@ -97,12 +123,13 @@ fn main() {
                 window.app_handle().exit(if ok { 0 } else { 2 })
             }
         })
-        .run(native_context())
+        .run(context)
         .expect("native host failed");
 }
 
 // The background owner has no WebView. Read the same bounded display preference as the window.
 fn native_language() -> Option<ptds_app::ui_locale::Language> {
+    if cfg!(feature="offline-sleep-rehearsal") { return None; }
     #[cfg(feature="engineering")]
     let dir = crate::imports::root()?.to_path_buf();
     #[cfg(all(not(feature="engineering"),target_os="macos"))]
@@ -134,6 +161,10 @@ fn display_preference(app: &tauri::AppHandle, name: &str, accepted: &[&str], val
     use std::io::{ErrorKind, Write};
     if value.as_ref().is_some_and(|v| !accepted.contains(&v.as_str())) {
         return Err("UI_PREFERENCE_UNSUPPORTED".into());
+    }
+    if cfg!(feature="offline-sleep-rehearsal") {
+        // Only for this process. Never migrate, write or read a stored preference.
+        return Ok(value);
     }
     #[cfg(feature = "engineering")]
     let directory = {
@@ -180,7 +211,7 @@ fn ui_language(app: tauri::AppHandle, language: Option<String>) -> Result<Option
             "UI_PREFERENCE_UNSUPPORTED"=>"UI_LANGUAGE_UNSUPPORTED".to_owned(),
             _=>error,
         })?;
-    if let Some(lang)=value.as_deref().and_then(ptds_app::ui_locale::Language::parse)
+    if !cfg!(feature="offline-sleep-rehearsal") && let Some(lang)=value.as_deref().and_then(ptds_app::ui_locale::Language::parse)
         && let Some(window)=app.get_webview_window("main") {
         let _=window.set_title(ptds_app::ui_locale::message(lang,"native.title"));
     }

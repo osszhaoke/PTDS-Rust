@@ -1,6 +1,10 @@
 mod assets;
 mod whoop_local;
 mod catalog;
+#[cfg(all(feature="engineering",not(feature="owner-acceptance"),any(target_os="linux",all(target_os="macos",feature="offline-sleep-rehearsal"))))]
+mod sleep_sample;
+#[cfg(feature="offline-sleep-rehearsal")]
+mod rehearsal;
 mod garmin_personal;
 pub(crate) mod eight_sleep;
 /// A submitted history-year form is an explicit decision about this connection's existing metrics.
@@ -40,6 +44,16 @@ use std::sync::{
     atomic::{AtomicBool, AtomicU64, Ordering},
     mpsc::{SyncSender, sync_channel},
 };
+// A client can propose two civil dates only. The Rust host resolves the
+// actual zone, both midnights, the prior cursor and current authorisation.
+fn batch_dates(input: Option<&Value>) -> Result<(&str, &str)> {
+    let bad=||Error::new("INVALID_QUERY");
+    let fields=input.and_then(Value::as_object).filter(|o|o.len()==2).ok_or_else(bad)?;
+    let day=|name:&str| fields.get(name).and_then(Value::as_str)
+        .filter(|s|s.len()==10 && ptds_app::provider_api::date(s).is_ok()).ok_or_else(bad);
+    Ok((day("start_day")?,day("end_day")?))
+}
+
 #[derive(Debug)]
 struct HostAction {
     name: String, query: Option<Value>, epoch: u64,
@@ -75,6 +89,11 @@ impl Controller {
         let window_epoch=foreground_epoch.clone();
         let closing = Arc::new(AtomicBool::new(false));
         let closing_worker = closing.clone();
+        #[cfg(feature="offline-sleep-rehearsal")]
+        let launch = crate::platform::rehearsal::prepare().unwrap_or_else(|e| {
+            eprintln!("{}",e.code);
+            std::process::exit(2);
+        });
         let join = std::thread::spawn(move || {
             let clock = NativeClock::default();
             let ids = NativeIds;
@@ -83,6 +102,10 @@ impl Controller {
                 cancel: c.clone(),
                 provider: None,
             };
+            #[cfg(feature="offline-sleep-rehearsal")]
+            if cfg!(feature="offline-sleep-rehearsal") {
+                return rehearsal::run(launch,rx,&mut bridge,&clock,&window_epoch,&closing_worker);
+            }
             let (scope, target, admission, mut vault) = loop {
                 match crate::platform::launch(&clock, c.clone()) {
                     Ok(x) => break x,
@@ -169,6 +192,9 @@ impl Controller {
             let mut garmin=garmin_personal::Lane::new();
             let mut eight=eight_sleep::Lane::new();
             let mut selected_window: Option<Window> = None;
+            #[cfg(all(feature="engineering",not(feature="owner-acceptance"),any(target_os="linux",all(target_os="macos",feature="offline-sleep-rehearsal"))))]
+            let mut sample = sleep_sample::Demo::default();
+            let mut sleep_check_epoch: Option<u64> = None;
             #[cfg(target_os="macos")]
             let mut renewal: Option<crate::sync::renewal::Renewal> = None;
             #[cfg(feature="engineering")]
@@ -261,7 +287,7 @@ impl Controller {
                 }
                 if whoop_flight.as_ref().is_some_and(connection::SleepFlight::ready) && let Some(s)=owner.as_mut() {
                     let flight=whoop_flight.take().unwrap();
-                    let checked=(!flight.save).then(||flight.window.clone());
+                    let checked=(!flight.save).then_some(flight.started_epoch);
                     let saved=flight.save;
                     let superseded = flight.superseded_by_pause;
                     let result=flight.finish(s,&ids,&clock);
@@ -274,10 +300,10 @@ impl Controller {
                     let mut state=s.state();
                     if let Err(error)=s.record_sleep_attempt(code,&clock) {state["read_errors"]["whoop_attempt"]=json!(error.code);}
                     if result.is_ok(){
-                        selected_window=if code=="UNCHANGED"{None}else{checked};
+                        sleep_check_epoch=if code=="UNCHANGED"{None}else{checked};
                         refresh_local(s,&mut state,&clock);
                         if code=="COMMITTED" {analysis.schedule();state["trend"]=Value::Null;}
-                    } else { selected_window=None; }
+                    } else { sleep_check_epoch=None; }
                     let mut view=v.lock().unwrap();
                     retain_local(&mut state,&view.state);
                     connection::finish_activity(&mut state,"WHOOP",code,clock.utc());
@@ -436,6 +462,19 @@ impl Controller {
                     });
                 }
                 let result: Result<Value> = (|| {
+                    if matches!(action.as_str(), "CANCEL"|"CONNECT_WHOOP"|"DISCONNECT_WHOOP"|"REFRESH_WHOOP"|"WHOOP_SLEEP_PAUSE"|"WHOOP_SLEEP_RESUME") {
+                        sleep_check_epoch = None;
+                    }
+                    #[cfg(all(feature="engineering",not(feature="owner-acceptance"),any(target_os="linux",all(target_os="macos",feature="offline-sleep-rehearsal"))))]
+                    if sleep_sample::enabled() {
+                        if action == "CANCEL" { sample.reset(); }
+                        if !sleep_sample::known(&action) && !matches!(action.as_str(),
+                            "CANCEL"|"RETRY_SPACE"|"CATALOG_LIST"|"CATALOG_DETAIL"|"CATALOG_ANALYSIS"
+                            |"CATALOG_POINT"|"CATALOG_SOURCE_FIELDS"|"CATALOG_CHUNK"|"CATALOG_FILE_CAPABILITIES"
+                            |"CATALOG_DEVICE_READINGS"|"CATALOG_DEVICE_TIMELINE"|"CATALOG_DEVICE_SAVES"
+                            |"CATALOG_DAY_RECEIPTS"|"CATALOG_DELIVERY"|"CATALOG_ACK")
+                        { return Err(Error::new("ACTION_NOT_AVAILABLE")); }
+                    }
                     // Opening an existing Store is independent of the device actions enabled by its release.
                     if action == "RETRY_SPACE" {
                         if owner.is_some() { return Err(Error::new("SPACE_ALREADY_OPEN")); }
@@ -618,6 +657,16 @@ impl Controller {
                         let args=query.as_ref().ok_or(Error::new("INVALID_QUERY"))?;
                         return reports::execute(s,&action,args,&file_book,&mut report_reader,&mut bridge,&clock,&||c.load(Ordering::SeqCst)||window_epoch.load(Ordering::SeqCst)!=epoch_at_submit,ticket.as_deref());
                     }
+                    #[cfg(all(feature="engineering",not(feature="owner-acceptance"),any(target_os="linux",all(target_os="macos",feature="offline-sleep-rehearsal"))))]
+                    if sleep_sample::known(&action) {
+                        if whoop_flight.is_some() { return Err(Error::new("HOST_BUSY")); }
+                        let args = query.as_ref().ok_or(Error::new("INVALID_QUERY"))?;
+                        let cancel = || c.load(Ordering::SeqCst) || closing_worker.load(Ordering::SeqCst)
+                            || window_epoch.load(Ordering::SeqCst) != epoch_at_submit;
+                        let done = sample.act(&action,args,s,&admission,&vault,&mut bridge,&clock,epoch_at_submit,&cancel);
+                        if let Err(e) = &done { eprintln!("R410_ERROR {} {}", action, e.code); }
+                        return done;
+                    }
                     if catalog::known(&action) {
                         #[cfg(all(target_os="macos",not(feature="engineering")))]
                         if action=="CATALOG_COMPARE_PERSONAL_NODES" {
@@ -684,6 +733,11 @@ impl Controller {
                             result["file_import_available"]=json!(file_import_allowed);
                             result["standard_csv_only"]=json!(selected_csv);
                         }
+                        #[cfg(all(feature="engineering",not(feature="owner-acceptance"),any(target_os="linux",all(target_os="macos",feature="offline-sleep-rehearsal"))))]
+                        if sleep_sample::enabled() && action == "CATALOG_ANALYSIS" {
+                            if window_epoch.load(Ordering::SeqCst) != epoch_at_submit { return Err(Error::new("CANCELLED")); }
+                            sample.publish(&mut result, s, epoch_at_submit, &admission, &clock)?;
+                        }
                         if let Some(asset)=result.get_mut("asset").filter(|a|a["kind"]=="FILE") {
                             asset["csv_edits_available"]=json!(catalog_edits || fixture_edits);
                             asset["fixture_edits_available"]=json!(fixture_edits);
@@ -702,11 +756,22 @@ impl Controller {
                     if matches!(action.as_str(),"OURA_EXPORT_PICK"|"OURA_EXPORT_QUERY"){
                         if admission.release().format!=ptds_app::connect_contract::OURA_MOI_PROFILE{return Err(Error::new("ACTION_NOT_AVAILABLE"));}
                         let outcome=if action=="OURA_EXPORT_PICK" {
-                            let cancelled=||c.load(Ordering::SeqCst);
+                            let cancelled=||c.load(Ordering::SeqCst) || window_epoch.load(Ordering::SeqCst)!=epoch_at_submit;
+                            if cancelled() { return Err(Error::new("CANCELLED")); }
+                            let (start,end)=batch_dates(query.as_ref())?;
+                            let period=s.file_window(start,end,&clock)?;
+                            bridge.provider=Some("OURA".into());
                             let bytes=crate::secure_input::member_csv(&cancelled)?;
-                            s.member_export(bytes,&mut bridge,&ids,&clock,&cancelled)?
-                        }else{s.flow.store.official_file_receipt(&s.flow.session,None,&clock.utc())?.map_or(Value::Null,|r|json!({"source":"本人官方导出","request":r.request_id,"state":r.status}))};
-                        let mut state=s.state();refresh_local(s,&mut state,&clock);state["trend"]=Value::Null;state["official_export"]=outcome;return Ok(state);
+                            s.member_export_in(bytes,&period,&mut bridge,&ids,&clock,&cancelled)?
+                        }else{s.lookup_file(query.as_ref().and_then(|q|q["request"].as_str()),&clock)?};
+                        let mut state=s.state();
+                        if action=="OURA_EXPORT_PICK" {
+                            refresh_local(s,&mut state,&clock);
+                            state["trend"]=Value::Null;
+                            analysis.schedule();
+                        }
+                        state["official_export"]=outcome;
+                        return Ok(state);
                     }
                     #[cfg(target_os="macos")]
                     if matches!(action.as_str(),"STANDING_HISTORY"|"STANDING_MORE"|"STANDING_RECEIPT") {
@@ -819,6 +884,10 @@ impl Controller {
                             state["file_preparing"]=Value::Null;
                         }
                         return Ok(state);
+                    }
+                    if admission.release().app_policy.scoped_foreground_sleep()
+                        && matches!(action.as_str(),"CHECK"|"SAVE") {
+                        return Err(Error::new("PROVIDER_BINDING"));
                     }
                     if admission.profile().is_connection_only() {
                         match action.as_str() {
@@ -997,43 +1066,34 @@ impl Controller {
                             Ok(result)
                         }
                         "WHOOP_SAVES" | "WHOOP_RECEIPT" => {
-                            let mut state=s.state();
                             let request=query.as_ref().and_then(|q|q["request"].as_str());
+                            if action=="WHOOP_RECEIPT" && request.is_none(){return Err(Error::new("INVALID_QUERY"));}
+                            s.lookup_sleep(request,&clock)?;
+                            let mut state=s.state();
                             if action=="WHOOP_RECEIPT" {
-                                state["whoop_selected"]=s.whoop_sleep_info(Some(request.ok_or_else(||Error::new("INVALID_QUERY"))?),&clock)?;
+                                state["whoop_selected"]=s.whoop_sleep_info(request,&clock)?;
                             } else {
                                 state["whoop_sleep"]=s.whoop_sleep_info(None,&clock)?;
                             }
                             Ok(state)
                         }
                         "WHOOP_SLEEP_CHECK" | "WHOOP_SLEEP_SAVE" => {
-                            if admission.profile().whoop_standing() || s.health_schema10(){return Err(Error::new("STANDING_INSTRUCTION_REQUIRED"));}
-                            if admission.release().app_policy.scoped_foreground_sleep() {
-                                if whoop_flight.is_some(){return Err(Error::new("HOST_BUSY"));}
-                                s.select_connection("WHOOP")?;
-                                bridge.provider=Some("WHOOP".into());
-                                let save=action=="WHOOP_SLEEP_SAVE";
-                                let window=if save {selected_window.take().ok_or_else(||Error::new("CHECK_REQUIRED"))?}
-                                    else {selected_window=None;s.flow.cancel_check(&clock)?;s.next_window(&bridge.completed_day()?,&clock)?};
-                                whoop_flight=Some(connection::SleepFlight::start(s,save,window,&vault,&mut bridge,&ids,&clock,window_epoch.clone())?);
-                                return Ok(s.state());
+                            if !admission.release().app_policy.scoped_foreground_sleep()
+                                || admission.profile().whoop_standing() || s.health_schema10(){
+                                return Err(Error::new("PROVIDER_NOT_AVAILABLE"));
                             }
-                            if s.provider(&clock)?!="WHOOP" {return Err(Error::new("PROVIDER_BINDING"));}
+                            if whoop_flight.is_some(){return Err(Error::new("HOST_BUSY"));}
+                            let save=action=="WHOOP_SLEEP_SAVE";
+                            if save && sleep_check_epoch!=Some(epoch_at_submit) {
+                                s.cancel(&clock)?;
+                                return Err(Error::new("CHECK_REQUIRED"));
+                            }
+                            sleep_check_epoch=None;
                             bridge.provider=Some("WHOOP".into());
-                            let cancel=||c.load(Ordering::SeqCst);
-                            if action=="WHOOP_SLEEP_CHECK" {
-                                selected_window=None;
-                                s.flow.cancel_check(&clock)?;
-                                let window=s.next_window(&bridge.completed_day()?,&clock)?;
-                                let mut source=s.whoop_sleep_transport(&vault,&clock)?;
-                                let result=s.check(window.clone(),&mut source,&mut bridge,&ids,&clock,&cancel)?;
-                                selected_window=Some(window);
-                                Ok(result)
-                            }else{
-                                let window=selected_window.take().ok_or_else(||Error::new("CHECK_REQUIRED"))?;
-                                let mut source=s.whoop_sleep_transport(&vault,&clock)?;
-                                s.save(window,&mut source,&mut bridge,&ids,&clock,&cancel)
-                            }
+                            let dates=batch_dates(query.as_ref())?;
+                            whoop_flight=Some(connection::SleepFlight::start(s,save,dates,&vault,&mut bridge,&ids,&clock,
+                                window_epoch.clone(),epoch_at_submit)?);
+                            Ok(s.state())
                         }
                         "CHECK" => {
                             s.flow.cancel_check(&clock)?;
@@ -1159,7 +1219,7 @@ impl Controller {
                     }
                     if state["allowed_actions"].is_null() && let Some(s) = &owner {
                         let service = s.state();
-                        for key in ["providers", "active_provider", "health7"] {
+                        for key in ["providers", "active_provider", "health7", "single_batch"] {
                             if let Some(value) = service.get(key) { state[key] = value.clone(); }
                         }
                         state["allowed_actions"] = service["allowed_actions"].clone();
@@ -1272,6 +1332,8 @@ impl Controller {
         self.action_query(action, None)
     }
     pub fn action_query(&self, action: &str, query: Option<Value>) -> std::result::Result<(), String> {
+        #[cfg(feature="offline-sleep-rehearsal")]
+        if !rehearsal::allowed(action) { return Err("ACTION_NOT_AVAILABLE".into()); }
         #[cfg(feature="engineering")]
         if action=="FILE_SELECTION" && crate::imports::root().is_some() {
             let fields=query.as_ref().and_then(Value::as_object).filter(|m|m.len()==1).ok_or("INVALID_QUERY")?;
@@ -1304,7 +1366,9 @@ impl Controller {
             if fields.len() != 1 || ptds_app::grants::id(id).is_err() {
                 return Err("INVALID_QUERY".into());
             }
-        } else if action=="WHOOP_RECEIPT" {
+        } else if matches!(action, "OURA_EXPORT_PICK"|"WHOOP_SLEEP_CHECK"|"WHOOP_SLEEP_SAVE") {
+            batch_dates(query.as_ref()).map_err(|_|"INVALID_QUERY")?;
+        } else if action=="WHOOP_RECEIPT" || (action=="OURA_EXPORT_QUERY" && query.is_some()) {
             let fields=query.as_ref().and_then(Value::as_object).filter(|o|o.len()==1).ok_or("INVALID_QUERY")?;
             let id=fields.get("request").and_then(Value::as_str).ok_or("INVALID_QUERY")?;
             ptds_app::grants::id(id).map_err(|_|"INVALID_QUERY")?;
@@ -1418,8 +1482,29 @@ impl Controller {
     }
     pub fn snapshot(&self) -> std::result::Result<Value, String> {
         let v = self.view.lock().map_err(|_| "HOST_UNAVAILABLE")?;
+        #[cfg(feature="offline-sleep-rehearsal")]
+        if cfg!(feature="offline-sleep-rehearsal") {
+            return Ok(json!({"offline_rehearsal":true,"state":v.state,"review":v.review,"error":v.error,
+                "busy":v.busy,"environment":"SYNTHETIC_TEST","file_imports":false,"bundled_csv":false}));
+        }
+        // The official picker is a native, bounded selection, not generic FILE_IMPORTS.
+        let mut state = v.state.clone();
+        if state["single_batch"].is_object() {
+            state["single_batch"]["native_picker"] = json!(cfg!(target_os="macos"));
+            #[cfg(feature="engineering")]
+            {
+                let limited = option_env!("PTDS_HEALTH7_NATIVE_REVIEW_ROOT").is_some();
+                let file = state["single_batch"]["file"] == true;
+                if (file && (crate::imports::root().is_some() ||
+                    (limited && !(cfg!(target_os="macos") && option_env!("PTDS_STANDING_SYNC")==Some("1")
+                        && !cfg!(feature="owner-acceptance"))))) ||
+                    (!file && limited && state["single_batch"]["sleep"] == true) {
+                    state["single_batch"]["host_restricted"]=json!(true);
+                }
+            }
+        }
         Ok(
-            json!({"soma_exercise":cfg!(feature="engineering") && option_env!("PTDS_DEVICE_EXERCISE")==Some("1"),"device_exercise":cfg!(feature="engineering") && option_env!("PTDS_DEVICE_EXERCISE")==Some("1"),"png_imports":cfg!(feature="engineering") && option_env!("PTDS_REGULAR_OCR_DIR").is_some() && option_env!("PTDS_REGULAR_PYTHON").is_some(),"bundled_csv":bundled_sample_csv_enabled(),"file_imports":!cfg!(feature="owner-acceptance") && cfg!(feature="engineering") && option_env!("PTDS_REGULAR_SYNTHETIC_ROOT").is_some(),"state":v.state,"review":v.review,"error":v.error,"busy":v.busy,"environment":v.environment}),
+            json!({"soma_exercise":cfg!(feature="engineering") && option_env!("PTDS_DEVICE_EXERCISE")==Some("1"),"device_exercise":cfg!(feature="engineering") && option_env!("PTDS_DEVICE_EXERCISE")==Some("1"),"png_imports":cfg!(feature="engineering") && option_env!("PTDS_REGULAR_OCR_DIR").is_some() && option_env!("PTDS_REGULAR_PYTHON").is_some(),"bundled_csv":bundled_sample_csv_enabled(),"file_imports":!cfg!(feature="owner-acceptance") && cfg!(feature="engineering") && option_env!("PTDS_REGULAR_SYNTHETIC_ROOT").is_some(),"state":state,"review":v.review,"error":v.error,"busy":v.busy,"environment":v.environment}),
         )
     }
     #[cfg(target_os="macos")]
@@ -1451,6 +1536,7 @@ pub enum Host{
 }
 impl Host{
     pub fn start()->Self{
+        if cfg!(feature="offline-sleep-rehearsal") {return Self::Local(Controller::start());}
         #[cfg(target_os="macos")]
         if crate::sync::enabled() && crate::sync::use_remote(){
             return match crate::sync::Remote::open(){Ok(remote)=>Self::Attached(remote),Err(_)=>Self::Unavailable};

@@ -52,6 +52,7 @@ impl Bridge {
             value: None,
         };
         let (tx, rx) = std::sync::mpsc::sync_channel(1);
+        let deadline;
         {
             let mut v = self
                 .view
@@ -60,13 +61,15 @@ impl Bridge {
             if v.pending.is_some() {
                 return Err(Error::new("REVIEW_BUSY"));
             }
+            // Start the single deadline before making the prompt visible.
+            deadline = std::time::Instant::now() + REVIEW_LIMIT;
             v.review = json!({"provider":self.provider,"challenge":challenge,"request":request,"operation":operation,"summary":serde_json::from_str::<Value>(summary).map_err(|_|Error::new("REVIEW_FORMAT"))?});
             v.pending = Some(Pending {
                 response: response.clone(),
                 sender: tx,
             });
         }
-        let result = wait(&rx, &response, &self.cancel);
+        let result = wait_until(&rx, &response, &self.cancel, deadline);
         {
             let mut v = self
                 .view
@@ -75,15 +78,28 @@ impl Bridge {
             v.pending = None;
             v.review = Value::Null;
         }
-        result
+        // Cleanup can itself wait for the view mutex. Do not release a late approval.
+        let reply = result?;
+        remaining(&self.cancel, deadline)?;
+        Ok(reply)
     }
 }
+const REVIEW_LIMIT: std::time::Duration = std::time::Duration::from_secs(120);
+fn remaining(cancel: &AtomicBool, deadline: std::time::Instant) -> Result<std::time::Duration> {
+    if cancel.load(Ordering::SeqCst) {
+        return Err(Error::new("CANCELLED"));
+    }
+    let left = deadline.saturating_duration_since(std::time::Instant::now());
+    if left.is_zero() { return Err(Error::new("CONFIRMATION_EXPIRED")); }
+    Ok(left)
+}
+#[cfg(test)]
 fn wait(rx: &Receiver<Response>, expected: &Response, cancel: &AtomicBool) -> Result<Response> {
     wait_until(
         rx,
         expected,
         cancel,
-        std::time::Instant::now() + std::time::Duration::from_secs(120),
+        std::time::Instant::now() + REVIEW_LIMIT,
     )
 }
 fn wait_until(
@@ -93,21 +109,16 @@ fn wait_until(
     deadline: std::time::Instant,
 ) -> Result<Response> {
     loop {
-        if cancel.load(Ordering::SeqCst) {
-            return Err(Error::new("CANCELLED"));
-        }
-        if std::time::Instant::now() >= deadline {
-            return Err(Error::new("CONFIRMATION_EXPIRED"));
-        }
-        match rx.recv_timeout(std::time::Duration::from_millis(100)) {
+        let left = remaining(cancel, deadline)?;
+        let answer = rx.recv_timeout(left.min(std::time::Duration::from_millis(100)));
+        // A message queued just before a deadline can still be observed too late.
+        remaining(cancel, deadline)?;
+        match answer {
             Ok(r)
                 if r.challenge == expected.challenge
                     && r.request == expected.request
                     && r.operation == expected.operation =>
             {
-                if cancel.load(Ordering::SeqCst) {
-                    return Err(Error::new("CANCELLED"));
-                }
                 return if r.decision == "approve" {
                     Ok(r)
                 } else {

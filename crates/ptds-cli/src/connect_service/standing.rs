@@ -240,6 +240,7 @@ impl ConnectService {
         let mut action=self.flow.session.prepare_action(if pause {"GRANT_PAUSE"} else {"GRANT_RESUME"},
             json!({"provider":"WHOOP","purpose":"FOREGROUND_SLEEP","connection":id,"generation":generation}),review,ids,clock)?;
         self.flow.store.change_whoop_sleep_pause(&self.flow.session,&mut action,&id,&generation,pause,clock)?;
+        self.forget_sleep_check();
         let next=if pause {"PAUSED"} else {"REOPENED_NO_SAVE_PERMISSION"};
         if self.selected()==Some("WHOOP"){self.phase=next;}else{self.other.phase=next;}
         // Resuming never restores a previous foreground save confirmation.

@@ -755,7 +755,14 @@ fn verify_history(conn: &Connection, verified: Option<&crate::maintenance::Verif
             }
             if candidate.origin_kind==ptds_app::official_oura::ORIGIN {
                 let profile=crate::retirement::profile(conn)?;
-                if !profile.is_connection_only() || candidate.rows.iter().any(|r|r.nature!=profile.nature) || c["release_channel"]!="LOCAL_HOST_UI" || (profile.is_production() && c["origin"]!="INTERACTIVE_UNVERIFIED"){return Err(corrupt());}
+                let fixture = crate::commit::synthetic_pair_profile(&profile)
+                    && c["origin"]=="ENGINEERING"
+                    && c["synthetic_sleep_selection"]["format"]=="SYNTHETIC_SLEEP_CSV/1";
+                if !(profile.is_connection_only() || fixture)
+                    || candidate.rows.iter().any(|r|r.nature!=profile.nature)
+                    || c["release_channel"]!="LOCAL_HOST_UI"
+                    || (profile.is_production() && c["origin"]!="INTERACTIVE_UNVERIFIED")
+                {return Err(corrupt());}
             }
             let selected = c["selected"].as_array().ok_or_else(corrupt)?;
             let excluded = c["excluded"].as_array().ok_or_else(corrupt)?;

@@ -1,5 +1,7 @@
 //! Host-neutral CONNECT/1 owner. The GUI supplies ports, never a second Store.
 mod requests;
+mod single;
+pub use single::SleepBatch;
 mod standing;
 mod standing_refresh;
 pub use standing_refresh::{StandingRefresh,RefreshReceipt};
@@ -80,6 +82,7 @@ impl Default for ProviderSession {
 struct Health7Host { installed:Value, results:Value, phase:&'static str, window:Option<Window> }
 pub struct ConnectService {
     health7:Health7Host,
+    single: single::SingleBatch,
     pub flow: Flow,
     admission: RuntimeAdmission,
     active_provider: &'static str,
@@ -143,7 +146,8 @@ impl ConnectService {
         )?;
         flow.store
             .activate_connect(&flow.session, &admission, clock)?;
-        Ok(Self {
+        let mut service = Self {
+            single: single::SingleBatch::default(),
             health7:Health7Host::default(),
             flow,
             admission,
@@ -157,7 +161,9 @@ impl ConnectService {
             history_offset: 0,
             history_filters: json!({}),
             observation_offsets: [0, 0],
-        })
+        };
+        if local_ui { service.recover_batch_requests(clock); }
+        Ok(service)
     }
     pub fn open(
         scope: HostStorageScope,
@@ -244,7 +250,8 @@ impl ConnectService {
                 other.result = latest;
             }
         }
-        Ok(Self {
+        let mut service = Self {
+            single: single::SingleBatch::default(),
             health7:Health7Host::default(),
             flow,
             admission,
@@ -258,7 +265,9 @@ impl ConnectService {
             history_offset: 0,
             history_filters: json!({}),
             observation_offsets: [0, 0],
-        })
+        };
+        if local_ui { service.recover_batch_requests(clock); }
+        Ok(service)
     }
     fn selected(&self) -> Option<&'static str> {
         self.admission.release().app_policy.provider_scoped_connections().then_some(self.active_provider)
@@ -552,6 +561,7 @@ impl ConnectService {
         Ok(self.state())
     }
     pub fn cancel(&mut self, clock: &dyn Clock) -> Result<Value> {
+        self.forget_sleep_check();
         self.flow.cancel_check(clock)?;
         self.health7.window=None;self.health7.phase="CANCELLED";
         self.phase = if self.auth_request.is_some() {
@@ -717,6 +727,7 @@ impl ConnectService {
                 if self.health7.window.is_some() && !self.admission.is_production() && !check_only {actions.push(json!("HEALTH7_SAVE"));}
             }
         }
+        self.add_batch_view(&mut state);
         state
     }
     fn record_transport_outcome(&mut self, auth: &dyn Authenticator, request: &str, delivered: &Result<TokenResponse>) -> Result<()> {
@@ -1126,18 +1137,9 @@ impl ConnectService {
         if let Some(r)=self.flow.store.official_file_receipt(&self.flow.session,Some(&candidate.original.sha256),&clock.utc())?{
             return Ok(json!({"source":"本人官方导出","request":r.request_id,"state":r.status,"unchanged":true}));
         }
-        struct FileReview<'a>{review:&'a mut dyn Review,summary:String}
-        impl Review for FileReview<'_>{fn confirm(&mut self,op:&str,id:&str,_:&str)->Result<ptds_app::ports::ReviewKind>{
-            if op!="SAVE"{return Err(Error::new("BINDING_MISMATCH"));}self.review.confirm("OFFICIAL_FILE_SAVE",id,&self.summary)
-        }}
         let steps=candidate.rows.iter().filter(|r|r.metric_id=="ACTIVITY.STEPS").count();
-        let mut gate=FileReview{review,summary:json!({"steps":steps,"segments":candidate.rows.len()-steps}).to_string()};
-        let id=self.flow.session.ingest(candidate,ids,clock)?;
-        let result=(||{let mut save=self.flow.session.prepare_save(&id,&mut gate,clock)?;
-            self.flow.store.save(&self.flow.session,&mut save,clock,cancel)})();
-        self.flow.session.cancel_preview(&id)?;
-        let r=result?;
-        Ok(json!({"source":"本人官方导出","request":r.request_id,"state":r.status}))
+        let summary=json!({"steps":steps,"segments":candidate.rows.len()-steps});
+        self.save_official(candidate, summary, None, review, ids, clock, cancel)
     }
     pub fn close(self) -> Result<()> {
         self.flow.close()
