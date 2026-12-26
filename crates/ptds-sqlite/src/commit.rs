@@ -5,6 +5,25 @@ use ptds_app::{
     ports::Clock,
 };
 use rusqlite::OptionalExtension;
+// No host switch, path or user input can opt a regular save into a lab import.
+enum SavePath {
+    Regular,
+    #[cfg(feature = "file-engineering")]
+    SyntheticSleep(serde_json::Value),
+}
+
+pub(crate) fn synthetic_pair_profile(profile: &ptds_app::provider_admission::AssetProfile) -> bool {
+    cfg!(feature = "file-engineering") && !profile.is_connection_only()
+        && profile.nature == "SYNTHETIC" && profile.environment.as_deref() == Some("SYNTHETIC_TEST")
+        && profile.connect.as_ref().is_some_and(|p| p.dual_standing())
+}
+
+#[cfg(feature = "file-engineering")]
+pub(crate) fn sleep_selection(period: &ptds_app::single_batch::LocalDays) -> Result<serde_json::Value> {
+    Ok(serde_json::json!({"format":"SYNTHETIC_SLEEP_CSV/1", "from":period.window().start_day,
+        "until":period.window().end_day, "zone":period.zone(), "bounds":period.bounds()?}))
+}
+
 pub(crate) fn original_receipt(conn: &Connection, request: &str, digest: &str) -> Result<Option<Receipt>> {
     let old: Option<(String, String)> = conn
         .query_row(
@@ -69,7 +88,7 @@ impl Store {
             if self.scope.is_production() { return Err(Error::new("SOURCE_NOT_ADMITTED")); }
             place.check(&save.candidate().original.sha256, save.candidate().bytes.len())?;
         }
-        let result = self.save_inner(session, save, clock, cancel, place);
+        let result = self.save_inner(session, save, clock, cancel, place, SavePath::Regular);
         if let Err(e) = &result {
             let _ = self.rejection(session, "SAVE", save.request(), e.code, &clock.utc());
         }
@@ -95,6 +114,62 @@ impl Store {
         result
     }
 
+    /// Isolated test host only. The same reviewed instant bounds are retained in
+    /// the engineering confirmation. Neither the CSV nor a later chart can supply them.
+    #[cfg(feature = "file-engineering")]
+    pub fn save_synthetic_sleep_file(
+        &mut self, session: &mut Session, bytes: Vec<u8>, period: &ptds_app::single_batch::LocalDays,
+        review: &mut dyn ptds_app::ports::Review, ids: &dyn ptds_app::ports::Ids,
+        clock: &dyn Clock, cancel: &dyn Fn() -> bool,
+    ) -> Result<Receipt> {
+        use ptds_app::ports::{Review,ReviewKind};
+        struct Gate<'a> { host: &'a mut dyn Review, summary: serde_json::Value }
+        impl Review for Gate<'_> {
+            fn confirm(&mut self, op:&str, id:&str, standard:&str) -> Result<ReviewKind> {
+                if op!="SAVE" {return Err(Error::new("BINDING_MISMATCH"));}
+                self.summary["preview"]=serde_json::json!(standard);
+                match self.host.confirm("SYNTHETIC_SLEEP_FILE",id,&self.summary.to_string())? {
+                    ReviewKind::Engineering => Ok(ReviewKind::Engineering),
+                    _ => Err(Error::new("SOURCE_NOT_ADMITTED")),
+                }
+            }
+        }
+        let profile = crate::retirement::profile(&self.conn)?;
+        if !self.scope.is_connect() || self.scope.is_production() || !synthetic_pair_profile(&profile)
+            || session.release_channel()? != "LOCAL_HOST_UI"
+        { return Err(Error::new("SOURCE_NOT_ADMITTED")); }
+        self.require_connect(session, clock)?;
+        period.recheck(clock)?;
+        if cancel() {return Err(Error::new("CANCELLED"));}
+        if self.official_file_lookup(session, None, &clock.utc())?.is_some() {
+            return Err(Error::new("QUERY_ORIGINAL_REQUEST"));
+        }
+        let (input, summary) = ptds_app::official_oura::inspect(bytes, "SYNTHETIC", period)?;
+        if summary.steps != 0 || summary.sleep_segments == 0
+            || summary.sleep_segments + summary.naps != summary.retained_rows
+        { return Err(Error::new("SLEEP_FILE_REQUIRED")); }
+        let selection = sleep_selection(period)?;
+        let mut gate = Gate { host:review, summary:serde_json::json!({
+            "selection":selection,"source_kind":"OURA_EXPORT","sha256":input.original.sha256,
+            "rows":summary.retained_rows,"segments":summary.sleep_segments,"naps":summary.naps
+        }) };
+        let id=session.ingest(input,ids,clock)?;
+        let result=(|| {
+            period.recheck(clock)?;
+            let mut save=session.prepare_save(&id,&mut gate,clock)?;
+            self.require_connect(session,clock)?;
+            period.recheck(clock)?;
+            if cancel() {return Err(Error::new("CANCELLED"));}
+            let result=self.save_inner(session,&mut save,clock,cancel,None,SavePath::SyntheticSleep(selection));
+            if let Err(e)=&result {
+                let _=self.rejection(session,"SAVE",save.request(),e.code,&clock.utc());
+            }
+            result
+        })();
+        session.cancel_preview(&id)?;
+        result
+    }
+
     fn save_inner(
         &mut self,
         session: &Session,
@@ -102,6 +177,7 @@ impl Store {
         clock: &dyn Clock,
         cancel: &dyn Fn() -> bool,
         place: Option<&crate::catalog::FileLocation>,
+        path: SavePath,
     ) -> Result<Receipt> {
         let c = self.context(session)?;
         let profile=crate::retirement::profile(&self.conn)?;
@@ -112,7 +188,12 @@ impl Store {
             return Err(Error::new("FILE_SCHEMA_REQUIRED"));
         }
         if save.candidate().origin_kind==ptds_app::official_oura::ORIGIN {
-            if !profile.is_connection_only() || save.candidate().rows.iter().any(|r|r.nature!=profile.nature)
+            let admitted = match path {
+                SavePath::Regular => profile.is_connection_only(),
+                #[cfg(feature = "file-engineering")]
+                SavePath::SyntheticSleep(_) => synthetic_pair_profile(&profile) && save.origin()=="ENGINEERING",
+            };
+            if !admitted || save.candidate().rows.iter().any(|r|r.nature!=profile.nature)
                 || session.release_channel()? !="LOCAL_HOST_UI" || (self.scope.is_production() && save.origin()!="INTERACTIVE_UNVERIFIED")
                 || save.selected().len()!=save.candidate().rows.len() || !save.candidate().edits.is_empty() {
                 return Err(Error::new("SOURCE_NOT_ADMITTED"));
@@ -150,7 +231,15 @@ impl Store {
             return Err(Error::new("CANCELLED_NOT_COMMITTED"));
         }
         // All decoding, canonicalization and wall-clock acquisition precede the write transaction.
-        let confirmation = text(&save.confirmation_record())?;
+        let confirmation = match path {
+            SavePath::Regular => text(&save.confirmation_record())?,
+            #[cfg(feature="file-engineering")]
+            SavePath::SyntheticSleep(selection) => {
+                let mut record=save.confirmation_record();
+                record["synthetic_sleep_selection"]=selection;
+                text(&record)?
+            }
+        };
         let parsed = save.candidate().clone();
         let source = save.source().to_owned();
         let request = save.request().to_owned();

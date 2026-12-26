@@ -9,6 +9,8 @@ use ptds_cli::{
 };
 use ptds_sqlite::HostStorageScope;
 use std::path::PathBuf;
+#[cfg(feature="offline-sleep-rehearsal")]
+pub(crate) mod rehearsal;
 #[cfg(feature = "engineering")]
 #[path = "config_install.rs"]
 mod health7_files;
@@ -72,6 +74,7 @@ impl Vault for DemoSlots {
     }
 }
 pub fn auth_vault(scope:&HostStorageScope,cancel:std::sync::Arc<std::sync::atomic::AtomicBool>)->Result<Box<dyn Vault>> {
+    if cfg!(feature="offline-sleep-rehearsal") { return Err(Error::new("OFFLINE_ENTRY_DENIED")); }
     #[cfg(feature="engineering")]
     if let Some(slots)=DemoSlots::open(scope)? { return Ok(Box::new(slots)); }
     Ok(Box::new(ScopedVault::for_scope(scope).with_process_owner(
@@ -164,6 +167,8 @@ pub fn launch(
     clock: &dyn Clock,
     cancel: std::sync::Arc<std::sync::atomic::AtomicBool>,
 ) -> Result<(HostStorageScope, PathBuf, RuntimeAdmission, LaunchVault)> {
+    #[cfg(feature = "engineering")]
+    if cfg!(feature="offline-sleep-rehearsal") { return Err(Error::new("OFFLINE_ENTRY_DENIED")); }
     #[cfg(feature = "engineering")]
     let (root, scope, key, config, use_fixture) = {
         #[cfg(feature="owner-acceptance")]

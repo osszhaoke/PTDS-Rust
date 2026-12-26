@@ -1,3 +1,4 @@
+import {singleBatch} from './single_batch.js';
 import {supplement} from './source_dictionary_view.js';
 import {eightSleep} from './eight_sleep.js';
 import {historyStart,recentRanges} from './history_start.js';
@@ -54,6 +55,7 @@ export function sources(parent:HTMLElement,files:()=>void,manual:()=>void,search
     latestButton.disabled=true;
     if(page==='EIGHT_SLEEP'){eightSleep(status,setup,refreshSaves);return;}
     if(page!=='GARMIN'){
+      parent.insertBefore(singleBatch(show,openAsset,page),inventory);
       cloudAccount(status,page,show,openAsset,setup);
       const help=dom('details');help.append(dom('summary',t('官方帮助','Official help')),
         button(t('打开会员帮助','Open member help'),()=>site(page==='OURA'?'oura_help':'whoop_help',document.documentElement.dataset.uiLanguage==='zh'?'CN':'US')));
@@ -109,6 +111,8 @@ export function sources(parent:HTMLElement,files:()=>void,manual:()=>void,search
   hand.append(button(t('新建填报','New entry'),manual,'primary'));
   devices.append(dom('p',t('连接可穿戴设备和检测设备，按你的授权将生理数据同步到本机。','Connect wearables and testing devices to sync authorised data to this Mac.')),button(t('接入','Connect'),()=>go('brands'),'primary'));
   grid.append(file,devices,hand);
+  // A local CSV or receipt lookup does not enter API setup or auto-connect.
+  parent.insertBefore(singleBatch(show,openAsset),grid);
 }
 function cloudAccount(row:HTMLElement,page:Device,show:()=>void,openAsset:AssetView|undefined,setup:HTMLElement){
     const account=sourceStatus(last.state,page);
@@ -319,8 +323,6 @@ function renderAccount(row:HTMLElement, id:Device,show:()=>void,openAsset?:Asset
     if(connected&&!saved&&!(isWhoop&&state.read_errors?.whoop_sleep))row.append(dom('p',t('此连接还没有本地保存回执。','This connection has no local save receipt yet.')));
     if(isWhoop){
       if(state.read_errors?.whoop_sleep)row.append(dom('p',t('暂时无法核实上次睡眠保存，可以回查。','The last sleep save could not be verified. Check the saved receipts.')));
-      if(connected&&!info?.paused&&status.phase!=='syncing'&&has('WHOOP_SLEEP_CHECK'))row.append(button(t('选择日期并检查 WHOOP 睡眠','Choose a date and check WHOOP sleep'),()=>run('WHOOP_SLEEP_CHECK')));
-      if(connected&&!info?.paused&&status.phase!=='syncing'&&has('WHOOP_SLEEP_SAVE'))row.append(button(t('核对并保存 WHOOP 睡眠','Review and save WHOOP sleep'),()=>run('WHOOP_SLEEP_SAVE')));
       const control=info?.paused?'WHOOP_SLEEP_RESUME':'WHOOP_SLEEP_PAUSE';
       if(connected&&has(control))row.append(button(info?.paused?t('恢复 WHOOP 同步','Resume WHOOP sync'):t('暂停 WHOOP 同步','Pause WHOOP sync'),()=>run(control)));
       if(has('WHOOP_SAVES'))row.append(button(t('回查 WHOOP 历史保存','Look up WHOOP saves'),()=>run('WHOOP_SAVES')));

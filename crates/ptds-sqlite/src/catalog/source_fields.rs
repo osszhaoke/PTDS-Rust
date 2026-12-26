@@ -42,6 +42,7 @@ impl Store {
     pub fn catalog_source_fields(&mut self,session:&Session,original:&str,offset:u64,utc:&str)->Result<Value>{
         opaque(original)?;
         if offset>10_000_000{return Err(Error::new("INVALID_QUERY"))}
+        let synthetic = self.scope().is_connect() && !self.scope().is_production();
         self.audited(session,"PAGE","CATALOG_SOURCE_FIELDS",utc,|c|{
             let directory=device_directory_sql();
             let source:String=c.query_row(&format!("{directory} SELECT source FROM assets WHERE kind='DEVICE' AND original=?1"),[original],|r|r.get(0))
@@ -81,7 +82,16 @@ impl Store {
                             for field in &r.fields{page.record(&id,&record,&field.path,&field.value)}
                         }
                     }
-                }else{page.json(&id,"","",&doc,0)?;}
+                }else{
+                    let first = page.rows.len();
+                    page.json(&id,"","",&doc,0)?;
+                    // The calendar date and the steps may straddle two field pages.
+                    // Bind each returned Garmin row to its verified retained bytes.
+                    if synthetic && (page.brand == "Garmin"
+                        || (cfg!(feature="file-engineering") && page.brand=="WHOOP" && collection=="sleep")) {
+                        for field in &mut page.rows[first..] { field["source_sha256"]=json!(digest); }
+                    }
+                }
             }
             Ok(json!({"original":original,"rows":page.rows,"total":page.total,"offset":offset,
                 "more":page.offset.saturating_add(PAGE)<page.total,"page_size":PAGE}))

@@ -2803,7 +2803,7 @@ dependencies = [
 
 [[package]]
 name = "ptds-app"
-version = "0.3.0-preview.1"
+version = "0.3.0-preview.2"
 dependencies = [
  "aws-lc-rs",
  "crc32fast",
@@ -2819,7 +2819,7 @@ dependencies = [
 
 [[package]]
 name = "ptds-auth-service"
-version = "0.3.0-preview.1"
+version = "0.3.0-preview.2"
 dependencies = [
  "aws-lc-rs",
  "axum",
@@ -2834,7 +2834,7 @@ dependencies = [
 
 [[package]]
 name = "ptds-cli"
-version = "0.3.0-preview.1"
+version = "0.3.0-preview.2"
 dependencies = [
  "aws-lc-rs",
  "core-foundation 0.10.1",
@@ -2857,11 +2857,11 @@ dependencies = [
 
 [[package]]
 name = "ptds-core"
-version = "0.3.0-preview.1"
+version = "0.3.0-preview.2"
 
 [[package]]
 name = "ptds-desktop"
-version = "0.3.0-preview.1"
+version = "0.3.0-preview.2"
 dependencies = [
  "cargo_toml",
  "ptds-app",
@@ -2896,7 +2896,7 @@ dependencies = [
 
 [[package]]
 name = "ptds-medical-rules"
-version = "0.3.0-preview.1"
+version = "0.3.0-preview.2"
 dependencies = [
  "ptds-medical-contract",
  "serde",
@@ -2905,7 +2905,7 @@ dependencies = [
 
 [[package]]
 name = "ptds-sqlite"
-version = "0.3.0-preview.1"
+version = "0.3.0-preview.2"
 dependencies = [
  "libsqlite3-sys",
  "ptds-app",

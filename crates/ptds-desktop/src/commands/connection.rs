@@ -4,33 +4,34 @@ use super::*;
 /// At most one explicitly confirmed WHOOP foreground fetch can be in flight.
 /// Only the Store owner may complete its check or publish its save.
 pub(super) struct SleepFlight {
-    pending: ptds_cli::connect_service::WhoopForeground,
+    pending: ptds_cli::connect_service::SleepBatch,
     cancel: Arc<AtomicBool>,
     epoch: Arc<AtomicU64>,
-    started_epoch: u64,
+    pub started_epoch: u64,
     worker: std::thread::JoinHandle<Result<ptds_app::provider_api::CompleteWindow>>,
-    pub window: Window,
     pub save: bool,
     pub superseded_by_pause: bool,
 }
 impl SleepFlight {
-    pub fn start(s:&mut ConnectService, save:bool, window:Window, vault:&dyn Vault,
-        review:&mut Bridge, ids:&NativeIds, clock:&NativeClock, epoch:Arc<AtomicU64>) -> Result<Self> {
-        let started_epoch=epoch.load(Ordering::SeqCst);
-        let (pending,mut source)=s.begin_dual_whoop(save,window.clone(),vault,review,ids,clock)?;
+    pub fn start(s: &mut ConnectService, save: bool, dates: (&str, &str), vault: &dyn Vault,
+        review: &mut Bridge, ids: &NativeIds, clock: &NativeClock,
+        epoch: Arc<AtomicU64>, started_epoch: u64) -> Result<Self> {
+        let interrupted = review.cancel.clone();
+        let (pending,mut source) = s.begin_sleep_batch(save, dates.0, dates.1, vault, review, ids, clock,
+            &|| interrupted.load(Ordering::SeqCst) || epoch.load(Ordering::SeqCst) != started_epoch)?;
         let plan=pending.plan().clone();
         let cancel=Arc::new(AtomicBool::new(false));
         let flag=cancel.clone();
         let fetch_epoch=epoch.clone();
         let worker=std::thread::spawn(move ||ptds_app::provider_api::FetchService::default()
             .fetch(plan,&mut source,&||flag.load(Ordering::SeqCst) || fetch_epoch.load(Ordering::SeqCst)!=started_epoch));
-        Ok(Self{pending,cancel,epoch,started_epoch,worker,window,save,superseded_by_pause:false})
+        Ok(Self{pending,cancel,epoch,started_epoch,worker,save,superseded_by_pause:false})
     }
     pub fn cancel(&self) {self.cancel.store(true,Ordering::SeqCst);}
     pub fn ready(&self)->bool {self.worker.is_finished()}
     pub fn finish(self, s:&mut ConnectService, ids:&NativeIds, clock:&NativeClock)->Result<Value>{
         let result=self.worker.join().unwrap_or_else(|_|Err(Error::new("WORKER_EXIT")));
-        s.finish_dual_whoop(self.pending,result,ids,clock,&||self.cancel.load(Ordering::SeqCst)
+        s.finish_sleep_batch(self.pending,result,ids,clock,&||self.cancel.load(Ordering::SeqCst)
             || self.epoch.load(Ordering::SeqCst)!=self.started_epoch)
     }
 }

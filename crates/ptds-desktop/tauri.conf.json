@@ -1,6 +1,6 @@
 {
   "productName": "PTDS Connect Synthetic",
-  "version": "0.3.0-preview.1",
+  "version": "0.3.0-preview.2",
   "identifier": "local.ptds.connect.synthetic",
   "build": {
     "frontendDist": "../../desktop/dist"

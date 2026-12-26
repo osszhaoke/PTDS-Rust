@@ -14,8 +14,9 @@ use std::sync::{Arc,Mutex,atomic::{AtomicBool,Ordering}};
 use std::thread::{self,JoinHandle};
 use std::time::{Duration,Instant};
 
-pub fn enabled()->bool {!cfg!(feature="owner-acceptance") && option_env!("PTDS_STANDING_SYNC")==Some("1")}
+pub fn enabled()->bool {!cfg!(feature="offline-sleep-rehearsal") && !cfg!(feature="owner-acceptance") && option_env!("PTDS_STANDING_SYNC")==Some("1")}
 pub fn use_remote()->bool {
+    if cfg!(feature="offline-sleep-rehearsal") { return false; }
     #[cfg(feature="engineering")] { true }
     #[cfg(not(feature="engineering"))] { crate::platform::production_root().is_ok_and(|r|r.join("release.json").exists()) }
 }
@@ -35,6 +36,7 @@ impl Poller {
     pub fn companion()->Self{{let mut p=Self::new();p.companion=true;p}}
     pub fn fetching(&self) -> bool { self.active && self.flight.as_ref().is_some_and(|(cancel,_)| !cancel.load(Ordering::SeqCst)) }
     pub fn set(&mut self,on:bool) {
+        if cfg!(feature="offline-sleep-rehearsal") { return; }
         if self.active!=on {
             self.control_generation=self.control_generation.saturating_add(1);
             if let Some((cancel,_))=&self.flight {cancel.store(true,Ordering::SeqCst);}
@@ -55,6 +57,7 @@ impl Poller {
     }
     pub fn renewed(&mut self) {if self.active {self.next=Instant::now();}}
     pub fn tick(&mut self, s:&mut ConnectService, vault:&dyn Vault,ids:&NativeIds, clock:&NativeClock)->Result<Option<&'static str>> {
+        if cfg!(feature="offline-sleep-rehearsal") { return Err(Error::new("OFFLINE_ENTRY_DENIED")); }
         if self.flight.as_ref().is_some_and(|(_,worker)|worker.is_finished()) {
             let (cancel,worker)=self.flight.take().unwrap();
             let stopped=cancel.load(Ordering::SeqCst)||!self.active;
@@ -246,6 +249,7 @@ fn exchange_frame(stream: &mut UnixStream, request: &Value) -> io::Result<std::r
 }
 impl Remote {
     pub fn open()->io::Result<Self>{
+        if cfg!(feature="offline-sleep-rehearsal") { return Err(io::ErrorKind::PermissionDenied.into()); }
         let may_start=if cfg!(feature="engineering"){
             option_env!("PTDS_CATALOG_SAMPLE")==Some("1") && option_env!("PTDS_REGULAR_SYNTHETIC_ROOT").is_some()
         }else{true};
@@ -273,6 +277,7 @@ impl Remote {
         }
     }
     pub fn connect()->io::Result<Self>{
+        if cfg!(feature="offline-sleep-rehearsal") { return Err(io::ErrorKind::PermissionDenied.into()); }
         root()?;
         let path = std::env::current_dir()?;
         let m = path.symlink_metadata()?;
@@ -319,6 +324,7 @@ fn dispatch(c:&Controller,q:&Value)->std::result::Result<Value,String>{
     }
 }
 pub fn serve()->io::Result<()> {
+    if cfg!(feature="offline-sleep-rehearsal") { return Err(io::ErrorKind::PermissionDenied.into()); }
     root()?;
     let guard:File=OpenOptions::new().create(true).truncate(false).mode(0o600).read(true).write(true).open("standing.owner.lock")?;
     guard.try_lock().map_err(|_|io::ErrorKind::AddrInUse)?;
