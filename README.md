@@ -1,34 +1,103 @@
 # PTDS · 0.3.0-preview.1
 
-**[PTDS 交付与验收工作台](docs/handoff/owner-workbench.md)** 提供现用版本、唯一待验对象、反馈及历史恢复。Owner 已公开 `osszhaoke/PTDS-Rust`，日常研发沿 `candidate/0.3.0-preview.1`。过渡日常包为 Mac Build 30017，包内来源 `aab4e4d75cc4ed5fdf6c3332772120f204aab2e2`。固定源码 `ec78bc31b1acdab3187983313ad6ab37c5e0a384` 和 r02 配方已通过 Architect 的 Linux x86_64 独立合成验证，含 178 个锁定原包、独立新 Store DTO 与双宿主完整正例。[独审结果与取回](docs/handoff/cloud-recovery.md#linux-r02-independent) · [架构与写权](docs/handoff/CW01-STOCK-ARCHITECTURE.md#roles)
-
-[Mac 离线样例与导出 / Mac sample and export guide](docs/preview-quickstart.md)
-
 PTDS 在本机保存记录及其来源。这个预览的桌面目标是 Apple Silicon Mac。Linux x86_64 用于核心开发和 SQLCipher 验证。Windows、Android 与报告 AST 采纳均未列入此次桌面试用。
 
 PTDS keeps records and their sources together on your device. The desktop preview targets Apple Silicon Macs. Linux x86_64 supports core development and SQLCipher verification. Report AST adoption stays disabled.
 
+[Linux 公开样例 · Public sample](#linux-sample) · [存储验收 · Storage checks](#linux-storage) · [Mac 离线样例 · Mac app](#mac-sample) · [交付记录 · Delivery notes](#delivery-notes)
+
+<a id="linux-sample"></a>
+
 ## 用两条合成记录试用 · Try two synthetic records
 
-1. 在候选 Mac 应用中打开单独的试用空间。在「来源」的文件导入入口选择 `examples/preview-steps.csv`。两行分别是 11 月 1 日的 1,200 步与 11 月 2 日的 2,300 步，均为虚构数据。
-2. 将读取结果与原 CSV 对照，选择「核对并保存这份文件」，完成原生确认。打开已保存的资产，点选一条记录查看原始单元格。
-3. 退出并重新打开同一空间，以相同日期、值和原始行核对来源。桌面输出入口和具体包摘要以同一 build 的发布记录为准。Linux 的开发验收另覆盖可读导出、加密备份、隔离恢复与再次打开。
+在 Linux x86_64 上，无需账户、设备或 Mac 安装包。下列步骤固定到[已复现的源码版本](https://github.com/osszhaoke/PTDS-Rust/tree/36ea8e2db9e612f20f1feae33d10235f74ad5244)，校验两天的虚构步数并在内存里计算。只看结果可在第 2 步结束。
 
-Open a separate sample space in the candidate Mac app. From Sources, import `examples/preview-steps.csv`. Compare the two rows against the original, choose **Review and save file**, then confirm in the native dialog. Open the saved asset and select a record to see its original cell. Quit and reopen the same space. Look for 1,200 steps on November 1 and 2,300 on November 2, each with its source row. Use the release record for the output action verified in your Mac build. The encrypted Store integration test also exercises export, backup, isolated restore and reopen.
+On Linux x86_64, use the pinned source below to validate and compute two fictional daily step counts in memory. No account, device or Mac app is needed. Stop after step 2 for the sample alone.
+
+### 1. 联网准备 · Prepare online
+
+在同一个新的 POSIX shell 中依次执行，记下输出的工作目录。需要 Git、Python ≥ 3.9、Rust 和 Cargo 1.99.1、C/C++ 编译器、链接器、CMake、Perl、OpenSSL 开发文件、GNU `/bin/date` 和 IANA 时区数据。若使用 rustup，请先安装 [工具链配置](rust-toolchain.toml) 中的版本和组件。保留实际的 `RUSTUP_HOME`，验收脚本会重设 `HOME`。
+
+Use one fresh POSIX shell. Install Git, Python 3.9+, Rust and Cargo 1.99.1, C/C++ compilers, a linker, CMake, Perl, OpenSSL development files, GNU `/bin/date` and IANA tzdata in `/usr/share/zoneinfo`. With rustup, first run `rustup toolchain install 1.99.1 --profile minimal --component rustfmt --component clippy`. Keep the printed work directory for the logs. The acceptance runner changes `HOME`, so export your actual `RUSTUP_HOME`.
+
+```sh
+set -eu
+umask 077
+R=$(mktemp -d)
+echo "PTDS work directory = $R"
+REV=36ea8e2db9e612f20f1feae33d10235f74ad5244
+git init -q "$R/src"
+cd "$R/src"
+git fetch --depth=1 --no-tags https://github.com/osszhaoke/PTDS-Rust.git "$REV"
+git checkout -q --detach FETCH_HEAD
+test "$(git rev-parse HEAD)" = "$REV"
+export RUSTUP_HOME="${RUSTUP_HOME:-$HOME/.rustup}"
+export CARGO_HOME="$R/cargo" CARGO_TARGET_DIR="$R/target"
+export NEW_WORK_DIR="$R/check"
+mkdir "$CARGO_HOME"
+rustc --version
+cargo --version
+cargo tree --locked --target x86_64-unknown-linux-gnu \
+  -p ptds-cli -p ptds-core -p ptds-app -p ptds-sqlite \
+  -p ptds-medical-rules -p ptds-medical-contract -p ptds-medical-normalization \
+  --features ptds-cli/storage
+```
+
+首次运行先让 `cargo tree` 依照 `Cargo.lock` 下载所需的索引和原包，完成后可断网。若空缓存下看到 `no matching package`，请确认准备命令在同一个 `CARGO_HOME` 成功完成。
+
+Let `cargo tree` finish seeding the index and archives for the locked packages. If offline resolution reports `no matching package`, check that the same `CARGO_HOME` was populated. You can disconnect after this step.
+
+### 2. 离线核对 · Check the sample offline
+
+```sh
+cargo run --locked --offline -p ptds-cli --bin ptds -- validate examples/preview-steps.csv
+cargo run --locked --offline -p ptds-cli --bin ptds -- compute-ephemeral examples/preview-steps.csv
+```
+
+`validate` 应返回 `{"nature":"SYNTHETIC","records":"2","status":"VALID"}`。`compute-ephemeral` 的两个结果应与 [CSV](examples/preview-steps.csv) 一致。两条命令均不保存到数据库。
+
+Expect two valid synthetic records and the following `EXACT` results. Both commands use the default CLI without writing to a database.
+
+| 日期 · Date (UTC+07:00) | 时间键 · Time key | 步数 · Steps |
+| --- | --- | ---: |
+| 2026-11-01 | `D:2026-11-01:420` | 1,200 |
+| 2026-11-02 | `D:2026-11-02:420` | 2,300 |
+
+<a id="linux-storage"></a>
 
 ## 核心开发 · Build the core
 
-Use Rust and Cargo 1.99.1 from `rust-toolchain.toml`, the tracked `Cargo.lock`, and a Cargo home seeded with the exact registry index and archives. Linux needs a C/C++ compiler, linker, CMake, Perl, OpenSSL development files, GNU `/bin/date` and IANA tzdata in `/usr/share/zoneinfo`. macOS uses its system BSD date utility. Run from the source root.
+### 3. 独立存储验收 · Separate storage checks
+
+继续使用第 1 步的环境。`$NEW_WORK_DIR` 必须位于源码树外，且尚未创建。重复验收时换一个新路径。启用 `storage` 后，同名程序只能读取允许的输入路径，直接读取仓库样例会返回 `PATH_NOT_ADMITTED`。要重看步数请重跑第 2 步。
+
+Use the same shell. Choose an unused path outside the checkout for `$NEW_WORK_DIR`. Even an existing empty directory is rejected. Both builds write to the same executable path. The `storage` build restricts file access to admitted paths (`PATH_NOT_ADMITTED`). Repeat step 2 for the CSV instead of passing it to the storage binary.
 
 ```sh
 cargo build --locked --offline -p ptds-cli --features storage --bin ptds
-cargo run --locked --offline -p ptds-cli --bin ptds -- validate examples/preview-steps.csv
 python3 -B tools/accept_linux.py CW01 "$NEW_WORK_DIR" --cargo-home "$CARGO_HOME"
 ```
 
-第二条命令只校验样例。第三条在源码之外的全新目录运行，使用空的构建输出与合成空间。保留 `commands.json`、各步骤日志及 `evidence/`。W1 的故意中断预期返回 73，之后须由新进程恢复。普通 SQLite 不能打开这些 SQLCipher 测试库。
+[验收脚本](tools/accept_linux.py)在副本中用另一组合成数据验证事务、中断恢复、重复提交和密钥检查。此步骤不验证 Mac 上这两条步数的保存和导出。成功时总退出码为 0，`$NEW_WORK_DIR/commands.json` 中 22 项的 `exit` 均与 `expected` 相符。只有 `w1-interrupt` 故意退出 73，随后由新进程恢复。保留命令清单、日志和 `evidence/`。
 
-The second command validates the sample without saving it. Give the acceptance runner a new output directory outside the checkout. Keep the command log and stage receipts. W1 deliberately exits with 73 during interruption, then verifies recovery in another process. The key controls check correct, missing and incorrect keys against the encrypted Store.
+The [runner](tools/accept_linux.py) uses a disposable build copy and separate synthetic fixtures. Expect exit 0 and 22 matching exit codes in `$NEW_WORK_DIR/commands.json`. Only `w1-interrupt` deliberately exits 73. A new process checks recovery. Keep the logs and `evidence/`, including `reopen-keys.json` for missing, wrong and correct keys. These checks do not exercise a Mac save and export of the two CSV rows.
+
+### 4. 可选的异钥恢复 · Optional restore with a different key
+
+这是单独一个合成测试，预期 `1 passed`。请在编译前设置隔离目录。
+
+This test runs separately from the 22 steps. Set the synthetic directory before compilation and look for one passing test.
+
+```sh
+export PTDS_R02_SYNTHETIC_PARENT="$R/synth"
+export PTDS_O3_TEST_ROOT="$PTDS_R02_SYNTHETIC_PARENT/PTDS-Rust-R02-Oura-O3-Synthetic-Run-01/restore"
+for part in spaces fixtures exports backups
+do
+  mkdir -p "$PTDS_O3_TEST_ROOT/$part"
+done
+cargo test --locked --offline -p ptds-sqlite --test r02_oura_security \
+  portable_backup_different_key_identity_and_restore_isolation -- --exact --test-threads=1
+```
 
 ### 合成测试目录 · Synthetic test directories
 
@@ -37,6 +106,26 @@ When compiling the historical Oura integration suites, set `PTDS_R02_SYNTHETIC_P
 The frozen B1 OCR selection in `adapters/ocr/selected-engine.json` records the engine, corpus and file hashes. Paths in its historical selection are relative to the recorded source or synthetic fixture root. The provenance identifies the historical engine selection by commit, path and Git blob. The public candidate tree also contains the corpus manifest at `tests/fixtures/r02/report-corpus.json`. Git archives omit the corpus manifest under its `export-ignore` rule. The current CLI rejects B1 before opening a space. This record grants no worker or file access.
 
 旧私有工程的三件平台测试和冻结的 OCR 语料清单，现均保存在公开候选树中。四件原始文件为 `crates/ptds-cli/tests/` 下的 `connect_platform.rs`、`r02_oura_o3_flow.rs`、`r02_oura_real_flow.rs`，以及 `tests/fixtures/r02/report-corpus.json`。这四个路径的 `export-ignore` 属性使 `git archive` 在生成归档时省略它们。原始 Git blob 可按准确提交与路径取回。[导出规则](.gitattributes)
+
+<a id="mac-sample"></a>
+
+## Mac 离线样例 · Mac app sample
+
+以下步骤适用于已经持有对应 Apple Silicon 候选应用的用户。常规打包依赖受管签名资源。操作和原件摘要见 [Mac 离线样例与导出](docs/preview-quickstart.md)。
+
+These steps require the matching Apple Silicon app. The standard packaging process uses managed signed resources. See the [Mac sample and export guide](docs/preview-quickstart.md) for the expected file checksum. macOS uses the system BSD date utility.
+
+1. 在候选 Mac 应用中打开单独的试用空间。在「来源」的文件导入入口选择 `examples/preview-steps.csv`。两行分别是 11 月 1 日的 1,200 步与 11 月 2 日的 2,300 步，均为虚构数据。
+2. 将读取结果与原 CSV 对照，选择「核对并保存这份文件」，完成原生确认。打开已保存的资产，点选一条记录查看原始单元格。
+3. 退出并重新打开同一空间，以相同日期、值和原始行核对来源。桌面输出入口和具体包摘要以同一 build 的发布记录为准。
+
+Open a separate sample space in the candidate Mac app. From Sources, import `examples/preview-steps.csv`. Compare the two rows against the original, choose **Review and save file**, then confirm in the native dialog. Open the saved asset and select a record to see its original cell. Quit and reopen the same space. Look for 1,200 steps on November 1 and 2,300 on November 2, each with its source row. Use the release record for the output action verified in your Mac build.
+
+<a id="delivery-notes"></a>
+
+## 交付记录 · Delivery notes
+
+**[PTDS 交付与验收工作台](docs/handoff/owner-workbench.md)** 提供现用版本、唯一待验对象、反馈及历史恢复。Owner 已公开 `osszhaoke/PTDS-Rust`，日常研发沿 `candidate/0.3.0-preview.1`。过渡日常包为 Mac Build 30017，包内来源 `aab4e4d75cc4ed5fdf6c3332772120f204aab2e2`。固定源码 `ec78bc31b1acdab3187983313ad6ab37c5e0a384` 和 r02 配方已通过 Architect 的 Linux x86_64 独立合成验证，含 178 个锁定原包、独立新 Store DTO 与双宿主完整正例。[独审结果与取回](docs/handoff/cloud-recovery.md#linux-r02-independent) · [架构与写权](docs/handoff/CW01-STOCK-ARCHITECTURE.md#roles)
 
 ## Mac 源码入口 · Build inputs for macOS
 
