@@ -69,18 +69,37 @@ Expect two valid synthetic records and the following `EXACT` results. Both comma
 
 ### 3. 独立存储验收 · Separate storage checks
 
-继续使用第 1 步的环境。`$NEW_WORK_DIR` 必须位于源码树外，且尚未创建。重复验收时换一个新路径。启用 `storage` 后，同名程序只能读取允许的输入路径，直接读取仓库样例会返回 `PATH_NOT_ADMITTED`。要重看步数请重跑第 2 步。
+继续使用第 1 步的 shell，直接运行下方命令。[验收脚本](tools/accept_linux.py#L26-L52)会复制源码，在自己的目标目录编译带 `storage` 的 CLI。无需提前编译。`$NEW_WORK_DIR` 必须位于源码树外且尚未创建，每次重跑请换一个新路径。
 
-Use the same shell. Choose an unused path outside the checkout for `$NEW_WORK_DIR`. Even an existing empty directory is rejected. Both builds write to the same executable path. The `storage` build restricts file access to admitted paths (`PATH_NOT_ADMITTED`). Repeat step 2 for the CSV instead of passing it to the storage binary.
+In the shell from step 1, run the command below. The [runner](tools/accept_linux.py#L26-L52) builds the CLI with `storage` in its own target directory from a copy of the source. No separate build is required. Use a new path outside the checkout for `$NEW_WORK_DIR` on every run. Even an existing empty directory is rejected.
 
 ```sh
-cargo build --locked --offline -p ptds-cli --features storage --bin ptds
 python3 -B tools/accept_linux.py CW01 "$NEW_WORK_DIR" --cargo-home "$CARGO_HOME"
 ```
 
-[验收脚本](tools/accept_linux.py)在副本中用另一组合成数据验证事务、中断恢复、重复提交和密钥检查。此步骤不验证 Mac 上这两条步数的保存和导出。成功时总退出码为 0，`$NEW_WORK_DIR/commands.json` 中 22 项的 `exit` 均与 `expected` 相符。只有 `w1-interrupt` 故意退出 73，随后由新进程恢复。保留命令清单、日志和 `evidence/`。
+脚本使用另一组合成数据验证事务、中断恢复、重复提交和密钥检查。成功时总退出码为 0，`$NEW_WORK_DIR/commands.json` 中 22 项的 `exit` 均与 `expected` 相符。只有 `w1-interrupt` 故意退出 73，随后由新进程恢复。保留命令清单、日志和 `evidence/`。
 
-The [runner](tools/accept_linux.py) uses a disposable build copy and separate synthetic fixtures. Expect exit 0 and 22 matching exit codes in `$NEW_WORK_DIR/commands.json`. Only `w1-interrupt` deliberately exits 73. A new process checks recovery. Keep the logs and `evidence/`, including `reopen-keys.json` for missing, wrong and correct keys. These checks do not exercise a Mac save and export of the two CSV rows.
+The runner uses separate synthetic fixtures. Expect exit 0 and 22 matching exit codes in `$NEW_WORK_DIR/commands.json`. Only `w1-interrupt` deliberately exits 73. A new process checks recovery. Keep the logs and `evidence/`, including `reopen-keys.json` for missing, wrong and correct keys.
+
+**Linux 验收范围 · What the Linux checks cover**
+
+这 22 项检查用于验证 Linux 上的底层存储行为。交互式 CLI 的 `create`、`open-existing` 和 `restore` [入口](crates/ptds-cli/src/host.rs#L646-L650)要求使用终端，存储路径须获准并位于 [Apple Silicon Mac 的本地 APFS 卷](crates/ptds-cli/src/lease.rs#L3-L42)上。即使路径获准，Linux 也无法通过该入口保存、重开、溯源和导出 `preview-steps.csv`。
+
+Linux can test the storage library. The interactive CLI commands `create`, `open-existing` and `restore` require a terminal, an admitted path and a local APFS volume on Apple Silicon macOS. Even with an admitted path, this CLI workflow for saving, reopening, tracing and exporting `preview-steps.csv` is unavailable on Linux.
+
+CLI 的 [`export-csv`](crates/ptds-app/src/export.rs#L311) 导出的是结构化数据，不含原件。[`export-json`](crates/ptds-app/src/export.rs#L90-L111) 会将可用原件放在包内的 `originals/` 目录。要核对步数样例的 104 字节原件，请按 [Mac 应用指南](docs/preview-quickstart.md#L3-L27)使用「导出已保存的 CSV」并比对 SHA-256。
+
+The CLI’s `export-csv` omits originals. The `export-json` package includes available originals under `originals/`. To verify the 104-byte sample, follow the [Mac app guide](docs/preview-quickstart.md#L3-L27), choose **Export saved CSV** and compare the SHA-256 checksum.
+
+**可选 · Optional standalone storage build**
+
+仅在需要单独的 `storage` 可执行文件时运行。下方命令会覆盖第 2 步的同名程序。直接用该版本读取仓库样例会返回 `PATH_NOT_ADMITTED`。要重看步数，请重跑第 2 步。
+
+Run this only if you need the standalone `storage` binary. It replaces the executable from step 2. Reading the repository sample directly with this build returns `PATH_NOT_ADMITTED`. Repeat step 2 to check the sample again.
+
+```sh
+cargo build --locked --offline -p ptds-cli --features storage --bin ptds
+```
 
 ### 4. 可选的异钥恢复 · Optional restore with a different key
 
