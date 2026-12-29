@@ -190,6 +190,42 @@ pub(crate) fn status(c: &Connection, id: &str, requester: &Context) -> Result<Op
         "phase":"FOREGROUND_FETCH","durability":"PERSISTED","receipt":null})))
 }
 
+/// Read-only reconciliation inside the caller's audited day query. Reopening
+/// can retire either a reserved foreground number or a pending sync job.
+/// A new session alone is not evidence that the original was interrupted.
+pub(crate) fn interrupted_sleep_day(
+    c: &Connection, ctx: &Context, id: &str, connection: &str, day: &str, first: &str, last: &str,
+) -> Result<bool> {
+    if !crate::retirement::profile(c)?.connect.as_ref().is_some_and(|p| p.scoped_foreground_sleep()) {
+        return Ok(false);
+    }
+    let Some(plan) = reserved_foreground(c, id)? else { return Ok(false) };
+    if plan.request_id != id || plan.context.space != ctx.space
+        || plan.context.principal != ctx.principal || plan.context.branch != ctx.branch
+        || plan.connection_id != connection || plan.window.start_day != first
+        || plan.window.end_day != last || day < first || day > last
+    { return Ok(false); }
+
+    let Some(original) = status(c, id, ctx)? else { return Ok(false) };
+    if original["kind"] != "PROVIDER_SYNC" || original["request_id"] != id
+        || original["state"] != "INTERRUPTED" || !original["receipt"].is_null()
+    { return Ok(false); }
+    // With no sync row yet, status can also describe a non-live binding.
+    // Require the actual terminal permission in that case. Never infer it
+    // from a timeout, a missing job, a pause or a changed session.
+    let reserved = original["phase"] == "FOREGROUND_FETCH";
+    c.query_row(
+        "SELECT EXISTS(SELECT 1 FROM job g JOIN connect_connection x
+           ON x.connection_id=?1 AND x.generation=?2 AND x.provider='WHOOP'
+         WHERE g.job_id=?3 AND g.kind='PROVIDER_CONTROL' AND g.state='PUBLISHED'
+           AND json_extract(g.payload,'$.operation')='GRANT_START'
+           AND json_extract(g.payload,'$.foreground_save.request_id')=?4
+           AND (NOT ?5 OR (SELECT state FROM provider_permission
+                 WHERE permission_id=g.job_id ORDER BY revision DESC LIMIT 1)='INTERRUPTED'))",
+        params![connection,plan.connection_generation,plan.permission_id,id,reserved], |r| r.get(0),
+    ).map_err(db)
+}
+
 pub(crate) fn verify(c: &Connection, used: &mut BTreeSet<String>, claimed: &mut BTreeSet<i64>) -> Result<Vec<Verified>> {
     let result = receipts::verify(c,used,claimed)?;
     let mut q = c.prepare("SELECT j.job_id,j.payload,p.body FROM job j LEFT JOIN provider_permission p

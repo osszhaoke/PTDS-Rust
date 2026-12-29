@@ -1,10 +1,14 @@
 //! Ordinary user actions over one open space. No caller-supplied filesystem path or database handle.
 use super::*;
+#[path = "catalog_analysis.rs"]
+mod catalog_analysis;
 const READ:&[&str]=&["CATALOG_DAY_RECEIPTS","CATALOG_DEVICE_SAVES","DEVICE_REGION_GET","DEVICE_REGION_SET","CATALOG_DEVICE_TIMELINE","CATALOG_DEVICE_READINGS","CATALOG_LIST","CATALOG_SOURCE_FIELDS","CATALOG_DETAIL","CATALOG_ANALYSIS","CATALOG_POINT","CATALOG_CHUNK","CATALOG_PREVIEW_CHUNK","CATALOG_REVEAL","CATALOG_DELIVERY","CATALOG_ACK"];
 pub(super) fn file_change(action: &str) -> bool {
     matches!(action, "REPORT_CORRECT" | "REPORT_RETRACT")
 }
 pub fn known(action:&str)->bool{
+    #[cfg(all(feature="engineering",not(feature="owner-acceptance"),any(target_os="linux",all(target_os="macos",feature="offline-sleep-rehearsal"))))]
+    if super::sleep_sample::known(action) { return true; }
     if action == "EXPORT_SAVED_SAMPLE_CSV" { return super::bundled_sample_csv_enabled(); }
     #[cfg(all(target_os="macos",not(feature="engineering")))]
     if action=="CATALOG_COMPARE_PERSONAL_NODES"{return true;}
@@ -195,13 +199,29 @@ pub fn execute(s:&mut ConnectService,op:&str,q:&Value,bridge:&mut Bridge,clock:&
                 None => ptds_app::oura_calendar::vendor_today(&utc,&ptds_app::oura_calendar::mac_zone()?)?.to_string(),
             };
             let span=if args.contains_key("span"){q["span"].as_u64().ok_or_else(invalid)?}else{7};
-            if cfg!(feature="engineering") && !store.scope().is_production(){state["medical_days"]=json!(store.medical_days(session,&utc)?);}
-            let devices=store.device_calendar_page(session,&display_day,span,offset,&utc)?;
-            state["analysis_cards"]=json!({"trend":store.catalog_non_device_trend(session,&utc)?,"device_series":devices["groups"],
-                "device_more":devices["more"],"device_page_size":devices["page_size"],
-                "reports":store.report_comparisons(session,&utc)?,
-                "exams":store.recent_report_checks(session,&utc)?,"manual":store.manual_cards(session,&utc)?,
-                "availability":store.analysis_availability(session,&utc)?});
+            if cfg!(feature="engineering") && !cfg!(feature="offline-sleep-rehearsal") && !store.scope().is_production(){state["medical_days"]=json!(store.medical_days(session,&utc)?);}
+            #[cfg(all(feature="engineering",not(feature="owner-acceptance"),any(target_os="linux",all(target_os="macos",feature="offline-sleep-rehearsal"))))]
+            if super::sleep_sample::enabled() {
+                let selected = display_day=="2026-12-23" && span==7 && offset==0;
+                let (info,pair)=super::sleep_sample::selection(store,session,&utc,clock,selected)?;
+                let mut cards=json!({});
+                if let Some(p)=&pair {
+                    cards=catalog_analysis::paired(store,session,p,&display_day,span,clock)?;
+                } else if info["pair_binding"].is_string() {
+                    cards=json!({"device_comparison_fixture_day":info["until"],"device_comparison_fixture_span":7});
+                } else if info["both_committed"] == true {
+                    cards["device_comparison_unavailable"]=json!("PAIR_EVIDENCE");
+                }
+                if cards["device_comparison_unavailable"].is_string() {
+                    // No jump to a pair the Store could not reproduce.
+                    cards=json!({"device_comparison_unavailable":cards["device_comparison_unavailable"]});
+                }
+                cards["sleep_sample"]=info;
+                state["analysis_cards"]=cards;
+                state["catalog_revision"]=json!(store.revision_for_confirmation()?);
+                return Ok(state);
+            }
+            state["analysis_cards"]=catalog_analysis::cards(store,session,&display_day,span,offset,&utc,clock)?;
 
         }
         "EXPORT_SAVED_SAMPLE_CSV" => {

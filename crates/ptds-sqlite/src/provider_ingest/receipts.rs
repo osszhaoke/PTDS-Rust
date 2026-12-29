@@ -665,7 +665,28 @@ pub(crate) fn verify(
         }
         let projected=pages.first().is_some_and(|p|p.provider=="WHOOP" && p.collection==provider_api::Collection::Cycle);
         if projected!=(companion || crate::retirement::profile(c)?.whoop_standing()) || projected && !standing {return Err(err());}
-        provider_api::validate_pages(&plan, &pages)?;
+        // Dispatch by verified provenance before parsing the original pages.
+        // A missing reservation never identifies the direct foreground path.
+        let foreground = if !standing && health7.is_none()
+            && pages.first().is_some_and(|p| p.provider == "WHOOP" && p.collection == provider_api::Collection::Sleep)
+            && let Some(grant) = permission
+            && let Some(policy) = crate::retirement::profile(c)?.connect
+        {
+            if policy.scoped_foreground_sleep() {
+                reserved_foreground(c, &id)?.as_ref() == Some(&plan)
+            } else {
+                policy.app.app_id == "ptds.connect.synthetic" && policy.app.version == "1"
+                    && policy.policy.policy_id == "ptds.synthetic.local-assets" && policy.policy.version == "1"
+                    && policy.policy.foreground_only && plan.nature == "SYNTHETIC"
+                    && plan.permission_revision == "1" && reserved_foreground(c, &id)?.is_none()
+                    && direct_sleep_check(c, &plan, grant, seq, terminal)?
+            }
+        } else { false };
+        if foreground {
+            provider_api::verify_committed_foreground_sleep(&plan, &pages)?;
+        } else {
+            provider_api::validate_pages(&plan, &pages)?;
+        }
         if health7.is_some() {
             for page in &pages {
                 let (records,cursor)=ptds_app::oura::parse_health7_page(page.collection,&page.raw,&plan.window)?;
@@ -726,6 +747,30 @@ pub(crate) fn verify(
         }
     }
     Ok(verified)
+}
+// The original direct flow confirmed a check and started a grant before
+// admitting the sync. Its check may have been retired after the commit.
+// The permission, confirmations, job events and receipt are verified in verify().
+fn direct_sleep_check(c: &Connection, plan: &FetchPlan, grant: &Value, intent: i64, terminal: u64) -> Result<bool> {
+    let err = || Error::new("PROVIDER_HISTORY");
+    let (_, _, control) = job(c, &plan.permission_id)?.ok_or_else(err)?;
+    if control.get("foreground_save").is_some() { return Err(err()); }
+    let id = control["check_request"].as_str().ok_or_else(err)?;
+    let (kind, state, check) = job(c, id)?.ok_or_else(err)?;
+    let checked: FetchPlan = serde_json::from_value(check["plan"].clone()).map_err(|_| err())?;
+    let ordered: bool = c.query_row(
+        "SELECT EXISTS(SELECT 1 FROM job a JOIN job b ON a.audit_seq < b.audit_seq
+         WHERE a.job_id=?1 AND b.job_id=?2 AND b.audit_seq < ?3 AND ?3 < ?4)",
+        params![id, plan.permission_id, i64::try_from(u(grant, "audit_seq")?).map_err(|_| err())?, intent], |row| row.get(0),
+    ).map_err(db)?;
+    Ok(ordered && intent >= 0 && (intent as u64) < terminal
+        && kind == "PROVIDER_CHECK" && (state == "COMMITTED"
+            || state == "CANCELLED" && u(&check, "terminal_audit_seq")? > terminal)
+        && checked.request_id == id && checked.permission_id == "0".repeat(32)
+        && checked.permission_revision == "1" && checked.check_scope() == plan.check_scope()
+        // Direct v1 checked freshness before sampling the grant start.
+        // Only their order can be verified from these persisted times.
+        && u(grant, "started_ms")? >= u(&check, "checked_ms")?)
 }
 fn verify_snapshot(c: &Connection, seq: i64, snapshot: i64) -> Result<()> {
     let actual: i64 = c

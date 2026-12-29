@@ -226,10 +226,24 @@ impl Store{
                 let mut cursor=q.query(params![ctx.space,ctx.principal,ctx.branch,brand,metric,connection,day,offset as i64]).map_err(db)?;
                 while let Some(row)=cursor.next().map_err(db)?{
                     let originals=crate::decode(&row.get::<_,String>(8).map_err(db)?)?;
-                    rows.push(json!({"request":row.get::<_,String>(0).map_err(db)?,"start":row.get::<_,String>(1).map_err(db)?,
-                        "end":row.get::<_,String>(2).map_err(db)?,"zone":row.get::<_,Option<String>>(3).map_err(db)?,
+                    let id:String=row.get(0).map_err(db)?;
+                    let first:String=row.get(1).map_err(db)?;
+                    let last:String=row.get(2).map_err(db)?;
+                    let outcome:String=row.get(6).map_err(db)?;
+                    let received:Option<u32>=row.get(7).map_err(db)?;
+                    let mut item=json!({"request":id,"start":first,"end":last,"zone":row.get::<_,Option<String>>(3).map_err(db)?,
                         "attempted":row.get::<_,String>(4).map_err(db)?,"checked":row.get::<_,String>(5).map_err(db)?,
-                        "outcome":row.get::<_,String>(6).map_err(db)?,"received":row.get::<_,Option<u32>>(7).map_err(db)?,"originals":originals}));
+                        "outcome":outcome,"received":received,"originals":originals});
+                    // Keep the original row and timestamps intact. Only the returned
+                    // view can distinguish a proved interruption from an open attempt.
+                    if brand=="WHOOP" && metric==SLEEP && outcome=="STARTED"
+                        && received.is_none() && originals.as_array().is_some_and(Vec::is_empty)
+                        && crate::provider_ingest::interrupted_sleep_day(c,&ctx,&id,connection,day,&first,&last)?
+                    {
+                        item["recorded_outcome"]=json!("STARTED");
+                        item["outcome"]=json!("INTERRUPTED");
+                    }
+                    rows.push(item);
                 }
             }
             let more=rows.len()>20;rows.truncate(20);

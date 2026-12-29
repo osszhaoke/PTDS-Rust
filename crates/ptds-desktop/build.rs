@@ -26,7 +26,10 @@ fn build_mac_file_panel(manifest: &std::path::Path) {
     println!("cargo:rustc-link-lib=framework=Vision");
 }
 
+mod rehearsal_build;
+
 fn main() {
+    let rehearsal = rehearsal_build::admit();
     println!("cargo:rerun-if-env-changed=PTDS_PRODUCTION_VERIFY_KEY");
     let key = std::env::var("PTDS_PRODUCTION_VERIFY_KEY").unwrap_or_default();
     if !key.is_empty() {
@@ -100,6 +103,9 @@ fn main() {
         .canonicalize().unwrap();
     println!("cargo:rerun-if-changed={}", frontend.display());
     config["app"]["windows"][0]["title"] = serde_json::json!("PTDS");
+    if rehearsal {
+        rehearsal_build::bind(&frontend, &mut config);
+    }
     config["build"]["frontendDist"] = serde_json::json!(frontend);
     for icon in config["bundle"]["icon"].as_array_mut().unwrap() {
         *icon = serde_json::json!(

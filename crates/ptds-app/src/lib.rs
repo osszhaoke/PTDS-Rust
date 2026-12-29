@@ -4,6 +4,7 @@ pub mod canonical;
 pub mod commands;
 pub mod compute;
 pub mod csv_input;
+pub mod device_comparison;
 pub mod mapped_table;
 mod table_encoding;
 mod report_layout;
@@ -158,6 +159,7 @@ pub mod ocr_mapping;
 pub mod connect_contract;
 
 pub mod official_oura;
+pub mod single_batch;
 
 pub mod ui_locale;
 pub mod medical_adoption;

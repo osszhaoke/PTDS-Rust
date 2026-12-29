@@ -1,5 +1,6 @@
 mod history;
 mod device_catalog;
+mod device_comparison;
 mod trends;
 pub use history::HistoryCursor;
 use crate::*;
@@ -223,6 +224,46 @@ fn source_for_review(conn: &Connection, id: &str) -> Result<Source> {
 }
 
 impl Store {
+    /// The exact request and "latest" share one local, scoped and audited read.
+    /// Never use the most recent file as a fallback for an unknown number.
+    pub fn official_file_lookup(&mut self, s: &Session, request: Option<&str>, utc: &str)
+        -> Result<Option<Receipt>>
+    {
+        if let Some(id) = request { opaque(id)?; }
+        let ctx = s.context()?;
+        self.audited(s, "RECEIPT", "OWNER_OURA_EXPORT", utc, |c| {
+            let row: Option<String> = c.query_row(
+                "SELECT r.body FROM receipt r JOIN confirmation f ON f.request_id=r.request_id
+                 WHERE json_extract(f.body,'$.candidate.origin_kind')=?1
+                   AND json_extract(r.body,'$.space')=?2 AND json_extract(r.body,'$.principal')=?3
+                   AND json_extract(r.body,'$.branch_id')=?4 AND (?5 IS NULL OR r.request_id=?5)
+                 ORDER BY CAST(json_extract(r.body,'$.data_revision') AS INTEGER) DESC LIMIT 1",
+                params![ptds_app::official_oura::ORIGIN,ctx.space,ctx.principal,ctx.branch,request],
+                |r| r.get(0)).optional().map_err(db)?;
+            row.map(|v| serde_json::from_str(&v).map_err(|_| Error::new("STORAGE_CORRUPT"))).transpose()
+        })
+    }
+
+    /// A foreground SAVE already has its own durable number before the first
+    /// page. It need not have a receipt yet. Never substitute a grant/token ID.
+    pub fn foreground_sleep_request(&mut self, s: &Session, request: Option<&str>, utc: &str)
+        -> Result<Option<String>>
+    {
+        if let Some(id) = request { opaque(id)?; }
+        let ctx = s.context()?;
+        self.audited(s, "PAGE", "WHOOP_SLEEP_RECEIPTS", utc, |c| {
+            c.query_row(
+                "SELECT json_extract(payload,'$.foreground_save.request_id') FROM job
+                 WHERE kind='PROVIDER_CONTROL' AND json_extract(payload,'$.operation')='GRANT_START'
+                   AND json_extract(context,'$.space')=?1 AND json_extract(context,'$.principal')=?2
+                   AND json_extract(context,'$.branch')=?3
+                   AND json_type(payload,'$.foreground_save.request_id')='text'
+                   AND (?4 IS NULL OR json_extract(payload,'$.foreground_save.request_id')=?4)
+                 ORDER BY audit_seq DESC LIMIT 1",
+                params![ctx.space,ctx.principal,ctx.branch,request], |r| r.get(0)).optional().map_err(db)
+        })
+    }
+
     /// Offline source navigation. A TOKEN receipt or a save from a different provider cannot enter this list.
     pub fn whoop_sleep_saves(&mut self, session: &Session, request: Option<&str>, utc: &str) -> Result<Value> {
         let mut result = self.whoop_sleep_history_view(session, request, None, utc)?;

@@ -27,13 +27,15 @@ export function episodeLabel(episode?:string|null){
   return episode==='main'?text('主睡眠','Main sleep'):episode==='nap'?text('小睡','Nap'):'';
 }
 export interface DeviceSeries {overflow?:boolean;origin:string;metric:string;unit:string;kind:string;days:string[];points:TrendPoint[]}
-export interface Cards {reports?:import('./report_view.js').Comparisons;device_more?:boolean;device_page_size?:number;availability?:{has_assets:boolean;has_trend_measure:boolean};device_series?:DeviceSeries[];trend:{days:string[];points:TrendPoint[]};exams:{records:ReportPoint[];change:string|null}[];manual:{original:string;title:string;day:string;name:string;value:string;unit:string;metric:string;offset:string}[]}
+export interface Cards {sleep_sample?:import('./sleep_sample.js').SleepSample;device_comparison?:import('./device_comparison.js').Comparison;device_comparison_unavailable?:string;device_comparison_fixture_day?:string;device_comparison_fixture_span?:number;reports?:import('./report_view.js').Comparisons;device_more?:boolean;device_page_size?:number;availability?:{has_assets:boolean;has_trend_measure:boolean};device_series?:DeviceSeries[];trend:{days:string[];points:TrendPoint[]};exams:{records:ReportPoint[];change:string|null}[];manual:{original:string;title:string;day:string;name:string;value:string;unit:string;metric:string;offset:string}[]}
 export interface Preview {unmapped_image?:boolean;hint?:FileLocator;invalid_date?:{line:number;reported:string;cells:string[];headers:string[]};sheets?:string[];options?:import("./catalog_table.js").TableChoice["options"];digest?:string;templates?:import("./catalog_table.js").TableChoice["templates"];id:string;request:string;selection:string;length:number;kind:string;rows:{location?:FileLocator;metric_id:string;value:string;unit:string;observed_date:string;utc_offset:string;value_state:string}[];editable:boolean;offset:number;total_rows:number;page_size:number}
 export interface DeviceSetup {brand:string;unit:string;view:{state:string;readiness?:string;paired?:boolean;receipts:{request:string;at:string;state:string}[];pending?:string[];queued?:number;outcome?:string;attempt_at?:string}}
-export interface FieldPage {original:string;offset:number;total:number;more:boolean;page_size:number;rows:{source:string;record:string;path:string;type:string;value:string;brand:string;endpoint:string;array_depths?:number[]}[]}
+export interface FieldPage {original:string;offset:number;total:number;more:boolean;page_size:number;rows:{source:string;source_sha256?:string;record:string;path:string;type:string;value:string;brand:string;endpoint:string;array_depths?:number[]}[]}
 export interface DayReceipt {request:string;start:string;end:string;zone:string|null;attempted:string;checked:string;outcome:string;received:number|null;originals:string[]}
 export interface DayReceiptPage {space:string;brand:string;metric:string;connection:string;day:string;rows:DayReceipt[];more:boolean;offset:number}
 export interface State {
+  sample_request?:{request:string;state:string;permission_id?:string};
+  single_batch?:import('./single_batch.js').Batch;
   sample_csv_export?: {state:string; request:string; target:string; original:string; bytes:number};personal_comparison?:import('./personal_comparison.js').PersonalComparison;garmin_background?:boolean;day_receipts?:DayReceiptPage;source_fields?:FieldPage;medical_days?:string[];medical_result?:import("./medical_results.js").MedicalResult|null;report_progress?:import('./report_progress.js').ReportProgress;report_draft?:import('./report_view.js').Draft;report_page?:{page:number;image:string};region_view?:import('./device_regions.js').RegionView;oura_setup_check?:string;whoop_setup_check?:{code:string;redirect:string|null;client_id:string|null};device_connections?:Record<string,string>;whoop_local?:{binding_file?:string;supplement_installed?:boolean};device_activity?:Record<string,DeviceSetup|null>;device_setup?:DeviceSetup;state?:string;allowed_actions?:string[];synthetic?:boolean;connected?:boolean;catalog_revision?:string;
   eight_sleep?:import('./eight_sleep.js').EightState;
   garmin_personal?:import('./garmin_personal.js').PersonalState;
@@ -52,8 +54,8 @@ export interface State {
   manual_result?:{original:string;request:string};file_result?:{request:string;state:string};file_preview?:Preview;file_preparing?:string;
   file_schema?:string;workbook_storage_ready?:boolean;file_import_available?:boolean;standard_csv_only?:boolean;file_diagnostic?:{selection:string;row?:number;column?:number};workbook_grid?:{sheet:string;focus:string;rows:{row:number;cells:{address:string;value:string;formula:boolean}[]}[]};
   original_chunk?:{length:number;offset:number;kind:string;bytes?:number[];base64?:string};}
-export interface Gate {device_save?:{unit:string;request:string;at:string};challenge:string;request:string;operation:string;summary:{form?:Form;rows?:number;timezone?:string;device?:string;saved?:GarminReading;incoming?:GarminReading};provider?:string}
-export interface View {device_exercise?:boolean;soma_exercise?:boolean;busy:boolean;error?:string;review?:Gate;state:State;environment?:string;file_imports?:boolean; bundled_csv?: boolean;png_imports?:boolean;background_capable?:boolean}
+export interface Gate {device_save?:{unit:string;request:string;at:string};challenge:string;request:string;operation:string;summary:{offline_sleep_sample?:boolean;form?:Form;rows?:number;timezone?:string;device?:string;saved?:GarminReading;incoming?:GarminReading};provider?:string}
+export interface View {offline_rehearsal?:boolean;device_exercise?:boolean;soma_exercise?:boolean;busy:boolean;error?:string;review?:Gate;state:State;environment?:string;file_imports?:boolean; bundled_csv?: boolean;png_imports?:boolean;background_capable?:boolean}
 type Api={invoke<T>(op:string,args?:Record<string,unknown>|Uint8Array):Promise<T>};
 export const api=(window as unknown as {__TAURI__:{core:Api}}).__TAURI__.core;
 export const dom=<K extends keyof HTMLElementTagNameMap>(tag:K,txt?:string,cls?:string)=>{const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e};
@@ -81,6 +83,22 @@ export function unit(k:string){const d:Record<string,[string,string]>={count:['�
 export function kind(k:string){return k==='MANUAL'?text('手工','Manual entry'):k==='FILE'?text('文件','Files'):text('设备','Devices')}
 export function notify(s:string){const e=document.querySelector<HTMLElement>('#status')!;e.textContent=s}
 const errors:Record<string,[string,string]>={
+  LOCAL_DAY_NOT_FINISHED:['请只选择已结束的本地日期。','Choose completed local dates only.'],
+  LOCAL_WINDOW_CHANGED:['时区或日期已变化，请重新选择并检查。','The time zone or date range changed. Select the dates and check again.'],
+  LOCAL_CURSOR_MISMATCH:['上次同步进度与所选日期不一致，已停止读取。','The previous sync does not match these dates. Reading stopped.'],
+  LOCAL_WAKE_DAY_CONFLICT:['睡眠结束日与本地日期不一致，已停止。','The wake date does not match the local date. Reading stopped.'],
+  WINDOW_NOT_ADMITTED:['请按顺序选择连续 1 至 7 天。','Choose 1 to 7 consecutive days in order.'],
+  OUTSIDE_WINDOW:['发现所选日期范围外的记录，整批未保存。','A record is outside the selected dates. The batch was not saved.'],
+  INVALID_INSTANT:['无法核定记录的时间或时区。','A timestamp or its time zone could not be verified.'],
+  OURA_EXPORT_STEP_CONFLICT:['两列步数不一致，整份文件未保存。','The step columns disagree. No file was saved.'],
+  OURA_EXPORT_DAY_CONFLICT:['同一行的日期不一致，整份文件未保存。','Dates in the same row disagree. No file was saved.'],
+  OURA_EXPORT_SUBJECT:['无法确认整份文件只属于同一人，未保存。','The file could not be verified as belonging to one person. Nothing was saved.'],
+  OURA_EXPORT_UNVERIFIED_COLUMN:['原件含无法核对的列，整份文件未保存。','The CSV has unsupported columns. No file was saved.'],
+  OURA_EXPORT_NO_SUPPORTED_METRIC:['未找到可用步数或完整睡眠片段。日汇总不能用作主睡。','No usable steps or sleep episodes. A daily total cannot stand in for main sleep.'],
+  OURA_EXPORT_SLEEP_DURATION:['睡眠时长无效或超过片段长度，整份文件未保存。','The sleep duration is invalid or longer than the episode. No file was saved.'],
+  WHOOP_ACCOUNT_MISMATCH:['本次读取的账号不一致，未保存。','The account changed during this read. Nothing was saved.'],
+  CANCELLED_NOT_COMMITTED:['保存已取消，确认未提交。','Save cancelled. No changes were committed.'],
+  QUERY_ORIGINAL_REQUEST:['请先用最初的保存原号核对本机结果，勿重发。','Check the original save number locally. Do not resend.'],
   CONFIRMATION_EXPIRED:['确认已过期，请重新打开资料核对。','The confirmation expired. Reopen the item to review it.'],
   CATALOG_ORIGIN_CHANGED:['所选原件与记录不符，请返回资料列表重新选择。','This record belongs to a different file. Select it again from Data.'],
   VERSION_CONFLICT:['记录已有更新，请重新打开资料，核对最新修订。','This record has changed. Reopen it and review the latest revision.'],
@@ -147,18 +165,35 @@ const wait=(n:number)=>new Promise<void>(r=>setTimeout(r,n));
 let active=false;
 let inFlightRead:Promise<State>|undefined;
 let waitingActions=0;
-export async function action(name:string,query?:Record<string,unknown>):Promise<State>{
+// A local lookup can distinguish dispatch from its later status read.
+// This trace is never passed to IPC and carries no permission.
+type LookupTrace={context?:string;sent:boolean};
+export async function action(name:string,query?:Record<string,unknown>,lookup?:LookupTrace):Promise<State>{
   if(inFlightRead){
     waitingActions++;
     try{await inFlightRead.catch(()=>{});}finally{waitingActions--;}
   }
-  return performAction(name,query);
+  if(lookup&&lookup.context!==last.state.view_context)throw Error('STALE');
+  return performAction(name,query,lookup);
 }
-async function performAction(name:string,query?:Record<string,unknown>):Promise<State>{
+// Only a terminal read in this action can associate the error with its frame.
+const sampleFrames=new WeakMap<Error,View>();
+export function sampleFailure(e:unknown,v:View){return e instanceof Error&&sampleFrames.get(e)===v}
+async function performAction(name:string,query?:Record<string,unknown>,lookup?:LookupTrace):Promise<State>{
   if(active)throw Error('HOST_BUSY');active=true;
   try{await api.invoke('connect_action',{action:name,query:query??null});
+    if(lookup)lookup.sent=true;
     const until=Date.now()+(name==='REPORT_READ'?155000:135000);
-    do{const v=await snap();if(!v.busy&&!v.review){if(v.error)throw Error(v.error);return v.state}await wait(85)}while(Date.now()<until);
+    do{
+      const v=await snap();
+      if(!v.busy&&!v.review){
+        if(!v.error)return v.state;
+        const error=Error(v.error);
+        if(name.startsWith('SAMPLE_')&&v.environment==='SYNTHETIC_TEST')sampleFrames.set(error,v);
+        throw error;
+      }
+      await wait(85);
+    }while(Date.now()<until);
     throw Error('HOST_DELIVERY_UNKNOWN');
   }finally{active=false}
 }

@@ -251,7 +251,45 @@ export function renderConfirmation(review: HTMLElement, r: Snapshot['review'], e
    title.textContent=r.provider==='SOMA'?(english?'Allow sending to this Mac':'允许发送到这台 Mac'):(english?'Authorise Garmin delivery':'授权 Garmin 投递');
    detail.textContent=r.provider==='SOMA'?(english?'Allow the paired band to send readings to this Mac.':'允许已配对的腕带将测量发送到这台 Mac。'):(english?'Allow this rehearsal project to send daily summaries to this Mac.':'允许此演练项目把日摘要发送到这台 Mac。');
  }
- const ok=document.createElement('button');ok.className='primary';ok.textContent=(r.operation==='GRANT_START' && (r.provider==='SOMA'||r.provider==='GARMIN'))?msg("ui.confirm"):standing?(scope.enabled?msg("connect.start.sync"):msg("connect.stop.sync")):r.operation==='GRANT_START'?msg("ui.confirm.and.save"):msg("ui.confirm");ok.onclick=()=>respond('approve',undefined,r);const no=document.createElement('button');no.textContent=msg("ui.cancel");no.onclick=()=>respond('decline',undefined,r);review.append(title,detail,ok,no);}
+ const single=summary.single as {start_day:string;end_day:string;zone:string}|undefined;
+ let personalAction='';
+ if(single){
+   const dates=single.start_day+' – '+single.end_day+' · '+single.zone;
+   const rehearsal=engineering?text('合成演练。','Synthetic rehearsal. '):'';
+   if(r.operation==='OFFICIAL_FILE_SAVE'){
+     title.textContent=text('确认保存我的 Oura 官方文件','Save my Oura official file');
+     detail.textContent=rehearsal+dates+text(
+       '。整份原件共 '+summary.rows+' 行，将一并保留。步数 '+summary.steps+' 条，非小睡片段 '+summary.segments+' 段，小睡 '+summary.naps+' 段。日汇总 '+summary.summaries+' 条只保留在原件中，不算主睡。请确认整份文件只含本人资料。保存原号 ',
+       '. All '+summary.rows+' rows will be kept. Steps: '+summary.steps+'. Non-nap episodes: '+summary.segments+'. Naps: '+summary.naps+'. Daily totals kept only in the original: '+summary.summaries+'. Daily totals do not count as main sleep. Confirm that the entire file is yours. Save number ')+r.request;
+     personalAction=text('确认是本人并保存','Confirm mine and save');
+   }else if(r.provider==='WHOOP' && (r.operation==='PROVIDER_CHECK'||r.operation==='GRANT_START')){
+     const save=r.operation==='GRANT_START';
+     title.textContent=save?text('保存我的 WHOOP 睡眠','Save my WHOOP sleep'):text('检查我的 WHOOP 睡眠','Check my WHOOP sleep');
+     detail.textContent=rehearsal+dates+text('。请确认连接的账号属于本人。','. Confirm that this is your account. ')+
+       (save?text('确认后将再次只读相同时段的睡眠，核验后一次保存在本机。','Read sleep for the same period again and verify it before saving one batch locally.'):
+         text('本次只读睡眠，检查不保存健康记录，也不授予保存许可。','This read checks sleep only. It saves no health records and grants no save permission.'))+
+       text('不会开启自动同步。',' No automatic sync will start.');
+     personalAction=save?text('确认是本人并保存','Confirm mine and save'):text('确认是本人并检查','Confirm mine and check');
+   }
+ }
+ if(engineering && summary.offline_sleep_sample===true){
+   const file=r.operation==='SYNTHETIC_SLEEP_FILE',check=r.operation==='PROVIDER_CHECK';
+   title.textContent=file?text('保存 Oura 合成文件','Save Oura sample'):
+     check?text('检查 WHOOP 合成睡眠','Check WHOOP sample'):text('保存 WHOOP 合成睡眠','Save WHOOP sample');
+   const range=summary.selection as {from:string;until:string;zone:string}|undefined;
+   const scope=(single?single.start_day+' — '+single.end_day+' · '+single.zone:
+     range?range.from+' — '+range.until+' · '+range.zone:'')+' · ';
+   detail.textContent=scope+(file?
+     text('整份保存 '+summary.rows+' 行，含主睡 '+summary.segments+' 段、小睡 '+summary.naps+' 段。','Keep all '+summary.rows+' rows with '+summary.segments+' main sleeps and '+summary.naps+' nap. '):
+     text('仅使用两页离线响应。','Two offline response pages only. '))+
+     (file?text('本次文件请求号 ','File request ')+r.request+
+        text('。保存成功后可按此号查回。',' · Use this number after a successful save.'):
+      check?text('只检查，不保存。检查请求号 ','Check only. No data saved. Check request ')+r.request:
+        text('确认后才会生成保存请求号。请用保存回执中的号码查回。',
+          'The save request ID is generated after confirmation. Look it up using the number on the save receipt.'));
+   personalAction=check?text('确认检查','Confirm check'):text('确认保存','Confirm save');
+ }
+ const ok=document.createElement('button');ok.className='primary';ok.textContent=(r.operation==='GRANT_START' && (r.provider==='SOMA'||r.provider==='GARMIN'))?msg("ui.confirm"):standing?(scope.enabled?msg("connect.start.sync"):msg("connect.stop.sync")):r.operation==='GRANT_START'?msg("ui.confirm.and.save"):msg("ui.confirm");if(personalAction)ok.textContent=personalAction;ok.onclick=()=>respond('approve',undefined,r);const no=document.createElement('button');no.textContent=msg("ui.cancel");no.onclick=()=>respond('decline',undefined,r);review.append(title,detail,ok,no);}
  if (r) openConfirmation(review, () => { void respond('decline', undefined, r); });
  else closeConfirmation(review);
 }

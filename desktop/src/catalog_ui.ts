@@ -1,15 +1,18 @@
+import {bothSaved,newInput,pairKey,sleepSample,type SleepSample} from './sleep_sample.js';
 import {showDayReceipts} from './day_receipts.js';
 import {comparisonControl} from './personal_comparison.js';
 import {installJointAcceptance,saveLookup} from './joint_acceptance.js';
 import {medicalResults} from './medical_results.js';
 import {installTheme} from './theme.js';
-import {selectedDetail} from './catalog_common.js';
+import {selectedDetail,originalBytes,describeError,sampleFailure} from './catalog_common.js';
 import {localToday} from './manual_time.js';
 import {sleepValue,cyclePeriod} from './measurement_display.js';
 import {sourceStatus,phaseText,type Device} from './source_status.js';
+import {locateSource,traceDetails,type Located} from './comparison_source.js';
+import {boundComparison,rememberComparison,type Comparison,type ComparisonState} from './device_comparison.js';
 import {retainedMetric} from './retained_field.js';
-import {action,api,button,card,dom,english,episodeLabel,field,free,group,kind,label,last,metric,notify,pageHeader,shortReceipt,showError,snap,stamp,subscribe,t,unit,waitForRead,type Asset,type Form,type FileLocator,type Gate,type View} from './catalog_common.js';
-import {analysisCards,type ObservationLink,type ManualLink,type DeviceRange} from './analysis_cards.js';
+import {action,api,button,card,passiveRead,dom,english,episodeLabel,field,free,group,kind,label,last,metric,notify,pageHeader,shortReceipt,showError,snap,stamp,subscribe,t,unit,waitForRead,type Asset,type Form,type FileLocator,type Gate,type View} from './catalog_common.js';
+import {analysisCards,pairEvidenceNotice,type ObservationLink,type ManualLink,type DeviceRange} from './analysis_cards.js';
 import {clearOriginal,filesPage,originalView} from './catalog_files.js';
 import {manualForm} from './manual_form.js';
 import {brandLabel,devicePage,renderPicker,setDevicePage,type DevicePage} from './device_picker.js';
@@ -49,12 +52,364 @@ export async function start(){
   const lang=document.querySelector<HTMLButtonElement>('#ui-language')!,quit=document.querySelector<HTMLButtonElement>('#quit')!,keep=document.querySelector<HTMLButtonElement>('#keep-sync')!;
   let page='',screen='',renderToken=0,reviewId='',seenRevision='',initial=false,loading=false,space=false;
   let paging=0,kindFilter='',term='';let selectedAsset='',detailPage=0,seenSources='';
+  const comparisonState:ComparisonState={};
+  let fixtureWindow:{context:string;day:string;span?:number}|undefined;
+  let comparisonContext:string|undefined;
+  let receiptPair:string|undefined, jumpUntil:number|undefined;
   let displayedDay='', deviceSpan:DeviceRange=7, deviceOffset=0, analysisSequence=0;
   let reportEditor:ReportEditor|undefined,reportRow:string|undefined;
   let readings:ReadingScope|undefined;let cardScroll=0;
   let selection=0,selectedFocus:Focus|undefined,querySequence=0;
   let origin:{screen:string;brand:DevicePage;top:number;left:number;key:string}|undefined;
   const scrollBody=()=>document.querySelector<HTMLElement>('#workspace-body');
+  let comparisonProof:{binding:string;expires:number;snapshot:string;revision:string}|undefined;
+  // This key can invalidate a display. It cannot establish a source date or permission.
+  const localWindow=()=>[localToday(),Intl.DateTimeFormat().resolvedOptions().timeZone,new Date().getTimezoneOffset()].join('|');
+  let comparedWindow='',sampleContext:string|undefined;
+  let inputLimit:number|undefined,pauseInputs:(()=>void)|undefined,pausedSequence=-1;
+  // Exists only between a synthetic input click and its own result. No
+  // permission is inferred from a dialog or from seeing the same ID again.
+  type Attempt={context:string;operation:string;valid:()=>boolean;gate?:Gate;closed:boolean;sending:boolean;sent:boolean;ack?:boolean;poll?:View;declineRead?:'consistent'|'lost';declining?:boolean;until:number;interrupted?:boolean;fileRequest?:string;replyError?:string};
+  let attempt:Attempt|undefined,receiptStatus:((lost?:boolean)=>void)|undefined;
+  // A pause survives an unmounted card. It can only deny input, never answer a prompt.
+  type Pause={context:string;op:string;reason:string;request?:string;grant?:string;foreground?:string;unseen:boolean;watch:boolean;key?:string;expired?:boolean;declined?:boolean};
+  type ReceiptRefresh={held:Pause;original?:string;lookup?:boolean;revision?:string};
+  let pause:Pause|undefined,shown:SleepSample|undefined;
+  // Deny replay even if an old checked card returns after a clean refresh.
+  const spentChecks=new Set<NonNullable<SleepSample['checked']>>();
+  type Recheck={context:string;origin:HTMLElement;marker?:SleepSample['checked'];latest?:string;retryCheck?:(card:SleepSample,revision?:string)=>void;renew?:(card:SleepSample,revision?:string)=>void};
+  let checking:Recheck|undefined;
+  const older=(a?:string,b?:string)=>typeof a==='string'&&typeof b==='string'&&
+    /^(0|[1-9]\d*)$/.test(a)&&/^(0|[1-9]\d*)$/.test(b)&&BigInt(a)<BigInt(b);
+  const gateKey=(g:Gate)=>JSON.stringify([g.challenge,g.operation,g.request]);
+  const declinedText=()=>t('本次确认已取消。','This confirmation was declined.');
+  function pauseAttempt(a:Attempt){
+    return pause??={context:a.context,op:a.operation,request:a.fileRequest,
+      grant:a.sent&&!a.declining&&a.gate?.operation==='GRANT_START'&&a.gate.challenge?a.gate.request:undefined,
+      unseen:!a.gate&&!!a.interrupted,
+      key:a.gate&&gateKey(a.gate),watch:true,reason:performance.now()>=a.until?t('等待超时。','Wait timed out. '):
+        a.sent?t('结果待核。','Outcome unknown. '):t('确认已关闭。','Confirmation closed. ')};
+  }
+  function observePause(v:View,key?:string){
+    const p=pause,g=v.review;
+    if(!p?.watch)return;
+    // The local host serializes actions. Only the first idle result of this
+    // uninterrupted challenge can settle the prompt. A reply alone cannot.
+    if(v.environment!=='SYNTHETIC_TEST'||v.state.view_context!==p.context)p.watch=false;
+    else if(g){
+      if(!v.busy||!g.challenge||!g.request||g.operation!==p.op||g.summary?.offline_sleep_sample!==true||
+          p.key&&p.key!==gateKey(g))p.watch=false;
+      else p.key??=gateKey(g);
+    }else if(!v.busy){
+      // An error needs a read started for this challenge, not just a late delivery.
+      if(v.error&&p.key&&key!==p.key)return;
+      p.watch=false;
+      p.expired=!!p.key&&v.error==='CONFIRMATION_EXPIRED';
+    }
+  }
+  function receiptNotice(p:Pause,info?:SleepSample,focus=true){
+    const {op,reason,request,unseen}=p;
+    const card=content.querySelector<HTMLElement>('.sleep-sample');
+    if(!card)return;
+    const ids=Array.from(card.querySelectorAll<HTMLButtonElement>('[data-sample]:not(.primary)'));
+    const note=dom('span',undefined,'form-error');
+    note.id='receipt-status';note.dataset.sampleError='review';note.tabIndex=-1;note.setAttribute('role','status');
+    const file=op==='SYNTHETIC_SLEEP_FILE'||!op;
+    const row=card.querySelectorAll<HTMLElement>('.sleep-source')[file?0:1];
+    if(!row)return;
+    // Mounted IDs predate this attempt. Only a fresh file receipt can match
+    // its save challenge. GRANT_START identifies a grant, never a sleep save.
+    const target=file&&request&&info?.file===request&&info.foreground!==request?
+      row.querySelector<HTMLButtonElement>('[data-sample=SAMPLE_FILE]:not(.primary)'):null;
+    if(target){target.before(note);target.setAttribute('aria-describedby',note.id)}
+    else row.append(note);
+    const initial=last;
+    receiptStatus=(lost=false)=>{
+      if(!note.isConnected)return;
+      const blocked=lost||loading||!free()||unseen&&!info&&last===initial||last.environment!=='SYNTHETIC_TEST'||last.state.view_context!==sampleContext;
+      const active=ids.some(b=>b===document.activeElement);
+      for(const b of ids)b.disabled=blocked;
+      const message=p.expired?t('确认已过期。可重新进入分析。','Confirmation expired. Reopen Analysis.'):
+        p.declined?declinedText():
+        unseen&&!p.watch?t('确认结果不明。勿重发，可退出。','Confirmation unknown. Do not resend. You can quit.'):
+        unseen?t('确认未完成。勿重发，请等待到期或退出。','Confirmation incomplete. Do not resend. Wait for expiry or quit.'):
+        reason+(!op||op==='PROVIDER_CHECK'?
+        t('检查不产生保存号。请勿重发，可退出。','Checks issue no save ID. Do not resend. You can quit.'):!file&&info?.foreground?
+        blocked?t('暂不能核对所列原号，未证实与本次确认关联。勿重发，可退出。','ID check unavailable. Do not resend. You can quit.'):
+        t('所列原号可查，未证实与本次确认关联。勿重发，可退出。','ID link unknown. Check ID or quit. Do not resend.'):
+        !target?t('未核实本次保存号，勿重发，可退出。','Save ID unverified. Do not resend. You can quit.'):
+        blocked?t('暂不能核号，勿重发。','Cannot verify yet. Do not resend.'):
+          t('仅核对此保存号。','Verify only this save ID.'));
+      const text=(file?'Oura':'WHOOP')+' · '+message;
+      if(note.textContent!==text){note.textContent=text;note.setAttribute('aria-label',text)}
+      if(blocked&&active)focusInView(note);
+    };
+    receiptStatus();
+    if(focus)focusInView(note);
+    row.querySelector('button')?.addEventListener('focus',()=>queueMicrotask(()=>showBesideFocus(note)));
+  }
+  // Suppress keyboard auto-repeat only for this exercise. A new explicit
+  // Enter/Space remains available after a refusal and for receipt lookups.
+  for(const node of [content,review])node.addEventListener('keydown',e=>{
+    if(e.repeat&&(e.key==='Enter'||e.key===' ')&&e.target instanceof HTMLElement&&
+        (e.target.closest('[data-sample]')||node===review&&attempt))e.preventDefault();
+  },true);
+  const sameGate=(a:Gate,b?:Gate)=>a.challenge===b?.challenge&&a.operation===b.operation&&a.request===b.request;
+  function liveInput(a:Attempt,v:View){
+    const card=v.state.analysis_cards?.sleep_sample;
+    return attempt===a&&!a.closed&&performance.now()<a.until&&!v.error&&a.valid()&&v.environment==='SYNTHETIC_TEST'&&
+      a.context===v.state.view_context&&inputLimit!==undefined&&Date.now()<inputLimit&&
+      (!v.state.catalog_revision||v.state.catalog_revision===seenRevision)&&
+      (!v.state.analysis_cards||!!card&&newInput(card)&&Number(card.input_until)*1000===inputLimit);
+  }
+  function retireInput(a:Attempt,withdraw=true){
+    if(a.closed)return;
+    a.closed=true;
+    const g=a.gate;
+    if(g&&reviewId===g.challenge){closeConfirmation(review);reviewId=''}
+    // Only decline an outstanding challenge in its own context. Never
+    // forward a response to a different view or retry an uncertain reply.
+    if(withdraw&&performance.now()<a.until&&!last.error&&!a.sent&&g&&last.state.view_context===a.context&&sameGate(g,last.review)&&
+        last.review?.summary?.offline_sleep_sample===true){
+      a.sent=true;a.declining=true;
+      void api.invoke('connect_review',{response:{challenge:g.challenge,operation:g.operation,
+        request:g.request,decision:'decline'}}).catch(()=>{});
+    }
+    if(g||!withdraw)pauseAttempt(a);
+    if(sampleContext===a.context&&last.state.view_context===a.context){
+      pauseInputs?.();
+      if(pause)receiptNotice(pause);
+      // A late check must not focus the temporary heading of a replacement view.
+      else if(!checking||checking.origin.isConnected)focusReceipt();
+    }
+  }
+  function replyUnavailable(a:Attempt,g:Gate){
+    if(attempt!==a||a.closed||reviewId!==g.challenge)return;
+    if(!liveInput(a,last)||!sameGate(g,last.review)){retireInput(a);return}
+    pauseAttempt(a);
+    // A modal hides the page status from assistive technology. Keep the
+    // uncertainty inside it. Closing this notice is not another reply.
+    const checked=g.operation==='PROVIDER_CHECK';
+    const message=dom('p',checked?
+      t('未能核实检查回复。请勿重发，等待本次确认结束。','Check reply unverified. Do not resend. Wait for this confirmation to end.'):
+      t('未能核实确认回复，保存结果待核。请勿重发。仅核对本次同来源保存号。',
+        'Reply unverified. Save outcome unknown. Do not resend. Only verify this save ID from the same source.'));
+    message.id='sample-reply-error';message.setAttribute('role','alert');message.setAttribute('aria-live','assertive');
+    const dismiss=()=>{if(attempt===a&&!a.closed)retireInput(a)};
+    const close=button(t('关闭提示','Close notice'),dismiss);
+    close.setAttribute('aria-describedby',message.id);
+    review.replaceChildren(dom('h3',t('确认回复待核','Verify reply')),message,close);
+    openConfirmation(review,dismiss);
+    close.scrollIntoView({block:'nearest'});
+  }
+  let expiryCheck:number|undefined;
+  const spoken=dom('div',undefined,'sr-only cmp-announcement');
+  spoken.setAttribute('role','status');
+  spoken.setAttribute('aria-live','polite');
+  spoken.setAttribute('aria-atomic','true');
+  const comparingDetail=()=>screen==='detail'&&selectedFocus?.type==='observation'&&!!selectedFocus.point.trace;
+  const stillBound=()=>!!comparisonProof&&Date.now()<comparisonProof.expires&&comparedWindow===localWindow();
+  function stopWatching(){
+    if(attempt&&!attempt.sent)retireInput(attempt);
+    window.clearTimeout(expiryCheck);
+    comparisonProof=undefined;receiptPair=undefined;jumpUntil=undefined;
+    comparedWindow='';sampleContext=undefined;inputLimit=undefined;pauseInputs=undefined;receiptStatus=undefined;shown=undefined;
+    spoken.textContent='';
+  }
+  function focusInView(target:HTMLElement|null){
+    if(!target?.isConnected)return;
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:'nearest',inline:'nearest'});
+  }
+  function forgetComparison(){
+    stopWatching();
+    comparisonContext=undefined;
+    fixtureWindow=undefined;
+    rememberComparison(comparisonState,undefined,'');
+  }
+  async function returnToReceipts(neutral=false){
+    // Leave synchronously, even when another read is holding the host.
+    forgetComparison();
+    // Watch this read even before dispatch. These keys only invalidate the
+    // request. A late snapshot can otherwise restore last to its old context.
+    sampleContext=last.state.view_context;
+    comparedWindow=localWindow();
+    if(!sampleContext){clearComparison('context');return}
+    displayedDay='';seenRevision='';deviceOffset=0;
+    const waiting=dom('p',t('正在读取原号卡…','Loading receipts…'));
+    waiting.tabIndex=-1;waiting.setAttribute('role','status');
+    content.replaceChildren(pageHeader(titles.analysis),waiting);
+    focusInView(waiting);
+    const expected=analysisSequence+1;
+    await analysis(neutral?'neutral':true);
+    if(screen!=='analysis'||analysisSequence!==expected||!content.querySelector('.sleep-sample'))return;
+    if(neutral)focusSampleTitle();else focusReceipt();
+  }
+  const checkUnknown=()=>t('未能核实本次检查。检查不产生保存号。','This check could not be verified. Checks issue no save ID.');
+  function focusSampleTitle(){
+    // Returning from a failed check must not arm either source's action on Enter.
+    const heading=content.querySelector<HTMLElement>('.sleep-sample h3');
+    if(heading&&document.activeElement===document.body){heading.tabIndex=-1;focusInView(heading)}
+  }
+  // Preserve a deliberate focus move. When a source's previous control has
+  // gone away, the neutral heading and its explanation must fit together.
+  function showBesideFocus(note:HTMLElement){
+    const button=document.activeElement,body=document.querySelector<HTMLElement>('#workspace-body');
+    if(!note.isConnected||!body||!window.matchMedia('(max-width: 520px)').matches||
+        !(button instanceof HTMLButtonElement)||!button.matches('[data-sample]')||button.matches(':active')||
+        button.closest('.sleep-sample')!==note.closest('.sleep-sample'))return;
+    const b=button.getBoundingClientRect(),r=note.getBoundingClientRect(),a=body.getBoundingClientRect();
+    const top=Math.min(b.top,r.top)-6,end=Math.max(b.bottom,r.bottom)+6;
+    if(end-top>a.height)return;
+    if(end>a.bottom)body.scrollTop+=Math.ceil(end-a.bottom);
+    else if(top<a.top)body.scrollTop+=Math.floor(top-a.top);
+  }
+  function revealCheckIssue(note:HTMLElement,source:string){
+    if(!note.isConnected||!window.matchMedia('(max-width: 520px)').matches)return;
+    const body=document.querySelector<HTMLElement>('#workspace-body');
+    const heading=content.querySelector<HTMLElement>('.sleep-sample h3');
+    if(!body||!heading)return;
+    if(document.activeElement===heading&&note.parentElement!==heading.parentElement){
+      const line=dom('p');
+      note.textContent=source+' · '+note.textContent;
+      line.append(note);
+      heading.after(line);
+    }else if(body.contains(document.activeElement)&&document.activeElement!==heading){
+      const chosen=document.activeElement?.closest('.sleep-source');
+      if(!chosen||!chosen.closest('.sleep-sample')?.contains(note))return;
+      if(!chosen.contains(note)){
+        if(!note.textContent?.includes(source))note.textContent=source+' · '+note.textContent;
+        chosen.after(note);
+      }
+      queueMicrotask(()=>showBesideFocus(note));
+      return;
+    }
+    // Scroll only the content pane, never the actively selected navigation.
+    const area=body.getBoundingClientRect(),issue=note.getBoundingClientRect();
+    if(issue.top<area.top||issue.height>area.height)body.scrollTop+=Math.floor(issue.top-area.top);
+    else if(issue.bottom>area.bottom)body.scrollTop+=Math.ceil(issue.bottom-area.bottom);
+  }
+  function clearComparison(reason?:'pair'|'read'|'context'|'check',error?:unknown){
+    const visible=screen==='analysis'||comparingDetail(),sample=!!sampleContext||reason==='context';
+    forgetComparison();
+    if(!visible)return;
+    // Do not let the midnight/revision poll immediately replace the safe focus
+    // target, or a response started before invalidation republish the old view.
+    ++analysisSequence;++selection;
+    displayedDay='';seenRevision='';
+    origin=undefined;selectedFocus=undefined;selectedAsset='';
+    setRoute('analysis');page='analysis';
+    history.replaceState(null,'','#analysis');
+    document.body.dataset.page='analysis';
+    const retry=button(reason==='check'?t('返回样本卡','Return to samples'):
+      sample?t('回到今天 · 原号卡','Return to receipts'):t('重新读取分析','Reload analysis'),async()=>{
+      if(!retry.isConnected)return;
+      if(sample)return returnToReceipts(reason==='check');
+      await navigate('analysis');
+      if(screen==='analysis')focusReceipt();
+    },'cmp-safe');
+    const notice=reason==='check'?dom('p',checkUnknown()+t('可返回样本卡查看当前状态。',' Return to samples to check the current state.')):
+      reason==='context'?dom('p',t('当前视图已变化或暂时无法核实。请重新读取原号卡。','The view has changed or cannot be verified. Reload receipts.')):
+      reason==='pair'?pairEvidenceNotice():dom('p',sample?
+      reason==='read'?t('未能读取或核对原记录。请回到原号卡，再打开横评重试。','Could not read or verify the source. Return to receipts and reopen the comparison to retry.'):
+        t('暂时无法核实横评依据。请回到原号卡重新核对。','Comparison evidence unavailable. Return to receipts to check again.'):
+      t('本人依据或当前空间已变化。请重新读取。','The binding or space changed. Reload to check again.'));
+    if(sample&&(reason==='read'||reason==='check')){
+      notice.setAttribute('role','status');
+      if(error&&reason!=='check')notice.append(dom('small',' '+describeError(error)));
+    }
+    content.replaceChildren(pageHeader(titles.analysis),notice,retry);
+    if(reason!=='check'||document.activeElement===document.body)focusInView(reason==='pair'?notice:retry);
+  }
+  function focusReceipt(){
+    const target=content.querySelector<HTMLElement>('#receipt-status')??content.querySelector<HTMLElement>('[data-sample]:not(.primary)')??
+      content.querySelector<HTMLElement>('[data-sample],.cmp-safe,.cmp-none,.cmp-jump,button,h2');
+    if(target){
+      if(target.tagName==='H2')target.tabIndex=-1;
+      focusInView(target);
+    }
+  }
+  function withdrawJump(){
+    receiptPair=undefined;jumpUntil=undefined;
+    const jump=content.querySelector<HTMLElement>('.cmp-jump');
+    if(!jump)return;
+    const focused=jump===document.activeElement;
+    const note=pairEvidenceNotice();
+    jump.replaceWith(note);
+    if(focused)focusInView(note);
+  }
+  function checkExpiry(){
+    window.clearTimeout(expiryCheck);
+    if(!comparedWindow)return;
+    if(comparedWindow!==localWindow()||comparisonProof&&!stillBound()){
+      clearComparison();return;
+    }
+    if(jumpUntil!==undefined&&Date.now()>=jumpUntil){
+      if(fixtureWindow){clearComparison('pair');return}
+      withdrawJump();
+    }
+    // Expiry of new input cannot invalidate a separately eligible historical
+    // comparison. Only refresh the input controls on the receipt screen.
+    if(inputLimit!==undefined&&Date.now()>=inputLimit){
+      if(attempt&&!attempt.sent)retireInput(attempt);
+      inputLimit=undefined;
+      if(screen==='analysis'&&content.querySelector('[data-sample].primary')){
+        for(const b of Array.from(content.querySelectorAll<HTMLButtonElement>('[data-sample].primary')))b.disabled=true;
+        const n=++analysisSequence;
+        void analysis().then(()=>{if(screen==='analysis'&&analysisSequence===n+1)focusReceipt()}).catch(showError);
+      }
+    }
+    const due=comparisonProof?.expires??(jumpUntil===undefined?inputLimit:Math.min(jumpUntil,inputLimit??Infinity));
+    if(due!==undefined)expiryCheck=window.setTimeout(checkExpiry,Math.min(2_000_000_000,due-Date.now()));
+  }
+  function watchComparison(view:Comparison|undefined,info:SleepSample|undefined,context:string|undefined){
+    window.clearTimeout(expiryCheck);
+    comparisonProof=view&&boundComparison(view)?{binding:view.binding!,expires:Date.parse(view.expires_at!),
+      snapshot:view.snapshot,revision:view.revision}:undefined;
+    if(!comparisonProof)spoken.textContent='';
+    comparedWindow=comparisonProof||info?localWindow():'';
+    sampleContext=info?context:undefined;
+    receiptPair=pairKey(info);
+    jumpUntil=receiptPair&&info?.pair_until?Date.parse(info.pair_until):undefined;
+    pauseInputs=undefined;receiptStatus=undefined;shown=info;
+    inputLimit=info&&!pause&&!fixtureWindow&&newInput(info)?Number(info.input_until)*1000:undefined;
+    checkExpiry();
+  }
+  // Do not let a browser history snapshot redisplay a cached personal view.
+  window.addEventListener('pagehide',()=>{if(comparisonContext||sampleContext||fixtureWindow)clearComparison()});
+  window.addEventListener('pageshow',checkExpiry);
+  window.addEventListener('focus',checkExpiry);
+  document.addEventListener('visibilitychange',checkExpiry);
+  function comparisonPosition(){
+    const root=content.querySelector<HTMLElement>('.device-comparison');
+    if(!root)return;
+    const focused=document.activeElement;
+    const key=focused instanceof HTMLElement&&root.contains(focused)?focused:undefined;
+    return {day:key?.dataset.day,metric:key?.dataset.metric,link:key?.dataset.returnKey,
+      basis:!!key?.closest('.cmp-basis'),range:key?.id==='device-chart-range',
+      left:root.querySelector('.cmp-scroll')?.scrollLeft,top:scrollBody()?.scrollTop};
+  }
+  function restoreComparison(position:ReturnType<typeof comparisonPosition>){
+    const root=content.querySelector<HTMLElement>('.device-comparison');
+    if(!root||!position)return;
+    const {day,metric,link,basis,range,left,top}=position;
+    const selected=root.querySelector<HTMLElement>('.cmp-day[aria-pressed=true]');
+    let target=Array.from(root.querySelectorAll<HTMLElement>('button,select,summary')).find(b=>
+      (day&&b.dataset.day===day)||(metric&&b.dataset.metric===metric)||(link&&b.dataset.returnKey===link)
+      ||(range&&b.id==='device-chart-range')||(basis&&b.tagName==='SUMMARY'));
+    if(link&&!target)target=selected??undefined;
+    if(top!==undefined)scrollBody()?.scrollTo({top});
+    if(left!==undefined)root.querySelector('.cmp-scroll')?.scrollTo({left});
+    target?.focus({preventScroll:true});
+  }
+  function announceComparison(){
+    const change=content.querySelector<HTMLElement>('.cmp-change');
+    const leader=content.querySelector<HTMLElement>('.cmp-leader');
+    if(!change||!leader||!stillBound()){spoken.textContent='';return}
+    const msg=[...Array.from(change.children),...Array.from(leader.children)]
+      .map(el=>el.textContent).join('，');
+    if(spoken.textContent!==msg)spoken.textContent=msg;
+  }
   let opening=false,checkedAtOpen=false,requestedRoute=location.hash.slice(1).split('/')[0],emptyKey='';
   const lookupOriginal=async(id:string)=>{
     if(!space || navigationBusy(last))throw Error('HOST_BUSY');
@@ -161,12 +516,16 @@ export async function start(){
   function setRoute(s:string){
     if(screen!==s)document.querySelector<HTMLElement>('#workspace-body')?.scrollTo({top:0});
     if(screen==='report'&&s!=='report'){reportEditor?.dispose();reportEditor=undefined}
-    if(s!=='detail')reportRow=undefined;
+    if(s!=='detail'){
+      reportRow=undefined;
+      if(comparingDetail()){selectedFocus=undefined;selectedAsset=''}
+    }
+    if(s!=='analysis')spoken.textContent='';
     screen=s;renderToken++;clearOriginal();displayDelivery();
   }
   async function navigate(next:string){
     ++selection;
-    if(!Object.hasOwn(titles,next))next='analysis';
+    if(last.offline_rehearsal||!Object.hasOwn(titles,next))next='analysis';
     if(page==='sources'&&next!=='sources')leaveConnectionInfo();
     page=next;setRoute(next);location.hash=next;document.body.dataset.page=next;
     for(const b of Array.from(document.querySelectorAll<HTMLElement>('nav button')))b.classList.toggle('active',b.dataset.page===next);
@@ -198,6 +557,10 @@ export async function start(){
     b.disabled=Boolean(openingTarget);b.dataset.openSpace=target;return b;
   }
   function emptySpace(){
+    stopWatching();
+    fixtureWindow=undefined;
+    comparisonContext=undefined;
+    rememberComparison(comparisonState,undefined,'');
     if(last.state.state==='SPACE_NOT_CREATED')resetDeviceView();
     emptyKey=JSON.stringify([last.state.state,last.state.allowed_actions,last.error]);
     const c=card(t('密态数据空间','Encrypted data space'));
@@ -253,7 +616,7 @@ export async function start(){
       const devices=['garmin-cn','garmin-global','garmin-demo'];
       return JSON.stringify(['GARMIN',...devices.map(id=>[s.device_connections?.[id]??null,s.device_activity?.[id]??null])]);
     }
-    return JSON.stringify([s.state,s.catalog_revision,s.allowed_actions,s.connected,s.device_activity,s.providers,s.connector_activity,s.whoop_sleep,s.standing,s.whoop_standing,s.whoop_local,s.read_errors?.whoop_sleep,v.file_imports, v.bundled_csv])}
+    return JSON.stringify([s.view_context,s.state,s.catalog_revision,s.allowed_actions,s.connected,s.device_activity,s.providers,s.connector_activity,s.single_batch,s.whoop_sleep,s.standing,s.whoop_standing,s.whoop_local,s.read_errors?.whoop_sleep,v.file_imports, v.bundled_csv])}
   function showSources(){drawSources();}
   function drawSources(afterSetup?:(form:HTMLElement)=>void){setRoute('sources');sources(content,()=>{setRoute('files');filesPage(content,detail,showSources)},()=>{setRoute('manual');manualForm(content,detail,showSources)},async (brand,unit)=>{
     cardScroll=scrollBody()?.scrollTop??0;readings={brand,unit};paging=0;await navigate('data');
@@ -262,9 +625,50 @@ export async function start(){
     setRoute('report');
     reportEditor=createReportEditor(content,a?()=>showDetail(a):showSources,detail,a);reportEditor.render();
   }
-  async function openReading(focus:Focus){
+  async function openReading(focus:Focus,field?:{offset:number;path:string}){
     const token=renderToken, brand=devicePage();
+    const context=last.state.view_context;
     const request=++selection, current=()=>token===renderToken && request===selection && (screen!=='sources'||brand===devicePage());
+    if(focus.type==='observation'&&focus.point.trace){
+      const trace=focus.point.trace,seq=analysisSequence,fromDetail=comparingDetail();
+      const valid=()=>current()&&!!context&&last.state.view_context===context&&seq===analysisSequence&&
+        (fromDetail||trace.current?.()===true)&&stillBound();
+      const read=async(name:string,query:Record<string,unknown>)=>{
+        const response=await passiveRead(name,query,valid,()=>true);
+        if(valid()&&response?.catalog_revision===trace.revision)return response;
+      };
+      const confirmed=async()=>{
+        const response=await read('CATALOG_ANALYSIS',{display_day:trace.until,span:trace.span,offset:deviceOffset});
+        const found=response?.analysis_cards?.device_comparison;
+        return found?.snapshot===trace.snapshot&&found.binding===comparisonProof?.binding;
+      };
+      const changed=async()=>{
+        if(!valid())return;
+        if(trace.csv||trace.foreground){clearComparison('read');return}
+        if(comparingDetail())await returnFromDetail();else await analysis();
+        missingSource();
+      };
+      try{
+        if(!await confirmed())return changed();
+        const located=await locateSource(trace,{
+          csv:async(original,bytes)=>originalBytes(original,true,bytes,valid),
+          point:async(observation,revision)=>(await read('CATALOG_POINT',{observation,revision}))?.asset,
+          detail:async(original,offset)=>(await read('CATALOG_DETAIL',{original,offset}))?.asset,
+          fields:async(original,offset)=>(await read('CATALOG_SOURCE_FIELDS',{original,offset}))?.source_fields
+        });
+        if(!valid())return;
+        if(!located||!matchesSource(located.asset,focus)||!await confirmed())return changed();
+        if(!valid())return;
+        rememberOrigin(trace.returnKey);
+        showComparisonDetail(focus,located,field);
+      }catch(e){
+        if(valid()){
+          if(trace.csv||trace.foreground)clearComparison('read',e);
+          else {clearComparison();showError(e)}
+        }
+      }
+      return;
+    }
     const state=focus.type==='manual'
       ?await action('CATALOG_DETAIL',{original:focus.point.original,offset:0})
       :await action('CATALOG_POINT',{observation:focus.point.id,revision:String(focus.point.revision)});
@@ -279,23 +683,371 @@ export async function start(){
     if(!asset || !matchesSource(asset,focus)){missingSource();return}
     rememberOrigin(analysisKey(focus));showDetail(asset,focus);
   }
-  async function analysis(){
-    const token=renderToken,seq=++analysisSequence;
-    const current=()=>token===renderToken && seq===analysisSequence;
+  async function analysis(returning:boolean|'neutral'=false,declinedSource?:string,refresh?:ReceiptRefresh,recheck?:Recheck){
+    ++selection;
+    const token=renderToken,seq=++analysisSequence,context=last.state.view_context,windowKey=localWindow();
+    const waiting=pause?.watch?pause:undefined;
+    const leftCheck=!recheck&&checking&&checking.context===context&&!checking.origin.isConnected;
+    if(recheck)checking=recheck;
+    const current=()=>token===renderToken && seq===analysisSequence && last.state.view_context===context;
     try{
       if(!await waitForRead(current))return;
-      const today=localToday();
-      const s=await action('CATALOG_ANALYSIS',{display_day:today,span:deviceSpan,offset:deviceOffset});
-      if(!current()||!s.analysis_cards)return;
+      if(fixtureWindow?.context!==context)fixtureWindow=undefined;
+      const today=localToday(),day=fixtureWindow?.day??today;
+      const span=fixtureWindow?.span??deviceSpan;
+      const s=await action('CATALOG_ANALYSIS',{display_day:day,span,offset:deviceOffset});
+      if(!current())return;
+      if(recheck&&(!s.analysis_cards?.sleep_sample||older(s.catalog_revision,recheck.latest))){
+        clearComparison('check');return;
+      }
+      if(!s.analysis_cards||returning==='neutral'&&!s.analysis_cards.sleep_sample)throw Error('STALE');
+      let cards=s.analysis_cards;
+      const info=cards.sleep_sample&&pausedSequence===seq?{...cards.sleep_sample,new_input:false}:cards.sleep_sample;
+      if((info||cards.device_comparison||fixtureWindow)&&windowKey!==localWindow()){
+        clearComparison();return;
+      }
+      if(info&&bothSaved(info)&&(!pairKey(info)||cards.device_comparison_unavailable||
+          cards.device_comparison_fixture_day!==info.until||cards.device_comparison_fixture_span!==7||
+          fixtureWindow&&(!cards.device_comparison||receiptPair!==pairKey(info)||
+            cards.device_comparison.binding!==info.pair_binding||cards.device_comparison.expires_at!==info.pair_until))){
+        fixtureWindow=undefined;
+        cards={...cards,device_comparison:undefined,
+          device_comparison_unavailable:cards.device_comparison_unavailable??'PAIR_EVIDENCE',
+          device_comparison_fixture_day:undefined,device_comparison_fixture_span:undefined};
+      }
+      if(info&&!bothSaved(info)){
+        // Do not offer a pairing even if an older host also sent a stale jump.
+        fixtureWindow=undefined;
+        cards={...cards,device_comparison:undefined,device_comparison_unavailable:undefined,
+          device_comparison_fixture_day:undefined,device_comparison_fixture_span:undefined};
+      }
       displayedDay=today;seenRevision=s.catalog_revision??'';
+      const view=cards.device_comparison_unavailable?undefined:cards.device_comparison;
+      if(view&&(!context||view.revision!==seenRevision||view.until!==day||view.panels.some(p=>p.rows.length!==span))){
+        throw Error('STALE');
+      }
+      if(view&&(info&&!boundComparison(view)||boundComparison(view)&&Date.now()>=Date.parse(view.expires_at!))){
+        clearComparison();return;
+      }
+      const sameWindow=comparisonState.scope&&comparisonContext===context&&
+        view?.binding===comparisonProof?.binding&&view?.until===day&&
+        content.querySelectorAll('.cmp-day').length===span;
+      const position=sameWindow?comparisonPosition():undefined;
+      comparisonContext=view?context:undefined;
+      rememberComparison(comparisonState,view,context??'');
+      if(info&&!fixtureWindow&&last.state===s&&!('sample_request' in s))recheck?.retryCheck?.(info,s.catalog_revision);
+      const held=pause?.context===context?pause:undefined;
+      const id=held?.request;
+      // Only the matching action or explicit lookup may supply the receipt.
+      // A later card with an unrelated historical save cannot resolve this wait.
+      const committed=held&&held===refresh?.held&&info&&!info.checked&&info.file!==info.foreground&&
+        (id?info.file===id&&info.file_state==='COMMITTED':
+          last.offline_rehearsal&&held.op==='GRANT_START'&&refresh.original&&refresh.original===info.foreground&&
+          info.foreground_state==='COMMITTED'&&refresh.revision===s.catalog_revision&&
+          (!refresh.lookup||info.queried===refresh.original&&info.verified===refresh.original));
+      // Expiry and a confirmed decline both consume the check.
+      const reset=info&&(held?.expired||held?.declined&&newInput(info))&&!(held.op==='SYNTHETIC_SLEEP_FILE'&&info.checked==='OURA_EXPORT'||
+        held.op==='GRANT_START'&&info.checked==='WHOOP');
+      if(committed||reset||id&&info?.file===id&&info.foreground!==id&&info.queried===id&&
+          ['COMMITTED','FAILED','CANCELLED','UNCHANGED'].includes(info.file_state??''))pause=undefined;
+      const refocus=!!held&&!!content.querySelector('#receipt-status:focus');
+      // The user may have moved to the other source while either read was pending.
+      const choice=recheck?.origin.querySelector<HTMLButtonElement>('[data-sample]:focus');
+      const fileChoice=choice?.dataset.sample==='SAMPLE_FILE';
+      const chosenSource=fileChoice?'OURA_EXPORT':'WHOOP';
+      const focusedId=fileChoice?shown?.file:shown?.foreground;
+      watchComparison(view,info,context);
+      if(!current())return;
       const controls={
+        comparisonState,
+        fixture:context?{selected:!!fixtureWindow,change:async(next?:string)=>{
+          if(!current()||next&&next!==cards?.device_comparison_fixture_day)return;
+          if(!next&&info)return returnToReceipts();
+          if(next&&info&&(!receiptPair||pairKey(info)!==receiptPair||windowKey!==localWindow())){
+            withdrawJump();return;
+          }
+          fixtureWindow=next?{context,day:next,span:cards?.device_comparison_fixture_span}:undefined;deviceOffset=0;
+          const expected=analysisSequence+1;
+          await analysis();
+          if(screen!=='analysis'||analysisSequence!==expected)return;
+          focusInView(content.querySelector<HTMLElement>('.cmp-none')??
+            content.querySelector<HTMLElement>('.cmp-jump'));
+        }}:undefined,
         span:deviceSpan,offset:deviceOffset,
-        choose:async(n:DeviceRange)=>{deviceSpan=n;deviceOffset=0;await analysis();if(screen==='analysis')document.getElementById('device-chart-range')?.focus({preventScroll:true});},
+        choose:async(n:DeviceRange)=>{
+          deviceSpan=n;deviceOffset=0;
+          const next=analysisSequence+1;
+          await analysis();
+          if(screen==='analysis'&&next===analysisSequence)document.getElementById('device-chart-range')?.focus({preventScroll:true});
+        },
         turn:async(n:number)=>{deviceOffset=n;await analysis();if(screen==='analysis')document.getElementById('device-chart-range')?.scrollIntoView({block:'nearest'});},
         receipts:(brand:string,origin:string,metric:string,day:string,plotted:boolean,zero:boolean)=>showDayReceipts(content,brand,origin,metric,day,plotted,zero,analysis,lookupOriginal),
         retry:analysis
       };
-      analysisCards(content,s.analysis_cards,p=>openReading({type:'manual',point:p}),p=>openReading({type:'observation',point:p}),controls);
+      analysisCards(content,cards,p=>openReading({type:'manual',point:p}),p=>openReading({type:'observation',point:p}),controls);
+      if(info&&!fixtureWindow){
+        recheck?.renew?.(info,s.catalog_revision);
+        const run=async(op:string,request?:string)=>{
+          if(!current())return;
+          if(loading||!free()){
+            if(request)notify(describeError('HOST_BUSY'));
+            return;
+          }
+          if(windowKey!==localWindow()){clearComparison();return}
+          if(!request&&(pause||inputLimit===undefined||!newInput(info))){pauseInputs?.();return}
+          if(request&&pause)pause.watch=false;
+          if(!context)return;
+          const source=op.startsWith('SAMPLE_FILE_')?'OURA_EXPORT':'WHOOP';
+          const selector='[data-sample="'+op.slice(0,op.lastIndexOf('_'))+'"]';
+          const check:Recheck|undefined=op.endsWith('_CHECK')?{context,origin:widget,marker:sample.checked,latest:s.catalog_revision}:undefined;
+          if(check){
+            checking=check;
+            const button=widget.querySelector<HTMLElement>(selector);
+            const prior=button?.parentElement?.querySelector('#sample-error');
+            if(prior){prior.remove();button?.removeAttribute('aria-describedby')}
+            if(button){
+              const wait=dom('span',source==='OURA_EXPORT'?t('正在检查 Oura，请稍候。','Checking Oura. Please wait.'):
+                t('正在等待 WHOOP 检查确认，请稍候。','Waiting for WHOOP check confirmation.'));
+              wait.id='sample-progress';wait.tabIndex=-1;wait.setAttribute('role','status');button.before(wait);
+              if(document.activeElement===document.body)focusInView(wait);
+            }
+            // The host takes its single prior check even when switching sources.
+            if(sample.checked)spentChecks.add(sample.checked);
+          }
+          if(!request){
+            if(!check&&spentChecks.has(source)){pauseInputs?.();return}
+            spentChecks.add(source);
+          }
+          const input:Attempt|undefined=request?undefined:{
+            context,operation:op==='SAMPLE_FILE_SAVE'?'SYNTHETIC_SLEEP_FILE':
+              op==='SAMPLE_WHOOP_SAVE'?'GRANT_START':op==='SAMPLE_WHOOP_CHECK'?'PROVIDER_CHECK':'',
+            valid:()=>current()&&screen==='analysis'&&windowKey===localWindow()&&newInput(info),
+            closed:false,sending:false,sent:false,until:performance.now()+135000
+          };
+          const before=last;
+          attempt=input;
+          loading=true;
+          if(request&&pause)receiptStatus?.();
+          let failure:unknown,declined=false;
+          // Cap this view's wait, independently of the host's challenge deadline.
+          const timer=input&&window.setTimeout(()=>{
+            if(attempt===input&&(!input.sent||!free()))retireInput(input,false);
+          },135000);
+          let refresh:ReceiptRefresh|undefined,conflict=false,explanation='';
+          try{
+            const result=await action(op,request?{request}:{});
+            // Only this check's immediate, matching analysis may retire the veto.
+            const rev=result.catalog_revision;
+            if(op==='SAMPLE_WHOOP_CHECK'&&input?.sent&&!input.closed&&!input.declining&&!input.ack)
+              pauseAttempt(input);
+            // retain_local can echo the card that was visible before the user switched.
+            // Absence is normal. A newly contradictory check cannot be cured by a later card.
+            const echo=result.analysis_cards?.sleep_sample;
+            if(check&&echo?.checked&&echo.checked!==source){
+              conflict=echo.checked!==sample.checked||Object.keys(echo).length!==Object.keys(sample).length||
+                (Object.keys(echo) as (keyof SleepSample)[]).some(k=>echo[k]!==sample[k]);
+            }
+            if(check&&!conflict&&input&&!input.closed&&!input.declining&&input.valid()&&
+                last.environment==='SYNTHETIC_TEST'&&last.state===result&&result.view_context===context&&
+                !('sample_request' in result)&&typeof rev==='string'&&/^(0|[1-9]\d*)$/.test(rev)&&rev===s.catalog_revision){
+              const held=pause,g=input.gate;
+              if(held&&held.op==='PROVIDER_CHECK'&&held.context===context&&input.sent&&!input.ack&&
+                  last.offline_rehearsal&&!('analysis_cards' in result)&&g?.operation==='PROVIDER_CHECK'&&g.challenge&&held.key===gateKey(g)&&
+                  /^[0-9a-f]{32}$/.test(g.request)&&last.busy===false&&!last.review){
+                // Only the immediate readback of this check can retire its wait.
+                // Keep spentChecks intact: another check and decision are required.
+                check.retryCheck=(card,revision)=>{
+                  if(pause!==held||!last.offline_rehearsal||last.environment!=='SYNTHETIC_TEST'||
+                      revision!==rev||card.checked!=='WHOOP'||card.checked_request!==g.request||
+                      card.foreground!==null||card.foreground_state!==null||card.file===g.request||
+                      !newInput(card)||card.input_until!==info.input_until||card.zone!==info.zone||
+                      card.from!==info.from||card.until!==info.until)return;
+                  pause=undefined;
+                  explanation=t('WHOOP 检查已完成，未保存。要继续，请重新检查。','WHOOP check completed without saving. Check again to continue.');
+                };
+              }else if(!pause&&(source==='OURA_EXPORT'||input.ack&&g?.operation==='PROVIDER_CHECK')){
+                check.renew=(card,revision)=>{
+                  if(!pause&&last.state.view_context===context&&revision===rev&&card.checked===source&&
+                      newInput(card)&&card.input_until===info.input_until&&card.zone===info.zone&&
+                      card.from===info.from&&card.until===info.until&&
+                      (source==='OURA_EXPORT'?card.file:card.foreground)===null)spentChecks.delete(source);
+                  else if(!pause&&(source==='OURA_EXPORT'?card.file:card.foreground)===null){
+                    explanation=!revision?t('缺少修订号，无法核实本次检查。','Cannot verify the check without a revision.'):
+                      revision!==rev?t('修订号与检查时不符。','The revision differs from the one checked.'):
+                      card.zone!==info.zone||card.from!==info.from||card.until!==info.until?
+                        t('日期范围或时区与检查时不符。','The dates or time zone differ from this check.'):
+                      !card.checked?t('未收到本次检查的完成标记。','No check marker was returned.'):
+                      card.checked!==source?t('检查标记来自另一来源，无法核实本次检查。','The check marker is for the other source.'):checkUnknown();
+                  }
+                };
+              }
+            }
+            if(input?.sent&&!input.closed&&!pause&&op.endsWith('_SAVE')){
+              const held=pauseAttempt(input);
+              held.watch=false;
+              if(held.request&&input.ack&&!input.declining&&current()&&result.view_context===context)
+                refresh={held};
+            }
+            // GRANT_START acknowledges the scope, not the save. Its reply can
+            // arrive on either side of the durable result. Bind the two IDs.
+            const held=pause, receipt=result.sample_request;
+            const lookup=op==='SAMPLE_WHOOP_LOOKUP';
+            if(last.offline_rehearsal&&held?.grant&&held.context===context&&current()&&result.view_context===context&&
+                last.environment==='SYNTHETIC_TEST'&&receipt?.state==='COMMITTED'&&
+                typeof held.grant==='string'&&typeof receipt.request==='string'&&
+                receipt.permission_id===held.grant&&receipt.request!==held.grant&&
+                /^[0-9a-f]{32}$/.test(held.grant)&&/^[0-9a-f]{32}$/.test(receipt.request)&&
+                (!held.foreground||held.foreground===receipt.request)&&
+                typeof rev==='string'&&/^(0|[1-9]\d*)$/.test(rev)&&
+                (lookup?request===receipt.request:
+                  op==='SAMPLE_WHOOP_SAVE'&&input?.sent&&!input.closed&&input.gate&&gateKey(input.gate)===held.key)){
+              held.foreground=receipt.request;
+              refresh={held,original:receipt.request,revision:rev,lookup};
+            }
+          }catch(e){
+            failure=e;
+            const direct=sampleFailure(e,last);
+            if(direct&&check&&op==='SAMPLE_FILE_CHECK'&&input?.closed&&last.error==='HOST_UNAVAILABLE'&&
+                current()&&screen==='analysis'&&!last.state.analysis_cards&&!('sample_request' in last.state)){
+              const note=dom('p',t('宿主暂不可用。Oura 检查不产生保存号。请手动重进“分析”核对，勿重发。',
+                'Host unavailable. No save ID for Oura checks. Select Analysis again.'),'form-error');
+              note.id='sample-error';note.setAttribute('role','alert');
+              content.querySelector('.sleep-sample h3')?.after(note);
+              focusSampleTitle();revealCheckIssue(note,'Oura');
+            }
+            // Only the original action can attribute an unnumbered decline.
+            // An acknowledgement, poll or recovery read cannot do so.
+            if(direct&&last.error==='CONFIRMATION_DECLINED'&&input?.sent&&input.declining&&
+                input.gate?.challenge&&input.gate.request&&input.valid()&&input.declineRead==='consistent'&&
+                input.poll!==last&&(!pause||pause.watch&&pause.key===gateKey(input.gate))){
+              declined=true;
+              const held=pauseAttempt(input);
+              held.watch=false;held.declined=true;
+            }else if(direct&&input?.sent&&input.gate&&pause)observePause(last,gateKey(input.gate));
+            // No observed challenge to bind. Leave late prompts unanswered.
+            if(input?.operation&&!input.gate&&(last===before||!last.error)&&
+                String(e instanceof Error?e.message:e)!=='HOST_BUSY'){
+              input.interrupted=true;
+              retireInput(input,false);return;
+            }
+            // An interrupted status read ends action(), not the host challenge.
+            // Keep this one callback until the existing poll observes completion.
+            // waitForRead only observes local state. Never dispatch the action again.
+            if(input?.gate&&liveInput(input,last)&&(sameGate(input.gate,last.review)||
+                input.sent&&!last.review)){
+              input.interrupted=true;
+              const note=dom('p',t('状态读取中断，正在核对本次确认。请勿重新发起。',
+                'Status interrupted. Checking this confirmation. Do not resubmit.'));
+              note.setAttribute('role','status');review.append(note);
+              const done=await waitForRead(()=>attempt===input&&!input.closed&&current());
+              if(!done){
+                if(attempt===input&&!input.closed)retireInput(input,false);
+                return;
+              }
+              const error=input.replyError??last.error;
+              failure=error?Error(error):input.sent?undefined:e;
+            }
+            if(input?.sent&&!declined&&input.operation==='PROVIDER_CHECK'&&last.error==='CONFIRMATION_DECLINED')
+              pauseAttempt(input).watch=false;
+            // A poll can change the revision before the action read fails.
+            // Losing eligibility to answer must not bypass the pending save.
+            if(input?.sent&&!input.closed&&!pause&&op.endsWith('_SAVE')){
+              const code=input.replyError??(direct?last.error:undefined);
+              const settled=current()&&last.environment==='SYNTHETIC_TEST'&&last.busy===false&&!last.review&&
+                !('sample_request' in last.state)&&(code==='CONFIRMATION_EXPIRED'||code==='REVIEW_EXPIRED'||
+                  input.fileRequest&&code==='CANCELLED_NOT_COMMITTED');
+              if(settled){
+                failure=Error(code);
+                if(code==='CONFIRMATION_EXPIRED'){
+                  const held=pauseAttempt(input);
+                  held.watch=false;held.expired=true;
+                }
+              }else{
+                const held=pauseAttempt(input);
+                if(input.poll===last)observePause(last,held.key);
+                else held.watch=false;
+                if(held.expired)failure=Error('CONFIRMATION_EXPIRED');
+              }
+            }
+          }
+          finally{
+            if(checking===check)checking=undefined;
+            window.clearTimeout(timer);loading=false;if(attempt===input)attempt=undefined;receiptStatus?.();
+          }
+          if(!current()||input?.closed)return;
+          const next=analysisSequence+1;
+          await analysis(false,declined?(op.startsWith('SAMPLE_FILE_')?'Oura':'WHOOP'):undefined,refresh,check);
+          if(screen!=='analysis'||next!==analysisSequence||last.state.view_context!==context)return;
+          const target=content.querySelector<HTMLElement>(selector);
+          if(request&&request!==(op==='SAMPLE_FILE_LOOKUP'?shown?.file:shown?.foreground)){
+            const note=dom('p',t('原号卡已变化，请重新核对。','Receipt changed. Check the current ID.'));
+            note.tabIndex=-1;note.setAttribute('role','status');
+            content.querySelector('h2')?.after(note);focusInView(note);return;
+          }
+          const keepFocus=check&&document.activeElement!==document.body;
+          if(!target||input&&pause){
+            if(!keepFocus){if(check&&!pause)focusSampleTitle();else focusReceipt()}
+            return;
+          }
+          if(check&&!failure&&!conflict&&shown?.checked&&shown.checked!==source&&
+              (source==='OURA_EXPORT'?shown.file_state:shown.foreground_state)==='COMMITTED'&&!target.classList.contains('primary'))
+            explanation=t('检查标记来自另一来源，无法核实本次检查。本路已提交的历史记录仍可按原号核对。',
+              'The marker is for the other source. Check unverified. The earlier receipt is still available by ID.');
+          if(check&&!check.renew&&!failure&&!conflict&&!explanation&&target.classList.contains('primary'))explanation=checkUnknown();
+          if(failure||conflict||explanation){
+            // Scope the alert to this request. It leaves with the original row;
+            // a late failure cannot overwrite a different view's status.
+            const note=dom('span',conflict?t('检查回件与所选来源不符，请核对后再检查。','Check response conflicts with your selection. Verify the source before checking again.'):
+              declined?declinedText():explanation||(check&&['HOST_UNAVAILABLE','HOST_DELIVERY_UNKNOWN'].includes(
+                String(failure instanceof Error?failure.message:failure))?checkUnknown():describeError(failure)),'form-error');
+            note.id='sample-error';note.dataset.sampleError=op;note.setAttribute('role','alert');
+            target.setAttribute('aria-describedby',note.id);
+            target.before(note);
+            if(check&&keepFocus)revealCheckIssue(note,source==='OURA_EXPORT'?'Oura':'WHOOP');
+          }
+          if(!keepFocus){
+            if(check&&shown?.checked===source&&!spentChecks.has(source)&&target.classList.contains('primary')){
+              focusSampleTitle();return;
+            }
+            focusInView(target);
+            if(failure||conflict||explanation)target.scrollIntoView({block:'end',inline:'nearest'});
+          }
+        };
+        const sample=info.checked&&spentChecks.has(info.checked)?{...info,checked:undefined}:info;
+        const widget=sleepSample(pause?{...sample,new_input:false}:sample,run);
+        content.querySelector('h2')?.after(widget);
+        pauseInputs=()=>{
+          if(!widget.isConnected||inputLimit===undefined)return;
+          inputLimit=undefined;
+          const focused=widget.contains(document.activeElement);
+          const selected=checking?.origin===widget&&widget.querySelector<HTMLElement>('[data-sample]:focus');
+          const paused=sleepSample({...info,new_input:false},run);
+          widget.replaceWith(paused);
+          if(selected){
+            if(!selected.classList.contains('primary'))focusInView(paused.querySelector('[data-sample="'+selected.dataset.sample+'"]'));
+            focusSampleTitle();
+          }else if(focused)focusReceipt();
+        };
+        if(held&&pause===held)receiptNotice(held,info,refocus);
+        if(choice&&document.activeElement===document.body){
+          // Keep a check as a check, or the same lookup. Never substitute a save.
+          const id=fileChoice?info.file:info.foreground;
+          const keep=focusedId?focusedId===id:
+            !id&&choice.classList.contains('primary')&&recheck?.marker!==chosenSource&&sample.checked!==chosenSource;
+          if(keep)focusInView(widget.querySelector('[data-sample="'+choice.dataset.sample+'"]:enabled'));
+        }
+        if(choice||leftCheck)focusSampleTitle();
+        if(held?.expired&&held===waiting){
+          const source=held.op==='SYNTHETIC_SLEEP_FILE'?'Oura':'WHOOP';
+          const note=dom('p',source+' · '+t('上次确认已过期。','Previous confirmation expired.'));
+          note.setAttribute('role','status');widget.append(note);
+        }
+      }
+      if(view){
+        if(!spoken.isConnected)content.after(spoken);
+        restoreComparison(position);
+        announceComparison();
+      }
       if(s.medical_days?.length){
         medicalResults(content,s.medical_days[0],async ref=>{
           if(!ref.original)return;
@@ -310,7 +1062,32 @@ export async function start(){
         if(item?.original!==id||item.latest!==revision||!item.report?.history[0]?.review.rows.some(r=>r.key===key&&r.included)){missingSource();return}
         rememberOrigin(id+'/'+key);reportRow=key;showDetail(item);
       });
-    }catch(e){if(current()){content.replaceChildren(dom('h2',titles.analysis),dom('p',t('暂时无法读取分析。已保存的记录仍可回查。','Analysis could not be loaded. Your saved items remain available.')),button(t('重试','Retry'),analysis));showError(e)}}
+    }catch(e){if(current()){
+      if(sampleContext&&!returning){
+        clearComparison(recheck?'check':'read',e);
+        const notice=content.querySelector('p[role=status]');
+        if(declinedSource&&notice)notice.textContent=declinedSource+' · '+declinedText()+
+          (recheck?t('未能刷新样本卡。检查不产生保存号。',' Could not reload samples. Checks issue no save ID.'):
+            t('未能刷新原号卡，请返回原号卡核对。',' Receipt refresh failed. Return to receipts to check.'));
+        return;
+      }
+      if(fixtureWindow&&comparisonProof){clearComparison();showError(e);return}
+      stopWatching();comparisonContext=undefined;
+      // A failed refresh has no active day or revision to poll. Retry is explicit.
+      displayedDay='';seenRevision='';
+      rememberComparison(comparisonState,undefined,'');
+      const retry=button(t('重试','Retry'),returning?()=>returnToReceipts(returning==='neutral'):analysis,'cmp-safe');
+      const notice=dom('p',t('暂时无法读取分析。已保存的记录仍可回查。','Analysis could not be loaded. Your saved items remain available.'));
+      // The receipt retry owns only this message, never the global status.
+      if(returning){
+        notice.setAttribute('role','status');
+        if(returning==='neutral')notice.textContent=t('暂时无法读取样本卡。检查不产生保存号，可重试读取。','Could not load samples. Checks issue no save ID. You can retry the read.');
+        else notice.append(dom('small',' '+describeError(e)));
+      }
+      else showError(e);
+      content.replaceChildren(dom('h2',titles.analysis),notice,retry);
+      if(returning!=='neutral'||document.activeElement===document.body)focusInView(retry)}}
+    finally{if(checking===recheck)checking=undefined}
   }
   async function directory(){
     const token=renderToken,seq=++querySequence;
@@ -362,7 +1139,7 @@ export async function start(){
   function rememberOrigin(key:string){
     if(screen==='detail'||screen==='edit')return;
     const target=Array.from(content.querySelectorAll<HTMLElement>('[data-return-key]')).find(el=>el.dataset.returnKey===key);
-    origin={screen,brand:devicePage(),top:scrollBody()?.scrollTop??0,left:target?.closest('.analysis-scroll')?.scrollLeft??0,key};
+    origin={screen,brand:devicePage(),top:scrollBody()?.scrollTop??0,left:(key.startsWith('compare/')?content.querySelector('.cmp-scroll'):target?.closest('.analysis-scroll'))?.scrollLeft??0,key};
   }
   async function returnFromDetail(){
     const previous=origin;origin=undefined;
@@ -377,9 +1154,18 @@ export async function start(){
       scrollBody()?.scrollTo({top:previous.top});
       const target=Array.from(content.querySelectorAll<HTMLElement>('[data-return-key]')).find(e=>e.dataset.returnKey===previous.key);
       target?.closest('.analysis-scroll')?.scrollTo({left:previous.left});target?.focus({preventScroll:true});
+      if(previous.key.startsWith('compare/')){
+        const scroller=content.querySelector<HTMLElement>('.cmp-scroll');
+        if(scroller)scroller.scrollLeft=previous.left;
+        const fallback=content.querySelector<HTMLElement>('.device-comparison .cmp-day[aria-pressed=true],.cmp-none,.cmp-safe');
+        (target??fallback)?.focus({preventScroll:true});
+        (target??fallback)?.scrollIntoView({block:'nearest',inline:'nearest'});
+      }
     }
   }
   async function detail(id:string,offset=0,focus?:Focus){
+    // A read-only language or edition refresh must resolve both pagers again.
+    if(focus?.type==='observation'&&focus.point.trace)return openReading(focus);
     const token=renderToken,request=++selection,from=screen,brand=devicePage(),context=last.state.view_context;
     const current=()=>request===selection && last.state.view_context===context &&
       (from==='sources'?screen===from&&devicePage()===brand:token===renderToken);
@@ -387,6 +1173,46 @@ export async function start(){
     if(!s||!current())return;
     if(!s.asset||s.asset.original!==id||(focus&&!matchesSource(s.asset,focus))){missingSource();return}
     rememberOrigin(id);seenRevision=s.catalog_revision??seenRevision;showDetail(s.asset,focus);
+  }
+  // A comparison never opens an entire device batch. Other rows in a retained
+  // page can have unrelated dates or subjects, even in a one-user space.
+  function showComparisonDetail(focus:Focus,located:Located,field?:{offset:number;path:string}){
+    if(focus.type!=='observation'||!focus.point.trace||!stillBound())return;
+    const trace=focus.point.trace;
+    const head=card();
+    const evidence=traceDetails(trace,located,(offset,path)=>{
+      if(evidence.isConnected)void openReading(focus,{offset,path}).catch(showError);
+    });
+    evidence.classList.add('analysis-source');
+    const back=pageHeader(t('横评原记录','Comparison source'),returnFromDetail);
+    head.append(evidence);
+    let target=evidence;
+    if(field){
+      const row=located.rows.find(x=>x.offset===field.offset&&x.row.path===field.path)?.row;
+      if(!row){clearComparison();return}
+      const mapped=retainedMetric(row.brand,row.endpoint,row.path,row.array_depths);
+      if(!mapped){clearComparison();return}
+      target=dom('section',undefined,'cmp-exact analysis-source');
+      target.tabIndex=-1;
+      const title=dom('h3',t('保存的原字段','Saved field')+' · '+trace.link.day);
+      if(trace.foreground){
+        title.append(' · '+t(mapped.title,mapped.english));
+        title.id='cmp-field-heading';
+        target.setAttribute('aria-labelledby',title.id);
+      }
+      target.append(title,dom('code',row.path),dom('p',t(mapped.title,mapped.english)+' · '+row.value+' '+mapped.unit));
+      head.append(target);
+    }
+    page='analysis';setRoute('detail');
+    selectedAsset=trace.link.original;detailPage=located.asset.offset??0;selectedFocus=focus;
+    history.replaceState(null,'','#analysis');
+    document.body.dataset.page='analysis';
+    content.replaceChildren(back,head);
+    const escape=(e:KeyboardEvent)=>{
+      if(e.key==='Escape'){e.preventDefault();void returnFromDetail().catch(showError)}
+    };
+    back.onkeydown=head.onkeydown=escape;
+    target.focus({preventScroll:true});target.scrollIntoView({block:'nearest'});
   }
   function showDetail(a:Asset,focus?:Focus){
     page='data';setRoute('detail');selectedAsset=a.original;detailPage=a.offset??0;selectedFocus=focus;
@@ -422,8 +1248,9 @@ export async function start(){
       });
       async function loadFields(offset:number){
         const read=++generation;
-        const page=(await action('CATALOG_SOURCE_FIELDS',{original:a.original,offset})).source_fields;
-        if(read!==generation||!panel.isConnected||page?.original!==a.original)return;
+        const response=await action('CATALOG_SOURCE_FIELDS',{original:a.original,offset});
+        const page=response.source_fields;
+        if(read!==generation||!panel.isConnected||page?.original!==a.original||page.offset!==offset)return;
         panel.replaceChildren();
         if(!page.total){panel.append(dom('p',t('这笔保存没有可查的原字段。','No source fields were retained with this save.')));return}
         panel.append(dom('p',t('已保存的原字段','Saved source fields')+' · '+(offset+1)+'–'+(offset+page.rows.length)+' / '+page.total));
@@ -522,7 +1349,70 @@ export async function start(){
     if(a.more)content.append(button(t('更多记录','More records'),()=>detail(a.original,detailPage+size)));
   }
   function confirmView(g?:Gate){
-    if(!g){if(reviewId){closeConfirmation(review);reviewId=''}return}
+    if(!g){
+      if(reviewId){
+        const waiting=review.querySelector<HTMLElement>('#sample-wait'),a=attempt;
+        const focused=waiting===document.activeElement||
+          !!review.querySelector('[aria-describedby="sample-reply-error"]:focus');
+        closeConfirmation(review);reviewId='';
+        // The host can consume a challenge before publishing the action result.
+        if(waiting&&a?.sent&&!a.closed&&a.valid()&&last.environment==='SYNTHETIC_TEST'){
+          content.querySelectorAll('.sleep-source')[a.operation==='SYNTHETIC_SLEEP_FILE'?0:1]?.append(waiting);
+          if(focused&&document.activeElement===document.body)focusInView(waiting);
+        }else if(focused&&a?.sent&&screen==='analysis'&&a.context!==last.state.view_context&&
+            document.activeElement===document.body){
+          focusInView(content.querySelector<HTMLElement>('.cmp-safe'));
+        }
+      }
+      return;
+    }
+    // A missing sample marker must never route a pending sample response
+    // through the general confirmation handler.
+    if(attempt||last.offline_rehearsal||g.summary?.offline_sleep_sample===true){
+      const a=attempt;
+      if(!a||a.closed)return;
+      if(g.summary?.offline_sleep_sample!==true||g.operation!==a.operation||
+          a.gate&&!sameGate(a.gate,g)||!liveInput(a,last)){
+        retireInput(a);return;
+      }
+      if(a.gate)return;
+      a.gate=g;reviewId=g.challenge;
+      renderConfirmation(review,g,true,async decision=>{
+        if(a.sending||a.sent||a.closed||attempt!==a)return;
+        if(performance.now()>=a.until){retireInput(a,false);return}
+        a.sending=true;
+        const waiting=dom('p',t('正在核对本次操作结果，请勿重发。','Checking the outcome. Do not resend.'));
+        waiting.id='sample-wait';waiting.tabIndex=-1;waiting.setAttribute('role','status');
+        review.append(waiting);
+        if(review.contains(document.activeElement))focusInView(waiting);
+        for(const b of Array.from(review.querySelectorAll('button')))b.disabled=true;
+        try{
+          // A poll may have changed the active space or stopped new writes
+          // between focus and Enter. Re-read before accepting consent.
+          await snap();
+          if(!liveInput(a,last)||!sameGate(g,last.review)||!last.review?.summary?.offline_sleep_sample){
+            retireInput(a);return;
+          }
+          a.sent=true;a.declining=decision==='decline';
+          if(decision==='approve'&&g.operation==='SYNTHETIC_SLEEP_FILE')a.fileRequest=g.request;
+          await api.invoke('connect_review',{response:{challenge:g.challenge,request:g.request,operation:g.operation,decision}});
+          a.ack=true;
+          if(a.interrupted&&attempt===a&&!a.closed){
+            const v=await snap();
+            // A later empty poll cannot clear this decision's explicit reply.
+            if(attempt===a&&!a.closed&&a.valid()&&sameGate(g,a.gate)&&v.environment==='SYNTHETIC_TEST'&&
+                v.state.view_context===a.context&&!v.busy&&!v.review&&
+                (v.error==='CONFIRMATION_EXPIRED'||v.error==='REVIEW_EXPIRED')){
+              a.replyError=v.error;
+            }
+          }
+        }catch{
+          if(a.sent)replyUnavailable(a,g);
+          else if(attempt===a&&!a.closed)retireInput(a,false);
+        }
+      });
+      return;
+    }
     if(reviewId===g.challenge)return;reviewId=g.challenge;
     const deviceControl=(g.provider==='GARMIN'||g.provider==='SOMA')&&['GRANT_START','GRANT_RESUME','GRANT_PAUSE','GRANT_REVOKE'].includes(g.operation);
     if(!deviceControl&&!["EXPORT_SAVED_SAMPLE_CSV",'P0_IMPORT_AND_ADOPT','P0_ADOPT_REPORT','IMPORT_REPORT','AMEND_REPORT','GARMIN_ACCEPT','GARMIN_KEEP','CREATE_SPACE','FILE_SAVE','FILE_SCHEMA_UPGRADE','MANUAL_SAVE','MANUAL_CORRECT','MANUAL_RETRACT','CORRECT','RETRACT'].includes(g.operation)){
@@ -587,6 +1477,7 @@ export async function start(){
     opening=true;checkedAtOpen=true;
     try{
       const intended=requestedRoute;
+      if(last.offline_rehearsal){requestedRoute='analysis';await navigate('analysis');return}
       if(await checkAtOpen()==='saved'&&intended===requestedRoute)return;
       const route=requestedRoute;
       if(/^asset-[0-9a-f]{32}$/.test(route))await detail(route.slice(6));
@@ -595,6 +1486,62 @@ export async function start(){
     }finally{opening=false}
   }
   subscribe((v:View)=>{
+    // Record even while action() is busy. A late read cannot undo a newer observation.
+    if(checking&&v.environment==='SYNTHETIC_TEST'&&v.state.view_context===checking.context&&
+        older(checking.latest,v.state.catalog_revision))checking.latest=v.state.catalog_revision;
+    // A matching poll is not proof. An inconclusive idle or a new action
+    // breaks continuity even if a refusal arrives later.
+    if(attempt?.declining&&attempt.declineRead!=='lost'&&(!v.busy||attempt.declineRead||'sample_request' in v.state)){
+      attempt.declineRead=v.environment==='SYNTHETIC_TEST'&&v.state.view_context===attempt.context&&
+        v.busy===false&&!v.review&&!('sample_request' in v.state)&&v.error==='CONFIRMATION_DECLINED'?'consistent':'lost';
+    }
+    if(attempt?.gate&&!attempt.closed&&!attempt.sent&&(!v.review||v.error))retireInput(attempt,false);
+    if(attempt&&!attempt.closed&&(!attempt.sent||!!v.review)&&(
+        !liveInput(attempt,v)||attempt.gate&&v.review&&
+        (!sameGate(attempt.gate,v.review)||v.review.summary?.offline_sleep_sample!==true))){
+      retireInput(attempt);
+    }
+    if(comparedWindow&&comparedWindow!==localWindow())clearComparison();
+    const cards=v.state.analysis_cards,fresh=cards?.device_comparison;
+    const missing=cards?.device_comparison_unavailable==='PAIR_EVIDENCE';
+    const proof=comparisonProof;
+    const withdrawn=!!sampleContext&&!!fixtureWindow&&!!cards&&(!fresh||!!cards.sleep_sample&&!bothSaved(cards.sleep_sample));
+    // The first selected card may still be in flight. A newer denial must
+    // invalidate its sequence even before there is a chart/proof on screen.
+    // While busy the host can still echo the previous receipt-only card.
+    // A poll without cards contributes no evidence for or against the pair.
+    const lostPair=!!receiptPair&&(!!cards&&(
+      !!cards.device_comparison_unavailable||pairKey(cards.sleep_sample)!==receiptPair||
+      !!fresh&&(fresh.binding!==cards.sleep_sample?.pair_binding||fresh.expires_at!==cards.sleep_sample?.pair_until))
+      ||cards===null||!!v.state.catalog_revision&&v.state.catalog_revision!==seenRevision);
+    if(lostPair&&!fixtureWindow)withdrawJump();
+    const priorReceipt=v.busy&&!!cards?.sleep_sample&&bothSaved(cards.sleep_sample)&&
+      !Object.hasOwn(cards,'device_comparison')&&cards.device_comparison_fixture_day===fixtureWindow?.day;
+    const lostWhileOpening=!!sampleContext&&!!fixtureWindow&&!proof&&(
+      !!v.error||!!cards?.device_comparison_unavailable||
+      !!v.state.catalog_revision&&v.state.catalog_revision!==seenRevision||
+      cards===null||!!cards&&!priorReceipt&&(!cards.sleep_sample||!bothSaved(cards.sleep_sample)||
+        !fresh||!boundComparison(fresh)||Date.now()>=Date.parse(fresh.expires_at!)||
+        fresh.revision!==seenRevision||fresh.until!==fixtureWindow.day));
+    if(sampleContext&&sampleContext!==v.state.view_context){
+      clearComparison('context');
+    }else if(lostPair&&fixtureWindow){
+      clearComparison('pair');
+    }else if(lostWhileOpening||comparisonContext&&(
+        comparisonContext!==v.state.view_context||proof&&(
+          !!cards?.device_comparison_unavailable||withdrawn||!stillBound()||!!v.error||
+          !!fresh&&(!boundComparison(fresh)||fresh.binding!==proof.binding||
+            Date.parse(fresh.expires_at!)!==proof.expires||!!sampleContext&&
+              (fresh.snapshot!==proof.snapshot||fresh.revision!==proof.revision))||
+          !!sampleContext&&!!v.state.catalog_revision&&v.state.catalog_revision!==proof.revision))){
+      clearComparison(missing?'pair':v.error?'read':undefined,v.error);
+    }else if(sampleContext&&cards?.sleep_sample?.new_input===false){
+      // A refusal also covers an already pending read, not an independent lookup.
+      pausedSequence=analysisSequence;
+      pauseInputs?.();
+    }
+    observePause(v);
+    receiptStatus?.();
     confirmView(v.review);
     const exported = v.state?.sample_csv_export;
     if (exported?.state === "PUBLISHED" && typeof exported.target === "string" && !content.querySelector("[data-sample-csv-export]")) {
@@ -650,16 +1597,43 @@ export async function start(){
     }
     const rev=v.state.catalog_revision;
     const midnight=screen==='analysis' && displayedDay!=='' && displayedDay!==localToday();
+    if(!midnight&&screen==='analysis'&&sampleContext&&sampleContext===v.state.view_context&&
+        !fixtureWindow&&!comparisonProof&&!cards&&!v.error&&v.environment==='SYNTHETIC_TEST'&&older(rev,seenRevision))return;
     if(space&&((rev&&seenRevision&&rev!==seenRevision&&['analysis','data','detail'].includes(screen))||midnight)){
-      seenRevision=rev??seenRevision;loading=true;void (screen==='analysis'?analysis():screen==='detail'?detail(selectedAsset,detailPage,selectedFocus):directory()).catch(showError).finally(()=>{loading=false})
+      if(screen==='detail'&&selectedFocus?.type==='observation'&&selectedFocus.point.trace){
+        loading=true;void returnFromDetail().catch(showError).finally(()=>{loading=false});return;
+      }
+      seenRevision=rev??seenRevision;loading=true;void (screen==='analysis'?analysis():screen==='detail'?detail(selectedAsset,detailPage,selectedFocus):directory()).catch(showError).finally(()=>{loading=false;receiptStatus?.()})
     }
   });
   const v=await snap();space=Boolean(v.state.catalog_revision||v.state.allowed_actions?.includes('HISTORY'));
+  if(v.offline_rehearsal){
+    for(const button of Array.from(document.querySelectorAll('nav button:not([data-page=analysis])')))button.remove();
+    mode.remove();keep.remove();why.remove();
+    const title=document.querySelector('aside h1');
+    if(title)title.textContent=t('PTDS · 离线演练','PTDS · Offline');
+  }
   mountDelivery(document.querySelector<HTMLElement>('#pending-action')!,async id=>{
     await detail(id);
     if(screen!=='detail'||selectedAsset!==id)throw Error('HOST_DELIVERY_UNKNOWN');
-  },()=>screen==='detail'?'asset-'+selectedAsset:screen==='sources'?screen+'/'+devicePage():screen+'/'+renderToken);
+  },()=>comparingDetail()?'analysis':screen==='detail'?'asset-'+selectedAsset:screen==='sources'?screen+'/'+devicePage():screen+'/'+renderToken);
   initial=true;
   if(space)await openReadySpace();else await navigate(Object.hasOwn(titles,requestedRoute)?requestedRoute:'analysis');
-  let polling=false;setInterval(()=>{if(!polling){polling=true;void snap().then(()=>{if(!opening&&!loading)retryPending()}).catch(showError).finally(()=>{polling=false})}},450);
+  let polling=false;setInterval(()=>{if(!polling){polling=true;
+    const owner=attempt?.sent?attempt:undefined,key=owner?.gate?gateKey(owner.gate):pause?.key;
+    void snap().then(v=>{
+      if(key&&v.error){
+        if(owner&&owner===attempt)owner.poll=v;
+        observePause(v,key);receiptStatus?.();
+      }
+      if(!last.offline_rehearsal&&!opening&&!loading)retryPending()}).catch(e=>{
+    if(attempt?.gate&&!attempt.closed){
+      // A single poll failure is not the outcome. Re-read before either decision.
+      if(attempt.interrupted)retireInput(attempt,false);
+      return;
+    }
+    if(receiptStatus){receiptStatus(true);return}
+    if(comparisonProof||sampleContext&&fixtureWindow)clearComparison();
+    showError(e);
+  }).finally(()=>{polling=false})}},450);
 }

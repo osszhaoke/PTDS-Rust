@@ -367,6 +367,19 @@ pub fn window_digest(plan: &FetchPlan, pages: &[ResponsePage]) -> Result<String>
     )
 }
 pub fn validate_pages(plan: &FetchPlan, pages: &[ResponsePage]) -> Result<()> {
+    verify_pages(plan, pages, crate::whoop::SleepIds::default())
+}
+
+/// Replay only after the Store verifies a committed foreground receipt and
+/// its reservation or direct check/grant chain. Never yields a live window.
+pub fn verify_committed_foreground_sleep(plan: &FetchPlan, pages: &[ResponsePage]) -> Result<()> {
+    if pages.iter().any(|p| p.provider != "WHOOP" || p.collection != Collection::Sleep) {
+        return Err(Error::new("PROVIDER_HISTORY"));
+    }
+    verify_pages(plan, pages, crate::whoop::SleepIds::committed_foreground())
+}
+
+fn verify_pages(plan: &FetchPlan, pages: &[ResponsePage], mut sleep_ids: crate::whoop::SleepIds) -> Result<()> {
     plan.validate()?;
     let provider = pages
         .first()
@@ -381,6 +394,7 @@ pub fn validate_pages(plan: &FetchPlan, pages: &[ResponsePage]) -> Result<()> {
         return Err(Error::new("WINDOW_BYTE_LIMIT"));
     }
     let mut all_ids = BTreeSet::new();
+    let mut account = None;
     let mut total = 0;
     let mut at = 0;
     for collection in collections {
@@ -399,7 +413,7 @@ pub fn validate_pages(plan: &FetchPlan, pages: &[ResponsePage]) -> Result<()> {
                 return Err(Error::new("PAGE_CHAIN"));
             }
             let parsed = if whoop_standing { crate::whoop::projection::read(&p.raw,collection,index,&plan.window)? }
-                else { parse_page(provider, collection, &p.raw, &plan.window, WhoopInput::Stored)? };
+                else { parse_page(provider, collection, &p.raw, &plan.window, WhoopInput::Stored(&mut account, &mut sleep_ids))? };
             if p.sha256 != canonical::sha256(&p.raw)
                 || p.records != parsed.0
                 || p.next_cursor != parsed.1
@@ -584,7 +598,7 @@ impl FetchService {
                         err
                     })?}
                     else if whoop_v2 && collection == Collection::Sleep {
-                        crate::whoop::store_bound_sleep_page(&raw, &mut whoop_account, &plan.window)?
+                        crate::whoop::store_bound_sleep_page(&raw, &mut whoop_account, &plan.window, &mut availability.sleep_ids)?
                     } else { parse_page(&provider, collection, &raw, &plan.window, WhoopInput::Legacy)? };
                 total += records.len();
                 if total > MAX_RECORDS {
@@ -829,13 +843,13 @@ struct WhoopPage {
     records: Vec<WhoopSleep>,
     next_token: Option<String>,
 }
-enum WhoopInput { Legacy, Stored }
+enum WhoopInput<'a> { Legacy, Stored(&'a mut Option<i64>, &'a mut crate::whoop::SleepIds) }
 fn parse_page(
     provider: &str,
     collection: Collection,
     raw: &[u8],
     window: &Window,
-    input: WhoopInput,
+    input: WhoopInput<'_>,
 ) -> Result<(Vec<Record>, Option<String>)> {
     if provider == "OURA" {
         return crate::oura::parse_page(collection, raw, window);
@@ -849,8 +863,10 @@ fn parse_page(
     }
     let v: WhoopPage = match serde_json::from_slice(raw) {
         Ok(legacy) => legacy,
-        Err(_) if matches!(input, WhoopInput::Stored) => return crate::whoop::store_sleep_page(raw, None, window),
-        Err(_) => return Err(Error::new("PROVIDER_SCHEMA")),
+        Err(_) => return match input {
+            WhoopInput::Stored(owner, ids) => crate::whoop::store_bound_sleep_page(raw, owner, window, ids),
+            WhoopInput::Legacy => Err(Error::new("PROVIDER_SCHEMA")),
+        },
     };
     if v.records.len() > MAX_RECORDS
         || v.next_token

@@ -15,6 +15,19 @@ function matchesPath(expression:string, keys:string[], arrayDepths?:readonly num
 export function retainedMetric(brand:string, endpoint:string, pointer:string, arrayDepths?:readonly number[]){
   if(!endpoint || !pointer.startsWith('/') || /~(?![01])/.test(pointer))return undefined;
   const keys=pointer.slice(1).split('/').map(part=>part.replace(/~1/g,'/').replace(/~0/g,'~'));
-  return sourceDictionary.metrics.find(m=>m.brand===brand && m.endpoint===endpoint &&
+  const mapped=sourceDictionary.metrics.find(m=>m.brand===brand && m.endpoint===endpoint &&
     m.inputs.some(expression=>matchesPath(expression,keys,arrayDepths)));
+  // Dictionary entries describe derived observations. A contributing duration
+  // on the retained WHOOP page is one stage in ms, never the sum in seconds.
+  if(mapped?.id==='whoop.episode_asleep'){
+    const labels:Record<string,[string,string]>={
+      total_light_sleep_time_milli:['浅睡时长','Light sleep'],
+      total_slow_wave_sleep_time_milli:['深睡时长','Slow-wave sleep'],
+      total_rem_sleep_time_milli:['快速眼动睡眠时长','REM sleep']
+    };
+    const stage=labels[keys[keys.length-1]];
+    if(!stage)return undefined;
+    return {...mapped,title:stage[0],english:stage[1],unit:'ms'};
+  }
+  return mapped;
 }

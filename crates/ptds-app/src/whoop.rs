@@ -98,6 +98,33 @@ fn invalid() -> Error { Error::new("WHOOP_V2_INVALID_RECORD") }
 fn instant(s: &str) -> Result<OffsetDateTime> {
     OffsetDateTime::parse(s, &Rfc3339).map_err(|_| invalid())
 }
+/// Check the whole single-read projection, even records omitted from metrics.
+/// Both endpoints must be inside the reviewed local dates. A page can overlap
+/// the query even when an episode starts before it. Leave historical replay alone.
+/// The wake date must agree both locally and at the event's recorded offset.
+pub fn foreground_account(batch: &crate::provider_api::CompleteWindow,
+    period: &crate::single_batch::LocalDays, expected: Option<i64>) -> Result<i64>
+{
+    if batch.provider() != "WHOOP" || &batch.plan().window != period.window() {
+        return Err(Error::new("PROVIDER_BINDING"));
+    }
+    let mut owner = None;
+    for page in batch.pages() {
+        if page.collection != crate::provider_api::Collection::Sleep { return Err(invalid()); }
+        let input: Page<Sleep> = serde_json::from_slice(&page.raw).map_err(|_| invalid())?;
+        for sleep in input.records {
+            let account = *owner.get_or_insert(sleep.period.user_id);
+            period.local_date(&sleep.period.start)?;
+            let local = period.local_date(sleep.period.end.as_deref().ok_or_else(invalid)?)?;
+            let event = sleep.into_event(expected.unwrap_or(account))?;
+            if wake_date(&event)?.to_string() != local {
+                return Err(Error::new("LOCAL_WAKE_DAY_CONFLICT"));
+            }
+        }
+    }
+    owner.ok_or_else(|| Error::new("VENDOR_EMPTY"))
+}
+
 /// A changed WHOOP projection must move forward on the vendor's own clock.
 pub fn check_sleep_revision(previous: Option<&str>, next: Option<&str>) -> Result<()> {
     let previous=instant(previous.ok_or_else(invalid)?)?;
@@ -155,12 +182,42 @@ pub fn store_sleep_page(
     mut expected_account: Option<i64>,
     window: &crate::provider_api::Window,
 ) -> Result<(Vec<crate::provider_api::Record>, Option<String>)> {
-    store_bound_sleep_page(raw, &mut expected_account, window)
+    store_bound_sleep_page(raw, &mut expected_account, window, &mut SleepIds::default())
+}
+
+/// One fetch, not one page or wake date. A pending event occupies its identity
+/// even though it will not generate an observation. A new request starts fresh.
+#[derive(Default)]
+pub(crate) struct SleepIds {
+    seen: HashSet<String>,
+    committed_foreground: bool,
+}
+impl SleepIds {
+    pub(crate) fn committed_foreground() -> Self {
+        Self { committed_foreground: true, ..Self::default() }
+    }
+    pub(crate) fn observe(&mut self, measurement: &Measurement) -> Result<()> {
+        if let Measurement::Sleep { id, score, .. } = measurement {
+            // The original foreground projection counted only scored observations.
+            // Keep validating every row, including identity, interval and wake day.
+            if self.committed_foreground && !matches!(score, SleepScore::Scored { .. }) { return Ok(()); }
+            if !self.seen.insert(id.clone()) { return Err(Error::new("DUPLICATE_VENDOR_ID")); }
+        }
+        Ok(())
+    }
+}
+
+// Both the transient reader and the retained projection use the event's own
+// local end date. A corrected offset can change the day even for equal instants.
+fn wake_date(event: &Event) -> Result<time::Date> {
+    let offset = time::UtcOffset::from_whole_seconds(i32::from(event.offset_minutes) * 60)
+        .map_err(|_| invalid())?;
+    event.end.and_then(|end| end.checked_to_offset(offset)).map(|end| end.date()).ok_or_else(invalid)
 }
 
 /// The caller keeps the account binding across pages, including unscored rows.
 pub(crate) fn store_bound_sleep_page(
-    raw: &[u8], owner: &mut Option<i64>, window: &crate::provider_api::Window,
+    raw: &[u8], owner: &mut Option<i64>, window: &crate::provider_api::Window, ids: &mut SleepIds,
 ) -> Result<(Vec<crate::provider_api::Record>, Option<String>)> {
     use crate::provider_api::{Collection, Record};
     if raw.len() > MAX_PAGE_BYTES { return Err(Error::new("PAGE_BYTE_LIMIT")); }
@@ -175,12 +232,10 @@ pub(crate) fn store_bound_sleep_page(
         let sleep: Sleep = serde_json::from_value(value.clone()).map_err(|_| invalid())?;
         let account = *owner.get_or_insert(sleep.period.user_id);
         let event = sleep.into_event(account)?;
+        ids.observe(&event.measurement)?;
+        let day = wake_date(&event)?.to_string();
         let Measurement::Sleep { id, nap, score, .. } = event.measurement else { return Err(invalid()); };
         let end = event.end.ok_or_else(invalid)?;
-        let offset = time::UtcOffset::from_whole_seconds(i32::from(event.offset_minutes) * 60).map_err(|_| invalid())?;
-        // The sleep belongs to its local end date. Keep the two original
-        // instants for cross-midnight display; do not aggregate by cycle day.
-        let day = end.to_offset(offset).date().to_string();
         window.contains(&day)?;
         let SleepScore::Scored { asleep_ms, .. } = score else { continue; };
         let seconds = if asleep_ms % 1000 == 0 {
@@ -211,6 +266,12 @@ fn merge_events(events: Vec<Event>) -> Result<Vec<Event>> {
         };
         if let Some(index) = indexes.get(&id) {
             let saved = &mut unique[*index];
+            // A new score can update one event in this transient reader. Do
+            // not fold distinct wake dates into it in either arrival order.
+            if matches!(event.measurement, Measurement::Sleep { .. })
+                && wake_date(saved)? != wake_date(&event)? {
+                return Err(Error::new("DUPLICATE_VENDOR_ID"));
+            }
             if saved.updated_at == event.updated_at && *saved != event {
                 return Err(Error::new("WHOOP_EVENT_CONFLICT"));
             }

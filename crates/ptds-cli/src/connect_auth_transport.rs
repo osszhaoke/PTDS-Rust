@@ -511,13 +511,16 @@ pub struct WhoopSleepPages {
     pub(crate) calendar: WhoopCalendar,
 }
 
-pub(crate) enum WhoopCalendar { FixedOffset(String), Iana(String) }
+pub(crate) enum WhoopCalendar {
+    FixedOffset(String), Iana(String), Reviewed(ptds_app::single_batch::LocalDays),
+}
 impl WhoopCalendar {
     fn midnight(&self, date: &str) -> Result<String> {
         let day = ptds_app::provider_api::date(date)?;
         match self {
             Self::FixedOffset(offset) => Ok(format!("{day}T00:00:00{offset}")),
             Self::Iana(name) => ptds_app::oura_calendar::midnight(name, day),
+            Self::Reviewed(_) => Err(Error::new("LOCAL_WINDOW_CHANGED")),
         }
     }
 }
@@ -538,6 +541,15 @@ impl Transport for WhoopSleepPages {
             r.plan.connection_id != self.binding.connection_id || r.plan.connection_generation != self.binding.generation ||
             r.plan.context != self.binding.context { return Err(Error::new("PROVIDER_BINDING")); }
         if self.pages.local_whoop.as_ref().is_some_and(|a|!a.matches(r.plan)){return Err(Error::new("WHOOP_SUPPLEMENT_BINDING"));}
+        if let WhoopCalendar::Reviewed(days) = &self.calendar {
+            if resource != Resource::Sleep || self.pages.local_whoop.is_some()
+                || !self.pages.admission.release().app_policy.scoped_foreground_sleep() {
+                return Err(Error::new("PROVIDER_BINDING"));
+            }
+            let period = days.sleep_query(&r.plan.window, &crate::connect_service::NativeClock::default())?;
+            if cancel() { return Err(Error::new("CANCELLED")); }
+            return self.pages.whoop_raw_page(resource, &period, r.next_token, cancel);
+        }
         let until = date(&r.plan.window.end_day)?.next_day().ok_or_else(|| Error::new("INVALID_DATE"))?;
         let period = QueryPeriod::new(&self.calendar.midnight(&r.plan.window.start_day)?,
             &self.calendar.midnight(&until.to_string())?)?;
