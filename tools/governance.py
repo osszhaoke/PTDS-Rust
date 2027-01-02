@@ -374,7 +374,20 @@ def main():
                 (ROOT / "ACCEPTANCE_MATRIX.md").write_text(expected, encoding="utf-8")
             else:
                 require((ROOT / "ACCEPTANCE_MATRIX.md").read_text(encoding="utf-8") == expected, "MATRIX_DRIFT")
-            print(json.dumps({"status": "PASS", "scope": "MATRIX_STRUCTURE_ONLY"}))
+            if args.check:
+                # Discovery and reference integrity, never a product or evidence verdict.
+                require((ROOT / 'tools/experience.py').is_file(), 'EXPERIENCE_TOOL_MISSING')
+                sys.path.insert(0, str(ROOT / 'tools'))
+                from experience import catalog, inspect_entrypoints
+                inspect_entrypoints()
+                index, _, _ = catalog((ROOT / "tests/acceptance-cases.json").read_bytes())
+                print(json.dumps({"status": "PASS", "scope": "MATRIX_STRUCTURE_ONLY",
+                                  "experience": {"version": index["version"],
+                                                 "groups": list(index["groups"]),
+                                                 "next": "python3 -IB tools/experience.py plan",
+                                                 "product_accepted": False}}))
+            else:
+                print(json.dumps({"status": "PASS", "scope": "MATRIX_STRUCTURE_ONLY"}))
         else:
             profile = registered_writer(ROOT, args.writer_session) if args.writer_session else ()
             a, _, _ = validate_task(ROOT, *profile)
