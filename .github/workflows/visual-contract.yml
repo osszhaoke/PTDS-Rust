@@ -1,0 +1,37 @@
+name: PTDS visual contract
+on:
+  pull_request:
+    branches: ["candidate/0.3.0-preview.1"]
+    types: [opened, synchronize, reopened, ready_for_review, edited]
+permissions:
+  contents: read
+jobs:
+  visual-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify the proposed merge against the base tree
+        shell: bash
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          PTDS_REVIEW_PUBLIC_KEY: ${{ vars.PTDS_REVIEW_PUBLIC_KEY }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^1)" = "$BASE"
+          file=tools/visual-contract/gate.cjs
+          gate="$RUNNER_TEMP/visual-gate.cjs"
+          if git cat-file -e "$BASE:$file" 2>/dev/null; then
+            git show "$BASE:$file" > "$gate"
+          else
+            # First installation only. No product approval in this path.
+            git show "HEAD:$file" > "$gate"
+            echo "9a2b2cb652044cc9ed429458adf5ffa94a8761cc48d2e9ad471d5311f729e4f2  $gate" | sha256sum -c -
+          fi
+          node "$gate" "$BASE" "$GITHUB_SHA"
